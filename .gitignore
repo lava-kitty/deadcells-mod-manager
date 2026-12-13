@@ -1,0 +1,8 @@
+# Never commit game files, saves, backups or build output
+*.exe
+*.pak
+*.dat
+*.bak
+*.bak_*
+dist/
+__pycache__/

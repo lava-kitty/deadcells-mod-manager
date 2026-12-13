@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead Cells Mod Manager</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f1218'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%237ec636'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #0f1218; --panel: #141922; --line: #2a3140; --sel: #222a37;
+  --text: #d9dce2; --dim: #6f7785; --off: #8a919e;
+  --green: #7ec636; --yellow: #e6b422; --cyan: #2fb8b8; --magenta: #c77ddb; --red: #f0564f;
+  --mono: "Fira Code", "Fira Mono", "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 14px/1.5 var(--mono); display: flex; flex-direction: column; overflow: hidden; }
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: #3b4a63; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: #2a3140; border-radius: 5px; }
+* { scrollbar-color: #2a3140 transparent; scrollbar-width: thin; }
+
+.k-fix { color: var(--green); } .k-fixb { color: #b5e36b; } .k-qol { color: var(--magenta); } .k-qolb { color: var(--cyan); }
+.k-tweak { color: var(--yellow); } .k-change { color: #ff8f3f; font-weight: bold; } .k-cheat { color: var(--red); } .k-extra { color: #6fa8ff; } .k-topic { color: var(--cyan); }
+
+/* ---- header ---- */
+header { display: flex; align-items: center; gap: 14px; padding: 9px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.brand b { color: var(--magenta); letter-spacing: .04em; }
+.brand span { color: var(--dim); margin-left: 8px; }
+.views { display: flex; align-items: center; gap: 4px; }
+.views button { background: none; border: 0; padding: 1px 9px; color: var(--dim); cursor: pointer; border-radius: 2px; }
+.views button.on { background: var(--yellow); color: #111; font-weight: 700; }
+.views button:not(.on):hover { color: var(--text); }
+#search { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 2px 9px; width: 210px; outline: none; }
+#search:focus { border-color: var(--yellow); }
+#search::placeholder { color: var(--dim); }
+.right { margin-left: auto; white-space: nowrap; }
+.right b { color: var(--green); }
+
+kbd, .cap { display: inline-block; background: var(--yellow); color: #111; font: inherit; font-weight: 700; padding: 0 7px; border-radius: 2px; }
+.cap.g { background: var(--green); }
+
+/* ---- main ---- */
+main { flex: 1; display: flex; min-height: 0; }
+#list { flex: 1.15; overflow-y: auto; padding: 8px 0 30px; outline: none; min-width: 0; }
+#detail { flex: 1; overflow-y: auto; border-left: 1px solid var(--line); padding: 16px 22px 30px; min-width: 0; background: var(--panel); }
+
+.row { display: flex; align-items: center; height: 25px; padding: 0 14px 0 10px; cursor: default; white-space: nowrap; border-left: 3px solid transparent; }
+.row:hover { background: #171c26; }
+.row.sel { background: var(--sel); border-left-color: var(--yellow); }
+.row.g { font-weight: 700; cursor: pointer; }
+.row.g.gap { margin-top: 12px; }
+.row.g.open { margin-bottom: 4px; }
+.row.g .tw { width: 22px; flex: none; }
+.row.g .gn { width: 218px; flex: none; overflow: hidden; text-overflow: ellipsis; }
+.row.g .cnt { width: 62px; flex: none; font-weight: 400; color: var(--off); }
+.row.g .cnt.all { color: var(--green); font-weight: 700; } .row.g .cnt.some { color: var(--yellow); }
+.row.g .gd { color: var(--dim); font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
+.row.g .rule { flex: 1; height: 1px; background: var(--line); }
+
+.row.m .mg { width: 116px; flex: none; padding-left: 22px; height: 100%; position: relative; overflow: hidden; text-overflow: ellipsis; }
+.row.m .mg.rail::before, .row.m .mg.hook::before { content: ""; position: absolute; left: 30px; top: 0; border-left: 1px solid currentColor; opacity: .55; }
+.row.m .mg.rail::before { bottom: 0; }
+.row.m .mg.hook::before { height: 50%; width: 11px; border-bottom: 1px solid currentColor; }
+.row.m .dot { width: 22px; flex: none; text-align: center; cursor: pointer; color: var(--off); border-radius: 3px; }
+.row.m .dot:hover { background: #2f3848; }
+.row.m.on .dot { color: var(--green); } .row.m.bad .dot { color: var(--red); font-weight: 700; }
+.row.m .num { width: 30px; flex: none; text-align: right; margin-right: 18px; color: var(--off); }
+.row.m .nm { overflow: hidden; text-overflow: ellipsis; color: var(--off); }
+.row.m.on .num { color: var(--text); }
+.row.m.on .nm { color: #f1f3f6; font-weight: 700; }
+.row.m .nm i { font-style: normal; font-weight: 400; color: var(--dim); }
+.row.m .needs { color: var(--red); margin-left: 12px; flex: none; }
+mark { background: #6b5200; color: #fff; }
+.empty { color: var(--dim); padding: 20px 32px; }
+
+/* ---- detail ---- */
+.d-head { display: flex; align-items: flex-start; gap: 14px; }
+.d-title { flex: 1; color: var(--magenta); font-weight: 700; font-size: 16px; min-width: 0; }
+.d-title .n { color: var(--dim); margin-right: 10px; }
+.switch { flex: none; display: flex; align-items: center; gap: 9px; background: none; border: 1px solid var(--line); border-radius: 14px; padding: 2px 12px 2px 6px; cursor: pointer; color: var(--off); }
+.switch::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--off); }
+.switch.on { color: var(--green); border-color: var(--green); font-weight: 700; }
+.switch.on::before { background: var(--green); border-color: var(--green); }
+.switch.bad { color: var(--red); border-color: var(--red); }
+.switch:hover { background: #1c2330; }
+.meta { margin-top: 6px; font-weight: 700; }
+.meta .t { color: var(--dim); font-weight: 400; }
+.needsline { color: var(--red); margin-top: 4px; }
+.sec { margin-top: 20px; font-weight: 700; }
+.sec.b { color: var(--yellow); } .sec.a { color: var(--green); }
+.txt { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 4px; padding-left: 16px; line-height: 1.6; max-width: 84ch; }
+textarea.txt, input.ename { display: block; width: 100%; max-width: none; background: #0c0f14; border: 1px solid var(--line); border-radius: 3px; padding: 6px 10px; outline: none; resize: none; overflow: hidden; }
+input.ename { font-weight: 700; color: var(--magenta); font-size: 16px; }
+textarea.txt:focus, input.ename:focus { border-color: var(--yellow); }
+.dirty { border-color: var(--yellow) !important; }
+select { background: #0c0f14; border: 1px solid var(--line); border-radius: 3px; padding: 1px 6px; }
+.btn { background: none; border: 1px solid var(--line); border-radius: 3px; padding: 2px 12px; cursor: pointer; color: var(--text); }
+.btn:hover { background: #1c2330; border-color: #46506a; }
+.btn.on { background: var(--yellow); color: #111; border-color: var(--yellow); font-weight: 700; }
+.btn.go { border-color: var(--green); color: var(--green); }
+.vel { margin-top: 14px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.vel span { color: var(--dim); margin-right: 6px; }
+.pnum { width: 6em; font: inherit; background: transparent; color: inherit; border: 1px solid var(--dim); padding: 2px 4px; }
+.editbar { margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; color: var(--dim); }
+.editrow { margin-top: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; color: var(--dim); }
+.gl { margin-top: 12px; }
+.gl div { cursor: pointer; color: var(--off); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gl div.on { color: var(--text); } .gl div.on b { color: var(--green); }
+.gl div:hover { background: #1c2330; }
+.gl b { font-weight: 400; margin-right: 8px; }
+
+/* ---- footer ---- */
+footer { border-top: 1px solid var(--line); padding: 7px 16px 9px; }
+#msg { min-height: 21px; color: var(--yellow); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.keys { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; }
+.keys button { background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
+.keys button:hover span { text-decoration: underline; }
+.keys button.g span:not(.cap) { color: var(--green); font-weight: 700; }
+#hint { margin-top: 8px; color: var(--green); }
+#hint .cap { margin: 0 2px; }
+
+/* ---- overlays ---- */
+.overlay { position: fixed; inset: 0; background: rgba(5, 7, 10, .72); display: flex; align-items: center; justify-content: center; z-index: 10; }
+.overlay[hidden] { display: none; }
+.box { background: var(--bg); border: 1px solid #46506a; border-radius: 6px; width: min(980px, 94vw); max-height: 88vh; display: flex; flex-direction: column; box-shadow: 0 18px 60px #000a; }
+.box h2 { margin: 0; padding: 12px 18px; font-size: 14px; border-bottom: 1px solid var(--line); color: var(--magenta); }
+.box h2 span { color: var(--dim); font-weight: 400; margin-left: 10px; }
+.box .body { overflow-y: auto; padding: 8px 0; }
+.box .foot { border-top: 1px solid var(--line); padding: 9px 18px; }
+.pr { display: flex; min-height: 25px; align-items: center; padding: 0 18px; cursor: pointer; white-space: nowrap; border-left: 3px solid transparent; }
+.pr.sel { background: var(--sel); border-left-color: var(--yellow); }
+.pr .pn { width: 290px; flex: none; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.pr .ps { width: 150px; flex: none; }
+.pr .ps.use { color: var(--green); font-weight: 700; }
+.pr .pd { color: var(--dim); white-space: normal; padding: 3px 0; line-height: 1.35; }
+.diff { border-top: 1px solid var(--line); margin-top: 8px; padding: 8px 18px 0; }
+.diff div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.diff .p { color: var(--green); } .diff .m { color: var(--red); }
+.small { width: min(620px, 92vw); }
+/* presets: fixed height so the box doesn't grow/shrink as you move between presets; only the change list scrolls */
+#presets .box { height: 88vh; }
+#presets .body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+#presets .plist { flex: none; max-height: 40vh; overflow-y: auto; }
+#presets .diff { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 8px; }
+.small .body { padding: 16px 18px; }
+.small input { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 5px 10px; outline: none; margin-top: 10px; }
+.small input:focus { border-color: var(--yellow); }
+.warn { color: var(--red); font-weight: 700; }
+.box.wide { width: min(1100px, 94vw); }
+textarea#alltxt { display: block; width: 100%; height: 70vh; background: #0c0f14; border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; outline: none; resize: none; color: var(--text); font: inherit; white-space: pre-wrap; }
+
+/* ---- start screen: presets home ---- */
+#home { position: fixed; inset: 0; z-index: 5; background: var(--bg); overflow-y: auto; }
+#home[hidden] { display: none; }
+.hwrap { max-width: 860px; margin: 0 auto; padding: 34px 24px 40px; }
+.hwrap h1 { margin: 0; font-size: 22px; color: var(--magenta); letter-spacing: .04em; }
+.hwrap .sub { color: var(--off); margin: 6px 0 24px; }
+.cards { display: flex; flex-direction: column; gap: 12px; }
+.card { display: flex; align-items: center; gap: 18px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); cursor: pointer; }
+.card:hover { border-color: #46506a; }
+.card.sel { border-color: var(--yellow); background: var(--sel); }
+.card.best { border-width: 2px; }
+.card .cn { font-size: 17px; font-weight: 700; }
+.card .cd { color: var(--off); margin-top: 2px; }
+.card .ctxt { flex: 1; min-width: 0; }
+.card .badge { font-size: 12px; font-weight: 700; background: var(--green); color: #111; border-radius: 3px; padding: 0 7px; margin-left: 10px; vertical-align: 2px; }
+.card .cst { flex: none; text-align: right; color: var(--dim); }
+.card .cst.use { color: var(--green); font-weight: 700; }
+.hmore { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+.ready { border: 2px solid var(--green); border-radius: 8px; padding: 20px 24px; background: var(--panel); }
+.ready h2 { margin: 0 0 4px; color: var(--green); font-size: 19px; }
+.ready ol { margin: 16px 0 0; padding-left: 24px; line-height: 1.9; }
+.ready ol b { color: var(--yellow); }
+.ready .note { color: var(--off); margin-top: 14px; }
+.hkeys { margin-top: 26px; }
+.xrow { display: flex; align-items: center; gap: 18px; margin-top: 22px; padding: 14px 18px; border: 1px dashed #46506a; border-radius: 8px; cursor: pointer; }
+.xrow:hover { border-color: var(--off); }
+.xrow.on { border: 1px solid var(--green); background: #16201a; }
+.xrow .tg { flex: none; width: 46px; height: 24px; border-radius: 12px; background: #2a3140; position: relative; transition: background .15s; }
+.xrow .tg::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--off); transition: left .15s, background .15s; }
+.xrow.on .tg { background: var(--green); }
+.xrow.on .tg::after { left: 25px; background: #111; }
+.xrow .xn { font-size: 16px; font-weight: 700; }
+.xrow.on .xn { color: var(--green); }
+.badge.cheat { background: var(--red); }
+input.hed, textarea.hed { display: block; width: 100%; background: #0c0f14; border: 1px solid var(--line); border-radius: 3px; padding: 3px 8px; outline: none; resize: none; overflow: hidden; color: inherit; font: inherit; }
+input.hed:focus, textarea.hed:focus { border-color: var(--yellow); }
+h1 input.hed { font-size: 22px; font-weight: 700; color: var(--magenta); }
+input.hed.badge-ed { display: inline-block; width: 16ch; margin: 4px 0 0; font-size: 12px; }
+.card.editing, .xrow.editing { cursor: default; }
+.xrow .xt { flex: 1; min-width: 0; }
+.edl { color: var(--dim); margin-top: 8px; }
+.ready.edit { margin-top: 22px; border-color: var(--yellow); border-style: dashed; }
+.ready.edit h2 { color: var(--yellow); }
+.xrow .badge { font-size: 12px; font-weight: 700; color: #111; border-radius: 3px; padding: 0 7px; margin-left: 10px; vertical-align: 2px; }
+.xrow .xd { color: var(--off); margin-top: 2px; }
+
+@media (max-width: 900px) {
+  body { overflow: auto; height: auto; }
+  main { flex-direction: column; }
+  #list, #detail { overflow: visible; flex: none; }
+  #detail { border-left: 0; border-top: 1px solid var(--line); }
+  .row.g .gd { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>DEAD CELLS</b><span>v1.0 mod manager</span></div>
+  <button class="btn" data-key="home">★ Presets</button>
+  <div class="views">
+    <button id="v-type" data-view="type">by type</button>
+    <button id="v-topic" data-view="topic">by topic</button>
+    <button id="v-num" data-view="num">by #</button>
+    <kbd>Tab</kbd>
+  </div>
+  <input id="search" type="search" placeholder="/  search mods" autocomplete="off" spellcheck="false">
+  <div class="right" id="count"></div>
+</header>
+<main>
+  <div id="list" tabindex="0"></div>
+  <div id="detail"></div>
+</main>
+<footer>
+  <div id="msg"></div>
+  <div class="keys" id="keys"></div>
+  <div id="hint">If you don't know what to enable, I recommend you press <span class="cap g">p</span> and choose the 'Fixes + QoL + Gameplay Changes' preset!</div>
+</footer>
+
+<div id="home" hidden><div class="hwrap" id="hbody"></div></div>
+<div class="overlay" id="presets" hidden>
+  <div class="box">
+    <h2>PRESETS<span>switch many mods at once. Nothing changes until you apply.</span></h2>
+    <div class="body" id="pbody"></div>
+    <div class="foot"><div class="keys" id="pkeys"></div></div>
+  </div>
+</div>
+<div class="overlay" id="dialog" hidden>
+  <div class="box small">
+    <div class="body" id="dbody"></div>
+    <div class="foot"><div class="keys" id="dkeys"></div></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const TOKEN = new URLSearchParams(location.search).get("t") || "";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("dcmm." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("dcmm." + k, JSON.stringify(v)); } catch (e) {} },
+};
+
+let S = null;                       // state from the server
+const ui = {
+  view: store.get("view", "type"),
+  open: { topic: new Set(store.get("open.topic", [])), type: new Set(store.get("open.type", [])),
+          num: new Set(store.get("open.num", ["bynum"])) },
+  cur: null,                        // {t: "g", id} or {t: "m", id}
+  filter: "",
+  edit: store.get("edit", false),
+  numBuf: "",
+  msg: "",
+  pcur: 0,
+  hcur: 0,                          // start screen card
+  homeReady: null,                  // preset id just turned on there (shows how to play)
+  dialog: null,
+};
+
+// ---------------------------------------------------------------- server
+async function api(path, body) {
+  try {
+    const r = await fetch("/api/" + path, body === undefined
+      ? { headers: { "X-Token": TOKEN } }
+      : { method: "POST", headers: { "X-Token": TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status);
+    const data = await r.json();
+    if (path !== "ping") setState(data);
+    return data;
+  } catch (e) {
+    ui.msg = "Lost contact with the mod manager. Start it again.";
+    renderFooter();
+  }
+}
+function setState(data) {
+  S = data;
+  if (data.msgs && data.msgs.length) ui.msg = data.msgs.join("  ·  ");
+  render();
+}
+setInterval(() => api("ping", {}), 20000);
+// keeps the server alive while this window exists (reconnects by itself)
+if (window.EventSource) new EventSource("/api/live?t=" + encodeURIComponent(TOKEN));
+addEventListener("pagehide", () => navigator.sendBeacon("/api/bye?t=" + encodeURIComponent(TOKEN)));
+addEventListener("focus", () => { if (!fieldBusy()) api("state"); });
+
+// ---------------------------------------------------------------- helpers
+const VIEWS = ["type", "topic", "num"];   // Tab cycles in this order
+const groups = () => S.views[ui.view];
+const openSet = () => ui.open[ui.view];
+const saveOpen = () => store.set("open." + ui.view, [...openSet()]);
+const isOn = n => S.mods[n].status === "ON";
+function matches(m) {
+  const q = ui.filter.trim().toLowerCase();
+  if (!q) return true;
+  if (/^#?\d+$/.test(q)) return String(m.num) === q.replace("#", "");
+  return (m.display + "\n" + m.name + "\n" + m.before + "\n" + m.after + "\n" + m.groupName + "\n" + m.kindName).toLowerCase().includes(q);
+}
+// rows currently shown, in order
+function rows() {
+  const out = [];
+  const filtering = !!ui.filter.trim();
+  for (const g of groups()) {
+    const mods = g.mods.filter(n => matches(S.mods[n]));
+    if (filtering && !mods.length) continue;
+    out.push({ t: "g", id: g.id, g, mods });
+    if (filtering || openSet().has(g.id)) for (const n of mods) out.push({ t: "m", id: n, g });
+  }
+  return out;
+}
+const same = (a, b) => a && b && a.t === b.t && a.id === b.id;
+function groupOfCur() {
+  if (!ui.cur) return null;
+  if (ui.cur.t === "g") return ui.cur.id;
+  const g = groups().find(g => g.mods.includes(ui.cur.id));
+  return g ? g.id : null;
+}
+function splitName(name) {          // the bracketed tail is secondary
+  const cut = name.endsWith(")") ? name.indexOf(" (") : -1;
+  return cut > 0 ? [name.slice(0, cut), name.slice(cut)] : [name, ""];
+}
+function hl(text) {
+  const q = ui.filter.trim();
+  if (!q || /^#?\d+$/.test(q)) return esc(text);
+  const i = text.toLowerCase().indexOf(q.toLowerCase());
+  return i < 0 ? esc(text) : esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
+}
+function fieldBusy() {
+  const a = document.activeElement;
+  return a && a.closest && a.closest("#detail") && a.matches("textarea, input, select");
+}
+
+// ---------------------------------------------------------------- render
+function render() {
+  if (!S) return;
+  if (S.error) return renderError();
+  const rs = rows();
+  if (!ui.cur || !rs.some(r => same(r, ui.cur))) {
+    // keep the place: fall back to the group of the lost row, else the top
+    const gid = groupOfCur();
+    ui.cur = rs.find(r => r.t === "g" && r.id === gid) || rs[0] || null;
+    if (ui.cur) ui.cur = { t: ui.cur.t, id: ui.cur.id };
+  }
+  renderHeader();
+  renderList(rs);
+  if (!fieldBusy()) renderDetail();
+  renderFooter();
+  if (!$("presets").hidden) renderPresets();
+  if (!$("home").hidden) renderHome();
+}
+
+function renderHeader() {
+  for (const v of VIEWS) $("v-" + v).classList.toggle("on", ui.view === v);
+  const all = Object.values(S.mods);
+  $("count").innerHTML = `${esc(S.platform)} &nbsp; <b>${all.filter(m => m.status === "ON").length}</b>/${all.length} mods on`;
+}
+
+function renderList(rs) {
+  const byType = ui.view === "type";
+  const filtering = !!ui.filter.trim();
+  const label = n => byType ? S.mods[n].short : S.mods[n].tag;
+  const lcls = n => byType ? "k-topic" : "k-" + S.mods[n].kind;
+  let html = "";
+  rs.forEach((r, i) => {
+    const sel = same(r, ui.cur) ? " sel" : "";
+    if (r.t === "g") {
+      const g = r.g, on = r.mods.filter(isOn).length, open = filtering || openSet().has(g.id);
+      const gap = i && (open || rs[i - 1].t === "m") ? " gap" : "";
+      html += `<div class="row g ${g.kind ? "k-" + g.kind : "k-topic"}${open ? " open" : ""}${gap}${sel}" data-g="${esc(g.id)}">`
+        + `<span class="tw">${open ? "▾" : "▸"}</span><span class="gn">${esc(g.name)}</span>`
+        + `<span class="cnt ${on === r.mods.length && on ? "all" : on ? "some" : ""}">${on}/${r.mods.length}</span>`
+        + (open ? `<span class="rule"></span>` : `<span class="gd">${esc(g.desc)}</span>`) + `</div>`;
+    } else {
+      const m = S.mods[r.id], prev = rs[i - 1], next = rs[i + 1];
+      const first = prev.t === "g" || label(prev.id) !== label(r.id);
+      const last = !next || next.t !== "m" || label(next.id) !== label(r.id);
+      const st = m.status === "ON" ? " on" : m.status === "OFF" ? "" : " bad";
+      const [main, extra] = splitName(m.display);
+      html += `<div class="row m${st}${sel}" data-n="${m.num}">`
+        + `<span class="mg ${lcls(r.id)}${first ? "" : last ? " hook" : " rail"}">${first ? esc(label(r.id)) : ""}</span>`
+        + `<span class="dot" title="Turn on / off">${m.status === "ON" ? "●" : m.status === "OFF" ? "○" : "!"}</span>`
+        + `<span class="num">${m.num}</span><span class="nm">${hl(main)}<i>${hl(extra)}</i></span>`
+        + (m.missing.length ? `<span class="needs">(needs #${m.missing.join(", #")})</span>` : "") + `</div>`;
+    }
+  });
+  $("list").innerHTML = html || `<div class="empty">No mod matches “${esc(ui.filter)}”.</div>`;
+  const el = $("list").querySelector(".sel");
+  if (el) el.scrollIntoView({ block: "nearest" });
+}
+
+const editOn = () => !!(S && S.editor && ui.edit);       // text editing needs --editor
+const groupEditable = g => g && g.id !== "bynum";
+// what the detail pane is editing: the mod, or the group (name / desc)
+function curEditObj() {
+  if (!ui.cur) return null;
+  if (ui.cur.t === "m") return S.mods[ui.cur.id];
+  const g = groups().find(g => g.id === ui.cur.id);
+  return groupEditable(g) ? g : null;
+}
+function editBar(what) {
+  if (!S.editor) return "";
+  return `<div class="editbar"><button class="btn${ui.edit ? " on" : ""}" data-act="edit">✎ ${ui.edit ? "Editing" : "Edit text"}</button>`
+     + (ui.edit ? `<span id="edithint">Changes save when you click away or press <kbd>Ctrl</kbd> <kbd>S</kbd>. <kbd>Esc</kbd> undoes. <kbd>Ctrl</kbd> <kbd>Z</kbd> undoes a save.${what}</span>` : "") + `</div>`;
+}
+const curKey = () => ui.cur ? (ui.cur.t === "g" ? ui.view + ":g:" : "m:") + ui.cur.id : "";
+function renderDetail() {
+  const d = $("detail");
+  d.dataset.obj = curKey();        // commitEdits only saves boxes into the object they were drawn for
+  if (!ui.cur) { d.innerHTML = ""; return; }
+  if (ui.cur.t === "g") {
+    const row = rows().find(r => same(r, ui.cur));
+    const g = Object.assign({}, row.g, { mods: row.mods });   // only what the search shows
+    const on = g.mods.filter(isOn).length;
+    const ge = editOn() && groupEditable(g);
+    d.innerHTML = `<div class="d-head"><div class="d-title ${g.kind ? "k-" + g.kind : "k-topic"}">${ge ? "" : esc(g.name)}</div>`
+      + `<button class="switch${on === g.mods.length ? " on" : ""}" data-act="toggle-group">${on}/${g.mods.length} on</button></div>`
+      + (ge ? `<input class="ename" data-f="name" value="${esc(g.name)}" spellcheck="false"><textarea class="txt" data-f="desc" rows="1" spellcheck="true" style="margin-top:8px">${esc(g.desc)}</textarea>`
+            : `<div class="meta"><span class="t">${esc(g.desc)}</span></div>`)
+      + `<div class="gl">` + g.mods.map(n => { const m = S.mods[n]; return `<div class="${isOn(n) ? "on" : ""}" data-jump="${n}"><b>${isOn(n) ? "●" : "○"}</b>${String(n).padStart(2, " ")}  <span class="k-${m.kind}">${esc(m.tag.padEnd(6, " "))}</span>  ${esc(m.name)}</div>`; }).join("") + `</div>`;
+    d.querySelector(".gl").style.whiteSpace = "pre";
+    if (groupEditable(g)) d.insertAdjacentHTML("beforeend", editBar(ui.view === "type" ? " Type groups are shared with the terminal menu." : " The terminal menu uses the same text."));
+    d.querySelectorAll("textarea").forEach(grow);
+    return;
+  }
+  const m = S.mods[ui.cur.id];
+  const stText = m.status === "ON" ? "ON" : m.status === "OFF" ? "off" : m.status === "INCOMPATIBLE" ? "N/A" : "conflict";
+  const stCls = m.status === "ON" ? " on" : m.status === "OFF" ? "" : " bad";
+  let h = `<div class="d-head"><div class="d-title"><span class="n">#${m.num}</span>`
+    + (editOn() ? `</div>` : `${esc(m.display)}</div>`)
+    + `<button class="switch${stCls}" data-act="toggle" title="Space">${stText}</button></div>`;
+  if (editOn()) h += `<input class="ename" data-f="name" value="${esc(m.name)}" spellcheck="false">`;
+  h += `<div class="meta"><span class="k-${m.kind}">${esc(m.kindName)}</span><span class="t">  ·  </span><span class="k-topic">${esc(m.groupName)}</span><span class="t">  ·  ${esc(m.target)}</span></div>`;
+  if (m.requires.length) h += `<div class="needsline">Needs ${m.requires.map(r => "#" + r + " " + esc(S.names[r] || "")).join(", ")} (turned on automatically)</div>`;
+  if (m.status === "INCOMPATIBLE") h += `<div class="needsline">This mod's bytes were not found in your game files (different game version, or another mod changed them).</div>`;
+  if (m.status === "CONFLICT") h += `<div class="needsline">Only part of this mod is applied. Turn it off and on again.</div>`;
+  if (m.id === "velocity_kill_scaling") {
+    h += `<div class="vel"><span>Speed per kill beyond 8</span>` + S.velocityScales.map(v =>
+      `<button class="btn${S.velocity === v ? " on" : ""}" data-vel="${v}">+${v}%</button>`).join("") + `</div>`;
+  }
+  if (m.id === "speed_combo_timer_stack") {
+    h += `<div class="vel"><span>Bonus per kill with Velocity</span>` + ["3.5", "10.5"].map(v =>
+      `<button class="btn${S.comboBonus === v ? " on" : ""}" data-bonus="${v}">${v}s</button>`).join("") + `</div>`;
+  }
+  if (m.params && m.params.length) {
+    h += m.params.map(p => `<div class="vel"><span>${esc(p.label)}</span><input class="pnum" type="number" data-param="${esc(p.key)}" min="0" max="${580 / p.div}" step="${1 / p.div}" value="${p.value}"><span>${esc(p.unit)}</span></div>`).join("")
+       + `<div class="needsline">Enter or click away to save. Applies straight away if the mod is on, otherwise when you turn it on.</div>`;
+  }
+  const field = (f, text) => editOn()
+    ? `<textarea class="txt" data-f="${f}" rows="1" spellcheck="true">${esc(text)}</textarea>`
+    : `<div class="txt">${esc(text)}</div>`;
+  h += `<div class="sec b">BEFORE  (vanilla)</div>${field("before", m.before)}`
+     + `<div class="sec a">AFTER  (with this mod)</div>${field("after", m.after)}`;
+  if (editOn()) {
+    h += `<div class="editrow">Type <select data-f="kind">${S.kinds.map(k => `<option value="${k.id}"${k.id === m.kind ? " selected" : ""}>${esc(k.name)}</option>`).join("")}</select>`
+       + ` Topic <select data-f="group">${S.groups.map(g => `<option value="${g.id}"${g.id === m.group ? " selected" : ""}>${esc(g.name)}</option>`).join("")}</select></div>`;
+  }
+  h += editBar(" The terminal menu uses the same text.");
+  d.innerHTML = h;
+  d.querySelectorAll("textarea").forEach(grow);
+}
+function grow(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
+
+function keyBar(el, pairs) {
+  el.innerHTML = pairs.map(([key, label, act, green]) =>
+    `<button data-key="${esc(act)}"${green ? ' class="g"' : ""}><span class="cap${green ? " g" : ""}">${esc(key)}</span> <span>${esc(label)}</span></button>`).join("");
+}
+function renderFooter() {
+  $("msg").textContent = ui.numBuf ? `Go to mod #${ui.numBuf}_   (Enter to jump)` : ui.msg;
+  if (!S || S.error) { $("keys").innerHTML = ""; return; }
+  const c = ui.cur;
+  let a = [["↑↓", "move", "down"]];
+  if (c && c.t === "g") a.push(["Enter", "open / close", "enter"], ["Space", "turn group on / off", "space"]);
+  else if (c) {
+    a.push(["Space", "on / off", "space"], ["←", "close group", "left"]);
+    if (S.mods[c.id].id === "velocity_kill_scaling") a.push(["v", "speed %", "v"]);
+    if (S.mods[c.id].id === "speed_combo_timer_stack") a.push(["b", "Velocity bonus", "b"]);
+  }
+  a.push(["Tab", "switch view", "tab"], ["s", "start screen", "home", true], ["p", "presets", "p"], ["/", "search", "/"], ["e", "open all", "e"],
+         ["Esc", "close all", "esc"]);
+  if (S.editor) a.push(["d", "edit text", "d"]);
+  a.push(["R", "restore", "R"]);
+  keyBar($("keys"), a);
+}
+
+function renderError() {
+  $("list").innerHTML = "";
+  $("count").textContent = "";
+  $("keys").innerHTML = "";
+  $("detail").innerHTML = `<div class="d-title">Where is Dead Cells installed?</div>`
+    + `<div class="needsline">${esc(S.error)}</div>`
+    + `<div class="txt" style="padding:0;margin-top:14px">Paste the folder that contains <b>deadcells.exe</b> and <b>res.pak</b> (Dead Cells v1.0, Steam or GOG). Easiest is to put the mod manager files in that folder.</div>`
+    + `<input class="ename" id="dirin" style="color:var(--text);margin-top:12px" value="${esc(S.dir || "")}" spellcheck="false">`
+    + `<div class="editrow"><button class="btn go" id="dirgo">Use this folder</button></div>`;
+  $("dirgo").onclick = () => api("setdir", { path: $("dirin").value });
+  $("dirin").onkeydown = e => { if (e.key === "Enter") $("dirgo").click(); };
+}
+
+// ---------------------------------------------------------------- actions
+function select(cur, focusList = true) {
+  commitEdits();
+  ui.cur = cur; ui.msg = ""; ui.numBuf = "";
+  if (focusList) $("list").focus({ preventScroll: true });
+  render();
+}
+function move(d) {
+  const rs = rows();
+  if (!rs.length) return;
+  let i = rs.findIndex(r => same(r, ui.cur));
+  i = Math.max(0, Math.min(rs.length - 1, i + d));
+  select({ t: rs[i].t, id: rs[i].id });
+}
+function setOpen(gid, open) {
+  if (open === undefined) open = !openSet().has(gid);
+  open ? openSet().add(gid) : openSet().delete(gid);
+  saveOpen();
+}
+function toggleCur() {
+  if (!ui.cur) return;
+  ui.msg = "";
+  if (ui.cur.t === "m") api("toggle", { nums: [ui.cur.id] });
+  else api("toggle", { nums: rows().find(r => same(r, ui.cur)).mods });
+}
+function switchView(v) {
+  commitEdits();
+  ui.view = v || VIEWS[(VIEWS.indexOf(ui.view) + 1) % VIEWS.length];
+  store.set("view", ui.view);
+  if (ui.cur && ui.cur.t === "m") { setOpen(groupOfCur(), true); } else ui.cur = null;
+  ui.msg = "";
+  render();
+}
+function jump(n) {
+  if (!S.mods[n]) { ui.msg = "No such mod"; return render(); }
+  commitEdits();                  // save the open boxes before ui.cur moves away from them
+  $("search").value = ui.filter = "";
+  ui.cur = { t: "m", id: n };
+  setOpen(groupOfCur(), true);
+  select(ui.cur);
+}
+function cycleVelocity() {
+  const sc = S.velocityScales, i = sc.indexOf(S.velocity);
+  api("velocity", { scale: i < 0 ? sc[0] : sc[(i + 1) % sc.length] });
+}
+async function setEdit(on) {
+  // save first and wait for the server, so the redraw can't put the old text back over unsaved typing
+  const pending = commitEdits();
+  if (document.activeElement && document.activeElement.blur && fieldBusy()) document.activeElement.blur();
+  if (pending) await pending;
+  ui.edit = on; store.set("edit", on);
+  renderDetail();
+}
+
+// text edits: saved into deadcells_v1_modder.py by the server
+function commitEdits() {
+  if (!S || S.error || !editOn()) return;
+  const m = curEditObj(), fields = {};
+  if (!m || $("detail").dataset.obj !== curKey()) return;
+  $("detail").querySelectorAll("[data-f]").forEach(el => {
+    const f = el.dataset.f, v = el.value;
+    if (v.trim() !== String(m[f]).trim() && v.trim()) fields[f] = v;
+  });
+  if (Object.keys(fields).length) {
+    // drop focus first so the fresh state is allowed to redraw the pane
+    const isGroup = ui.cur.t === "g";
+    const key = JSON.stringify([isGroup ? ui.view + ":" + m.id : m.num, fields]);
+    if (editInFlight && editInFlight.key === key) return editInFlight.p;  // same save already on its way
+    $("detail").querySelectorAll("[data-f]").forEach(el => el.classList.remove("dirty"));
+    const target = isGroup ? { t: "g", view: ui.view, id: m.id, label: "group " + m.name } : { t: "m", id: m.num, label: "#" + m.num + " " + m.name };
+    const old = {}; for (const f in fields) old[f] = m[f];
+    const p = sendEdit(target, fields).then(d => { if (editOk(d)) recordEdit(target, old, fields); return d; }).finally(() => { if (editInFlight && editInFlight.p === p) editInFlight = null; });
+    editInFlight = { key, p };
+    return p;
+  }
+}
+let editInFlight = null;
+
+// Ctrl+Z / Ctrl+Y after leaving a box: undo / redo the last saved text edit.
+// (Leaving a box saves it and redraws the pane, which wipes the browser's own undo.)
+const undoStack = [], redoStack = [];
+const editOk = d => d && !(d.msgs || []).some(x => /^Error|can't be empty|Editing is off/.test(x));
+function sendEdit(e, fields) {
+  return e.t === "home" ? api("homeedit", { path: e.path, value: fields.value })
+       : e.t === "g" ? api("groupedit", { view: e.view, id: e.id, fields })
+       : api("edit", { num: e.id, fields });
+}
+function recordEdit(e, before, after) {
+  undoStack.push({ ...e, before, after });
+  if (undoStack.length > 200) undoStack.shift();
+  redoStack.length = 0;
+}
+async function undoEdit(redo) {
+  const from = redo ? redoStack : undoStack, to = redo ? undoStack : redoStack;
+  const e = from.pop();
+  if (!e) { ui.msg = redo ? "Nothing to redo." : "Nothing to undo."; return renderFooter(); }
+  if (document.activeElement && document.activeElement.blur && (fieldBusy() || homeBusy())) document.activeElement.blur();
+  if (e.t === "m" && $("home").hidden && !(ui.cur && ui.cur.t === "m" && ui.cur.id === e.id)) { await commitEdits(); ui.cur = { t: "m", id: e.id }; }
+  const d = await sendEdit(e, redo ? e.after : e.before);
+  if (!editOk(d)) { from.push(e); return; }
+  to.push(e);
+  ui.msg = (redo ? "Redone: " : "Undone: ") + "text edit on " + e.label + "  (Ctrl+Z undo, Ctrl+Y redo)";
+  render(); if (!$("home").hidden) renderHome();
+}
+const isUndoKey = e => (e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "z" || e.key === "Z");
+const isRedoKey = e => (e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "y" || e.key === "Y" || (e.shiftKey && (e.key === "z" || e.key === "Z")));
+// in a box with no unsaved changes, Ctrl+Z goes on to the last save of that same box
+function undoIntoSaved(e, target, f, saved) {
+  if (!(isUndoKey(e) && !e.shiftKey) || e.target.value.trim() !== String(saved).trim()) return false;
+  const top = undoStack[undoStack.length - 1];
+  if (!top || top.t !== target.t || top.id !== target.id || top.path !== target.path || !(f in top.before)) return false;
+  e.preventDefault(); e.stopPropagation(); undoEdit(false); return true;
+}
+$("detail").addEventListener("input", e => {
+  if (!e.target.dataset.f) return;
+  const m = curEditObj();
+  if (!m) return;
+  e.target.classList.toggle("dirty", e.target.value.trim() !== String(m[e.target.dataset.f]).trim());
+  if (e.target.tagName === "TEXTAREA") grow(e.target);
+});
+$("detail").addEventListener("change", e => {
+  if (e.target.dataset.param) { const t = e.target; t.blur(); return api("param", { key: t.dataset.param, value: t.value }); } if (e.target.tagName === "SELECT") { e.target.blur(); commitEdits(); } });
+$("detail").addEventListener("focusout", e => {
+  if (e.target.dataset && e.target.dataset.f && e.target.tagName !== "SELECT")
+    setTimeout(() => { if (!fieldBusy()) commitEdits(); }, 0);
+});
+$("detail").addEventListener("keydown", e => {
+  if (e.target.dataset.param && e.key === "Enter") { e.preventDefault(); e.target.blur(); return; }
+  if (!e.target.dataset.f) return;
+  { const m = curEditObj(); if (m && undoIntoSaved(e, ui.cur.t === "g" ? { t: "g", id: m.id } : { t: "m", id: m.num }, e.target.dataset.f, m[e.target.dataset.f])) return; }
+  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); e.target.blur(); renderDetail(); $("list").focus(); }
+  else if ((e.key === "s" && (e.ctrlKey || e.metaKey)) || (e.key === "Enter" && (e.ctrlKey || e.target.tagName === "INPUT"))) {
+    e.preventDefault(); e.target.blur(); $("list").focus();
+  }
+});
+
+// ---------------------------------------------------------------- mouse
+$("list").addEventListener("click", e => {
+  const row = e.target.closest(".row");
+  if (!row) return;
+  if (row.dataset.g !== undefined) {
+    if (!ui.filter.trim()) setOpen(row.dataset.g);
+    select({ t: "g", id: row.dataset.g });
+  } else {
+    const n = +row.dataset.n;
+    select({ t: "m", id: n });
+    if (e.target.classList.contains("dot")) toggleCur();
+  }
+});
+$("list").addEventListener("dblclick", e => {
+  const row = e.target.closest(".row.m");
+  if (row && !e.target.classList.contains("dot")) { getSelection().removeAllRanges(); toggleCur(); }
+});
+$("detail").addEventListener("click", e => {
+  const b = e.target.closest("[data-act], [data-vel], [data-bonus], [data-jump]");
+  if (!b) return;
+  if (b.dataset.vel) return api("velocity", { scale: +b.dataset.vel });
+  if (b.dataset.bonus) return api("combobonus", { value: b.dataset.bonus });
+  if (b.dataset.jump) return jump(+b.dataset.jump);
+  if (b.dataset.act === "toggle" || b.dataset.act === "toggle-group") toggleCur();
+  if (b.dataset.act === "edit") setEdit(!ui.edit);
+});
+document.querySelector(".views").addEventListener("click", e => { if (e.target.dataset.view) switchView(e.target.dataset.view); });
+$("search").addEventListener("input", e => { ui.filter = e.target.value; ui.msg = ""; render(); });
+$("search").addEventListener("keydown", e => {
+  if (e.key === "Escape") { e.target.value = ui.filter = ""; $("list").focus(); render(); }
+  else if (e.key === "Enter" || e.key === "ArrowDown") {
+    e.preventDefault();
+    const first = rows().find(r => r.t === "m");
+    $("list").focus();
+    if (first) select({ t: "m", id: first.id });
+  }
+});
+document.addEventListener("click", e => {
+  const k = e.target.closest("[data-key]");
+  if (k) act(k.dataset.key);
+});
+
+// ---------------------------------------------------------------- presets
+function renderPresets() {
+  const ps = S.presets;
+  ui.pcur = Math.max(0, Math.min(ui.pcur, ps.length - 1));
+  const cur = ps[ui.pcur];
+  let h = `<div class="plist">` + ps.map((p, i) => {
+    const same = !p.on.length && !p.off.length;
+    return `<div class="pr${i === ui.pcur ? " sel" : ""}" data-p="${i}"><span class="pn ${p.kind ? "k-" + p.kind : ""}">${esc(p.name)}${p.builtin ? "" : "  (saved)"}</span>`
+      + `<span class="ps${same ? " use" : ""}">${same ? "● in use" : `+${p.on.length} on  -${p.off.length} off`}</span><span class="pd">${esc(p.desc)}</span></div>`;
+  }).join("") + `</div>`;
+  h += `<div class="diff">`;
+  if (!cur.on.length && !cur.off.length) h += `<div class="p">Your current setup already matches this preset.</div>`;
+  h += cur.on.map(n => `<div class="p">  + turn ON   #${String(n).padStart(2, " ")}  ${esc(S.names[n])}</div>`).join("");
+  h += cur.off.map(n => `<div class="m">  - turn off  #${String(n).padStart(2, " ")}  ${esc(S.names[n])}</div>`).join("");
+  h += `</div>`;
+  $("pbody").innerHTML = h;
+  $("pbody").querySelector(".diff").style.whiteSpace = "pre";
+  keyBar($("pkeys"), [["↑↓", "move", "pdown"], ["Enter", "apply", "papply", true], ["s", "save current setup", "psave"],
+                      ["d", "delete saved", "pdelete"], ["Esc", "back", "pclose"]]);
+  const el = $("pbody").querySelector(".sel");
+  if (el) el.scrollIntoView({ block: "nearest" });
+}
+$("pbody").addEventListener("click", e => { const r = e.target.closest(".pr"); if (r) { ui.pcur = +r.dataset.p; renderPresets(); } });
+$("pbody").addEventListener("dblclick", e => { if (e.target.closest(".pr")) act("papply"); });
+function openPresets() { commitEdits(); $("presets").hidden = false; renderPresets(); }
+function closePresets() { $("presets").hidden = true; $("list").focus(); }
+
+// ---------------------------------------------------------------- start screen (presets home)
+// Big plain cards for the common presets. Picking one applies it and shows how to play.
+// All the text comes from HOME_SCREEN in deadcells_v1_modder.py (S.home); with --editor
+// it can be edited here (d / "Edit text") and is written back into that script.
+const fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");   // **word** = bold
+const homeEditing = () => !!(S.editor && ui.homeEdit);
+const homeExtras = () => S.home.toggles.map((x, i) => Object.assign({ i }, x)).filter(x => S.mods[x.num]);
+const extrasOn = () => homeExtras().filter(x => isOn(x.num)).map(x => x.num);
+function homeItems() {
+  const items = [];
+  S.home.cards.forEach((c, i) => { const p = S.presets.find(p => p.id === c.preset); if (p) items.push(Object.assign({ id: c.preset, ci: i }, c, { p })); });
+  for (const p of S.presets) if (!p.builtin) items.push({ id: p.id, name: p.name, desc: "Your saved setup", badge: "", p });
+  return items;
+}
+const keepFor = p => p.id === "vanilla" ? [] : extrasOn();   // "No mods" turns the extras off too
+const presetInUse = p => !p.on.length && !p.off.filter(n => !keepFor(p).includes(n)).length;
+const presetSize = p => Object.values(S.mods).filter(m => m.status === "ON").length + p.on.length - p.off.filter(n => !keepFor(p).includes(n)).length;
+// one text: plain (formatted) normally, an input / textarea in edit mode (path = key in HOME_SCREEN)
+function ht(path, text, cls = "", long = false) {
+  if (!homeEditing() || path === null) return `<span class="${cls}">${fmt(text)}</span>`;
+  return long ? `<textarea class="hed ${cls}" data-hk="${path}" rows="1" spellcheck="true">${esc(text)}</textarea>`
+              : `<input class="hed ${cls}" data-hk="${path}" value="${esc(text)}" spellcheck="true"${path.endsWith("badge") ? ' placeholder="tag (empty = none)"' : ""}>`;
+}
+function homeBusy() { const a = document.activeElement; return a && a.classList && a.classList.contains("hed"); }
+function renderHome() {
+  if (homeBusy()) return;                       // don't redraw over typing
+  const H = S.home, items = homeItems(), ed = homeEditing();
+  const edBtn = S.editor ? `<button class="btn${ed ? " on" : ""}" data-h="edit">✎ ${ed ? "Editing" : "Edit text"}</button>` : "";
+  let h;
+  if (ui.homeReady && !ed) {
+    const it = items.find(i => i.id === ui.homeReady), ok = it && presetInUse(it.p), off = ui.homeReady === "vanilla";
+    const steps = off ? [H.ready_steps[0], H.ready_steps[1], "Play!"] : H.ready_steps;
+    h = `<div class="ready">`
+      + (ok ? `<h2>✔ ${esc(it.name)} is on</h2><div>${off ? fmt(H.vanilla_done) : `${presetSize(it.p)} mods are now in your game.`}</div>`
+            : `<h2 style="color:var(--red)">Something went wrong</h2><div>${esc(ui.msg || "Not every mod could be switched.")}</div>`)
+      + (ok && !off ? homeExtras().filter(x => isOn(x.num)).map(x => `<div>${fmt(x.ready)}</div>`).join("") : "")
+      + `<ol>${steps.map(t => `<li>${fmt(t)}</li>`).join("")}</ol>`
+      + (off ? "" : `<div class="note">${fmt(H.ready_note)}</div>`)
+      + `</div>`
+      + `<div class="hmore"><button class="btn" data-h="back">← Back to presets</button><button class="btn" data-h="list">Choose single mods</button></div>`;
+    $("hbody").innerHTML = h;
+    return;
+  }
+  ui.hcur = Math.max(0, Math.min(ui.hcur, items.length - 1));
+  h = `<h1>${ht("title", H.title)}</h1><div class="sub">${ht("subtitle", H.subtitle)}</div><div class="cards">`
+    + items.map((it, i) => {
+        const use = presetInUse(it.p), at = it.ci === undefined ? null : `cards.${it.ci}.`;
+        const badge = ed && at ? ht(at + "badge", it.badge, "badge-ed") : it.badge ? `<span class="badge">${esc(it.badge)}</span>` : "";
+        return `<div class="card${i === ui.hcur && !ed ? " sel" : ""}${it.badge ? " best" : ""}${ed ? " editing" : ""}" data-hi="${i}"${it.badge ? ' style="border-color:var(--green)"' : ""}>`
+          + `<div class="ctxt"><div class="cn ${it.p.kind ? "k-" + it.p.kind : ""}">${at ? ht(at + "name", it.name) : esc(it.name)}${badge}</div>`
+          + `<div class="cd">${at ? ht(at + "desc", it.desc, "", true) : esc(it.desc)}</div></div>`
+          + `<div class="cst${use ? " use" : ""}">${use ? "● ON NOW" : it.id === "vanilla" ? "" : presetSize(it.p) + " mods"}</div></div>`;
+      }).join("") + `</div>`
+    + homeExtras().map(x => { const at = `toggles.${x.i}.`;
+        return `<div class="xrow${isOn(x.num) ? " on" : ""}${ed ? " editing" : ""}" data-x="${x.num}" title="${ed ? "" : "Click to turn on or off"}"><span class="tg"></span>`
+        + `<div class="xt"><div class="xn">${ht(at + "name", x.name)}${ed ? ht(at + "badge", x.badge, "badge-ed") : x.badge ? `<span class="badge cheat">${esc(x.badge)}</span>` : ""}</div>`
+        + `<div class="xd">${ht(at + "desc", x.desc, "", true)}</div>`
+        + (ed ? `<div class="edl">Key hint ${ht(at + "key", x.key)}</div><div class="edl">Ready screen line ${ht(at + "ready", x.ready)}</div>` : "")
+        + `</div></div>`; }).join("");
+  if (ed) {
+    h += `<div class="ready edit"><h2>After a preset is turned on</h2>`
+      + `<ol>${H.ready_steps.map((t, i) => `<li>${ht("ready_steps." + i, t, "", true)}</li>`).join("")}</ol>`
+      + `<div class="edl">Note under the steps ${ht("ready_note", H.ready_note, "", true)}</div>`
+      + `<div class="edl">When No mods is picked ${ht("vanilla_done", H.vanilla_done)}</div>`
+      + `<div class="note">Changes save when you click away or press Enter. **word** makes a word bold. Esc undoes.</div></div>`;
+  }
+  h += `<div class="hmore"><button class="btn" data-h="list">Choose single mods</button><button class="btn" data-h="more">More presets</button>${edBtn}</div>`
+    + `<div class="keys hkeys" id="hkeys"></div>`;
+  $("hbody").innerHTML = h;
+  $("hbody").querySelectorAll("textarea.hed").forEach(grow);
+  keyBar($("hkeys"), ed ? [["d", "stop editing", "hedit", true], ["m", "choose single mods", "hlist"]]
+    : [["↑↓", "move", "hdown"], ["Enter", "turn on", "happly", true], ["m", "choose single mods", "hlist"]]
+      .concat(homeExtras().slice(0, 1).map(x => ["r", x.key, "hextra"]))
+      .concat(S.editor ? [["d", "edit text", "hedit"]] : []));
+  const el = $("hbody").querySelector(".sel");
+  if (el) el.scrollIntoView({ block: "nearest" });
+}
+function openHome() { commitEdits(); closePresets(); ui.homeReady = null; $("home").hidden = false; renderHome(); }
+function closeHome() { ui.homeEdit = false; $("home").hidden = true; $("list").focus(); render(); }
+async function applyHome() {
+  if (homeEditing()) return;
+  const it = homeItems()[ui.hcur];
+  if (!it) return;
+  ui.msg = "";
+  await api("preset/apply", { id: it.p.id, keep: keepFor(it.p) });
+  ui.homeReady = it.id;
+  renderHome();
+}
+function homeSave(el) {
+  const path = el.dataset.hk, v = el.value.trim();
+  const cur = path.split(".").reduce((o, k) => o[k], S.home);
+  if (v === String(cur).trim()) return;
+  if (!v && !path.endsWith("badge")) { el.value = cur; return; }
+  const target = { t: "home", id: "home", path, label: "start screen text" };
+  api("homeedit", { path, value: v }).then(d => { if (editOk(d)) recordEdit(target, { value: String(cur) }, { value: v }); });
+}
+$("hbody").addEventListener("click", e => {
+  const b = e.target.closest("[data-h]");
+  if (b) return act({ back: "hback", list: "hlist", more: "hmore", edit: "hedit" }[b.dataset.h]);
+  if (homeEditing()) return;                    // editing: clicks only place the cursor
+  const x = e.target.closest(".xrow");
+  if (x) { ui.msg = ""; return api("toggle", { nums: [+x.dataset.x] }); }
+  const c = e.target.closest(".card");
+  if (c) { ui.hcur = +c.dataset.hi; applyHome(); }
+});
+$("hbody").addEventListener("mousemove", e => {
+  if (homeEditing()) return;
+  const c = e.target.closest(".card");
+  if (c && +c.dataset.hi !== ui.hcur) { ui.hcur = +c.dataset.hi; renderHome(); }
+});
+$("hbody").addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") grow(e.target); });
+$("hbody").addEventListener("focusout", e => {
+  if (!e.target.dataset || !e.target.dataset.hk) return;
+  homeSave(e.target);
+  setTimeout(() => { if (!homeBusy()) renderHome(); }, 0);
+});
+$("hbody").addEventListener("keydown", e => {
+  if (!e.target.dataset || !e.target.dataset.hk) return;
+  e.stopPropagation();
+  if (undoIntoSaved(e, { t: "home", id: "home", path: e.target.dataset.hk }, "value", e.target.dataset.hk.split(".").reduce((o, k) => o[k], S.home))) return;
+  if (e.key === "Escape") { e.preventDefault(); e.target.value = e.target.dataset.hk.split(".").reduce((o, k) => o[k], S.home); e.target.blur(); }
+  else if (e.key === "Enter" && (e.target.tagName === "INPUT" || e.ctrlKey)) { e.preventDefault(); e.target.blur(); }
+  else if (e.key === "s" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.target.blur(); }
+});
+
+// ---------------------------------------------------------------- dialogs
+function dialog(html, keys, handlers) {
+  ui.dialog = handlers;
+  $("dbody").innerHTML = html;
+  keyBar($("dkeys"), keys);
+  $("dialog").hidden = false;
+  const inp = $("dbody").querySelector("input");
+  if (inp) inp.focus();
+}
+function closeDialog() { $("dialog").hidden = true; $("dialog").firstElementChild.classList.remove("wide"); ui.dialog = null; }
+function confirmBox(text, yes) {
+  dialog(`<div class="warn">${esc(text)}</div>`, [["y", "yes", "dyes"], ["n", "no", "dno"]],
+         { dyes() { closeDialog(); yes(); }, dno: closeDialog });
+}
+// hidden key "a": every mod as plain text, to copy and paste
+function allText() {
+  const ns = Object.keys(S.mods).map(Number).sort((a, b) => a - b);
+  const onN = ns.filter(isOn).length;
+  return `Dead Cells mods: ${ns.length} total, ${onN} on\n\n` + ns.map(n => {
+    const m = S.mods[n];
+    let t = `#${n} ${m.name}  [${isOn(n) ? "ON" : m.status === "OFF" ? "off" : m.status}]  ${m.kindName} / ${m.groupName}`;
+    if (m.requires.length) t += `\nRequires: ${m.requires.map(r => "#" + r).join(", ")}`;
+    if (m.before) t += `\nBEFORE: ${m.before}`;
+    if (m.after) t += `\nAFTER: ${m.after}`;
+    return t;
+  }).join("\n\n") + "\n";
+}
+function showAllText() {
+  const copy = () => {
+    const ta = $("alltxt"); ta.focus(); ta.select();
+    const done = () => { ui.msg = "Copied all mods to the clipboard"; closeDialog(); renderFooter(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(ta.value).then(done, () => { document.execCommand("copy"); done(); });
+    else { document.execCommand("copy"); done(); }
+  };
+  dialog(`<textarea id="alltxt" readonly spellcheck="false">${esc(allText())}</textarea>`,
+         [["Enter", "copy all", "dyes", true], ["Esc", "close", "dno"]],
+         { dyes: copy, dno: closeDialog, input: true });
+  $("dialog").firstElementChild.classList.add("wide");
+  const ta = $("alltxt"); ta.scrollTop = 0; ta.focus(); ta.select();
+}
+function askName() {
+  dialog(`Save the mods that are on right now as a preset.<input id="pname" maxlength="30" placeholder="Preset name" spellcheck="false">`,
+         [["Enter", "save", "dyes", true], ["Esc", "cancel", "dno"]],
+         { dyes() { const v = $("pname").value.trim(); closeDialog(); if (v) api("preset/save", { name: v }).then(() => {
+             const i = S.presets.findIndex(p => p.name === v); if (i >= 0) ui.pcur = i; renderPresets(); }); },
+           dno: closeDialog, input: true });
+}
+
+// ---------------------------------------------------------------- keys
+function act(k) {
+  if (ui.dialog) { if (ui.dialog[k]) ui.dialog[k](); return; }
+  const gid = groupOfCur();
+  switch (k) {
+    case "home": return openHome();
+    case "a": return showAllText();
+    case "hdown": ui.hcur++; return renderHome();
+    case "hup": ui.hcur--; return renderHome();
+    case "happly": return applyHome();
+    case "hedit": if (!S.editor) return; ui.homeEdit = !ui.homeEdit; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); return renderHome();
+    case "hextra": { const x = homeExtras()[0]; if (x) { ui.msg = ""; api("toggle", { nums: [x.num] }); } return; }
+    case "hback": ui.homeReady = null; return renderHome();
+    case "hlist": return closeHome();
+    case "hmore": closeHome(); return openPresets();
+    case "pdown": ui.pcur++; return renderPresets();
+    case "pup": ui.pcur--; return renderPresets();
+    case "pclose": return closePresets();
+    case "papply": { const p = S.presets[ui.pcur]; closePresets(); ui.msg = ""; return api("preset/apply", { id: p.id }); }
+    case "psave": return askName();
+    case "pdelete": {
+      const p = S.presets[ui.pcur];
+      if (p.builtin) { ui.msg = "Built-in presets can't be deleted."; return renderFooter(); }
+      return confirmBox(`Delete saved preset '${p.name}'?`, () => api("preset/delete", { name: p.name }));
+    }
+    case "down": return move(1);
+    case "up": return move(-1);
+    case "space": return toggleCur();
+    case "tab": return switchView();
+    case "p": return openPresets();
+    case "/": $("search").focus(); return $("search").select();
+    case "d":
+      if (!S.editor) return;
+      if (ui.cur && ui.cur.t === "g" && !curEditObj()) { ui.msg = "Pick a mod or a group first"; return renderFooter(); }
+      return setEdit(!ui.edit);
+    case "v": if (ui.cur && ui.cur.t === "m" && S.mods[ui.cur.id].id === "velocity_kill_scaling") cycleVelocity(); return;
+    case "b": if (ui.cur && ui.cur.t === "m" && S.mods[ui.cur.id].id === "speed_combo_timer_stack") api("combobonus", { value: S.comboBonus === "3.5" ? "10.5" : "3.5" }); return;
+    case "e": groups().forEach(g => openSet().add(g.id)); saveOpen(); return render();
+    case "esc":
+      if (ui.filter) { $("search").value = ui.filter = ""; return render(); }
+      openSet().clear(); saveOpen();
+      return select(gid ? { t: "g", id: gid } : null);
+    case "enter":
+      if (ui.cur && ui.cur.t === "g") { setOpen(ui.cur.id); return render(); }
+      return;
+    case "right":
+      if (ui.cur && ui.cur.t === "g") { setOpen(ui.cur.id, true); const g = groups().find(g => g.id === ui.cur.id); if (g.mods.length) return select({ t: "m", id: g.mods[0] }); }
+      return;
+    case "left": if (gid) { setOpen(gid, false); return select({ t: "g", id: gid }); } return;
+    case "R": return confirmBox("Restore clean deadcells.exe and res.pak from the .bak copies? This turns every mod off.", () => api("restore", {}));
+  }
+}
+document.addEventListener("keydown", e => {
+  if (!S || S.error) return;
+  const inField = e.target.matches("input, textarea, select");
+  if (ui.dialog) {
+    if (e.key === "Escape") { e.preventDefault(); return act("dno"); }
+    if (e.key === "Enter") { e.preventDefault(); return act("dyes"); }
+    if (!ui.dialog.input && /^[yn]$/i.test(e.key)) return act(e.key.toLowerCase() === "y" ? "dyes" : "dno");
+    return;
+  }
+  if (!inField && S.editor && (isUndoKey(e) || isRedoKey(e))) { e.preventDefault(); return undoEdit(isRedoKey(e)); }
+  if (!$("home").hidden) {
+    if (e.key === "q" || e.key === "Q") return window.close();
+    const map = ui.homeReady
+      && !homeEditing() ? { Escape: "hback", Backspace: "hback", Enter: "hback", m: "hlist", M: "hlist", d: "hedit", D: "hedit" }
+      : homeEditing() ? { d: "hedit", D: "hedit", Escape: "hedit", m: "hlist", M: "hlist" }
+      : { ArrowDown: "hdown", j: "hdown", ArrowUp: "hup", k: "hup", Enter: "happly", " ": "happly", m: "hlist", M: "hlist", Escape: "hlist", r: "hextra", R: "hextra", d: "hedit", D: "hedit" };
+    if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
+    return;
+  }
+  if (!$("presets").hidden) {
+    const map = { ArrowDown: "pdown", j: "pdown", ArrowUp: "pup", k: "pup", Escape: "pclose", q: "pclose", Enter: "papply", s: "psave", S: "psave", d: "pdelete", D: "pdelete" };
+    if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
+    return;
+  }
+  // secret: Ctrl+Shift+H shows / hides the parked (hidden) mods
+  if (e.ctrlKey && e.shiftKey && !e.altKey && (e.key === "H" || e.key === "h")) { e.preventDefault(); return api("hidden", {}); }
+  if (inField) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^\d$/.test(e.key)) { ui.numBuf = (ui.numBuf + e.key).slice(-3); return renderFooter(); }
+  if (ui.numBuf) {
+    if (e.key === "Enter") { const n = +ui.numBuf; ui.numBuf = ""; e.preventDefault(); return jump(n); }
+    if (e.key === "Backspace") { ui.numBuf = ui.numBuf.slice(0, -1); return renderFooter(); }
+    ui.numBuf = "";
+    if (e.key === "Escape") return renderFooter();
+  }
+  const map = { ArrowDown: "down", j: "down", ArrowUp: "up", k: "up", " ": "space", Tab: "tab", p: "p", P: "p", "/": "/",
+                e: "e", E: "e", Escape: "esc", Enter: "enter", ArrowRight: "right", l: "right", ArrowLeft: "left", h: "left",
+                Backspace: "left", a: "a", A: "a", s: "home", S: "home", d: "d", D: "d", v: "v", V: "v", b: "b", B: "b", R: "R" };
+  if (e.key === "Home" || e.key === "End") { e.preventDefault(); const rs = rows(); const r = rs[e.key === "Home" ? 0 : rs.length - 1]; return r && select({ t: r.t, id: r.id }); }
+  if (e.key === "PageDown" || e.key === "PageUp") {
+    e.preventDefault();
+    const gs = rows().filter(r => r.t === "g"), i = gs.findIndex(r => r.id === groupOfCur());
+    const r = gs[Math.max(0, Math.min(gs.length - 1, i + (e.key === "PageDown" ? 1 : -1)))];
+    return r && select({ t: "g", id: r.id });
+  }
+  if (e.key === "q" || e.key === "Q") return window.close();
+  if (map[e.key]) { e.preventDefault(); ui.msg = ""; act(map[e.key]); }
+});
+
+const FIRST = /*STATE*/null;        // filled in by the server so the first paint is complete
+(FIRST ? Promise.resolve(setState(FIRST)) : api("state")).then(() => {
+  $("list").focus();
+  if (!S || S.error) return;
+  // optional start-up state from the address: &view=topic|type|num &sel=41 &edit=1 &presets=1 &pcur=N &q=text &all=1 &hedit=1 (start screen in edit mode, needs --editor)
+  const q = new URLSearchParams(location.search);
+  if (VIEWS.includes(q.get("view"))) switchView(q.get("view"));
+  if (q.get("edit")) { ui.edit = q.get("edit") === "1"; render(); }
+  if (q.get("q")) { $("search").value = ui.filter = q.get("q"); render(); }
+  if (q.get("sel")) jump(+q.get("sel"));
+  if (q.get("pcur")) ui.pcur = +q.get("pcur");
+  if (q.get("presets")) openPresets();
+  if (q.get("all")) showAllText();
+  // the start screen opens first, unless the address asks for a specific place (testing)
+  if (!["view", "sel", "q", "edit", "presets", "all"].some(k => q.get(k))) { ui.hcur = Math.max(0, homeItems().findIndex(it => presetInUse(it.p))); ui.homeEdit = q.get("hedit") === "1"; openHome(); }
+});
+</script>
+</body>
+</html>
