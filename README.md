@@ -1,4 +1,5 @@
 # Dead Cells v1.0 Mod Manager
+I plan to redesign the README later. -----------------
 
 A mod pack for **Dead Cells v1.0** (Steam or GOG) with a simple graphical manager:
 bug fixes, quality of life, balance tweaks, reworks and a few extras, 100+ mods
@@ -28,5 +29,4 @@ use **Restore backup** and turn your mods on again.
 
 ## Known bugs
 
-- YOLO sometimes doesn't lock itself when you activate it.
-- YOLO sometimes puts you slightly below 25% HP on activation.
+- YOLO rarely doesn't lock itself when you activate it.

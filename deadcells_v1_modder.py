@@ -68,40 +68,45 @@ def _hexb(v):
 # Groups shown in the menu. Each mod number belongs to exactly one group.
 # This list is the only place that decides grouping and order.
 GROUPS = [
-    {"id": "combat",    "short": "Combat", "name": "Combat Feel",         "desc": "Recovery cancels, hitbox sync, parry fixes, attack warnings, Homunculus Rune without stun or cooldown", "mods": [2, 3, 20, 28, 100, 106, 107, 128]},
+    {"id": "combat",    "short": "Combat", "name": "Combat Feel",         "desc": "Recovery cancels, hitbox sync, parry fixes, attack warnings, Homunculus Rune without stun or cooldown", "mods": [2, 3, 20, 27, 85, 89, 90, 103, 104, 111, 121]},
     {"id": "osp",       "short": "One-Shot", "name": "One-Shot Protection", "desc": "Low-HP warnings, OSP iframes, kill recharge",                 "mods": [4, 11, 14]},
-    {"id": "disengage", "short": "Disengage", "name": "Disengagement",       "desc": "Forcefield fixes, kill recharge, status immunity", "mods": [6, 13, 31]},
-    {"id": "yolo",      "short": "YOLO", "name": "YOLO",                "desc": "Revive protection, Malaise, curses, once per run, 6s revive forcefield",            "mods": [5, 7, 16, 37, 82]},
-    {"id": "damage",    "short": "Damage", "name": "Damage & Hazards",    "desc": "Darkness / Malaise / Rally, DR math, traps, oil & fire in water", "mods": [10, 12, 32, 48, 49, 50, 51, 54, 62, 64, 65, 68, 69, 79, 102, 113, 120, 121, 122, 126]},
-    {"id": "shields",   "short": "Shields", "name": "Shields",             "desc": "Shield reworks, scaling, Rampart DR, hit shield from status ticks, Assault Shield parry, forcefield fade, Blind Faith, parry / downsmash roll refresh", "mods": [8, 9, 18, 33, 56, 57, 61, 67, 70, 76, 77, 78, 92]},
-    {"id": "gear",      "short": "Items", "name": "Weapons & Items",     "desc": "Nutcracker, Fire Grenade, amulet affix, downward smash, faster Valmont's Whip, Spartan Sandals, Necromancy x2, Emergency Triage full heal",       "mods": [30, 41, 43, 47, 96, 97, 99, 105, 110, 111, 112, 115, 118, 123, 103, 104, 117, 125, 127]},
-    {"id": "enemies",   "short": "Bosses", "name": "Bosses & Enemies",    "desc": "Conjunctivius (incl. tentacle stab delay), Golem, Hand of the King, scroll over-limit scaling",    "mods": [22, 29, 42, 73]},
-    {"id": "shops",     "short": "Forge", "name": "Forge & Shops",       "desc": "Forge costs and toggles, pedestal selling, swap screen at shops/altars, flask, Gastronomy","mods": [24, 25, 27, 34, 38, 98]},
-    {"id": "speed",     "short": "Kill Speed", "name": "Kill Speed",          "desc": "Velocity scaling, speed combo timer",                          "mods": [17, 36]},
-    {"id": "runs",      "short": "Runs", "name": "Runs & Menus",        "desc": "Scroll cursor, offline daily, timed doors (time limits, Dual Scrolls), starting items, Clock Tower bells (any order or backward, louder, Bell-Ringer's Key name), HP kept on reload, games finished stat, forge cells spent, restart cells lost, secret walls look passable, Gardener's Keys all flowers", "mods": [1, 75, 114, 15, 19, 44, 52, 83, 59, 80, 81, 90, 91, 95, 124]},
-    {"id": "movement",  "short": "Movement", "name": "Movement",            "desc": "Hold Down to skip auto ledge grab / wall cling, wall jump to ladder, invisible iframes while mantling, interact keeps the roll", "mods": [45, 55, 58, 101]},
-    {"id": "cheats",    "short": "Cheats", "name": "Cheats",              "desc": "Blueprint drops, Ramparts blueprint endings, level checkpoints, effective scroll stats",    "mods": [21, 26, 71]},
+    {"id": "disengage", "short": "Disengage", "name": "Disengagement",       "desc": "Forcefield fixes, kill recharge, status immunity", "mods": [6, 13, 30]},
+    {"id": "yolo",      "short": "YOLO", "name": "YOLO",                "desc": "Revive protection, Malaise, curses, once per run, 6s revive forcefield",            "mods": [5, 7, 16, 35, 73]},
+    {"id": "damage",    "short": "Damage", "name": "Damage & Hazards",    "desc": "Darkness / Malaise / Rally, DR math, traps, oil & fire in water", "mods": [10, 12, 31, 46, 47, 48, 49, 51, 57, 58, 59, 62, 63, 71, 76, 95, 96, 97, 101, 107, 114]},
+    {"id": "shields",   "short": "Shields", "name": "Shields",             "desc": "Shield reworks, scaling, Rampart DR, hit shield from status ticks, Assault Shield parry, forcefield fade, Blind Faith, parry / downsmash roll refresh", "mods": [8, 9, 18, 32, 44, 53, 56, 61, 64, 69, 70, 79, 112, 134, 136]},
+    {"id": "gear",      "short": "Items", "name": "Weapons & Items",     "desc": "Nutcracker, Fire Grenade, amulet affix, downward smash, faster Valmont's Whip, Spartan Sandals, Necromancy x2, Emergency Triage full heal",       "mods": [29, 39, 41, 45, 81, 82, 84, 88, 91, 92, 94, 98, 87, 100, 102, 106, 108, 109, 117, 118, 120, 122, 123, 124, 129, 130, 137, 138, 140]},
+    {"id": "enemies",   "short": "Bosses", "name": "Bosses & Enemies",    "desc": "Conjunctivius (incl. tentacle stab delay), Golem, Hand of the King, scroll over-limit scaling",    "mods": [22, 28, 40, 67, 105, 141]},
+    {"id": "shops",     "short": "Forge", "name": "Forge & Shops",       "desc": "Forge costs and toggles, pedestal selling, swap screen at shops/altars, flask, Gastronomy","mods": [23, 24, 26, 33, 36, 83, 128, 133]},
+    {"id": "speed",     "short": "Kill Speed", "name": "Kill Speed",          "desc": "Velocity scaling, speed combo timer",                          "mods": [17, 34]},
+    {"id": "runs",      "short": "Runs", "name": "Runs & Menus",        "desc": "Scroll cursor, offline daily, timed doors (time limits, Dual Scrolls), starting items, Clock Tower bells (any order or backward, louder, Bell-Ringer's Key name), HP kept on reload, games finished stat, forge cells spent, restart cells lost, secret walls look passable, Gardener's Keys all flowers", "mods": [1, 68, 93, 132, 15, 115, 19, 42, 50, 74, 55, 72, 78, 80, 99, 119, 125, 110, 113, 126, 127, 142]},
+    {"id": "movement",  "short": "Movement", "name": "Movement",            "desc": "Hold Down to skip auto ledge grab / wall cling, wall jump to ladder, invisible iframes while mantling, interact keeps the roll", "mods": [43, 52, 54, 86]},
+    {"id": "cheats",    "short": "Cheats", "name": "Cheats",              "desc": "Blueprint drops, Ramparts blueprint endings, level checkpoints, effective scroll stats",    "mods": [21, 25, 65]},
 ]
 
 # Hidden groups: parked / experimental mods. Not shown in the menu, the
 # "by type" view, presets or "all"; reachable only from the CLI by number,
-# id or group id (e.g. --enable 39, --enable hidden).
+# id or group id (e.g. --enable 37, --enable hidden).
 HIDDEN_GROUPS = [
-    {"id": "hidden", "short": "Hidden", "name": "Hidden (parked)", "desc": "Parked experiments, kept for later", "mods": [39, 40, 66, 72, 87, 84]},
+    {"id": "hidden", "short": "Hidden", "name": "Hidden (parked)", "desc": "Parked experiments, kept for later", "mods": [37, 38, 60, 66, 77, 75, 116, 131, 135, 139]},
 ]
 HIDDEN_MODS = {n for g in HIDDEN_GROUPS for n in g["mods"]}
 
 # Mod -> mods it needs ON. Enabling a mod turns these on first;
 # disabling one of these turns the dependent mod off first.
 REQUIRES = {
-    31: [13],  # status immunity reads the flag Mod #13 sets
-    37: [5],  # YOLO-once marker sits inside Mod #5's padding
-    54: [31],  # water oil/fire edits setParameteredAffectS bytes inside Mod #31's region
-    123: [31],  # DoT affix bonus edits setParameteredAffectS ops 9-15 inside Mod #31's region
-    79: [48, 64],  # perk procs heal Rally: edits #48's rally gate and #64's proc blocks
-    113: [4, 13],  # Malaise (ex-#89): bar flash edits ops inside Mod #4's HUD region; tick gate reads the marker Mod #13 sets
-    106: [28],  # "!!" helper calls Mod #28's real-seconds helper @9235
-    97: [79],  # wall slams / fall damage heal Rally only through Mod #79's Rally gate (@765 reads the isStomp marker #97 sets)
+    135: [17, 34],  # modern combo speeds sit inside their regions
+    124: [88],  # the rooted affix reuses DoubleDamageFree, which only stops rolling as a legendary special with #88
+    122: [109],  # the halved cursed penalty calls #109's helper @1634
+    119: [99],  # #119's hook sits inside Mod #99's blueprint helper
+    30: [13],  # status immunity reads the flag Mod #13 sets
+    35: [5],  # YOLO-once marker sits inside Mod #5's padding
+    51: [30],  # water oil/fire edits setParameteredAffectS bytes inside Mod #30's region
+    98: [30],  # DoT affix bonus edits setParameteredAffectS ops 9-15 inside Mod #30's region
+    71: [46, 58],  # perk procs heal Rally: edits #46's rally gate and #58's proc blocks
+    76: [4, 13],  # Malaise (ex-#89): bar flash edits ops inside Mod #4's HUD region; tick gate reads the marker Mod #13 sets
+    89: [27],  # "!!" helper calls Mod #27's real-seconds helper @9235
+    112: [85],  # shield tap buffer edits updateWeapon@3516 ops 0-3 and 272-280 inside Mod #85's whole-function region
+    82: [71],  # wall slams / fall damage heal Rally only through Mod #71's Rally gate (@765 reads the isStomp marker #82 sets)
 }
 
 # What each mod IS, independent of topic:
@@ -122,42 +127,39 @@ KINDS = [
     {"id": "extra",  "gid": "extras",  "name": "Extras",           "tag": "EXTRA",  "desc": "Optional extras: harder or different ways to play, and extra info."},
 ]
 MOD_KIND = {
-    103: "tweak",
-    104: "tweak",
-    117: "tweak",
-    114: "change",
-    115: "tweak",
-    118: "tweak",
-    120: "tweak", 121: "fix", 122: "tweak", 123: "tweak", 124: "tweak", 125: "tweak", 126: "tweak", 127: "tweak", 128: "qolb",
-    113: "change",
-    112: "fix",
-    111: "tweak",
-    110: "tweak",
-    107: "tweak",
-    106: "tweak",
-    105: "change",
-    102: "qolb",
-    101: "qolb",
-    100: "qolb",
-    91: "qol",
-    95: "tweak",
-    92: "fixb",
-    96: "tweak",
-    97: "tweak",
-    98: "qol",
-    99: "qol",
-    84: "tweak", 87: "tweak",
-    62: "fixb", 64: "change", 65: "change", 66: "change", 67: "qol", 68: "change", 69: "tweak", 70: "change", 71: "extra", 72: "cheat", 73: "tweak", 75: "extra", 76: "tweak", 77: "tweak", 78: "tweak", 79: "tweak", 80: "fix", 81: "fix", 90: "fix", 82: "tweak", 83: "qol",
-    54: "tweak", 55: "qol", 56: "qolb", 57: "fixb", 58: "qol", 59: "fix", 61: "change",
+    135: "change",
+    87: "tweak",
+    93: "change",
+    94: "tweak",
+    95: "tweak", 96: "fix", 97: "tweak", 98: "tweak", 99: "tweak", 100: "tweak", 101: "tweak", 102: "tweak", 103: "qolb", 104: "tweak", 105: "tweak", 106: "tweak", 107: "fixb", 108: "tweak", 109: "tweak", 110: "fix", 111: "tweak", 112: "qolb", 116: "tweak", 117: "qolb", 118: "tweak", 119: "tweak", 120: "tweak", 121: "tweak", 122: "tweak", 123: "tweak", 124: "tweak", 125: "qol", 126: "tweak", 127: "qol", 128: "change", 129: "tweak", 130: "tweak", 131: "fix",
+    76: "change",
+    92: "tweak",
+    91: "tweak",
+    90: "tweak",
+    89: "tweak",
+    88: "change",
+    86: "qolb",
+    85: "qolb",
+    78: "qol",
+    80: "tweak",
+    79: "fixb",
+    81: "tweak",
+    82: "tweak",
+    83: "qol",
+    84: "qol",
+    75: "tweak", 77: "tweak",
+    57: "fixb", 58: "change", 59: "change", 60: "change", 61: "qolb", 62: "change", 63: "tweak", 64: "change", 65: "extra", 66: "cheat", 67: "tweak", 68: "extra", 44: "tweak", 69: "tweak", 70: "tweak", 71: "tweak", 72: "fix", 73: "tweak", 74: "qol",
+    51: "tweak", 52: "qol", 53: "fixb", 54: "qolb", 55: "fix", 56: "change",
     1: "qolb", 2: "qolb", 3: "fixb", 4: "qol", 5: "qolb", 6: "fixb", 7: "tweak", 8: "change",
     9: "tweak", 10: "change", 11: "change", 12: "change", 13: "change", 14: "qolb",
-    15: "qol", 16: "change", 17: "change", 18: "tweak", 19: "fix", 20: "fixb", 21: "cheat", 22: "change", 24: "tweak", 25: "qol", 26: "cheat",
-    27: "qol", 28: "fixb", 29: "tweak", 30: "tweak", 31: "qolb", 32: "tweak",
-    33: "tweak", 34: "tweak", 36: "change", 37: "change", 38: "fix",
-    39: "change", 40: "change", 41: "tweak", 42: "fixb", 43: "tweak", 44: "qol", 45: "qol", 47: "tweak", 48: "tweak", 49: "tweak", 50: "tweak", 51: "tweak", 52: "cheat",
+    15: "qol", 16: "change", 17: "change", 18: "tweak", 19: "fix", 20: "fixb", 21: "cheat", 22: "change", 23: "tweak", 24: "qol", 25: "cheat",
+    26: "qol", 27: "fixb", 28: "tweak", 29: "tweak", 30: "qolb", 31: "tweak",
+    32: "tweak", 33: "tweak", 34: "change", 35: "change", 36: "fix",
+    37: "change", 38: "change", 39: "tweak", 40: "fixb", 41: "tweak", 42: "qol", 43: "qol", 45: "tweak", 46: "tweak", 47: "tweak", 48: "tweak", 49: "tweak", 50: "cheat",
+    113: "qol", 114: "tweak", 115: "extra", 132: "tweak", 133: "qol", 134: "tweak", 136: "qol", 137: "tweak", 138: "qol", 139: "tweak", 140: "tweak", 141: "tweak", 142: "qol",
 }
 
-# Mod #36 (@3395) per-kill bonus builds, switchable with --combo-bonus / "b" key / GUI buttons.
+# Mod #34 (@3395) per-kill bonus builds, switchable with --combo-bonus / "b" key / GUI buttons.
 # Built by tools/dc-patcher/patches/speed_combo_extend/update.py from 3395_timer_flat.spec ("3.5": flat 3.5s,
 # also with Velocity) and 3395_timer_half_d.spec ("10.5": bonus = default/2 = 3.5s, or 10.5s with Velocity).
 SC36_BONUS = {
@@ -171,23 +173,31 @@ SC36_DEFAULT = "3.5"
 # Regions using a span carry "shared": <id>; their "vanilla"/"patched" are the
 # all-off / only-this-mod states (kept for length checks).
 SHARED_SPANS = {
-    # lang/main.en.mo msgstr 1435 (Emergency Triage description, offset 220146219, 140 B, space padded): #111 drops the
-    # "only restore 45% HP" clause (flasks heal 60% with #111), #112 prints the real speed bonus (+200%; the tooltip shows prct 3 x 100).
+    # data.cdb level Cemetery (Graveyard) scroll counts: #93 = 2 Dual -> Power swaps (2 timed scrolls), #132 = one placed
+    # scroll less. Both on = one swap (only 1 timed scroll left with #132).
+    "graveyard_scrolls": {"mods": (93, 132), "states": {
+        frozenset(): _Orig("pak", 124093719, 35, "cfc1acb35cbc21e456041b02ce096e2e4cd8a3a4cbadf96590addfd0bb641210", 944879522778995266),
+        frozenset({93}): b'"tripleUps": 4,\n\t\t\t\t\t"doubleUps": 1',
+        frozenset({132}): _Orig("pak", 124072182, 35, "67dce4dabc71f2479270e6b5a5ccb509fe519fb84c3db04ae195e664843b96c6", 944879522778995265),
+        frozenset({93, 132}): _Orig("pak", 124075799, 35, "f02fb3e32ff5a00a97a0642b55a4f4a29425006e9c4160d8ac13b92f21f7e042", 297195042586556730),
+    }},
+    # lang/main.en.mo msgstr 1435 (Emergency Triage description, offset 220146219, 140 B, space padded): #92 drops the
+    # "only restore 45% HP" clause (flasks heal 60% with #92), #36 (ex-#112) prints the real speed bonus (+200%; the tooltip shows prct 3 x 100).
     # The perk list wraps a bit wider than its visible row, so a full first line gets its last word cut off
     # (2026-12-04: "you" clipped). Keep modded states to one short line (<= ~70 chars rendered) or use an explicit \n.
-    "triage_desc_en": {"mods": (111, 112), "states": {
+    "triage_desc_en": {"mods": (92, 36), "states": {
         frozenset(): _Orig("pak", 220146219, 140, "c99b87a56964e5294feb59f4715eccc99d10f2134412bd545a3cb3f9892cfc58", 1063291974369229753),
-        frozenset({111}): b'Health potions are used ::prct::% faster and fully protect you for ::duration:: sec.                                                        ',
-        frozenset({112}): b'Health potions only restore ::prct2::% HP but are used 200% faster\nand fully protect you for ::duration:: sec.                              ',
-        frozenset({111, 112}): b'Health potions are used 200% faster and fully protect you for ::duration:: sec.                                                             ',
+        frozenset({92}): b'Health potions are used ::prct::% faster and fully protect you for ::duration:: sec.                                                        ',
+        frozenset({36}): b'Health potions only restore ::prct2::% HP but are used 200% faster\nand fully protect you for ::duration:: sec.                              ',
+        frozenset({92, 36}): b'Health potions are used 200% faster and fully protect you for ::duration:: sec.                                                             ',
     }},
-    # BigBell.ring@9711 (offset 3668416, 1037 B, whole function repacked by opsplice): #52 = any order, #83 (was #94) = vanilla order
-    # or its reverse. Both on = any order (#52 + one do-nothing Mov so the state is distinct). Specs in tools/dc-patcher/patches/bells_any_order/ and bells_updown/.
+    # BigBell.ring@9711 (offset 3668416, 1037 B, whole function repacked by opsplice): #50 = any order, #74 (was #94) = vanilla order
+    # or its reverse. Both on = any order (#50 + one do-nothing Mov so the state is distinct). Specs in tools/dc-patcher/patches/bells_any_order/ and bells_updown/.
     "bellring_9711": {
-        "mods": (52, 83),
+        "mods": (50, 74),
         "states": {
             frozenset(): _Orig("exe", 3668416, 1037, "39c1dbb5e106470c6a1291cebda87b0bb5035dd6d3937c406abc774c76552849", 1061271083721716376),
-            frozenset({52}): bytes.fromhex(
+            frozenset({50}): bytes.fromhex(
                 "8027813d87200780b706000303837582080e0d828a820a8271827081a606060680b707094f032503032587200b81e581e507"
                 "8c928c9207859a49482f02020203143b02032805684605040b16212c37180790184707520a0509c0002c0b270a0009010647"
                 "270a0106240b80c61b088fdc070a0b400c083a2c180790184707520a0509c0002c0b270a0009010647270a0106240b80c61b"
@@ -210,7 +220,7 @@ SHARED_SPANS = {
                 "004a0a2c2a9001006a6e6eee3eb2464e120107f800000a01c6f4724edeca0a01083805000e01c62802001201083805000af0"
                 "04004c32f004004c3e3af004004c0af004004c1e01c62802004a3e24723e3e3e3e3e3e0600"
             ),
-            frozenset({83}): bytes.fromhex(
+            frozenset({74}): bytes.fromhex(
                 "8029812d87200780b706000303837582080e0d828a820a8271827081a606060680b707094f032503032587200b81e581e507"
                 "8c928c9207859a494803032f02020203143b0203280568460504010c17222d3a00180790184707520a0509c0002c0b270a00"
                 "09010647270a0106240b80c61b088fdc070a0b400c083a21180790184707520a0509c0002c0c270a0009010647270a010624"
@@ -233,7 +243,7 @@ SHARED_SPANS = {
                 "8001004a0a2c9001006a6e6eee3eb2464a120107f800000a01c6f4724ee63ed20601083805000e01c6280200120108380500"
                 "0af004004c32f004004c3e3af004004c0af004004c1e01c62802004a3e24723e3e3e3e2200"
             ),
-            frozenset({52, 83}): bytes.fromhex(
+            frozenset({50, 74}): bytes.fromhex(
                 "8027813c87200780b706000303837582080e0d828a820a8271827081a606060680b707094f032503032587200b81e581e507"
                 "8c928c9207859a49482f02020203143b02032805684605040b16212c37180790184707520a0509c0002c0b270a0009010647"
                 "270a0106240b80c61b088fdc070a0b400c083a2c180790184707520a0509c0002c0b270a0009010647270a0106240b80c61b"
@@ -258,21 +268,21 @@ SHARED_SPANS = {
             ),
         },
     },
-    # res.pak data.cdb Prisoners' Quarters exit timed doors ("timedDoor" minutes, JSON). #1 = 2 -> 3, #75 = +1 minute.
-    # #75 alone writes "3 " without the space after the colon so its state differs from #1's bytes.
-    "timeddoor_prisoncourtyard": {"mods": (1, 75), "states": {
+    # res.pak data.cdb Prisoners' Quarters exit timed doors ("timedDoor" minutes, JSON). #1 = 2 -> 3, #68 = +1 minute.
+    # #68 alone writes "3 " without the space after the colon so its state differs from #1's bytes.
+    "timeddoor_prisoncourtyard": {"mods": (1, 68), "states": {
         frozenset(): _Orig("pak", 124063606, 14, "430c93810487e235c4c65583d66c783a49d18bc039c6f88ea2c717ca7a8bcc74", 102859047053896788), frozenset({1}): b'"timedDoor": 3',
-        frozenset({75}): b'"timedDoor":3 ', frozenset({1, 75}): b'"timedDoor": 4'}},
-    "timeddoor_sewershort": {"mods": (1, 75), "states": {
+        frozenset({68}): b'"timedDoor":3 ', frozenset({1, 68}): b'"timedDoor": 4'}},
+    "timeddoor_sewershort": {"mods": (1, 68), "states": {
         frozenset(): _Orig("pak", 124063606, 14, "430c93810487e235c4c65583d66c783a49d18bc039c6f88ea2c717ca7a8bcc74", 102859047053896788), frozenset({1}): b'"timedDoor": 3',
-        frozenset({75}): b'"timedDoor":3 ', frozenset({1, 75}): b'"timedDoor": 4'}},
-    # Hero.cliffGrab@3511 (offset 3024712, 2930 B): #45 rewrites the whole function (down held: no grab); #58 swaps its three
+        frozenset({68}): b'"timedDoor":3 ', frozenset({1, 68}): b'"timedDoor": 4'}},
+    # Hero.cliffGrab@3511 (offset 3024712, 2930 B): #43 rewrites the whole function (down held: no grab); #54 swaps its three
     # setAffectS(SmallBodyHeight, t) calls for helper @15237(this, t) (same op count / bytes), so the states are all four combinations.
     "cliffgrab_3511": {
-        "mods": (45, 58),
+        "mods": (43, 54),
         "states": {
             frozenset(): _Orig("exe", 3024712, 2930, "65cd75ef83ba8fe627d11725b24c9d36d70d3f7277dba714949dd34de8de2e9f", 6282643952720707),
-            frozenset({45}): bytes.fromhex(
+            frozenset({43}): bytes.fromhex(
                 "802f835381f8000781e8210303060e060981a781a61b81a7030303070303070780b780b706826983dc815481558154815681"
                 "5f0d48652525815c0b81e581e54f07068c928c9219028d71002c02111902c0003473002c020f28033d2f030d280436470401"
                 "055026060400340506020207043a04260804010106000e0605064c070806020904360907014301280512420302012d022028"
@@ -333,7 +343,7 @@ SHARED_SPANS = {
                 "4e763e623e3e3eaa4ad23eaa4646467e3e565a4e3e3e3e6a460601085806000a018310640012010858060026f00400580600"
                 "3e3af004005806000af004005806000e0183186400463e3e3e3e3e3e0a00"
             ),
-            frozenset({58}): bytes.fromhex(
+            frozenset({54}): bytes.fromhex(
                 "2f82f981f8000781e8210303060e060981a781a61b81a7030303070303070780b780b706826983dc8154815581548156815f"
                 "0d48652525815c0b81e581e54f07068c928c9219028d71002c020f28033d2f030d2804364704010550260604003405060202"
                 "07043a04260804010106000e0605064c070806020904360907014301280512420302012d0220280c10470c260b0c10470b26"
@@ -394,7 +404,7 @@ SHARED_SPANS = {
                 "8a1b808d8a1c808f980580b88a1b80b98a1c80bc980581229805813998058156980581768889817e95078192980581e59805"
                 "81fc980582199805823b980582819805829e980582b9888982c1950782ce"
             ),
-            frozenset({45, 58}): bytes.fromhex(
+            frozenset({43, 54}): bytes.fromhex(
                 "802f835381f8000781e8210303060e060981a781a61b81a7030303070303070780b780b706826983dc815481558154815681"
                 "5f0d48652525815c0b81e581e54f07068c928c9219028d71002c02111902c0003473002c020f28033d2f030d280436470401"
                 "055026060400340506020207043a04260804010106000e0605064c070806020904360907014301280512420302012d022028"
@@ -457,30 +467,59 @@ SHARED_SPANS = {
             ),
         },
     },
-    # Hero.applyAttackResult@3438 ops 0-37 (offset 2949294, 142 B; op 38 is Mod #51's).
-    # #12: DoT ticks keep the Rally bar (ops 0-23), then the vanilla Rally start (ops 29-37);
-    #      its op 5 skips ops 24-28 (-> 29) without #62, enters them (-> 25) with #62.
-    # #62 alone: stale-bar check, then vanilla timer / isSuccess / curRally = life, debug log dropped.
+    # Hero.applyAttackResult@3438 ops 0-37 (offset 2949294, 142 B; op 38 is Mod #49's).
+    # #12 = darkness ticks, #76 = 10/10 Malaise ticks (split 2026-12-17) keep the Rally bar (ops 0-23), then the vanilla
+    #      Rally start (ops 29-37). Only #12: op 7 = JAlways (Malaise never matches). Only #76: op 3 = JEq +0 (darkness never matches).
+    #      op 5 skips ops 24-28 (-> 29) without #57, enters them (-> 25) with #57.
+    # #57 alone: stale-bar check, then vanilla timer / isSuccess / curRally = life, debug log dropped.
     "rally_3438": {
-        "mods": (12, 62),
+        "mods": (12, 57, 76),
         "states": {
             frozenset(): _Orig("exe", 2949294, 142, "3983e3341aac1a437f0b392fe6366af4951cef41dfefe381e5842d18250a834c", 1001730934700577407),
-            frozenset({12}): bytes.fromhex(
+            frozenset({12, 76}): bytes.fromhex(
                 "47012617010a2418832838171804241881f739171817260601162c0611281080"
                 "83280380822804243c05040803030529808205020504360305010003051a0287"
                 "1a00012804243c05040703050329808203298083103a4f00c0000003c0000003"
                 "280380822804243c050430030504280380830104013c05043705030519068e4f"
                 "012d06032804243c030429808203"
             ),
-            frozenset({62}): bytes.fromhex(
+            frozenset({57}): bytes.fromhex(
                 "2804243c05042803808230030503280380830210043710031f470119068e4f01"
                 "2d061c298082053a1a00c0000003c000000300c0000003c000000300c0000003"
                 "c000000300800380030080038003000380030003030003030003030003030003"
                 "0300030300030300030300030300030300030300030300030300030300030300"
                 "0303000303000303000303000303"
             ),
-            frozenset({12, 62}): bytes.fromhex(
+            frozenset({12, 57, 76}): bytes.fromhex(
                 "47012617010a2418832838171804241881f739171813260601162c0611281080"
+                "83280380822804243c05040803030529808205020504360305010003051a0287"
+                "1a00012804243c05040703050329808203298083103a4f00c0000003c0000003"
+                "280380822804243c050430030504280380830104013c05043705030519068e4f"
+                "012d06032804243c030429808203"
+            ),
+            frozenset({12}): bytes.fromhex(
+                "47012617010a2418832838171804241881f739171817260601163a8015281080"
+                "83280380822804243c05040803030529808205020504360305010003051a0287"
+                "1a00012804243c05040703050329808203298083103a4f00c0000003c0000003"
+                "280380822804243c050430030504280380830104013c05043705030519068e4f"
+                "012d06032804243c030429808203"
+            ),
+            frozenset({12, 57}): bytes.fromhex(
+                "47012617010a2418832838171804241881f739171813260601163a8011281080"
+                "83280380822804243c05040803030529808205020504360305010003051a0287"
+                "1a00012804243c05040703050329808203298083103a4f00c0000003c0000003"
+                "280380822804243c050430030504280380830104013c05043705030519068e4f"
+                "012d06032804243c030429808203"
+            ),
+            frozenset({76}): bytes.fromhex(
+                "47012617010a2418832838171800241881f739171817260601162c0611281080"
+                "83280380822804243c05040803030529808205020504360305010003051a0287"
+                "1a00012804243c05040703050329808203298083103a4f00c0000003c0000003"
+                "280380822804243c050430030504280380830104013c05043705030519068e4f"
+                "012d06032804243c030429808203"
+            ),
+            frozenset({57, 76}): bytes.fromhex(
+                "47012617010a2418832838171800241881f739171813260601162c0611281080"
                 "83280380822804243c05040803030529808205020504360305010003051a0287"
                 "1a00012804243c05040703050329808203298083103a4f00c0000003c0000003"
                 "280380822804243c050430030504280380830104013c05043705030519068e4f"
@@ -490,7 +529,7 @@ SHARED_SPANS = {
     },
 }
 
-# Mod #70 (Blind Faith) icon region: vanilla + patched tail of cardIcons.png (50516 B each), zlib + base85 so the
+# Mod #64 (Blind Faith) icon region: vanilla + patched tail of cardIcons.png (50516 B each), zlib + base85 so the
 # file stays small. Built by tools/dc-patcher/patches/blind_faith/build_icon.py.
 _BF_ICON = zlib.decompress(base64.b85decode(
     "c-n+}cU%+Ox9@~1h=O1NLBNXA0wRjEU_Xe0g&;);Qba*OI)oAs3rbTFumAxSL0Y7SmINCuNRbjDK+w<wgccG~-=ODr?z^9R-+A+gCNn!Tv-eu-TlU_p%$b-z"
@@ -1451,10 +1490,10 @@ _BF_ICON_VANILLA, _BF_ICON_PATCHED = _BF_ICON[:50516], _BF_ICON[50516:]
 PATCHES = [
     {
         "id": "melee_per_enemy",
-        "num": 68,
-        "name": "Melee: +60 DPS for Each Enemy Targeting You",
-        "before": "Melee lists +120 DPS once at least 2 enemies are within 11 cells.",
-        "after":  "Melee's number is halved to 60. Each enemy targetting you now adds the +60 DPS. No range or line of sight needed. (3 enemies on you = +180 DPS. Or 4 enemies = +240 DPS.)\nMinions (like from elite or certain killed mobs) give 1/3rd effect.",
+        "num": 62,
+        "name": "Melee Mutation (+60 DPS per Enemy Targeting You)",
+        "before": "Melee gives +120 DPS once at least 2 enemies are within 11 cells.",
+        "after":  "Halves the bonus to +60 DPS, but stacks it for every enemy targeting you with no range or line-of-sight limit (3 enemies = +180 DPS, 4 = +240 DPS). Minions (corpse flies, worms, spawnlings, elite helpers) count for 1/3 each.",
         "file": "both",
         "regions": [
             {
@@ -1567,10 +1606,10 @@ PATCHES = [
     },
     {
         "id": "shield_fx_early_end",
-        "num": 67,
-        "name": "Long Forcefields Fade 0.8s Early",
-        "before": "A forcefield (Emergency Triage, Disengagement, Rampart parry and any other visual bubble) stays visible until the very last frame of its invulnerability, so you can't see when it is about to end.",
-        "after":  "Any forcefield of 2s or longer visually disappears about 0.7s before it ends. You stay invulnerable for the full duration. Allows you to react to the forcefield expiring.",
+        "num": 61,
+        "name": "Long Forcefields Fade Early",
+        "before": "Forcefields (Emergency Triage, Disengagement, Rampart parry, etc.) stay visible until the last frame of invulnerability, giving no warning before they drop.",
+        "after":  "Any forcefield lasting 2s or longer visually fades out 0.7s before it ends while keeping you invulnerable for the full duration.",
         "file": "exe",
         "regions": [
             {
@@ -1750,10 +1789,10 @@ PATCHES = [
     },
     {
         "id": "no_damage_random",
-        "num": 66,
+        "num": 60,
         "name": "No Random Damage Roll (hidden, for testing)",
-        "before": "Every hit rolls its base damage: single-value weapons x0.8 to x1.2 (up to 20% either way), weapons with a damage range anywhere between min and max.",
-        "after":  "No roll: single-value weapons always deal x1.0, range weapons always deal the middle of the range (the game's own NO_RANDOM debug path). Crits, affixes and everything else unchanged. Same code path as enemy attacks, so it may make their hits fixed too.",
+        "before": "Weapons deal between 0.8x to 1.2x their base damage.",
+        "after":  "All hits deal 1.0x. Enemy hits may also be fixed.",
         "file": "exe",
         "regions": [
             {
@@ -1774,10 +1813,10 @@ PATCHES = [
     },
     {
         "id": "sadism_per_weapon",
-        "num": 65,
-        "name": "Sadism Adds Its DPS to Every Weapon",
-        "before": "Sadism adds the listed +DPS only on your own weapon hits and only near a burning, poisoned or bleeding enemy.",
-        "after":  "Against burning, poisoned, or bleeding enemies, each weapon and skill gets the full +DPS on its own (e.g. a 1200 DPS weapon with +400 Sadism acts like 1600 DPS). Flat-damage items get the bonus added on top. No more range limit.",
+        "num": 59,
+        "name": "Sadism Adds Its Full DPS to Every Weapon & Skill",
+        "before": "Sadism only adds its +DPS to your own weapon hits and only when standing near a burning, poisoned, or bleeding enemy.",
+        "after":  "Against burning, poisoned, or bleeding enemies, every weapon and skill gets the full +DPS on its own (e.g., a 1200 DPS weapon with +400 Sadism acts like 1600 DPS), and flat-damage items get the bonus added on top. Removes the range limit.",
         "file": "both",
         "regions": [
             {
@@ -1839,10 +1878,10 @@ PATCHES = [
     },
     {
         "id": "combo_true_dps",
-        "num": 64,
+        "num": 58,
         "name": "Mutations Deal Their Listed DPS",
-        "before": "All +DPS mutations just add a small bonus hit on a cooldown, so you need 3+ hits/s to actually get the listed DPS. Slower weapons only get a fraction of it.",
-        "after":  "Every hit scales as if the listed DPS were added straight to your weapon's base DPS. Uses a per-enemy DPS cap so multi-weapon setups can't stack it. Works on all damage except DoT.",
+        "before": "+DPS mutations only add a small bonus hit on a cooldown, so you need 3+ hits/s to get their listed DPS and slow weapons only get a fraction of it.",
+        "after":  "Every non-DoT hit scales as if the listed DPS were added directly to your weapon's base DPS, with a per-enemy DPS cap so multi-weapon setups can't double-dip.",
         "file": "both",
         "regions": [
             {
@@ -2049,10 +2088,11 @@ PATCHES = [
     },
     {
         "id": "rally_after_parry_fix",
-        "num": 62,
-        "name": "Rally Works When Hit Right After a Parry",
-        "before": "Taking damage within 0.6s of a parry does not produce a rally bar. (Parrying counts as a 0 damage hit that doesn't update the rally value, so it tries to merge into a rally that's lower than your current HP.)",
-        "after":  "A hit right after a parry starts a normal Rally bar. Hits on an active bar still merge into it as before.",
+        "num": 57,
+        "name": "Rally Bar Bug Fixes",
+        "aliases": ['rally_cine_pause', 'rally_survives_max_hp_update'],
+        "before": "Getting hit within 0.6s of a parry gives no Rally bar, because the parry counts as a 0-damage hit that breaks the merge check.\n\nThe orange Rally bar keeps draining during door transitions, teleports, and other cutscenes.\n\nAnything that recalculates your max HP (picking up or swapping gear, grabbing scrolls, killing a Hunter's Grenade elite) wipes out your orange Rally bar.",
+        "after": "Taking a hit right after a parry starts a normal Rally bar. Hits on an active Rally bar still merge as usual.\n\nThe Rally bar pauses during cutscenes and resumes draining once you regain control.\n\nYour Rally bar stays intact and scales proportionally with your new max HP.",
         "file": "exe",
         "regions": [
             {
@@ -2061,16 +2101,58 @@ PATCHES = [
                 "hint_offset": 2949294,
                 "shared": "rally_3438",
                 "vanilla": SHARED_SPANS["rally_3438"]["states"][frozenset()],
-                "patched": SHARED_SPANS["rally_3438"]["states"][frozenset({62})],
+                "patched": SHARED_SPANS["rally_3438"]["states"][frozenset({57})],
+            },
+            # --- ex-Mod #102 rally_cine_pause ---
+            {
+                # Hero.fixedUpdate@3533 ops 58-135 (Hero.hx:4412-4416, the Rally drain), same 78 ops / 279 B: after the curRally > life
+                # test, the hasCinematic check from ops 217-229 (curCine alive || global@414.ME) jumps to op 136. Room from the duplicate
+                # "P_Rally" string build (86-90, reg21 still holds it) and the "Rally ended" debug log (110-132); Mov r0=r0 pads.
+                # Builder tools/dc-patcher/patches/rally_cine_pause/build.py.
+                "file": "exe",
+                "hint_offset": 3158534,
+                "vanilla": _Orig("exe", 3158534, 279, "c61b0b924d0631415bedc643bedc1452a987452f9ffef087f0c68430fd29369d", 1807484936173447078),
+                "patched": bytes.fromhex("280480822805243c06053606044a2810104710260910114709261f091e2e1f02261e1f042d1e422422819e262122052f213f26040080822805253c060502070c090606070105583c07050a06060728138096471352150514c00029472715001401055e271501051a02817e13152d02110105693c0705241a818526191a0847192618190447181a0381ca1815411b03471b2a171b84bc4717261617093f05163c08050a0707083a020105693c070509060607080404062700808204280480822805243c0605370604142805243c04052980820400c0000000c000000000c0000000c000000000c0000000800000800000000000000000000000000000000000000000000000000000000000000000000000000000000000"),
+            },
+            # --- ex-Mod #178 rally_survives_max_hp_update ---
+            {
+                # helper @1139 (tool.TwitchVote.onTwitchMessage, 283 B): saves curRally/maxLife across Hero.updateMaxLife@3398 and restores/scales it. Source tools/dc-patcher/patches/rally_keep_on_maxlife/
+                "hint_offset": 7382907,
+                "vanilla": _Orig("exe", 7382907, 283, "1a1746e29041939f5c4eafbc3b9505a5e1803bd6b8b2065577f9992321b81efc", 2046117183021659438),
+                "patched": bytes.fromhex("8f2a84738007806b81f80603060006032802250106013302060e280180822806243c03063603010a3c03020a01010319048d46002802253c030209010301280580823605010129808201430419048d46004304424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242420767180c000404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+            },
+            {
+                # Hero.setSurvivalTier@3399 op 1: Call1 updateMaxLife@3398 -> @1139
+                "hint_offset": 2894409,
+                "vanilla": _Orig("exe", 2894409, 5, "cfa0abd8a94e76918b89790a043940f3499cd1db638bedb9ad580154294e3429", 109105040110),
+                "patched": bytes.fromhex("1902847300"),
+            },
+            {
+                # Hero.setBrutalityTier@3400 op 1: Call1 updateMaxLife@3398 -> @1139
+                "hint_offset": 2894443,
+                "vanilla": _Orig("exe", 2894409, 5, "cfa0abd8a94e76918b89790a043940f3499cd1db638bedb9ad580154294e3429", 109105040110),
+                "patched": bytes.fromhex("1902847300"),
+            },
+            {
+                # Hero.setTacticTier@3401 op 1: Call1 updateMaxLife@3398 -> @1139
+                "hint_offset": 2894477,
+                "vanilla": _Orig("exe", 2894409, 5, "cfa0abd8a94e76918b89790a043940f3499cd1db638bedb9ad580154294e3429", 109105040110),
+                "patched": bytes.fromhex("1902847300"),
+            },
+            {
+                # Hero.computeTiers@3402 op 18: Call1 updateMaxLife@3398 -> @1139
+                "hint_offset": 2894580,
+                "vanilla": _Orig("exe", 2894580, 5, "ecd91e5825cd674b005d7809cbc8967ff1166ba534fb47cc315f4be6dea4bfeb", 109088065517),
+                "patched": bytes.fromhex("1901847300"),
             },
         ]
     },
     {
         "id": "dash_shield_hold_parry_no_dash",
-        "num": 61,
-        "name": "Assault Shield: Parry While Holding Doesn't Force a Dash",
-        "before": "If an attack hits your shield within 0.2s of holding block, it counts as a parry (like all shields) and forces a dash. After the 0.2s is up, it turns into a 75% DR block with no dash.",
-        "after":  "An enemy hitting your shield within the 0.2s counts as a parry without forcing a dash. Releasing your block earlier than 0.2s still dashes as in vanilla.",
+        "num": 56,
+        "name": "Holding Assault Shield Parries Without Forcing a Dash",
+        "before": "Blocking an attack within the first 0.2s of holding Assault Shield counts as a parry and forces a dash.",
+        "after":  "An attack hitting your shield within the first 0.2s while held now parries without forcing a dash. Releasing the button before 0.2s still dashes like vanilla.",
         "file": "exe",
         "regions": [
             {
@@ -2104,10 +2186,10 @@ PATCHES = [
     },
     {
         "id": "reload_keeps_hp",
-        "num": 59,
-        "name": "Reloading a Save Keeps Your HP",
-        "before": "Every time a run is loaded, your HP is recalculated once per stat as the scrolls are re-applied one at a time, and each step rounds down at a small in-between max HP. This causes you to lose a few health each load.",
-        "after":  "Your HP after loading is exactly what was saved. Loading recalculates it once with all scrolls applied instead of once per stat, and rounds it to the nearest point instead.",
+        "num": 55,
+        "name": "Reloading a Save Keeps Your Exact HP",
+        "before": "Loading a run re-applies scrolls one at a time and rounds HP down at each step, shaving a few HP off every time you reload.",
+        "after":  "Loading recalculates HP once with all scrolls applied and rounds to the nearest point, keeping your saved HP intact.",
         "file": "exe",
         "regions": [
             {
@@ -2132,20 +2214,20 @@ PATCHES = [
     },
     {
         "id": "mantle_iframes",
-        "num": 58,
-        "name": "Invisible Invincibility While Mantling a Ledge (Status Ticks Still Hit Through Invisible Iframes)",
-        "aliases": ['85', 'iframes_let_dots_through'],
-        "before": "Mantling a ledge, hopping onto a low ledge, and climbing off the top of a ladder leave you open to hits for the 0.25-0.55s the climb animation lasts.\n\nInvisible invincibility (only pit respawns in Ramparts in vanilla) makes you immune to all damage, including DoT.",
-        "after":  "You cannot be hit while mantling a ledge, hopping onto a low ledge, or climbing off the top of a ladder (no shield bubble or visual). Platform snap-ups and dropping down a ladder are unchanged.\n\nInvisible invincibility no longer blocks DoT.",
+        "num": 54,
+        "name": "Invisible Iframes While Mantling (DoT Ignores Invisible Iframes)",
+        "aliases": ['iframes_let_dots_through'],
+        "before": "Mantling a ledge, hopping onto a low ledge, or climbing off the top of a ladder leaves you vulnerable for 0.25-0.55s.\n\nInvisible invincibility (used only on pit respawns in Ramparts in vanilla) blocks all damage, including DoT.",
+        "after":  "You gain invisible iframes while mantling, hopping onto a low ledge, or climbing off the top of a ladder (platform snap-ups and dropping down ladders are unchanged).\n\nInvisible iframes no longer block DoT ticks.",
         "file": "exe",
         "regions": [
             {
-                # Hero.cliffGrab@3511 (shared with #45, SHARED_SPANS["cliffgrab_3511"]): 3x Float t; Mov; Call2 helper@15237(this, t)
+                # Hero.cliffGrab@3511 (shared with #43, SHARED_SPANS["cliffgrab_3511"]): 3x Float t; Mov; Call2 helper@15237(this, t)
                 # instead of GetGlobal SmallBodyHeight; Float t; Call3 setAffectS@1835 (same op count and bytes).
                 "hint_offset": 3024712,
                 "shared": "cliffgrab_3511",
                 "vanilla": SHARED_SPANS["cliffgrab_3511"]["states"][frozenset()],
-                "patched": SHARED_SPANS["cliffgrab_3511"]["states"][frozenset({58})],
+                "patched": SHARED_SPANS["cliffgrab_3511"]["states"][frozenset({54})],
             },
             {
                 # Hero.exitLadderTop@3515 ops 67-69: same swap (ladder top, 0.55 s)
@@ -2160,7 +2242,7 @@ PATCHES = [
                 "vanilla": _Orig("exe", 7779380, 6350, "b9a7a18c26a86f6d879396176c1a1eb8dd73c8e373966a73fc1db92b3b341a33", 179634988653499851),
                 "patched": bytes.fromhex("916ac0003b8580048c5381f80683dc00240283581b03872b000201240283361b03872b000201430342424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424207c5b806000404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
             },
-            # ---- from Mod #85 (2026-12-04): status / hazard ticks hit through CannotBeHit ----
+            # ---- from Mod #54 (2026-12-04): status / hazard ticks hit through CannotBeHit ----
             {
                 # AttackData.hit@3676 ops 93-96 (CannotBeHit -> Miss check): the affects-length bounds check (always true, 50 affects) ->
                 # GetThis r36 = this.ignoreGlobalShields; JFalse r36 -> 97; JNotNull r13 (target as Hero) -> 106 (skip the Miss); Field r7 filler.
@@ -2175,27 +2257,12 @@ PATCHES = [
         ],
     },
     {
-        "id": "dash_shield_push_keeps_attack",
-        "num": 57,
-        "name": "Assault Shield: Dash Parry Fix",
-        "before": "Every frame the Assault Shield dash touches an enemy, it zeroes that enemy's movement. Charge attacks that only hurt while the enemy is moving (Conjunctivius tentacle sweeps and other charging enemies) switch off, so you get stuck on the enemy with no parry.",
-        "after":  "The Assault Shield dash now works correctly on charging enemies. It no longer zeroes out charging enemies' movement.",
-        "file": "exe",
-        "regions": [
-            {
-                # DashShield.push@14957 op 5: Call1 cancelVelocities@1800(e) -> empty Entity.minimapTracking@1770(e) (findex 8708 -> 86ea)
-                "hint_offset": 7668808,
-                "vanilla": _Orig("exe", 7668808, 5, "9dec4e1dccbd96aa12fcb88e75e1c4bb830b1e6e95a633969f8e62854f725820", 109104627883),
-                "patched": bytes.fromhex("190286ea01"),
-            },
-        ],
-    },
-    {
         "id": "dash_shield_back_block",
-        "num": 56,
-        "name": "Assault Shield: Parry Works After Dashing Through",
-        "before": "Tapping the Assault Shield dashes you forward, and the dash can carry you past the enemy before it registers contact. Since the shield only blocks attacks from the front, the enemy's swing lands on your back instead, so you miss the parry and either take the hit or it whiffs.",
-        "after":  "While the Assault Shield dash is going, attacks from behind hit the shield too, so dashing through an enemy as it swings still parries. Makes parrying more lenient on bosses as they are immune to the Assault Shields pushing. (Side effect of giving 360 degrees parrying.)",
+        "num": 53,
+        "name": "Assault Shield Dash Parry Fixes",
+        "aliases": ['dash_shield_push_keeps_attack'],
+        "before": "Tapping Assault Shield can dash you past an enemy before contact registers, letting their swing hit your back and miss the parry.\n\nEvery frame the Assault Shield dash touches an enemy, it zeroes their velocity. Charging attacks that only deal damage while moving (like Conjunctivius tentacle sweeps) turn off on contact, leaving you stuck on them with no parry.",
+        "after": "Attacks from behind also hit the shield during an Assault Shield dash, so dashing through a swinging enemy still parries (effectively 360-degree parrying during the dash, making boss parries more lenient too).\n\nThe Assault Shield dash no longer zeroes out charging enemies' movement, so parrying them works properly.",
         "file": "exe",
         "regions": [
             {
@@ -2216,14 +2283,21 @@ PATCHES = [
                 "vanilla": _Orig("exe", 7110506, 111, "2c9acee6ba50e33ecb4c62c52dbbefeecc12154d74364be29eeac4a78bc733d9", 2183280569902505144),
                 "patched": bytes.fromhex("825893a28009801481bf07832e81f881fd8a1dc0002b5806062402813f1a0190e500022d010b40030026040380842e0407240586de1a0190e504052d010540060426070613020804300807010301004301424242424207462002000404040404040404040404040404040404040400"),
             },
+            # --- ex-Mod #57 dash_shield_push_keeps_attack ---
+            {
+                # DashShield.push@14957 op 5: Call1 cancelVelocities@1800(e) -> empty Entity.minimapTracking@1770(e) (findex 8708 -> 86ea)
+                "hint_offset": 7668808,
+                "vanilla": _Orig("exe", 7668808, 5, "9dec4e1dccbd96aa12fcb88e75e1c4bb830b1e6e95a633969f8e62854f725820", 109104627883),
+                "patched": bytes.fromhex("190286ea01"),
+            },
         ],
     },
     {
         "id": "wall_jump_no_ladder_lock",
-        "num": 55,
-        "name": "Spider Rune Wall Jump: No Ladder Grab Cooldown",
-        "before": "Jumping off a wall you're clinging to with the Spider Rune puts you on the same quarter-second cooldown as jumping off a ladder, stopping you from grabbing a ladder, vine or chain.",
-        "after":  "Jumping off a Spider Rune wall cling no longer has that cooldown, so you can grab a ladder, vine or chain right away. Jumping off a ladder still has it.",
+        "num": 52,
+        "name": "No Ladder Grab Cooldown After Spider Rune Wall Jump",
+        "before": "Jumping off a Spider Rune wall cling triggers the same 0.25s grab cooldown as jumping off a ladder, blocking you from catching a ladder, vine, or chain right away.",
+        "after":  "Removes that grab cooldown after Spider Rune wall jumps. Ladder jumps keep it.",
         "file": "exe",
         "regions": [
             {
@@ -2236,10 +2310,10 @@ PATCHES = [
     },
     {
         "id": "water_oil_fire",
-        "num": 54,
+        "num": 51,
         "name": "Oil & Fire Work in Water (Oiled Enemies Only)",
-        "before": "Oil can't be spread in water, so oil grenades and oily ground do nothing there, and fire fizzles instantly on anything standing in water, even on an oiled enemy.",
-        "after":  "Oil grenades and oily ground now coat enemies standing in water. The water itself still can't burn, and fire still does nothing to un-oiled enemies in water, but it sets oiled enemies on fire. In water, oil + fire acts like regular fire, with no oil explosion spreading the flames and no oil damage bonus.",
+        "before": "Oil doesn't spread in water, and fire fizzles immediately on anything standing in water, even oiled enemies.",
+        "after":  "Oil grenades and oily ground now coat enemies in water, letting fire ignite oiled enemies there. Water itself still won't burn, un-oiled enemies stay fireproof, and oil + fire in water acts like regular fire (no oil spread explosion or oil bonus damage).",
         "file": "exe",
         "regions": [
             {
@@ -2285,7 +2359,7 @@ PATCHES = [
                 "patched": bytes.fromhex("192bc0002e0f012d2b05001c1c"),
             },
             {
-                # Entity.setParameteredAffectS@1839 ops 33-39 (inside Mod #31's region, so this mod REQUIRES #31; 'vanilla' = #31-layout bytes): fire in water fizzles only if waterBlocksFire
+                # Entity.setParameteredAffectS@1839 ops 33-39 (inside Mod #30's region, so this mod REQUIRES #30; 'vanilla' = #30-layout bytes): fire in water fizzles only if waterBlocksFire
                 "file": "exe",
                 "hint_offset": 1338719,
                 "vanilla": bytes.fromhex("28110c4711261011034710010580ad1a07813b10052d0706"),
@@ -2295,27 +2369,27 @@ PATCHES = [
     },
     {
         "id": "clock_tower_bells_any_order",
-        "num": 52,
+        "num": 50,
         "name": "Clock Tower Bells in Any Order",
-        "before": "The Clock Tower's secret bell room only counts the bells when you hit them in one fixed order. Hitting the wrong bell resets all of them, and you only get the Tower key (for the secret item door) after ringing them in that exact order.",
-        "after":  "Bells can be hit in any order and a wrong bell no longer resets the others. Once every bell has been rung, the Tower key drops just like in vanilla that opens the door.\n\n(Made before the bell tower loudness change)",
+        "before": "The Clock Tower's secret bells must be rung in one fixed order, and hitting the wrong bell resets them all.",
+        "after":  "Bells can be hit in any order without resetting. Ringing all of them drops the Tower Key like vanilla. (Made before Mod #74.)",
         "file": "exe",
         "regions": [
             {
-                # en.inter.BigBell.ring@9711, shared with Mod #83 (was #94), see SHARED_SPANS["bellring_9711"].
+                # en.inter.BigBell.ring@9711, shared with Mod #74 (was #94), see SHARED_SPANS["bellring_9711"].
                 "hint_offset": 3668416,
                 "shared": "bellring_9711",
                 "vanilla": SHARED_SPANS["bellring_9711"]["states"][frozenset()],
-                "patched": SHARED_SPANS["bellring_9711"]["states"][frozenset({52})],
+                "patched": SHARED_SPANS["bellring_9711"]["states"][frozenset({50})],
             },
         ]
     },
     {
         "id": "rally_window",
-        "num": 51,
-        "name": "Rally Merge Window 0.8s",
-        "before": "After you get hit, a new hit only adds to your current Rally bar if it lands within 0.6s. Later hits start a new bar from your current health and the rest of the old bar is lost.",
-        "after":  "The merge window is 0.8s, so a follow-up hit up to 0.8s after the previous one still adds to the same Rally bar.\n(Enemy multihits now more consistently extend the rally bar.)",
+        "num": 49,
+        "name": "Longer Rally Merge Window (0.8s)",
+        "before": "Taking another hit only extends your current Rally bar if it lands within 0.6s; later hits start a fresh bar and wipe out the old one.",
+        "after":  "Extends the merge window to 0.8s so enemy multi-hits more consistently extend the same Rally bar.",
         "file": "exe",
         "regions": [
             {
@@ -2329,10 +2403,10 @@ PATCHES = [
     },
     {
         "id": "dr_no_bc",
-        "num": 50,
+        "num": 48,
         "name": "Item DR Ignores Boss Cell Item Levels",
-        "before": "Shield, amulet and utility item DR grows with item level (5% per step for gear, 10% for amulets). Boss Cells raise item levels (+2 at 3 BC, +4 at 4 BC), so the same item gives noticeably more DR on high BC than it would on 0 BC.",
-        "after":  "DR is now calculated as if the item had its 0 BC level. The DR tooltip shows the new value. All other attributes stay the same.",
+        "before": "Shield, amulet, and skill DR increases with item level (5% per level on gear, 10% on amulets). Higher Boss Cells bump item levels (+2 at 3 BC, +4 at 4 BC), giving much higher DR than on 0 BC.",
+        "after":  "Item DR is always calculated using its 0 BC item level (tooltips reflect the new value). All other stats are unchanged.",
         "file": "exe",
         "regions": [
             {
@@ -2353,10 +2427,10 @@ PATCHES = [
     },
     {
         "id": "rally_softcap",
-        "num": 49,
-        "name": "Rally Heal Soft Cap (35% Past 20% Max HP), Multi-Hits Count as One",
-        "before": "Each hit heals back 12% of its damage as Rally, but a single hit can never heal more than 20% of your max HP. Anything above that is lost.",
-        "after":  "The 20% max HP cap per hit is now a soft cap, like a tax bracket. Healing up to 20% of max HP goes through in full, and only 35% of the part above it goes through. One swing that hits several enemies at once heals as ONE hit, adding the heals up first and applying the cap once to the total (perk bonus hits landing in the same instant join that total too).",
+        "num": 47,
+        "name": "Rally Heal Soft Cap (35% Past 20% Max HP) & Grouped Multi-Hits",
+        "before": "Hits heal 12% of their damage as Rally, hard-capped at 20% max HP per hit with anything above lost.",
+        "after":  "The 20% max HP cap is now a soft cap. Healing up to 20% max HP goes through in full, and 35% of anything past that goes through.\n\nSwings that hit multiple enemies at once (plus any mutation bonus hits landing in the same instant) are summed first and capped once as a single hit.",
         "file": "exe",
         "regions": [
             {
@@ -2383,10 +2457,10 @@ PATCHES = [
     },
     {
         "id": "grenade_rally",
-        "num": 48,
-        "name": "Grenades Heal Rally (Incl. Affix + Parried Grenades)",
-        "before": "Rally (getting health back by hitting enemies) only counts damage dealt directly by you. Damage over time, grenades (including enemy grenades you parry back), and turrets do not give rally healing.",
-        "after":  "Grenade explosions now heal Rally like a direct hit, including grenades dropped from affixes and enemy grenades you parry or knock back.",
+        "num": 46,
+        "name": "Grenades Heal Rally (Including Affix & Parried Grenades)",
+        "before": "Only direct weapon/skill hits heal your Rally bar; grenades (including parried enemy grenades), turrets, and DoT don't.",
+        "after":  "Grenade explosions now heal Rally like direct hits, including affix-spawned grenades and enemy grenades you parry or knock back.",
         "file": "exe",
         "regions": [
             {
@@ -2415,10 +2489,10 @@ PATCHES = [
     },
     {
         "id": "dive_fire_any_height",
-        "num": 47,
-        "name": "Downward Smash Burn At Any Height",
-        "before": 'The "Downward smash attacks burn the ground" affix only does anything when you smash down from a big height. The "inflammable oil" affix works from any height, so the two look identical on the item but behave differently.',
-        "after":  "Downward smash attacks burn the ground from any height, like the oil affix.",
+        "num": 45,
+        "name": "Downward Smash Burn Works From Any Height",
+        "before": "The \"Downward smash attacks burn the ground\" affix only triggers from a big drop, unlike the identical-looking inflammable oil affix which works from any height.",
+        "after":  "Downward smash burn now triggers from any height, matching the oil affix.",
         "file": "exe",
         "regions": [
             {
@@ -2432,11 +2506,11 @@ PATCHES = [
     },
     {
         "id": "shield_iframes_full_rally",
-        "num": 76,
-        "aliases": ['46', 'forcefield_full_rally', 'shield_no_dot_iframes'],
-        "name": "Shields: Hit Shield Doesn't Cut Rally Healing",
-        "before": "With a shield equipped, every hit you take gives you 0.5s of invincibility. It cuts healing per hit from Rally by 65%.",
-        "after":  "The shield's 0.5s of iframes, and the 0.5s shield from the \"shield when used\" affix (GlobalShieldOnUse), no longer cut Rally healing. Other sources like Disengagement still do.",
+        "num": 44,
+        "aliases": ['forcefield_full_rally', 'shield_no_dot_iframes'],
+        "name": "Shield Hit-Iframes Don't Cut Rally Healing",
+        "before": "Taking a hit while holding a shield gives 0.5s of invincibility, which cuts your Rally healing per hit by 65%.",
+        "after":  "Neither a shield's built-in 0.5s hit-iframes nor the 0.5s \"shield when used\" affix reduce Rally healing anymore. Longer forcefields like Disengagement still do.",
         "file": "exe",
         "regions": [
             {
@@ -2459,7 +2533,7 @@ PATCHES = [
                 # AttackData.hit@3676 ops 5502-5514 (Rally cut test, hero = reg21): `affects[26] GlobalShield > 0` became
                 # `affects[26] > affects[44]` (raw f64 offsets 208/352, no bounds check: length = maxAffects = 50; 5 Mov pads).
                 # Marker 44 runs down with the 0.5 s hit shield, so the 65% cut (op 5517) only applies when a longer
-                # forcefield is up. Starts right where #49's region (1260429+15) ends.
+                # forcefield is up. Starts right where #47's region (1260429+15) ends.
                 "hint_offset": 1260444,
                 "vanilla": _Orig("exe", 1260444, 44, "7b1e539d970e13d0a9efb0a0c3783829727cd6c298e87abfca1eb7e5e8879a38", 1084174309702012666),
                 "patched": bytes.fromhex("261615364716261716010107114c351707010786394c36170700353500353500353500353500353536363506"),
@@ -2479,10 +2553,10 @@ PATCHES = [
     },
     {
         "id": "parry_resets_roll",
-        "num": 77,
-        "name": "Parries and Downsmashes Refresh the Roll Cooldown",
-        "before": "After a roll you have to wait out its cooldown before you can roll again, even if you parried an attack or landed a downward smash in between.",
-        "after":  "A successful parry (any shield) or starting a downward smash makes your roll ready again instantly.",
+        "num": 69,
+        "name": "Parries & Downsmashes Refresh Roll Cooldown",
+        "before": "You have to wait out your roll cooldown even if you parry an attack or start a downward smash in between.",
+        "after":  "Any successful parry or downward smash instantly refreshes your roll cooldown.",
         "file": "exe",
         "regions": [
             {
@@ -2507,10 +2581,10 @@ PATCHES = [
     },
     {
         "id": "parry_stun_min",
-        "num": 78,
-        "name": "Parry Stun at Least 1.5s on Every Shield",
-        "before": "Parry stun duration varies by shield (Old Wooden 0.8s, Bloodsucking 0.9s, Parry Shield 0.7s, Assault Shield 0.4s, Punishment 0s/no stun, Spiked/Rampart/Greed 1.5s, Thunder/Cudgel 2.5s).",
-        "after":  "Every parry now stuns for at least 1.5s, bumping Old Wooden, Bloodsucking, Parry Shield, Assault Shield and Punishment up to 1.5s. Shields that were already 1.5s or longer are unchanged. Frontline (Mod #8) has its own 1.5s.",
+        "num": 70,
+        "name": "Minimum 1.5s Parry Stun on Every Shield",
+        "before": "Parry stun varies by shield (Punishment 0s, Assault 0.4s, Parry 0.7s, Old Wooden 0.8s, Bloodsucking 0.9s, Spiked/Rampart/Greed 1.5s, Thunder/Cudgel 2.5s).",
+        "after":  "Raises every shield below 1.5s up to a 1.5s parry stun (Old Wooden, Bloodsucking, Parry, Assault, and Punishment). Shields at 1.5s or longer are unchanged, and Frontline (Mod #8) has its own 1.5s stun.",
         "file": "pak",
         "regions": [
             {
@@ -2555,8 +2629,8 @@ PATCHES = [
         "id": "melee_cancel",
         "num": 2,
         "name": "Melee & Bow Recovery Cancel (Roll / Shield)",
-        "before": 'You are locked into the recovery after a melee swing or a bow shot; Roll and Shield inputs are ignored until it completely finishes.',
-        "after":  "Lets you cancel melee and bow recovery frames at any point into a Roll or Shield parry for responsive defense. If you attack after a Roll (cancelling it or right after it), a Roll pressed in the last 0.3 s of the roll cooldown is remembered and fires the moment the cooldown ends (vanilla drops it).",
+        "before": "Roll and shield inputs are ignored until a melee swing or bow shot finishes its recovery.",
+        "after":  "You can cancel melee and bow recovery at any point with a roll or shield parry. Interrupting a roll with an attack also lets you buffer another roll.",
         "file": "exe",
         "regions": [
             {
@@ -2624,8 +2698,8 @@ PATCHES = [
         "id": "hitbox_and_parry_sync",
         "num": 3,
         "name": "Combat Telegraph Desync Fixes (Mob Hitbox Delays & Boss Parry Animation Snap)",
-        "before": 'An enemy receiving ANY instance of damage (including DoT ticks) randomly delays their active attack hitbox by 0.0-0.1s without slowing their visual animation, causing desynced phantom hits after their swing animation ends.\n\nParrying a boss that resists stuns (e.g. Hand of the King) still fires the stun reaction for a 0-second stun, cutting his attack animation: he snaps to idle, then jumps back into his next swing.',
-        "after":  "Enemy hurtboxes are now 100% synced to their animation. Parrying now no longer breaks animations on stun immune enemies.",
+        "before": "Any damage (including DoT ticks) randomly delays an enemy's active attack hitbox by 0.0-0.1s without slowing the animation, causing phantom hits after the swing ends.\n\nParrying a stun-immune boss like Hand of the King still fires a 0s stun reaction, snapping him to idle before his next swing.",
+        "after":  "Enemy attack hitboxes stay synced to their animations. Parrying no longer breaks animations on stun-immune enemies.",
         "file": "exe",
         "regions": [
             {
@@ -2647,33 +2721,90 @@ PATCHES = [
         "id": "bomb_parry_mobility",
         "num": 20,
         "name": "Shield Bomb Parry Mobility (Bug Fix)",
-        "before": 'The game remembers to spawn the reflected grenade and to set "parriedSomething = true", but forgets to call "this.owner.unlockControls()", causing you to get stunned for the full 0.37s duration after parrying a bomb.',
-        "after":  "Bomb deflections now properly unlock your controls, allowing you to move instantly after deflecting a bomb.",
+        "before": "Parrying a bomb reflects it, but a bug leaves your controls locked for 0.37s afterward.",
+        "after":  "Parrying a bomb no longer locks your controls, so you can move right away or parry bombs back to back.",
         "file": "exe",
         "regions": [
             {
-                "hint_offset": 7525188,
-                "anchor": b"\xc0\x00,\x1d\x8eE\x15",
-                "search_window": 100,
-                "vanilla": _Orig("exe", 7525188, 173, "af02317a2125fbafa67f6355db96ea507d0bb94bc4c10436544bfd8892290feb", 1997984530360520532),
+                # Helper h3d.prim.Polygon.customUnserialize@12567 (0 callers, fnrewrite, type of padIsDown@2249):
+                # (tool.Controller, i32 act) -> bool checks pad/padAlt/allowDPAD/primary/secondary/third/left-stick X.
+                # Source tools/dc-patcher/patches/bomb_parry_mobility/helper_movedown_4266.asm
+                "hint_offset": 5537904,
+                "vanilla": _Orig("exe", 5537904, 1512, "198ddd9fc2a346e6f40926787af6120c3607ff993aaac773e268d127c709c690", 2042814158674333766),
                 "patched": bytes.fromhex(
-                    "2581fd8322827081a681f8008375827182080e0d03828a820a80b780b785be"
-                    "4981f849072804004704260304104703260203361806901847024706520a05"
-                    "09c0002739270a0009240c80c61b088fdc060a0c400d08060e060f060a1d07"
-                    "896506020d040e0f0a521028110147041a0b86db04111d059fed0510040111"
-                    "0b19059fe5101a058727101147011905871f0119058e220019058dae040314"
-                    "01290d142911140014140614061406144305"
+                    "c00029d4c00031178010826c820003071b03030e82a08202820321829e06"
+                    "0603030104510e050104010f0142010469310f0402260300093a03010451"
+                    "310f040a2603000a160f2e03a00a26040300350104a00c260603014c0406"
+                    "051a0288c900042d02a0103a48260200072d020701045f39010402010444"
+                    "3a0101044a1a0288c900042c023f26040000240780d4260e07061104040e"
+                    "010e0138040e18010f0142010469310f04022603000b3a07010451310f04"
+                    "022603000c3a03010400310f040c2603000d160f2e03a00e260403003501"
+                    "04a010260603014c040605010e0130040ea014190291ae042d02a0163a21"
+                    "260800052e081d260908002e091b240b80d226030b072e0318010462260e"
+                    "030035040e1526060301010e510e0e040e4c04060e010e0130040e0f260a"
+                    "09052e0a0d260e0a0035040e0b26060a01010e000e0e040e4c0c060e010e"
+                    "5f39010e03020d61300c0d053a02020d00300d0c02030200430203020143"
+                    "02" + ("42" * 526) + "03c3a00700" + ("04" * 619) + "00"
                 ),
+            },
+            {
+                # Helper h3d.prim.HMDModel.customUnserialize@12537 (0 callers, fnrewrite, type t:11289 BaseShield->void):
+                # Sets parriedSomething & requireRelease before interrupt@3618, calls unlockControls@3502 and
+                # cancelSkillControlLock@3464, and restores frameWalkSpd & steady dx if holding forward movement.
+                # Source tools/dc-patcher/patches/bomb_parry_mobility/helper_countergrenade_12537.asm
+                "hint_offset": 5531544,
+                "vanilla": _Orig("exe", 5531544, 503, "3d6c184698e4054f0447455c6072dd7956864ad8251c9e8c3778077ae7500d56", 162346826670121201),
+                "patched": bytes.fromhex(
+                    "c0002c19c00030f910808f81fd0081f807030306060681ff82000d0d210e"
+                    "81900303012700110327000d0319018e2200260200002e023b19018dae02"
+                    "19018d88022606027602070430070636060f1a038d89020f2c0333190387"
+                    "02022c0331260d02362e0d0f26040d00260e0d0102070401050035050404"
+                    "0105000e0505054c060e053007062601055f350504040104000e0505044c"
+                    "060e053007062026090280892e091e260a09002e0a1c2604022101050130"
+                    "04050201054f3a0101055f1a03c00031170a052d03140206142702760626"
+                    "07021f0807060702083b3608070e2606027026080271090606080a060607"
+                    "3c070409060607260802150105013004050336080604270215063a023606"
+                    "0801270215064301" + ("42" * 77) + "03c0e00500" + ("04" * 142) + "00"
+                ),
+            },
+            {
+                # Whole BaseShield.counterGrenade@3653 (opsplice): drops redundant item load (op 30) and replaces
+                # ops 34-35 (`this.parriedSomething = true`) with `Call1 reg5 = @12537(reg0)`.
+                "hint_offset": 7525187,
+                "anchor": b"\xc0\x00,\x1d\x8eE",
+                "search_window": 100,
+                "vanilla": _Orig("exe", 7525187, 185, "3f9c2f639c92ec1e1f607bc6703f2973d81c5aed87c9481f6e6b7623e8eb65b1", 2229825179564645676),
+                "patched": bytes.fromhex(
+                    "8015802381fd8322827081a681f8008375827182080e0d03828a820a80b7"
+                    "80b785be4981f84907280400470426030410470326020336180690184702"
+                    "4706520a0509c0002739270a0009010b47270a010b240c80c61b088fdc06"
+                    "0a0c400d08280400060e060f060a1d07896506020d040e0f0a5210280400"
+                    "28110128120047122813011a0b86db12131d059fed05100401110b19059f"
+                    "e5101a058727101147011905871f011905c00030f9004305077d3005003e"
+                    "5666464a0a"
+                ),
+            },
+            {
+                # Hero.tryToShieldRepelGrenades@3453 op 249: shared bomb-repel cd 200 -> 50 ms (Float[362])
+                "hint_offset": 2968251,
+                "vanilla": _Orig("exe", 2968251, 4, "b9a9da509524764ae5bae3f8b97cb9b1e126fd6b8b79d8a2a7c7a0a2abd95223", 34973091),
+                "patched": bytes.fromhex("020f816a"),
+            },
+            {
+                # Hero.tryToKickGrenades@3454 op 431 (parry-start kick): same cd 200 -> 50 ms
+                "hint_offset": 2970456,
+                "vanilla": _Orig("exe", 2970456, 4, "cfc3a34f21ce302c0ffa8a32da10f8592c8de3293929281bb9797aead74f970b", 35303336),
+                "patched": bytes.fromhex("0214816a"),
             },
         ],
     },
     {
         "id": "osp_indicator",
         "num": 4,
-        "name": 'Low-HP Warnings at 25%, Synced with OSP (Health Bar Flash, Blood + Injured Run)',
-        "aliases": ['35', 'low_hp_fx_25'],
-        "before": "The health bar flashes generically when <33% HP. Your hero also has bleeding effect when <33% HP. \nCompletely irrelevant as One-Shot Protection activates at <25%.",
-        "after": "Your hero bleeds when <25% HP. Your health bar additionally flashes when OSP is not available.",
+        "name": "Low-HP Warnings at 25%, Synced with OSP (Health Bar Flash, Blood & Injured Run)",
+        "aliases": ['low_hp_fx_25'],
+        "before": "The health bar flashes and your hero bleeds and uses the injured run below 33% HP, even though One-Shot Protection stops working below 25% HP.",
+        "after": "Your hero bleeds and uses the injured run below 25% HP, and the health bar flashes whenever OSP isn't available.",
         "file": "exe",
         "regions": [
             {
@@ -2708,9 +2839,9 @@ PATCHES = [
     {
         "id": "osp_iframes",
         "num": 14,
-        "name": "OSP Rework: Invisible Invincibility (Stun + 0.8s) and Multi-Hit Trigger",
-        "before": "One-Shot Protection gives zero iframes, allowing you to be killed while still stunned. It also does not protect against multihits, allowing multihit enemies that didn't activate OSP to kill you while you're stunned. \n(Most common around enemies immune to OSP's stun shockwave).",
-        "after":  "When One-Shot Protection triggers, clears burn, bleed and poison and grants iframes lasting for your stun window + 0.8s. Additionally, multihits do not bypass OSP. \n(If you get hit again during the window where the rally yellow bar gets extended instead of replaced. OSP activates.)",
+        "name": "OSP Invisible Invincibility (Stun + 0.8s) & Multi-Hit Trigger",
+        "before": "One-Shot Protection gives no iframes, so you can die while still stunned, and multi-hit attacks can bypass it entirely.",
+        "after":  "Triggering OSP clears burn, bleed, and poison, and gives invisible iframes for your stun duration plus 0.8s. Multi-hits landing inside the Rally merge window can no longer bypass OSP.",
         "file": "exe",
         "regions": [
             {
@@ -2728,9 +2859,9 @@ PATCHES = [
     {
         "id": "disengage_forcefield_and_threshold",
         "num": 6,
-        "name": "Disengagement Forcefield Fix on Lethal/OSP & Activation Threshold (25% HP)",
-        "before": 'Lethal hits drop HP to <= 0 before OSP sets it to 1 HP; you cannot gain buffs at <= 0 HP, consuming Disengagement (triggering its cooldown) with no shield granted.\n\nDisengagement only activates when health drops below 20% max HP, leaving a 20%-25% deadzone where OSP is lost without triggering your shield.',
-        "after":  "The 6s forcefield now works correctly when OSP is activated.\n\nRaises Disengagement's trigger threshold from 20% to 25% max HP, aligning it with OSP.",
+        "name": "Disengagement Forcefield Fix & 25% Activation Threshold",
+        "before": "Lethal hits drop you to 0 HP before OSP sets you to 1 HP. Buffs can't apply at 0 HP, so Disengagement goes on cooldown without granting its shield.\n\nIt also only triggers below 20% HP, leaving a 20%-25% gap where OSP is gone without a shield.",
+        "after":  "The 6s forcefield now triggers when OSP activates, and its threshold moves from 20% to 25% max HP.",
         "file": "both",
         "regions": [
             {
@@ -2753,8 +2884,8 @@ PATCHES = [
         "id": "scroll_default_highest_stat",
         "num": 15,
         "name": "Scroll Default Selection (Highest Primary Stat)",
-        "before": 'When picking up any scroll, the cursor selection defaults to index 0 (Brutality), frequently causing mis-picks from muscle memory when playing Tactics or Survival builds.',
-        "after":  "When picking up any scroll, the default selection cursor automatically highlights your highest primary stat. When your main stat is absent on an off-stat dual scroll, automatically highlights whichever offered stat really grants the most max HP.\n\n(TL;DR: automatically highlights the best scroll option for you so you can mash confirm.)",
+        "before": "Picking up a scroll always highlights Brutality first.",
+        "after":  "Picking up a scroll highlights your highest stat by default, or whichever stat gives the most max HP on off-stat dual scrolls (so you can mash confirm).",
         "file": "exe",
         "regions": [
             {
@@ -2778,9 +2909,9 @@ PATCHES = [
     {
         "id": "offline_daily_run",
         "num": 19,
-        "name": "Offline Daily Challenge Mode (Bypass Dead Server & Title Kick)",
-        "before": "Entering the Daily Challenge door near spawn attempts to connect to Motion Twin's deprecated v1.0 daily seed server. When the connection fails or redirects, the game displays 'There was a problem connecting to the server' and kicks the player back to the main title screen.",
-        "after":  'Enables playing the Daily Challenge completely offline in v1.0. Bypasses the online seed check, generates a valid offline run, and disables leaderboard score submission to prevent errors or network timeouts.',
+        "name": "Offline Daily Challenge Mode",
+        "before": "Entering the Daily Challenge door tries to connect to Motion Twin's dead v1.0 seed server, throws a connection error, and kicks you to the title screen.",
+        "after":  "Bypasses the online check, generates an offline Daily Challenge run, and disables leaderboard submission.",
         "file": "exe",
         "regions": [
             {
@@ -2803,9 +2934,9 @@ PATCHES = [
     {
         "id": "frontline_rework",
         "num": 8,
-        "name": "Frontline Shield Rework (+40% Melee, 80 Cells, Brut/Surv)",
-        "before": 'Frontline Shield is block-only (parrying disabled), absorbs 90% damage, unlocks for 5 cells, scales as Survival / Brutality, and provides passive carrying DR with no offensive utility. Legendary Frontline can roll QuadDamageFree (15%).',
-        "after":  "Unlocks parrying, grants a 6.0s buff on melee parry giving all melee attacks +40% damage, sets active block absorption to standard 75%, 0% passive carrying DR, sets unlock cost to 80 cells (was 5). Legendary Frontline's special affix is DoubleDamageFree instead of QuadDamageFree.",
+        "name": "Frontline Shield Rework (+40% Melee, 80 Cells)",
+        "before": "Frontline Shield can only block (no parrying), absorbs 90% damage, unlocks for 5 cells, and gives passive DR. Its Legendary version has a 15% chance to roll +300% damage dealt with no downside.",
+        "after":  "Enables parrying, grants +40% melee damage for 6s after a melee parry, sets block absorption to 75%, removes passive DR, and raises the unlock cost to 80 cells.\n\nWithout Mod #88, its Legendary special star is +100% damage dealt (no downside) instead of +300%.",
         "file": "both",
         "regions": [
             {
@@ -2932,8 +3063,8 @@ PATCHES = [
         "id": "shield_dual_scaling",
         "num": 9,
         "name": "Shield Dual-Scaling (Parry Shield Brut/Tac & Assault Shield Brut/Surv)",
-        "before": 'Parry and Assault Shield both are only Survival.',
-        "after":  'Expands Parry Shield into Brutality/Tactics dual-scaling and Assault Shield into Brutality/Survival dual-scaling.',
+        "before": "Parry Shield and Assault Shield are both Survival-only.",
+        "after":  "Parry Shield is now Brutality/Tactics, and Assault Shield is now Brutality/Survival.",
         "file": "pak",
         "regions": [
             {
@@ -2978,9 +3109,9 @@ PATCHES = [
     {
         "id": "shield_damage_reduction",
         "num": 18,
-        "name": "Shield Damage Reduction Scaling (Greed Shield DR)",
-        "before": 'Greed Shield cannot gain DR.',
-        "after":  'Adds the NegligibleDamage (DR) tag to Greed Shield, allowing it to gain DR like many other shields.',
+        "name": "Greed Shield Gets Damage Reduction",
+        "before": "Greed Shield doesn't get passive Damage Reduction.",
+        "after":  "Greed Shield now gets passive Damage Reduction like other DR shields.",
         "file": "pak",
         "regions": [
             {
@@ -3004,8 +3135,8 @@ PATCHES = [
         "id": "disengage_recharge_kills",
         "num": 13,
         "name": "Disengagement 25-Kill Recharge & Overhead Counter",
-        "before": 'Disengagement recharges passively on a 120-second wall-clock timer, rewarding idle gameplay.',
-        "after":  'Disengagement recharges only after 25 enemy kills instead of the passive 120-second timer. Remaining kills are displayed above the hero with the Disengagement icon matching the Curse counter style. The Cursed effect takes priority if you have both effects.',
+        "before": "Disengagement recharges on a 120s timer.",
+        "after":  "Disengagement now recharges after 25 kills instead of a timer. Remaining kills show above your head with the Disengagement icon (same style as the Curse counter, with Curse taking priority if both are active).",
         "file": "both",
         "regions": [
             {
@@ -3083,9 +3214,9 @@ PATCHES = [
     {
         "id": "active_osp_kills",
         "num": 11,
-        "name": "OSP Rework (10 Kill Recharge)",
-        "before": 'One-Shot Protection recharges passively after 45 seconds of waiting or after drinking a health flask.',
-        "after":  "Replaces passive 45s timer with an active kill requirement: OSP recharges after achieving 10 kills (minions like corpse flies/worms, elite lieutenants and spawnlings don't count). Zero progress from idling. (OSP still recharges after using a health flask)",
+        "name": "OSP 10-Kill Recharge",
+        "before": "One-Shot Protection recharges after 45s or after drinking a health flask.",
+        "after":  "Replaces the 45s timer with a 10-kill requirement (minions like corpse flies, worms, elite helpers, and spawnlings don't count). Drinking a health flask still recharges it.",
         "file": "exe",
         "regions": [
             {
@@ -3132,9 +3263,9 @@ PATCHES = [
     {
         "id": "yolo_revival_protection",
         "num": 5,
-        "name": "YOLO Revival Protection (+2 HP, OSP & Disengagement Cooldown Reset)",
-        "before": 'YOLO revives you at int(maxLife * 0.25), putting you below the HP required for OSP 75% of the time. It also fails to clear the 45s OSP cooldown.\n\nTriggering YOLO sets the Disengagement cooldown to 300 seconds, disabling protection on revival.',
-        "after":  'Adds +2 HP on revive to guarantee you land strictly above the 25% OSP threshold, and immediately restores OSP readiness.\n\nTriggering YOLO immediately clears Disengagement cooldown, granting instant fresh emergency shield protection.',
+        "name": "YOLO Revival Protection (+2 HP, OSP & Disengagement Reset)",
+        "before": "YOLO revives you at 25% max HP rounded down (putting you below the OSP threshold 75% of the time), leaves the 45s OSP cooldown running, and puts Disengagement on a 300s cooldown.",
+        "after":  "Adds +2 HP on revive so you always land strictly above 25% HP, readies OSP immediately, and clears Disengagement's cooldown.",
         "file": "exe",
         "regions": [
             {
@@ -3157,7 +3288,7 @@ PATCHES = [
                     "1400141400141400141400141400141400141400141400141400141400141400"
                     "1414001414001414"
                 ),
-                # Mod #37 ON: ops 434-435 call the YOLO-used marker instead of two pads
+                # Mod #35 ON: ops 434-435 call the YOLO-used marker instead of two pads
                 "patched_variants": [bytes.fromhex("28057f011f01311f050119038d6c00010501297f050105241a038d6a00052611000c4711261311034713010582cf1a14813c13051903c00034700d620105811601058116010581160105811601058116010581160105811601058116010581160105811601058116001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414001414")],
             },
         ]
@@ -3166,8 +3297,8 @@ PATCHES = [
         "id": "yolo_pips",
         "num": 7,
         "name": "YOLO Malaise Reduction (5 Pips)",
-        "before": 'Triggering a YOLO revive completely wipes the Malaise bar to 0, clearing all 10 infection pips unconditionally.',
-        "after":  'Triggering YOLO reduces Malaise by 5 pips (clamped to 0) instead of completely clearing all 10 pips.',
+        "before": "A YOLO revive clears all 10 Malaise pips down to 0.",
+        "after":  "A YOLO revive removes 5 Malaise pips instead (down to a minimum of 0).",
         "file": "exe",
         "regions": [
             {
@@ -3180,9 +3311,9 @@ PATCHES = [
     {
         "id": "yolo_curse_revival",
         "num": 16,
-        "name": "YOLO Curse Death Revival & Curse Cleansing",
-        "before": 'Taking any damage while cursed instantly bypasses YOLO killing the player immediately even with YOLO unconsumed.',
-        "after":  'YOLO now activates when killed by a curse and wipes the remaining counter.',
+        "name": "YOLO Saves You From Curses",
+        "before": "Taking damage while cursed bypasses YOLO and kills you immediately.",
+        "after":  "YOLO now saves you from curse deaths and clears the remaining curse counter. With the Cursed Sword, it saves you once, though you stay cursed until you drop it.",
         "file": "exe",
         "regions": [
             {
@@ -3200,9 +3331,10 @@ PATCHES = [
     {
         "id": "dot_damage_and_rally_rework",
         "num": 12,
-        "name": "Environmental DoT & Rally Rework (Darkness Ramp, No Rally Loss from Darkness / Malaise)",
-        "before": "Darkness ramps up exponentially to 100% max HP/s within seconds, killing you quickly after losing light.\nDarkness and 10/10 Malaise damage both wipe out any active orange rally recovery window.",
-        "after":  "Sepulcher darkness starts at 1% max HP/s once it begins and climbs smoothly by 1% every 5 s you stay in the dark (2% at 5 s, 3% at 10 s, etc.).\n\nDarkness and 10/10 Malaise damage ticks no longer interact with Rally. (The 1% max HP/s Malaise drain moved to Mod #113.)",
+        "name": "Sepulcher Darkness Rework",
+        "aliases": ['darkness_clock'],
+        "before": "Darkness ramps up exponentially to 100% max HP/s within seconds, and its damage wipes out your orange Rally bar.\n\nDarkness starts hurting after 12s without light, and each kill clears 11% of built-up darkness.",
+        "after": "Sepulcher darkness starts at 1% max HP/s and climbs smoothly by 1% every 5s in the dark (2% at 5s, 3% at 10s, etc.), and no longer affects your Rally bar.\n\nDarkness starts hurting after 10s, and each kill clears 25% of built-up darkness.",
         "file": "exe",
         "regions": [
             {
@@ -3215,12 +3347,25 @@ PATCHES = [
                 ),
             },
             {
-                # Split 2026-11-14 around offset 2949436-2949443 (Mod #51's Float 36/48 op, unchanged by #12).
-                # Shared with Mod #62 (parry Rally fix), see SHARED_SPANS["rally_3438"].
+                # Split 2026-11-14 around offset 2949436-2949443 (Mod #49's Float 36/48 op, unchanged by #12).
+                # Shared with Mod #57 (parry Rally fix), see SHARED_SPANS["rally_3438"].
                 "hint_offset": 2949294,
                 "shared": "rally_3438",
                 "vanilla": SHARED_SPANS["rally_3438"]["states"][frozenset()],
                 "patched": SHARED_SPANS["rally_3438"]["states"][frozenset({12})],
+            },
+            # --- ex-Mod #166 darkness_clock ---
+            {
+                # Hero.get_darknessCounterMax@3386 op 0: Int 12 -> 10 (seconds, x30 ticks)
+                "hint_offset": 2883006,
+                "vanilla": _Orig("exe", 2883006, 18, "70eabe1760830866b04d3677119f40d93fd243546787674e32d8a0447f59e638", 607804207817518931),
+                "patched": bytes.fromhex("0102603c01020102583c0302090101034301"),
+            },
+            {
+                # Mob.onDie@1956 op 1085: reduceDarkness(0.11) -> 0.25 (share of the current counter)
+                "hint_offset": 3368601,
+                "vanilla": _Orig("exe", 3368601, 10, "b3c9abf04b717ba3af9c5401bd73c4bcba1d6e3c69d4f1aed7929a364a9dc6d2", 464408062784848593),
+                "patched": bytes.fromhex("020780191a028d3c1c07"),
             },
         ]
     },
@@ -3228,8 +3373,8 @@ PATCHES = [
         "id": "multiplicative_dr",
         "num": 10,
         "name": "Multiplicative DR Stacking & Uncapped Damage Reduction",
-        "before": 'Item damage reduction (DR) stacks additively, causing each point of DR to be far more valuable than the last. Capped at 75% DR.\n(e.g. if you are at 50% DR and pick up a 25% item to hit the 75% cap, you take 50% less damage, not 25%!)',
-        "after":  "Item DR stacks multiplicatively and removes the 75% cap. Obtaining a 20% DR item reduces current incoming damage by 20%, regardless of your previous DR.\nIn the old system, if you had 4 20% DR items, you take 75% less damage. In the new, you get 59% DR, taking 64% more damage than before.",
+        "before": "Item DR stacks additively up to a 75% cap, so each extra piece cuts incoming damage by a larger share than the last (going from 50% to 75% DR halves damage taken).",
+        "after":  "Item DR stacks multiplicatively with no 75% cap, so a 20% DR item always cuts your remaining incoming damage by 20%. Four 20% DR items now give 59% DR instead of 75% (64% more damage taken).",
         "file": "exe",
         "regions": [
             {
@@ -3277,19 +3422,19 @@ PATCHES = [
         "id": "timed_doors",
         "num": 1,
         "name": "Prisoners' Quarters Exit Timed Doors (3:00 Minutes)",
-        "before": "Timed doors right outside Prisoners' Quarters lock at 2:00 minutes.",
-        "after":  "Increases the Prisoners' Quarters exit timed doors limit from 2:00 to 3:00 minutes, giving you time to explore the first biome.",
+        "before": "The timed doors right outside Prisoners' Quarters lock at 2:00.",
+        "after":  "They now lock at 3:00.",
         "file": "pak",
         "regions": [
             {
-                # PrisonCourtyard (Promenade) door; shared with Mod #75, see SHARED_SPANS["timeddoor_prisoncourtyard"].
+                # PrisonCourtyard (Promenade) door; shared with Mod #68, see SHARED_SPANS["timeddoor_prisoncourtyard"].
                 "hint_offset": 124063606,
                 "shared": "timeddoor_prisoncourtyard",
                 "vanilla": SHARED_SPANS["timeddoor_prisoncourtyard"]["states"][frozenset()],
                 "patched": SHARED_SPANS["timeddoor_prisoncourtyard"]["states"][frozenset({1})],
             },
             {
-                # SewerShort (Toxic Sewers) door; shared with Mod #75.
+                # SewerShort (Toxic Sewers) door; shared with Mod #68.
                 "hint_offset": 124069314,
                 "shared": "timeddoor_sewershort",
                 "vanilla": SHARED_SPANS["timeddoor_sewershort"]["states"][frozenset()],
@@ -3299,10 +3444,10 @@ PATCHES = [
     },
     {
         "id": "timed_doors_plus_minute",
-        "num": 75,
-        "name": "Timed Doors +1 Minute per Biome, Run Timer Always Running",
-        "before": "Timed doors use vanilla limits (2:00 PQ exit, 8:00 Ramparts/Ossuary, 15:00 Black Bridge, 17:00 Stilt Village, 19:30 Graveyard, 26:00 Sepulcher). The run timer pauses in passages, shops, secret/lore/treasure rooms, and the starting room.",
-        "after":  "Every biome adds its own extra minute, and they add up over the run (biome 2 +1, biome 3 +2, ... biome 6 +5): Promenade / Toxic Sewers 3:00 (4:00 with Mod #1), Ramparts / Ossuary 10:00, Black Bridge exit 18:00, Stilt Village 21:00, Graveyard 23:30, Forgotten Sepulcher 31:00. The run timer now keeps counting everywhere except: the starting room before the first door (still paused, as in vanilla), the pause menu and other pop-up menus, cutscenes, and after death.\n\n(For fun, I don't recommend you using this mod unless you're experienced.)",
+        "num": 68,
+        "name": "Timed Doors +1 Minute per Biome & Always-Running Timer",
+        "before": "Vanilla timed door limits are 2:00 (PQ exit), 8:00 (Ramparts/Ossuary), 15:00 (Black Bridge), 17:00 (Stilt Village), 19:30 (Graveyard), and 26:00 (Sepulcher). The timer pauses in passages, shops, secret/lore/treasure rooms, and the starting room.",
+        "after":  "Adds +1 minute per biome cumulatively (Biome 2 +1m, Biome 3 +2m, up to Biome 6 +5m), making the new limits 3:00 for Promenade/Toxic Sewers (4:00 with Mod #1), 10:00 for Ramparts/Ossuary, 18:00 for Black Bridge exit, 21:00 for Stilt Village, 23:30 for Graveyard, and 31:00 for Forgotten Sepulcher.\n\nThe run timer now stays running everywhere except the starting room before the first door, pause/pop-up menus, cutscenes, and after death. (For fun, not recommended unless you're experienced.)",
         "file": "pak",
         "regions": [
             {
@@ -3310,14 +3455,14 @@ PATCHES = [
                 "hint_offset": 124063606,
                 "shared": "timeddoor_prisoncourtyard",
                 "vanilla": SHARED_SPANS["timeddoor_prisoncourtyard"]["states"][frozenset()],
-                "patched": SHARED_SPANS["timeddoor_prisoncourtyard"]["states"][frozenset({75})],
+                "patched": SHARED_SPANS["timeddoor_prisoncourtyard"]["states"][frozenset({68})],
             },
             {
                 # SewerShort door, shared with Mod #1.
                 "hint_offset": 124069314,
                 "shared": "timeddoor_sewershort",
                 "vanilla": SHARED_SPANS["timeddoor_sewershort"]["states"][frozenset()],
-                "patched": SHARED_SPANS["timeddoor_sewershort"]["states"][frozenset({75})],
+                "patched": SHARED_SPANS["timeddoor_sewershort"]["states"][frozenset({68})],
             },
             {
                 # PrisonRoof (Ramparts, biome 3): 8 -> 10 min (+2)
@@ -3406,11 +3551,11 @@ PATCHES = [
     {
         "id": "velocity_kill_scaling",
         "num": 17,
-        "name": "Velocity Mutation: Unlimited Speed Scaling (+2% Speed per Kill beyond 8)",
-        "aliases": ['53', 'camera_speed_follow'],
-        "before": 'The kill-streak speed buff is strictly capped at 8 kills (+13.5% run speed at 4 kills, +27% at 8). Velocity only extends the buff duration from 7s to 21s without providing any extra speed scaling.',
+        "name": "Velocity Unlimited Speed Scaling (+1% per Kill Beyond 8)",
+        "aliases": ['camera_speed_follow'],
+        "before": "The kill-streak speed buff caps at 8 kills (+13.5% run speed at 4 kills, +27% at 8). Velocity only extends the duration from 7s to 21s.",
         "after":  (
-            "When Velocity is equipped, each kill beyond the initial 8 gives you an additional 1% movement speed buff. (stacking indefinitely as long as your combo is maintained). Wall climbing (10/3 x the run bonus) and ladders/chains (8/3 x) speed up with the stacks too, and follow the speed-per-kill setting. Minion kills (corpse flies/worms, spawnlings, elite lieutenants) count as 1/3 of a kill: every 3rd one adds a stack and refreshes the timer.\n\n(TLDR: velocity still sucks but it's hella fun)."
+            "With Velocity equipped, each kill past 8 adds another +1% run speed with no cap while the combo lasts. Wall climbing (10/3x the run bonus) and ladders/chains (8/3x) scale up with the stacks too.\n\nMinions (corpse flies, worms, spawnlings, elite helpers) count as 1/3 of a kill, adding a stack and refreshing the timer every 3rd kill. (Velocity still sucks, but it's hella fun.)"
         ),
         "file": "both",
         "regions": [
@@ -3687,7 +3832,7 @@ PATCHES = [
                 "patched": bytes.fromhex("8f2ac000346480042281f8030300280180b61601010251310102022980b601430301016c2980b60119038d4400430342424242424242424242424242424242424242424242424205a870000004040404040404040404040404040404040404040404040404040404040404040400"),
             },
             {
-                # Shared climb-rate helper: TestSeb closure @11785 (unreferenced since Mod #27 v2; region moved here from #27)
+                # Shared climb-rate helper: TestSeb closure @11785 (unreferenced since Mod #26 v2; region moved here from #26)
                 # rewritten as (Entity, f64)->f64: kills > 8 ? (kills-8) * runScale / ratio : 0. runScale byte follows the
                 # needle 3c05030206 (set_velocity_scale). Wall kick/push call it with 0.3 (10/3 x run), ladder with 0.375 (8/3 x run).
                 # Source: tools/dc-patcher/patches/velocity_linked/helper_rate_11785.asm (fnrewrite 11785 1758 ...).
@@ -3703,8 +3848,8 @@ PATCHES = [
         "id": "conjunctivius_all_blueprints",
         "num": 21,
         "name": "Conjunctivius All Blueprints Drop (First Kill)",
-        "before": 'Vanilla requires defeating Conjunctivius 5 separate times across 5 separate runs to collect all of her blueprints (Cursed Sword, Recovery, Counterattack, Gastronomy, Alienation).',
-        "after":  "Bypasses the single-blueprint victory break, causing Conjunctivius (and other bosses) to drop all unowned blueprints at once on her first kill (or any victory until all are collected).\n\n(Kept for archiving, this was added before the Conjunctivius rework.)\n\nAlso: Press ctrl+shift+H in the GUI manager (probably what you're using) to show scrapped/experimental mods! I don't recommend using those though.",
+        "before": "Bosses only drop one blueprint per kill, taking 5 separate runs to get all of Conjunctivius's blueprints.",
+        "after":  "Bosses drop all of their unowned blueprints at once on kill.\n\n(Archived from before the Conjunctivius rework. Press Ctrl+Shift+H in the GUI manager to show scrapped/experimental mods, though they aren't recommended.)",
         "file": "exe",
         "regions": [
             {
@@ -3719,13 +3864,14 @@ PATCHES = [
     {
         "id": "conjunctivius_rework",
         "num": 22,
-        "name": 'Conjunctivius Rework (No 90% Tentacles, Harmonic Tentacle Level-Ups, -20% Max HP)',
-        "aliases": ['23', 'conjunctivius_hp_nerf', '60', 'tentacle_stab_cooldown_after_sweep'],
-        "before": "Conjunctivius has three tentacle phases (90% HP: 3 tentacles, 63%: 4 + sweeps, 31%: 5 + sweeps). Each tentacle kill levels the survivors up (cap level 3): speed x2/x3, stun resist 0.4/0.6, +1 tier of HP per level, attack recovery x0.75/x0.5 and sweep cooldown x0.5/x0 (no cooldown at level 3). (Conjunctivius being damaged does NOT influence the tentacles speed. It's based purely on tentacle kills)\n\nWhen a tentacle's charging sweep touches you, it sinks into the ground near instant but the stab is still ready, so it will often stab up instantly, often too fast to react.\n\nConjunctivius has 4096 base HP (tier-scaled), the same as the Concierge.",
-        "after": "The 90% tentacle wave is removed. Tentacle waves happen only at 63% (4 tentacles + sweeps) and 31% (6 tentacles + sweeps). She also stops removing the platforms when starting her mega spike volley. Tentacle level-ups have no cap and give diminishing returns. The k-th kill in a wave gives 1/k of the first-kill buff (harmonic series). First kill: speed x1.5, stun resist 0.3, +10% max HP, attack recovery x0.875, sweep cooldown x0.75. After 4 kills: speed x2.04, stun resist 0.41, +21% HP, recovery x0.74, sweep cooldown x0.48. \n\nAdditionally, after a sweep touches you (hit or parry), that tentacle's stab goes on a 2 second cooldown.\n\nConjunctivius has 3277 base HP (-20%). Tentacle chip damage (3% of her max HP) and her per-hit damage cap (5% of max HP) scale down with it.\n\n(TLDR: She received a massive nerf and is overall fair to fight. She's still much harder than the Concierge though.)",
-        "file": "exe",
+        "name": "Conjunctivius Rework (2 Tentacle Waves, Spike Barrage Nerf, -20% HP)",
+        "aliases": ['conjunctivius_hp_nerf', 'tentacle_stab_cooldown_after_sweep', 'conj_mega_spikes_slow', 'ttcl_sweep_parry_stun', 'beholder_spike_hitbox'],
+        "before": "TENTACLES\n- 3 waves at 90% HP (3 tentacles), 63% (4 + sweeps), and 31% (5 + sweeps).\n- Each tentacle kill levels up survivors (capped at level 3, boss damage doesn't level them) with speed x2 / x3, stun resist 0.4 / 0.6, +1 HP tier per level, recovery x0.75 / x0.5, and sweep CD x0.5 / x0.\n- Sweeps sink near-instantly on contact with their stab still ready, often causing an instant stab.\n- Parrying a sweep doesn't stop or stun it.\n\nSPIKE BARRAGE\n- 20s cooldown. Removes platforms during her mega spike volley and fires fast spikes over 5s.\n\nHEALTH\n- 4096 base HP (tier-scaled), the same as the Concierge.",
+        "after": "TENTACLES\n- 2 waves at 63% HP (4 + sweeps) and 31% (6 + sweeps). The 90% wave is removed.\n- Uncapped level-ups with diminishing returns (speed fades slower than the rest). At 1 kill, speed x1.50, stun resist 0.30, +10% HP, recovery x0.875, sweep CD x0.75. At 4 kills, speed x2.41, stun resist 0.41, +21% HP, recovery x0.74, sweep CD x0.48.\n- The camera zooms out to 0.8 during tentacle waves (was locked at 1.0) and tracks the farthest tentacle instead of only you.\n- Sweeps put that tentacle's stab on a 2s cooldown on hit or parry.\n- Parrying a sweep stops and stuns the tentacle like a parried stab.\n\nSPIKE BARRAGE\n- 15s cooldown (was 20s), and platforms stay up during her mega spike volley.\n- Fires 20% slower (every 0.31s), spikes fly 50% slower, and the volley lasts ~8s (26 waves).\n- All green spikes have a 50% smaller hitbox.\n\nHEALTH\n- 3277 base HP (-20%). Tentacle chip (3% max HP) and hit cap (5% max HP) scale down with it.\n\n(She got a massive nerf and is probably a little harder than the Concierge now. May raise her damage later since it's much lower than the Concierge's.)",
+        "file": "both",
         "regions": [
             {
+                "file": "exe",
                 # Beholder.onBossLevelUp (4890) ops 99-101: bossLevel==2 branch calls bossLevelUp@3303 again, then jumps to the left-chain break (op 143), skipping the tentacle spawn.
                 # Fight opens in vanilla phase 1; at 90% she goes straight to phase 3 with no tentacles.
                 "hint_offset": 5152540,
@@ -3735,6 +3881,7 @@ PATCHES = [
                 ),
             },
             {
+                "file": "exe",
                 # Beholder.onBossLevelUp (4890) op 213: end of the L2 branch's left-chain break jumps to Ret (op 520) instead of the
                 # shared tail (op 490), which the nested bossLevelUp already ran for level 3. Op 100 now jumps to the chain break (143).
                 "hint_offset": 5152923,
@@ -3742,6 +3889,7 @@ PATCHES = [
                 "patched": bytes.fromhex("3a8132"),
             },
             {
+                "file": "exe",
                 # Beholder.onBossLevelUp (4890) op 367: 31% wave (L6) spawn loop limit IntPool:85 (5) -> IntPool:86 (6).
                 # 63% wave stays at vanilla 4. Harmonic level-ups (below) have no bLevel cap, so 5 kills per wave is fine.
                 "hint_offset": 5153451,
@@ -3749,6 +3897,7 @@ PATCHES = [
                 "patched": bytes.fromhex("011f56"),
             },
             {
+                "file": "exe",
                 # Beholder.behaviourAi (4881) op 750: megaSpikesShoot start no longer removes the platforms (vanilla bug: an
                 # interrupted dash drops onEndDash, the volley never fires, platforms stay gone until the next tentacle phase).
                 "hint_offset": 5148033,
@@ -3758,6 +3907,7 @@ PATCHES = [
                 ),
             },
             {
+                "file": "exe",
                 # BeholderTtcl.levelUp (8572) ops 3-14: no level cap; resistStun += 0.1/(bLevel-1). resistStun = 0.2 + 0.1*H_k
                 # (H_k = harmonic number, k = kills this wave) and carries H_k for the other buffs.
                 "hint_offset": 5179863,
@@ -3768,6 +3918,7 @@ PATCHES = [
                 ),
             },
             {
+                "file": "exe",
                 # BeholderTtcl.levelUp (8572) ops 211-215: maxLife = scaleMobLifeToTier(base, avgTier) * (resistStun + 0.8) = 1 + 0.1*H_k.
                 "hint_offset": 5180563,
                 "vanilla": _Orig("exe", 5180563, 21, "3537e6c0e485083027f40922aa1072994febb74cffcfd4f7527ffefb8c38afda", 15053484739581374),
@@ -3776,6 +3927,7 @@ PATCHES = [
                 ),
             },
             {
+                "file": "exe",
                 # BeholderTtcl.levelUp (8572) ops 511-539: stroke cooldown factor on level-up = 1.5 - 2.5*resistStun = 1 - 0.25*H_k
                 # (replaces bLevel switch 1/0.5/0 that threw on bLevel >= 4).
                 "hint_offset": 5181666,
@@ -3788,16 +3940,18 @@ PATCHES = [
                 ),
             },
             {
-                # BeholderTtcl.getMoveSpeedMul (8582): speed mul = 5*resistStun = 1 + 0.5*H_k (walk and sweep).
+                "file": "exe",
+                # BeholderTtcl.getMoveSpeedMul (8582): speed mul = 1 + 0.5*(bLevel-1)^0.75 (walk and sweep); the other buffs stay harmonic via resistStun.
                 "hint_offset": 5188006,
                 "vanilla": _Orig("exe", 5188006, 85, "0573e54501a551a473ebc2d2c5124bba50a38a4c60a1fdb3b010ae319c7ad7fc", 198534213008008311),
                 "patched": bytes.fromhex(
-                    "28068096020481bb09060604008006800600800680060006066262190287bb00"
+                    "2803808717033c060302040d1a06917306040204809e0706060462190287bb00"
                     "09020206280180902d01030204000902020443022805808d4705260405150206"
                     "0436060402020480ee3a0102048224090202044302"
                 ),
             },
             {
+                "file": "exe",
                 # closure 11910 ops 92-121: attack recovery (lockAiAfter) factor = 1.25 - 1.25*resistStun = 1 - 0.125*H_k
                 # (replaces the bLevel switch 1/0.75/0.5 that threw on bLevel >= 4).
                 "hint_offset": 5184584,
@@ -3810,6 +3964,7 @@ PATCHES = [
                 ),
             },
             {
+                "file": "exe",
                 # closure 11910 ops 250-279: same recovery factor for the second attack (replaces the second bLevel switch).
                 "hint_offset": 5185153,
                 "vanilla": _Orig("exe", 5185153, 111, "11ecda762004507d1bcafaa1e3a1a46d20fd4926af81262bc8f785d3ae513eaa", 2285916505419744205),
@@ -3821,6 +3976,7 @@ PATCHES = [
                 ),
             },
             {
+                "file": "exe",
                 # closure 11914 ops 94-122: sweep cooldown factor = 1.5 - 2.5*resistStun = 1 - 0.25*H_k
                 # (replaces the bLevel switch 1/0.5/0 that threw on bLevel >= 4).
                 "hint_offset": 5186281,
@@ -3833,6 +3989,7 @@ PATCHES = [
                 ),
             },
             {
+                "file": "exe",
                 # BeholderTtcl.onCooldownEnd (8570) ops 429-457: cooldown factor = 1.5 - 2.5*resistStun (replaces bLevel switch + throw).
                 "hint_offset": 5178392,
                 "vanilla": _Orig("exe", 5178392, 106, "9a65f62d56b373818766b879e4ed6c76d08814f90694596ce112d27aae721508", 1300462270576051864),
@@ -3844,6 +4001,7 @@ PATCHES = [
                 ),
             },
             {
+                "file": "exe",
                 # BeholderTtcl.onCooldownEnd (8570) op 184: sprite idLevel default (bLevel >= 4) uses the 'C' variant instead of 'A'.
                 "hint_offset": 5177485,
                 "vanilla": _Orig("exe", 5177485, 2, "aabc6d88cbd006dcf0d6ae121bfda5d29d942c73ae21d31793ab7de79580bf24", 21113),
@@ -3852,6 +4010,7 @@ PATCHES = [
                 ),
             },
             {
+                "file": "exe",
                 # BeholderTtcl.initGfx (8573) op 31: sprite idLevel default (bLevel >= 4) uses the 'C' variant instead of 'A'.
                 "hint_offset": 5182325,
                 "vanilla": _Orig("exe", 5182325, 2, "c82844527f0b871bd25859a1c10a5db67613a5e09fdd2c860f730c98132469fb", 21088),
@@ -3860,6 +4019,7 @@ PATCHES = [
                 ),
             },
             {
+                "file": "exe",
                 # BeholderTtcl.getSpeedAnim (8575) op 2: default (bLevel >= 4) anim speed 2.0 (level-3 value) instead of 1.0.
                 "hint_offset": 5183756,
                 "vanilla": _Orig("exe", 5183756, 3, "ab542460aed4f6e233f5eda66ad96c8caecf06e4008ff8b9ae7b06866e7099b1", 66668),
@@ -3876,6 +4036,7 @@ PATCHES = [
                 "patched": b'"flesh2": 7608463,\n\t\t\t\t\t"life": [\n\t\t\t\t\t\t3277',
             },
             {
+                "file": "exe",
                 # (was Mod #60) BeholderTtcl.onCooldownEnd@8570 ops 127-143 (dead random-sign branch of the endSweeping sweep-cd loop)
                 # -> startCooldown@2019(this.strokeAtk, 2.0); reload r13 = r31.sweepAtk; Mov/NullCheck fill.
                 # Same op count and bytes; spec in tools/dc-patcher/patches/ttcl_stab_after_sweep/
@@ -3883,14 +4044,112 @@ PATCHES = [
                 "vanilla": _Orig("exe", 5177293, 57, "47c030b1041e8ec1b434a41aace252bca1740154722637b25b63ef7e3f15bd6b", 1178649902220275662),
                 "patched": bytes.fromhex("280d808d0221809e3b18211a0387e30d18260d1f8092002121002121002121002121002121002121002121002121002121002121002121470d"),
             },
+            # ---- (was Mod #129) barrage spikes 60% slower, 26 volleys ----
+            {
+                "file": "exe",
+                # Beholder.onCooldownEnd@4869 megaSpikesShoot loop: after init@1768 (op 89) spike dx/dy *= 0.5 (FloatPool 0; v1 0.6 FloatPool 44, v2 0.4 FloatPool 42).
+                # opsplice --drop-assigns, source tools/dc-patcher/patches/conj_mega_spike_slow/
+                "hint_offset": 5118432,
+                "vanilla": _Orig("exe", 5118432, 3655, "3ebaeb8347b3e2e6a1b03195a36b0a378bbdb65c7772b75ce72e36ade84db32a", 1951008516719742667),
+                "patched": bytes.fromhex("05804b845284390d03000d03030e0e84f6827081a6837582718208828a820a0680b780b7030381f4094886ba83fb030682070781548159815a0d815981040d8159815d250b0d80c2811b80ac811b4f2587ba65827381f881ae82416a5482428480821b82438241289b1756826d81dc823394b30681e581e58c928c92071b0387790001022e01082605010101064a39050605260701000508c00031731b0590350708050106013805061c2e01082605010101065539050605260701000508c000313b1b05903507080501060138050681e92e01082605010101064b39050605260701000508c00031741b05903507080501060138050681e22e01082605010101065f39050605260701000508c00031751b05903507080501060138050682613a837b52040507c00031732704000701054a270401051a098786000426050080c31705270080c305280b10470b260a0b36180c9018470a470c52040507c0003176270400070105809a27040105240f80c61b0e8fdc0c040f40100e0211003b1211061306041d0d8963050a10121304010501280680c1423105061c001405160547092617090f06181b168e600017185219241a81d326111a08281580c1011b690715151b3c1c150a11111c011b690715141b3c1c150911111c1c03c000248d19001611190386e81926111915021c000911111c27191511261119160911111c271916113aa01e280580c301060139050680be281d80bb471d0003031903866d00031e002980c61e281f809e471f261e1f202c1e7326201f1a2e207126041f1b2e046f26201f1a26041f1b2f04034720262120033a0547202624200047241a1781ca2404402117271f1c2126231f1a26221f1b2f22034723262123033a0547232624230047241a1781ca24224021172f210206273a0b4721262821034728010501260628003405060206273a03262928014d172905402717271f1e2726271f1e2f2719522505079d462725000701054a27250105262a1f1b1a2514252a522a05079d47272a0007010569272a01051a2514252a010501572b051a079143052b1a2a1007051a2514252a522a05079d48272a0007010569272a01051a2514252a4425262c1f232f2c1226261f1a472626282607472826271f1e4727260527002606280034050602062c3a03262928014d172905402c17472c192c84f12c271f232c3a13262c1f23472c26261f1a472626282607472826271f1e4727260527002606280034050602062e3a03262928014d172905402e17472e262d2e001a0384e82c2d26271f1e472726052700271f24050105011a0385de1f053a01190385dc1f1903930f00010501280b10470b262f0b1a472f010685cb1a17813a2f063f2817424728261428003105140d261428003405140206313a03262928014d17290540311716054731031e003b321e1b03c0002b8f3100323aa011280b10470b26330b374733280b10470b26350b1147352634351306321b038946333432280b10470b26330b3747332637330c47372238c0002e4d332f380206393a012239915138223ac0002e4e332f3a02063b3a01223b91533a061228118091063c021c2d3b131c06321d3686490837393b12113c13324736223e894c331a3d8654363e3a80d8282880904728223fc0002e4f002f3f0206403a012240c0002e503f1a284428402841808b47413f42281a1789b64142404317031e012980c61e281f809e471f261e1f202c1e7326201f1a2e207126041f1b2e046f26201f1a26041f1b2f04034720262120033a0547202624200047241a1781ca2404402117271f1c2126231f1a26221f1b2f22034723262123033a0547232624230047241a1781ca24224021172f210206273a0b4721263021034730010551260630003405060206273a03262930014d172905402717271f1e2726271f1e2f2719522505079d462725000701054a27250105262a1f1b1a2514252a522a05079d47272a0007010569272a01051a2514252a010551572b051a079143052b1a2a1007051a2514252a522a05079d48272a0007010569272a01051a2514252a4425262c1f232f2c1226261f1a472626302607473026271f1e4727260527002606300034050602062c3a03262930014d172905402c17472c192c84f12c271f232c3a13262c1f23472c26261f1a472626302607473026271f1e4727260527002606300034050602062e3a03262930014d172905402e17472e262d2e001a0384e82c2d26271f1e472726052700271f24050105511a0385de1f053a01190385dc1f4743260543002606430101154d091405153c111401154d091406153c1c1447092a440984bc4744261244163f4512063e1d03930d0500111c453e28460c2a440984bc4744261244163f11120114723c1c140911111c0114723c1c1428470c4747264547010a1c1c450a11111c0114723c4514091c1145191c913b1c0114723c45140a1c1c454746262f4603472f011485cc1a17813a2f144048172e4805474826454801361c4502031e002c1e1f0114013c451437451c0e2e480d2e480b2630460047301a1e3d304847480114013c1c142748011c262f4603472f261448001a1e813c2f143a0e2e480347482748011c3a0a5249011485cc1b03864649141c262f4603472f011485cc1b0381392f14492630460047301a143430493a81a51903930f003a81a3031e002980c41e281f0052040507c000317c2704000701056327040105471f26221f1b3804220652040507c000317c2704000701056327040105271f1b04261e1f202c1e7326201f1a2e207126041f1b2e046f26201f1a26041f1b2f04034720262120033a0547202624200047241a1781ca2404402117271f1c2126231f1a26221f1b2f22034723262123033a0547232624230047241a1781ca24224021172f210206273a0b4721262821034728010501260628003405060206273a03262928014d172905402717271f1e2726271f1e2f2719522505079d462725000701054a27250105262a1f1b1a2514252a522a05079d47272a0007010569272a01051a2514252a010501572b051a079143052b1a2a1007051a2514252a522a05079d48272a0007010569272a01051a2514252a4425262c1f232f2c1226261f1a472626282607472826271f1e4727260527002606280034050602062c3a03262928014d172905402c17472c192c84f12c271f232c3a13262c1f23472c26261f1a472626282607472826271f1e4727260527002606280034050602062e3a03262928014d172905402e17472e262d2e001a0384e82c2d26271f1e472726052700271f24050105011a0385de1f053a01190385dc1f3a811b52040507c00031752704000701055f270401051a098786000426050080c31705270080c305280580c30106510c05050601060139050602031e003a01031e01281f809e471f034a01271f114a0105013c1105271f0311034a01271f114a0105013c1105271f0411280b10470b260a0b36180c9018470a470c52040507c0003176270400070105809a27040105240f80c61b0e8fdc0c040f40100e0211003b1211061306041d0d8963050a10121304280580c1010651090505060106010014054231061422001506160647092617090f06181b168e600017185219241a81d326111a08011b513c1c1b0911111c3c1c050a11111c3c1c150911111c2d1e0b241a81d3261c1a08011b513c451b091c1c453c45050a1c1c45011b513c451b0a1c1c453a02011b013c1c1b0711111c1c03c000248d19001611190386e8193aa024280680c3011401390614808347092611090d1a0387b80011034a002980c64a281f809e471f264a1f202c4a7326201f1a2e207126041f1b2e046f26201f1a26041f1b2f04034720262120033a0547202624200047241a1781ca2404402117271f1c2126231f1a26221f1b2f22034723262123033a0547232624230047241a1781ca24224021172f210206273a0b4721262821034728010601261428003406140206273a03262928014d172906402717271f1e2726271f1e2f2719522505079d462725000701064a27250106262a1f1b1a2514252a522a05079d47272a0007010669272a01061a2514252a010601572b061a079143062b1a2a1007061a2514252a522a05079d48272a0007010669272a01061a2514252a4425262c1f232f2c1226261f1a472626282607472826271f1e4727260627002614280034061402062c3a03262928014d172906402c17472c192c84f12c271f232c3a13262c1f23472c26261f1a472626282607472826271f1e4727260627002614280034061402062e3a03262928014d172906402e17472e262d2e001a0384e82c2d26271f1e472726062700271f24060106011a0385de1f063a01190385dc1f281d80ba471d06121a0387e31d121903930f003a3b28460c0211815d0106723c1c0628470c4747264547010a1c1c450a11111c0106723c4506091c1145191c913b1c0106723c45060a1c1c454746262f4603472f010685cd1a17813a2f064048172e4805474826454801361c4502034a002c4a1f0106013c450637451c0e2e480d2e480b2628460047281a4a3d284847480106013c1c062748011c262f4603472f260648001a4a813c2f063a0e2e480347482748011c3a0a5249010685cd1b03864649061c262f4603472f010685cd1b0381392f06492628460047281a063428493a00430342424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242420361a00900143e3e9a3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e163c06d80900463e3e3e3e3e3e3e3e3ab809003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e2600"),
+            },
+            {
+                "file": "exe",
+                # Beholder.initSkills@4876 op 181: megaSpikesShoot volley count Int 20 (IntPool 76) -> 26 (IntPool 70); x triggerDelay 0.3125 s = ~8.1 s (vanilla 5 s)
+                "hint_offset": 5142453,
+                "vanilla": _Orig("exe", 5142453, 3, "c0169f7aa0434b390edd05156bdfb083f4bdfb0228411c34b6ae4a3d67375f2a", 67153),
+                "patched": bytes.fromhex("010446"),
+            },
+            {
+                # (barrage fire rate) data.cdb mob Beholder skill megaSpikesShoot props.triggerDelay 0.25 -> 0.3125 (20% slower volleys);
+                # read in onCooldownEnd@4869 ops 436-463 as the dash time between volleys and the next-volley cd. Takes 2 tabs of whitespace.
+                "file": "pak",
+                "hint_offset": 123811376,
+                "vanilla": _Orig("pak", 123811376, 23, "003d16757a09de5651cb9254c2d7ac0186bec0b6d7ab496449332908f27a0021", 827815126586059472),
+                "patched": b'"triggerDelay": 0.3125\n',
+            },
+            # ---- (was Mod #136) parried tentacle sweep stuns ----
+            {
+                # BeholderTtcl.fixedUpdate@8585 ops 0-1 (super.fixedUpdate; r2 = isSweepingAttk) -> Call1 r2 = helper@1640(this) + filler
+                "file": "exe",
+                "hint_offset": 5188460,
+                "vanilla": _Orig("exe", 5188460, 9, "ab34f5e18fb0169f1e15db5e781ff0e9caa916994f29403cbca42e6760830f68", 888224042604498298),
+                "patched": bytes.fromhex("190286680000800000"),
+            },
+            {
+                # helper tool.TwitchIrc.onData@1640 (Twitch only) as (BeholderTtcl)->bool: sweeping + above ground + Stun > 0 -> end sweep as a stab (isStrokeAttk, timeLeftOffGround 0.5, moveTo(cx,cy)), all sweep cds 5 s. Sources tools/dc-patcher/patches/ttcl_sweep_parry/
+                "file": "exe",
+                "hint_offset": 7373434,
+                "vanilla": _Orig("exe", 7373434, 1548, "1f1ef218e651dabf941c67b25ac89fb9ce29fc3fef6fe3709465ac51f6fd29b2", 1491119914468262645),
+                "patched": bytes.fromhex("9b4b8668801382a9861607000303210e0606825680b7825a81a64f09250386160b190287d10026010080902d013326010080852c0130260500362e052e01034b260405003503042b260605010104000e0403044c0706040208043608072503010027008090010301012700808e010207002700808c07260b00732e0b0326030011260400121e0100030b0304260c00102e0c16260d0c1a2e0d14010385d31a0e813a0d032e0e113f0f0e2e0f0f0103014226100f003103100b26120f014d0e1203160340110e2e11a00826091180922e09a00a02072b3b0a071a0287e3090a3aa00e0301004301030101430142424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242420765400800040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+            },
+            # ---- (was Mod #137) spike hitbox -50% (radius 6) ----
+            {
+                "file": "exe",
+                # en.bu.BeholderSpike ctor @9357 op 13: radius Float 12 (FloatPool 57) -> 6 (FloatPool 37 as 2-byte index 8025; was 8.39 = FloatPool 1375 until 2026-12-13).
+                # Touch check Entity@1898 ops 331-335: dist^2 < (spike.radius + hero.radius 9.6)^2, so reach 21.6 -> 15.6.
+                # opsplice --drop-assigns, spec tools/dc-patcher/patches/beholder_spike_hitbox/
+                "hint_offset": 3520123,
+                "vanilla": _Orig("exe", 3520123, 201, "1377f705836b344d0c95268319c445f7159c58d0e2f9fef1563952e1979e76fe", 1826101213125793525),
+                "patched": bytes.fromhex("92afc000248d800e802f86ba81bf81f4062800060680b70303070606280480832f04022204c000248a00298083040207003b08071d0590e705000102030826090071010a6b0709090a27007109030b00296e0b02068025292306010983aa3c0609296706030b01296c0b4701260901113c0609260701130706060701094d3c070909060607260901123c0709260c01140707070c01094d3c0c090907070c260c0122020d00090c0c0d0807070c1b0590ee000607430542424242424201973c4e8e524a4a4e8a3e3200"),
+            },
+            # ---- barrage_ai_lock: after the last barrage volley, AI locked 3 s ----
+            {
+                # onCooldownEnd@4869 ops 103-104 (in the region above) now Mov r3=r3; Call1 r3 = helper@1645(this) instead of startCooldown(megaShootSpikesAtk, null).
+                # helper tool.TwitchIrc.onConnect@1645 (Twitch only) as (Beholder)->void: startCooldown + Mob.lockAiS@1976(this, 3.0). Source tools/dc-patcher/patches/conj_barrage_ai_lock/
+                "file": "exe",
+                "hint_offset": 7375239,
+                "vanilla": _Orig("exe", 7375239, 133, "51556e3606a553220332bc9dd9754f781fbd6d628d4da8dc46de00b39571b203", 1654722578713913760),
+                "patched": bytes.fromhex("8f38866d8005802f8439820780b7000626010080bb06021a0387e30102020480a31a0387b80004430342424242424242424242424242424242424242424242424242424242424242424242424242424242420765d00a0004040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"),
+            },
+            # ---- tentacle-phase camera ----
+            {
+                # Beholder.toggleVisibility@4886 ops 29-30 (hidden branch): zoom tween target Int 1 -> Float 0.8 (visible = defaultZoom 0.75, arena minZoom 0.5)
+                "file": "exe",
+                "hint_offset": 5151035,
+                "vanilla": _Orig("exe", 5151035, 6, "8ad21a3b83d802a37e4e9c109fa1052bfc825abe800989ee3f2df321440ba429", 1149116012473),
+                "patched": bytes.fromhex("020705000606"),
+            },
+            {
+                # Beholder.postUpdate@4897 ops 1788-1796: skip distance-based zoom (defaultZoom / 0.5) while bHidden so tentacle phase stays at 0.8
+                "file": "exe",
+                "hint_offset": 5165895,
+                "vanilla": _Orig("exe", 5165895, 33, "db34f99ce533a5855f75ce97248dfba3ae90aefa67d15a7379ed129d36168426", 2255925398620366748),
+                "patched": bytes.fromhex("270e030d270e1149260d1004270e040d284980c62c4980a42849808a2c4980a262"),
+            },
+            {
+                # (barrage cooldown) data.cdb mob Beholder skill megaSpikesShoot coolDown 20 -> 15 s
+                "file": "pak",
+                "hint_offset": 123811020,
+                "anchor": b'"id": "megaSpikesShoot"',
+                "search_window": 120,
+                "vanilla": b'"coolDown": 20,',
+                "patched": b'"coolDown": 15,',
+            },
+            # ---- tentacle-phase camera target ----
+            {
+                # Beholder.postUpdate@4897 op 86: super.postUpdate@1964(this) -> helper@1130(this), which calls it first
+                "file": "exe",
+                "hint_offset": 5160035,
+                "vanilla": _Orig("exe", 5160035, 5, "99821dff1d2b6159b6fb0cc67b2f456963647aa91b1a97c0523951a260c2179e", 109087695437),
+                "patched": bytes.fromhex("1901846a00"),
+            },
+            {
+                # helper tool.TwitchVote.initGfx@1130 (Twitch voting only) as (Beholder)->void: while hidden, offsetCamX/Y point at the live
+                # tentacle farthest from the hero and cameraTrackingDisabled = false. Source tools/dc-patcher/patches/conj_tentacle_camera/
+                "file": "exe",
+                "hint_offset": 7379617,
+                "vanilla": _Orig("exe", 7379617, 569, "ee80fac3c9f236d3e6a2e2262561e0c18f10947ba40160307126d9bd049c9f03", 1115403099399161946),
+                "patched": bytes.fromhex("8f38846a1d80f2843900030781a64f250b09861681f881ae0606060606060606060606060303060606190187ac002803808a2c030401020129808602298087024301298088032804102e045a260b04112e0b58260a0b132e0a562605041a2e0554010285d31a08813a05022e08513f060801024d3c1702021b80a3021c1426020a113c0c0226130a13070c0c1326020a123c0d0226130a14070d0d132802113c0e02281313070e0e132802123c0f02281314070f0f13280280863c1a020a1a1a17071a1a0e011801021016422619060031181921260706014d08071840090816182e09a00826190924010201310219a00b260309472c03a00d261909113c11192613091307111113261909123c121926130914071212130813110c091313130814120d091414140713131419139165130814111a0914141436141c010713131b361013a0200010130015110016123aa024021404301014100813150e091313173e0213298086020813160f09131317281422021200091414120713131402128125081313123e02132980870203030029808803430142424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424207676005003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e0600"),
+            },
         ],
     },
     {
         "id": "forge_cost_reduction",
-        "num": 24,
-        "name": "Legendary Forge ++ and S Cheaper (2500 / 5000 Cells)",
-        "before": 'Forge upgrade levels cost 1000 (+), 3500 (++) and 8000 (S) cells to fill.',
-        "after":  'The ++ and S forge levels cost fewer cells: 2500 (++, -29%) and 5000 (S, -37.5%). The + level is unchanged (1000). Cells already invested carry over; any excess over the new cost just counts as a full bar.',
+        "num": 23,
+        "name": "Cheaper Legendary Forge ++ and S (2500 / 5000 Cells)",
+        "before": "Forge upgrades cost 1000 (+), 3500 (++), and 8000 (S) cells to fill.",
+        "after":  "The ++ bar costs 2500 cells (-29%) and S costs 5000 cells (-37.5%). The + bar stays at 1000.\n\nAlready-invested cells carry over, and any excess counts as a full bar.",
         "file": "pak",
         "regions": [
             {
@@ -3905,10 +4164,10 @@ PATCHES = [
     },
     {
         "id": "forge_level_toggle",
-        "num": 25,
-        "name": "Legendary Forge: Switch +/++/S On or Off with Activate (R)",
-        "before": 'Once a Legendary Forge level is bought it always applies; there is no way to stop getting +, ++ or S items.',
-        "after":  "In the Legendary Forge screen, press Activate (default R on keyboard) to toggle the Legendary Forge level bonus. If you disable the mod with the bonus disabled, you can't toggle it back on until you reenable the mod.",
+        "num": 24,
+        "name": "Toggle Legendary Forge +/++/S With Activate (R)",
+        "before": "Once you buy a Legendary Forge level, it always applies with no way to turn off +, ++, or S drops.",
+        "after":  "Press Activate (default R on keyboard) in the Legendary Forge screen to toggle the Forge level bonus on or off.\n\nIf you disable this mod while the bonus is toggled off, you won't be able to turn it back on until you re-enable the mod.",
         "file": "exe",
         "regions": [
             {
@@ -3963,7 +4222,116 @@ PATCHES = [
                 # ui.ForgeLegendary.update@6806: tap check reads action 6 (ACTIVATE = R / pad Interact) and calls onTryToInvest(level+17); refused toggle -> menu_error2 sound
                 "hint_offset": 7813369,
                 "vanilla": _Orig("exe", 7813369, 6873, "db19173664452c050f25853ae9977145f8aefb685fc3334b436d126247208c35", 2172726045953465638),
-                "patched": bytes.fromhex("c0002d789a968039876a903000074f690325030381ff81ff82000d0d06061b0e0382a0070307836283618375820f8208828a820a80b7c0002d79090b6969068ccd8ccd28070781ff0307250780f1070307810483b183ad8cc7068151190181e30028040b47042603040147030105011a02813b03052c02872628061b470626050600010701380507868f28051c28061b47062607060001086908070708310507808b28091101055d4709260209022c0277260b0900470b26020b082c0273260b0900470b260c0b022e0c05260b0900470b260c0b02260d0901390c0d6a180e919f260b0900470b260f0b06300e0f65260b0900470b26100b09471026081000340508020107013a04261110010108510e0805084c0711081a0288c90b072c025426100b0a471026081000340508020107013a04261110010108510e0805084c0711081a0288c90b072c024826100b0b471026081000340508020107013a04261110010108510e0805084c07110826080b00241380d4261213061108081201120138081202011201310712020302003a01190291ae072c021626100b0c471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020314003a01191491ae083a010314012c141726100b0d471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020316003a01191691ae080014163a020316010014163a020302010014023a020302000014022d140928040b470426030401470301077a1a16813b03072c16020316013a010316000002163a7e28091101055d4709261409022c1477260b0900470b26140b082c1473260b0900470b260c0b022e0c05260b0900470b260c0b02260d0901390c0d6a180e919f260b0900470b260f0b06300e0f65260b0900470b26100b09471026081000340508020107013a04261110010108510e0805084c0711081a1488ca0b072c145426100b0a471026081000340508020107013a04261110010108510e0805084c0711081a1488ca0b072c144826100b0b471026081000340508020107013a04261110010108510e0805084c07110826080b00241380d4261213061108081201120138081202011201310712020314003a01191491ad072c141626100b0c471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020316003a01191691ad083a010316012c161726100b0d471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020316003a01191691ad080002163a020316010002163a020314010002143a020314000002142d0280a02418816b261718051819901847174719520c0511c00049d0270c0011010547270c0105241c80c61b1b8fdc190c1c401d1b020e003b1e0e1b1a8fa5171d1e420314012d14142605001c160527001c050314011a019a8f001428061b470628051c2607060034050702061f3a03262106014d202105411f20471f26141f012c14013a013aa01728040b28220b28230b472326032301470301057c1a14813b03052d1402020e353a01020e0e4722260f2202090e0e0f0105723c2405090f0e24190f913b0f0105723c24050a0f0f24470401057a1a258c7b04052e2505472526242501360f24020314002c14220105013c240537240f0f2e250d2606040047061a143d062547250105013c0f052725010f062727250327260304014703260525001a14813c03053a1026030401470301057a0314013b20141b0181390305202e250347252725010f3a06260604004706522601057a1b018c7d26050f1a0534062628040b020e2928220b4722260f2202090e0e0f0105723c2405090f0e24190f913b0f0105723c24050a0f0f24470401057c1a258c7b04052e2505472526242501360f24020314002c14220105013c240537240f0f2e250d2606040047061a143d062547250105013c0f052725010f062727250327260304014703260525001a14813c03053a1026030401470301057c0314013b20141b0181390305202e250347252725010f3a06260604004706522601057c1b018c7d26050f1a0534062628051c010701310705808b2809110105604709261409022c1477260b0900470b26140b082c1473260b0900470b260c0b022e0c05260b0900470b260c0b02260d0901390c0d6a180e919f260b0900470b260f0b06300e0f65260b0900470b26100b09471026081000340508020107013a04261110010108510e0805084c0711081a1488c90b072c145426100b0a471026081000340508020107013a04261110010108510e0805084c0711081a1488c90b072c144826100b0b471026081000340508020107013a04261110010108510e0805084c07110826080b00241380d4261213061108081201120138081202011201310712020314003a01191491ae072c141626100b0c471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020316003a01191691ae083a010316012c161726100b0d471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020328003a01192891ae080016283a020328010016283a020314010016143a020314000016142d160928040b470426030401470301077a1a28813b03072c28020328013a010328000014283a7e2809110105604709261609022c1677260b0900470b26160b082c1673260b0900470b260c0b022e0c05260b0900470b260c0b02260d0901390c0d6a180e919f260b0900470b260f0b06300e0f65260b0900470b26100b09471026081000340508020107013a04261110010108510e0805084c0711081a1688ca0b072c165426100b0a471026081000340508020107013a04261110010108510e0805084c0711081a1688ca0b072c164826100b0b471026081000340508020107013a04261110010108510e0805084c07110826080b00241380d4261213061108081201120138081202011201310712020316003a01191691ad072c161626100b0c471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020328003a01192891ad083a010328012c281726100b0d471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020328003a01192891ad080014283a020328010014283a020316010014163a020316000014162d1480a02418816b261718051819901847174719520c0511c00049d0270c0011010547270c0105241c80c61b1b8fdc190c1c401d1b020e003b1e0e1b1a8fa5171d1e420316012d16142605001c170527001c050316011a019a8f001628061b470628051c2607060034050702061f3a03262106014d202105411f20471f26161f012c16013a013aa01728040b28220b28230b472326032301470301057c1a16813b03052d1602020e353a01020e0e4722260f2202090e0e0f0105723c2405090f0e24190f913b0f0105723c24050a0f0f24470401057a1a258c7b04052e2505472526242501360f24020316002c16220105013c240537240f0f2e250d2606040047061a163d062547250105013c0f052725010f062727250327260304014703260525001a16813c03053a1026030401470301057a0316013b20161b0181390305202e250347252725010f3a06260604004706522601057a1b018c7d26050f1a0534062628040b020e2928220b4722260f2202090e0e0f0105723c2405090f0e24190f913b0f0105723c24050a0f0f24470401057c1a258c7b04052e2505472526242501360f24020316002c16220105013c240537240f0f2e250d2606040047061a163d062547250105013c0f052725010f062727250327260304014703260525001a16813c03053a1026030401470301057c0316013b20161b0181390305202e250347252725010f3a06260604004706522601057c1b018c7d26050f1a0534062628091101055d4709261609022c1677260b0900470b26160b082c1673260b0900470b260c0b022e0c05260b0900470b260c0b02260d0901390c0d6a180e919f260b0900470b260f0b06300e0f65260b0900470b26100b09471026081000340508020107013a04261110010108510e0805084c0711081a1688c90b072c165426100b0a471026081000340508020107013a04261110010108510e0805084c0711081a1688c90b072c164826100b0b471026081000340508020107013a04261110010108510e0805084c07110826080b00241380d4261213061108081201120138081202011201310712020316003a01191691ae072c161626100b0c471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020328003a01192891ae083a010328012c281726100b0d471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020329003a01192991ae080028293a020329010028293a020316010028163a020316000028162c288081280a11010760470a26160a022c1677260b0a00470b26160b082c1673260b0a00470b260c0b022e0c05260b0a00470b260c0b02260d0a01390c0d6a180e919f260b0a00470b260f0b06300e0f65260b0a00470b26100b09471026121000340712020108013a04261110010112510e1207124c0811121a1688c90b082c165426100b0a471026121000340712020108013a04261110010112510e1207124c0811121a1688c90b082c164826100b0b471026121000340712020108013a04261110010112510e1207124c08111226120b00241380d4261513061112121501150138121502011501310815020316003a01191691ae082c161626100b0c471026151000340715020112013a04261110010115510e1507154c12111526150b00241380d4262b13061115152b012b0138152b02012b0131122b020329003a01192991ae123a010329012c291726100b0d471026151000340715020112013a04261110010115510e1507154c12111526150b00241380d4262b13061115152b012b0138152b02012b0131122b02032c003a01192c91ae1200292c3a02032c0100292c3a020316010029163a02031600002916152c2900162c3a020329000016292d162328040b010701470426060400424706261206003107121b261206003407120206253a03262106014d202107402520160747252608250001127c3908120e4704262d0400472d1a293d2d250108013c0e082725010e062727250327260304014703260825001a29813c03083a013aa01f28061b470628071c2608060034070802061f3a03262106014d202107411f202e1f808c28061b470628071c2608060034070802061f3a03262106014d202107411f20471f26291f022d297f280a11010756470a26290a022c2977260b0a00470b26290b082c2973260b0a00470b260c0b022e0c05260b0a00470b260c0b02260d0a01390c0d6a180e919f260b0a00470b260f0b06300e0f65260b0a00470b26100b09471026121000340712020108013a04261110010112510e1207124c0811121a2988ca0b082c295426100b0a471026121000340712020108013a04261110010112510e1207124c0811121a2988ca0b082c294826100b0b471026121000340712020108013a04261110010112510e1207124c08111226120b00241380d4261513061112121501150138121502011501310815020329003a01192991ad082c291626100b0c471026151000340715020112013a04261110010115510e1507154c12111526150b00241380d4262b13061115152b012b0138152b02012b0131122b02032c003a01192c91ad123a01032c012c2c1726100b0d471026151000340715020112013a04261110010115510e1507154c12111526150b00241380d4262b13061115152b012b0138152b02012b0131122b02032e003a01192e91ad12002c2e3a02032e01002c2e3a02032901002c293a02032900002c293a02032900002c292d2c1928071c010861070707081a299a9000072d29013a122418816b261718051819901847174719520c0511c00049d3270c0011010747270c0107241c80c61b1b8fdc190c1c401d1b0107693c0e073b1e0e1b1a8fa5171d1e3a0119019a940028061b470628071c2608060034070802061f3a03262106014d202107411f20471f26291f022d29814b280a11010744470a26290a022c2977260b0a00470b26290b082c2973260b0a00470b260c0b022e0c05260b0a00470b260c0b02260d0a01390c0d6a180e919f260b0a00470b260f0b06300e0f65260b0a00470b26100b09471026121000340712020108013a04261110010112510e1207124c0811121a2988c90b082c295426100b0a471026121000340712020108013a04261110010112510e1207124c0811121a2988c90b082c294826100b0b471026121000340712020108013a04261110010112510e1207124c08111226120b00241380d4261513061112121501150138121502011501310815020329003a01192991ae082c291626100b0c471026151000340715020112013a04261110010115510e1507154c12111526150b00241380d4262b13061115152b012b0138152b02012b0131122b02032e003a01192e91ae123a01032e012c2e1726100b0d471026151000340715020112013a04261110010115510e1507154c12111526150b00241380d4262b13061115152b012b0138152b02012b0131122b020330003a01193091ae12002e303a02033001002e303a02032901002e293a02032900002e292c2e0228291d2d290119019a9300282a11010844472a26292a022c2977260b2a00470b26290b082c2973260b2a00470b260c0b022e0c05260b2a00470b260c0b02260d2a01390c0d6a180e919f260b2a00470b260f0b06300e0f65260b2a00470b26100b09471026151000340815020112013a04261110010115510e1508154c1211151a2988c90b122c295426100b0a471026151000340815020112013a04261110010115510e1508154c1211151a2988c90b122c294826100b0b471026151000340815020112013a04261110010115510e1508154c12111526150b00241380d4262b13061115152b012b0138152b02012b0131122b020329003a01192991ae122c291626100b0c4710262b100034082b020115013a0426111001012b510e2b082b4c15112b262b0b00241380d426311306112b2b31013101382b3102013101311531020330003a01193091ae153a010330012c301726100b0d4710262b100034082b020115013a0426111001012b510e2b082b4c15112b262b0b00241380d426311306112b2b31013101382b3102013101311531020332003a01193291ae150030323a020332010030323a020329010030293a020329000030292c304a28291d2c294828040b011201470426060400424706262b060031122b1b262b060034122b0206253a03262106014d2021124025201612472526152500012b874039152b0e4704262d0400472d1a293d2d250115013c0e152725010e062727250327260304014703261525001a29813c03153a013aa01f28040b011201470426060400424706262b060031122b1b262b060034122b0206253a03262106014d2021124025201612472526152500012b80a639152b0e4704262d0400472d1a293d2d250115013c0e152725010e062727250327260304014703261525001a29813c03153a013aa01f011201291e1228091101054e4709260209022c0277260b0900470b26020b082c0273260b0900470b260c0b022e0c05260b0900470b260c0b02260d0901390c0d6a180e919f260b0900470b260f0b06300e0f65260b0900470b26100b09471026081000340508020107013a04261110010108510e0805084c0711081a0288ca0b072c025426100b0a471026081000340508020107013a04261110010108510e0805084c0711081a0288ca0b072c024826100b0b471026081000340508020107013a04261110010108510e0805084c07110826080b00241380d4261213061108081201120138081202011201310712020302003a01190291ad072c021626100b0c471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020314003a01191491ad083a010314012c141726100b0d471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020316003a01191691ad080014163a020316010014163a020302010014023a020302000014022d14132418816b261718051819901847174719520c0511c00049d1270c0011010761270c0107241c80c61b1b8fdc190c1c401d1b0107693c0e073b1e0e1b1a8fa5171d1e030201290402280e02020f18090e0e0f520c0511c00049d4270c0011010547270c0105243581852634351b47342633340447331a2081ca330c4136204736261e36042f1e07520d0511c0002dff270d00110105808e270d01051a0d140d0c440d020f0e3f371e09240e37192490e324090f0f2428381747380224050724240f27380924430142424242424242424242424242424242424242424242424207c8a00b00140e0114880400340607c8c00b00523e3e3e3e3e3e3e3e3e0e0114880400341a07c8c80b003e3e3e3e3e3e3e3e5a3e463e621a011488040034060104b805000608040001141006002a8804001006003e2e880400100600268804001006000607c8e80b00010408040007c8e80b000e01141006001e8804001006003e2e880400100600268804001006000607c8000c003e3e3e3e3e3e3e3e360114880400341a07c8000c003e3e3e3e3e3e3e3e5a3e463e621a011488040034060104b805000608040001141006002a8804001006003e2e880400100600268804001006000607c8200c00010408040007c8200c000e01141006001e8804001006003e2e880400100600268804001006000607c8300c003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e4e0601141005003e06880400068c3a07c8500c003e3e3e3e3e3e3e3e3e3e4e5a3e8e0624723e3e3e3e3e3e3e3e66863e3e3e3e3e3e3e3e660601141005003e06880400068c3a07c8c00c0001141005003e06880400068c3a07c8c80c0006343e3e3e3e3e3e3e3e5a3e4a0a243e3e3e3a808998051593"),
+                "patched": bytes.fromhex(
+                    "c0002d789a968039876a903000074f690325030381ff81ff82000d0d06061b0e0382a0070307836283618375820f8208828a820a80b7c0002d79090b6969068c"
+                    "cd8ccd28070781ff0307250780f1070307810483b183ad8cc7068151190181e30028040b47042603040147030105011a02813b03052c02872628061b47062605"
+                    "0600010701380507868f28051c28061b47062607060001086908070708310507808b28091101055d4709260209022c0277260b0900470b26020b082c0273260b"
+                    "0900470b260c0b022e0c05260b0900470b260c0b02260d0901390c0d6a180e919f260b0900470b260f0b06300e0f65260b0900470b26100b0947102608100034"
+                    "0508020107013a04261110010108510e0805084c0711081a0288c90b072c025426100b0a471026081000340508020107013a04261110010108510e0805084c07"
+                    "11081a0288c90b072c024826100b0b471026081000340508020107013a04261110010108510e0805084c07110826080b00241380d42612130611080812011201"
+                    "38081202011201310712020302003a01190291ae072c021626100b0c471026121000340512020108013a04261110010112510e1205124c08111226120b002413"
+                    "80d4261513061112121501150138121502011501310815020314003a01191491ae083a010314012c141726100b0d471026121000340512020108013a04261110"
+                    "010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020316003a01191691ae080014163a020316010014163a"
+                    "020302010014023a020302000014022d140928040b470426030401470301077a1a16813b03072c16050316013a010316000002163a7e28091101055d47092614"
+                    "09022c1477260b0900470b26140b082c1473260b0900470b260c0b022e0c05260b0900470b260c0b02260d0901390c0d6a180e919f260b0900470b260f0b0630"
+                    "0e0f65260b0900470b26100b09471026081000340508020107013a04261110010108510e0805084c0711081a1488ca0b072c145426100b0a4710260810003405"
+                    "08020107013a04261110010108510e0805084c0711081a1488ca0b072c144826100b0b471026081000340508020107013a04261110010108510e0805084c0711"
+                    "0826080b00241380d4261213061108081201120138081202011201310712020314003a01191491ad072c141626100b0c471026121000340512020108013a0426"
+                    "1110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020316003a01191691ad083a010316012c16172610"
+                    "0b0d471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020316"
+                    "003a01191691ad080002163a020316010002163a020314010002143a020314000002142d0280a02418816b261718051819901847174719520c0511c00049d027"
+                    "0c0011010547270c0105241c80c61b1b8fdc190c1c401d1b020e003b1e0e1b1a8fa5171d1e420314012d14142605001c160527001c050314011a019a8f001428"
+                    "061b470628051c2607060034050702061f3a03262106014d202105411f20471f26141f012c14013a013aa01728040b28220b28230b472326032301470301057c"
+                    "1a14813b03052d1402020e353a01020e0e4722260f2202090e0e0f0105723c2405090f0e24190f913b0f0105723c24050a0f0f24470401057a1a258c7b04052e"
+                    "2505472526242501360f24020314002c14220105013c240537240f0f2e250d2606040047061a143d062547250105013c0f052725010f06272725032726030401"
+                    "4703260525001a14813c03053a1026030401470301057a0314013b20141b0181390305202e250347252725010f3a06260604004706522601057a1b018c7d2605"
+                    "0f1a0534062628040b020e2928220b4722260f2202090e0e0f0105723c2405090f0e24190f913b0f0105723c24050a0f0f24470401057c1a258c7b04052e2505"
+                    "472526242501360f24020314002c14220105013c240537240f0f2e250d2606040047061a143d062547250105013c0f052725010f062727250327260304014703"
+                    "260525001a14813c03053a1026030401470301057c0314013b20141b0181390305202e250347252725010f3a06260604004706522601057c1b018c7d26050f1a"
+                    "0534062628051c010701310705808b2809110105604709261409022c1477260b0900470b26140b082c1473260b0900470b260c0b022e0c05260b0900470b260c"
+                    "0b02260d0901390c0d6a180e919f260b0900470b260f0b06300e0f65260b0900470b26100b09471026081000340508020107013a04261110010108510e080508"
+                    "4c0711081a1488c90b072c145426100b0a471026081000340508020107013a04261110010108510e0805084c0711081a1488c90b072c144826100b0b47102608"
+                    "1000340508020107013a04261110010108510e0805084c07110826080b00241380d4261213061108081201120138081202011201310712020314003a01191491"
+                    "ae072c141626100b0c471026121000340512020108013a04261110010112510e1205124c08111226120b00241380d42615130611121215011501381215020115"
+                    "01310815020316003a01191691ae083a010316012c161726100b0d471026121000340512020108013a04261110010112510e1205124c08111226120b00241380"
+                    "d4261513061112121501150138121502011501310815020328003a01192891ae080016283a020328010016283a020314010016143a020314000016142d160928"
+                    "040b470426030401470301077a1a28813b03072c28050328013a010328000014283a7e2809110105604709261609022c1677260b0900470b26160b082c167326"
+                    "0b0900470b260c0b022e0c05260b0900470b260c0b02260d0901390c0d6a180e919f260b0900470b260f0b06300e0f65260b0900470b26100b09471026081000"
+                    "340508020107013a04261110010108510e0805084c0711081a1688ca0b072c165426100b0a471026081000340508020107013a04261110010108510e0805084c"
+                    "0711081a1688ca0b072c164826100b0b471026081000340508020107013a04261110010108510e0805084c07110826080b00241380d426121306110808120112"
+                    "0138081202011201310712020316003a01191691ad072c161626100b0c471026121000340512020108013a04261110010112510e1205124c08111226120b0024"
+                    "1380d4261513061112121501150138121502011501310815020328003a01192891ad083a010328012c281726100b0d471026121000340512020108013a042611"
+                    "10010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020328003a01192891ad080014283a02032801001428"
+                    "3a020316010014163a020316000014162d1480a02418816b261718051819901847174719520c0511c00049d0270c0011010547270c0105241c80c61b1b8fdc19"
+                    "0c1c401d1b020e003b1e0e1b1a8fa5171d1e420316012d16142605001c170527001c050316011a019a8f001628061b470628051c2607060034050702061f3a03"
+                    "262106014d202105411f20471f26161f012c16013a013aa01728040b28220b28230b472326032301470301057c1a16813b03052d1602020e353a01020e0e4722"
+                    "260f2202090e0e0f0105723c2405090f0e24190f913b0f0105723c24050a0f0f24470401057a1a258c7b04052e2505472526242501360f24020316002c162201"
+                    "05013c240537240f0f2e250d2606040047061a163d062547250105013c0f052725010f062727250327260304014703260525001a16813c03053a102603040147"
+                    "0301057a0316013b20161b0181390305202e250347252725010f3a06260604004706522601057a1b018c7d26050f1a0534062628040b020e2928220b4722260f"
+                    "2202090e0e0f0105723c2405090f0e24190f913b0f0105723c24050a0f0f24470401057c1a258c7b04052e2505472526242501360f24020316002c1622010501"
+                    "3c240537240f0f2e250d2606040047061a163d062547250105013c0f052725010f062727250327260304014703260525001a16813c03053a1026030401470301"
+                    "057c0316013b20161b0181390305202e250347252725010f3a06260604004706522601057c1b018c7d26050f1a0534062628091101055d4709261609022c1677"
+                    "260b0900470b26160b082c1673260b0900470b260c0b022e0c05260b0900470b260c0b02260d0901390c0d6a180e919f260b0900470b260f0b06300e0f65260b"
+                    "0900470b26100b09471026081000340508020107013a04261110010108510e0805084c0711081a1688c90b072c165426100b0a47102608100034050802010701"
+                    "3a04261110010108510e0805084c0711081a1688c90b072c164826100b0b471026081000340508020107013a04261110010108510e0805084c07110826080b00"
+                    "241380d4261213061108081201120138081202011201310712020316003a01191691ae072c161626100b0c471026121000340512020108013a04261110010112"
+                    "510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020328003a01192891ae083a010328012c281726100b0d471026"
+                    "121000340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020329003a011929"
+                    "91ae080028293a020329010028293a020316010028163a020316000028162c288081280a11010760470a26160a022c1677260b0a00470b26160b082c1673260b"
+                    "0a00470b260c0b022e0c05260b0a00470b260c0b02260d0a01390c0d6a180e919f260b0a00470b260f0b06300e0f65260b0a00470b26100b0947102612100034"
+                    "0712020108013a04261110010112510e1207124c0811121a1688c90b082c165426100b0a471026121000340712020108013a04261110010112510e1207124c08"
+                    "11121a1688c90b082c164826100b0b471026121000340712020108013a04261110010112510e1207124c08111226120b00241380d42615130611121215011501"
+                    "38121502011501310815020316003a01191691ae082c161626100b0c471026151000340715020112013a04261110010115510e1507154c12111526150b002413"
+                    "80d4262b13061115152b012b0138152b02012b0131122b020329003a01192991ae123a010329012c291726100b0d471026151000340715020112013a04261110"
+                    "010115510e1507154c12111526150b00241380d4262b13061115152b012b0138152b02012b0131122b02032c003a01192c91ae1200292c3a02032c0100292c3a"
+                    "020316010029163a02031600002916152c2900162c3a020329000016292d162328040b010701470426060400424706261206003107121b261206003407120206"
+                    "253a03262106014d202107402520160747252608250001127c3908120e4704262d0400472d1a293d2d250108013c0e082725010e062727250327260304014703"
+                    "260825001a29813c03083a013aa01f28061b470628071c2608060034070802061f3a03262106014d202107411f202e1f808c28061b470628071c260806003407"
+                    "0802061f3a03262106014d202107411f20471f26291f022d297f280a11010756470a26290a022c2977260b0a00470b26290b082c2973260b0a00470b260c0b02"
+                    "2e0c05260b0a00470b260c0b02260d0a01390c0d6a180e919f260b0a00470b260f0b06300e0f65260b0a00470b26100b09471026121000340712020108013a04"
+                    "261110010112510e1207124c0811121a2988ca0b082c295426100b0a471026121000340712020108013a04261110010112510e1207124c0811121a2988ca0b08"
+                    "2c294826100b0b471026121000340712020108013a04261110010112510e1207124c08111226120b00241380d426151306111212150115013812150201150131"
+                    "0815020329003a01192991ad082c291626100b0c471026151000340715020112013a04261110010115510e1507154c12111526150b00241380d4262b13061115"
+                    "152b012b0138152b02012b0131122b02032c003a01192c91ad123a01032c012c2c1726100b0d471026151000340715020112013a04261110010115510e150715"
+                    "4c12111526150b00241380d4262b13061115152b012b0138152b02012b0131122b02032e003a01192e91ad12002c2e3a02032e01002c2e3a02032901002c293a"
+                    "02032900002c293a02032900002c292d2c1928071c010861070707081a299a9000072d29013a122418816b261718051819901847174719520c0511c00049d327"
+                    "0c0011010747270c0107241c80c61b1b8fdc190c1c401d1b0107693c0e073b1e0e1b1a8fa5171d1e3a0119019a940028061b470628071c260806003407080206"
+                    "1f3a03262106014d202107411f20471f26291f022d29814b280a11010744470a26290a022c2977260b0a00470b26290b082c2973260b0a00470b260c0b022e0c"
+                    "05260b0a00470b260c0b02260d0a01390c0d6a180e919f260b0a00470b260f0b06300e0f65260b0a00470b26100b09471026121000340712020108013a042611"
+                    "10010112510e1207124c0811121a2988c90b082c295426100b0a471026121000340712020108013a04261110010112510e1207124c0811121a2988c90b082c29"
+                    "4826100b0b471026121000340712020108013a04261110010112510e1207124c08111226120b00241380d4261513061112121501150138121502011501310815"
+                    "020329003a01192991ae082c291626100b0c471026151000340715020112013a04261110010115510e1507154c12111526150b00241380d4262b13061115152b"
+                    "012b0138152b02012b0131122b02032e003a01192e91ae123a01032e012c2e1726100b0d471026151000340715020112013a04261110010115510e1507154c12"
+                    "111526150b00241380d4262b13061115152b012b0138152b02012b0131122b020330003a01193091ae12002e303a02033001002e303a02032901002e293a0203"
+                    "2900002e292c2e0228291d2d290119019a9300282a11010844472a26292a022c2977260b2a00470b26290b082c2973260b2a00470b260c0b022e0c05260b2a00"
+                    "470b260c0b02260d2a01390c0d6a180e919f260b2a00470b260f0b06300e0f65260b2a00470b26100b09471026151000340815020112013a0426111001011551"
+                    "0e1508154c1211151a2988c90b122c295426100b0a471026151000340815020112013a04261110010115510e1508154c1211151a2988c90b122c294826100b0b"
+                    "471026151000340815020112013a04261110010115510e1508154c12111526150b00241380d4262b13061115152b012b0138152b02012b0131122b020329003a"
+                    "01192991ae122c291626100b0c4710262b100034082b020115013a0426111001012b510e2b082b4c15112b262b0b00241380d426311306112b2b31013101382b"
+                    "3102013101311531020330003a01193091ae153a010330012c301726100b0d4710262b100034082b020115013a0426111001012b510e2b082b4c15112b262b0b"
+                    "00241380d426311306112b2b31013101382b3102013101311531020332003a01193291ae150030323a020332010030323a020329010030293a02032900003029"
+                    "2c304a28291d2c294828040b011201470426060400424706262b060031122b1b262b060034122b0206253a03262106014d202112402520161247252615250001"
+                    "2b874039152b0e4704262d0400472d1a293d2d250115013c0e152725010e062727250327260304014703261525001a29813c03153a013aa01f28040b01120147"
+                    "0426060400424706262b060031122b1b262b060034122b0206253a03262106014d2021124025201612472526152500012b80a639152b0e4704262d0400472d1a"
+                    "293d2d250115013c0e152725010e062727250327260304014703261525001a29813c03153a013aa01f011201291e1228091101054e4709260209022c0277260b"
+                    "0900470b26020b082c0273260b0900470b260c0b022e0c05260b0900470b260c0b02260d0901390c0d6a180e919f260b0900470b260f0b06300e0f65260b0900"
+                    "470b26100b09471026081000340508020107013a04261110010108510e0805084c0711081a0288ca0b072c025426100b0a471026081000340508020107013a04"
+                    "261110010108510e0805084c0711081a0288ca0b072c024826100b0b471026081000340508020107013a04261110010108510e0805084c07110826080b002413"
+                    "80d4261213061108081201120138081202011201310712020302003a01190291ad072c021626100b0c471026121000340512020108013a04261110010112510e"
+                    "1205124c08111226120b00241380d4261513061112121501150138121502011501310815020314003a01191491ad083a010314012c141726100b0d4710261210"
+                    "00340512020108013a04261110010112510e1205124c08111226120b00241380d4261513061112121501150138121502011501310815020316003a01191691ad"
+                    "080014163a020316010014163a020302010014023a020302000014022d14132418816b261718051819901847174719520c0511c00049d1270c0011010761270c"
+                    "0107241c80c61b1b8fdc190c1c401d1b0107693c0e073b1e0e1b1a8fa5171d1e030201290402280e02020f18090e0e0f520c0511c00049d4270c001101054727"
+                    "0c0105243581852634351b47342633340447331a2081ca330c4136204736261e36042f1e07520d0511c0002dff270d00110105808e270d01051a0d140d0c440d"
+                    "020f0e3f371e09240e37192490e324090f0f2428381747380224050724240f27380924430142424242424242424242424242424242424242424242424207c8a0"
+                    "0b00140e0114880400340607c8c00b00523e3e3e3e3e3e3e3e3e0e0114880400341a07c8c80b003e3e3e3e3e3e3e3e5a3e463e621a011488040034060104b805"
+                    "000608040001141006002a8804001006003e2e880400100600268804001006000607c8e80b00010408040007c8e80b000e01141006001e8804001006003e2e88"
+                    "0400100600268804001006000607c8000c003e3e3e3e3e3e3e3e360114880400341a07c8000c003e3e3e3e3e3e3e3e5a3e463e621a011488040034060104b805"
+                    "000608040001141006002a8804001006003e2e880400100600268804001006000607c8200c00010408040007c8200c000e01141006001e8804001006003e2e88"
+                    "0400100600268804001006000607c8300c003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e4e0601141005003e06880400068c3a07c8500c003e3e3e3e3e3e3e3e3e"
+                    "3e4e5a3e8e0624723e3e3e3e3e3e3e3e66863e3e3e3e3e3e3e3e660601141005003e06880400068c3a07c8c00c0001141005003e06880400068c3a07c8c80c00"
+                    "06343e3e3e3e3e3e3e3e5a3e4a0a243e3e3e3a808998051593"
+                ),
             },
             {
                 # ui.ForgeLegendary.update@6806: tap check reads action 6 (ACTIVATE = R / pad Interact) and calls onTryToInvest(level+17); refused toggle -> menu_error2 sound (part 2)
@@ -3981,10 +4349,10 @@ PATCHES = [
     },
     {
         "id": "level_checkpoint_respawn",
-        "num": 26,
-        "name": "Respawn at Level Start on Death (Level Start Checkpoint)",
-        "before": 'Dying ends the run. The game wipes the run from your save and sends you all the way back to the Prisoners\' Quarters.',
-        "after":  "Dying now restarts you at the beginning of the level biome. Great for practice!",
+        "num": 25,
+        "name": "Respawn at Level Start on Death (Practice Mode)",
+        "before": "Dying deletes the run and sends you back to Prisoners' Quarters.",
+        "after":  "Dying restarts you at the start of the current biome.\n\nAdds a toggle under Options / Gameplay / Practice mode (replaces the Razer keyboard lighting option).",
         "file": "exe",
         "regions": [
             {
@@ -4002,11 +4370,11 @@ PATCHES = [
                 "patched": bytes.fromhex("28994f040507836b836a002402816d260102054218 03c000240d4303".replace(" ","")),
             },
             {
-                # HeroDeath closure @6481 ops 10/12: launchGame(NewTwitchGame / NewGame) -> launchGame(LoadSave) (global@689/663 -> global@1013).
-                # LoadSave reloads the user file from disk and activates the saved run (title-screen Continue path).
-                "hint_offset": 2644322,
-                "vanilla": _Orig("exe", 2644322, 10, "5d7c3115ce03272e9675ffdff93090340e7b4f72a318d568a9883de54d9ca394", 1910821469306378042),
-                "patched": bytes.fromhex("240383f53a01240383f5"),
+                # v3 (2026-12-14): HeroDeath closure @6481 rewritten whole (fnrewrite): launchGame moved into helper 3 (@1635).
+                # Helper 3 picks LaunchMode.LoadSave when Practice mode is on, the vanilla NewGame/NewTwitchGame when off.
+                "hint_offset": 2644266,
+                "vanilla": _Orig("exe", 2644266, 96, "e48a0a5ec49fced836d9a076a2005d0e2f52107d09695d6cd18bfb01da4b3ca7", 1640194153093147840),
+                "patched": bytes.fromhex("28995180032200836b836a2402816d260102054701190086630143004242424242424242424242424242424242424242424242424242424242015948040004040404040404040404040404040404040404040404040404040404040404040400"),
             },
             {
                 # Main.writeSave@3972 ops 8-10: redundant `GetThis reg2 = this.user` -> Label, and user.save(false) (@5133)
@@ -4027,10 +4395,11 @@ PATCHES = [
             },
             {
                 # Helper 2: whole function en.mob.TestSeb.initSkills@9229 (TestSeb is a dev test mob that never spawns) rewritten
-                # as ()->void: copy user_<slot+10>.dat over user_<slot>.dat if it exists. Source: tools/dc-patcher/patches/level_checkpoint/
+                # as ()->void. v3: Practice mode (Options.enableChroma) off -> vanilla endMainGame + writeSave; on -> copy user_<slot+10>.dat
+                # over user_<slot>.dat if it exists. Source: tools/dc-patcher/patches/level_checkpoint/
                 "hint_offset": 5057270,
                 "vanilla": _Orig("exe", 5057270, 273, "4b6dcef5ceaa55379b81096e21cd07f884d796ff139188383dffd3b27ff26eb2", 424030847517835227),
-                "patched": bytes.fromhex("28c000240d800a806000836a836b83674803030d350d2401816d260201054702260302104703260403182e04023f05043a01010501010660070605063b04061907c00039ef04190893ba072e08033b04051909c00039ef041a0093bb0908430042424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242035b680100040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+                "patched": bytes.fromhex("28c000240d800e804f00836a836b83674803030d350d07835381ae81af2401816d260201054702260302104703260a03082c0a08240b815d260c0b052e0c03260d0c102e0d01190080e70d19008f84024300260403182e04023f05043a01010501010660070605063b04061907c00039ef04190893ba072e08033b04051909c00039ef041a0093bb0908430042424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242035b68010004040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
             },
             {
                 # Helper 1: whole function en.mob.TestSeb.behaviourAi@9230 rewritten as (User,bool)->void. If not Twitch mode and
@@ -4040,14 +4409,35 @@ PATCHES = [
                 "vanilla": _Orig("exe", 5057543, 1355, "d8c6e60babe51b25bd44ca11339c588ec62e4e56ef08c6becbd35ff11b084930", 619502618900854600),
                 "patched": bytes.fromhex("89f5c000240e11826581af070081ae81ba0d0d07836a836b83674803030d350d2603000b2e031d260403112e041b2607040f2c0719260504032606040d3805061627040d051a02940d00012408816d260908054709260a0910470a260b0a182e0b023f0c0b3a01010c01010d60070d0c0d3b0b0c190ec00039ef0b190f93ba0e2e0f033b0b0d1910c00039ef0b1a0293bb100f43021a02940d0001430242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242035b40030004040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
             },
+        {
+                # v3 helper 3: tool.TwitchIrc.close@1635 (Twitch-only) rewritten whole as (Main)->void: launchGame(LoadSave) if
+                # Practice mode is on, else vanilla launchGame(twitchMode ? NewTwitchGame : NewGame). Source: patches/level_checkpoint/hl_1635.asm
+                "hint_offset": 7371384,
+                "vanilla": _Orig("exe", 7371384, 162, "b959ebf8796b5a90aa881cd8158a01377f43df13e8f970027b95ecbfd116f55d", 1809897560262633131),
+                "patched": bytes.fromhex("8e1e8663800c8026836b00836a83670781ba81ae835384d2650680b7260300102e0304260403082d0402240883f53a0a2407815d2606070547062605061147052604050f2d0402240882b13a01240882970304013b0904020a403b0b0a1c018f870008090b43014242424242424242424242424242424207656803000404040404040404040404040404040404040404040404040404040404040404040404040400"),
+            },
+            {
+                # v3: Options > Gameplay "Activer les effets chroma" row = the Practice mode toggle (Options.enableChroma, saved in
+                # options.json; Chroma does nothing under Wine). Pool strings 20401/20402 overwritten in place (same byte length);
+                # Lang shows the part before "||" for an unknown key.
+                "hint_offset": 681475,
+                "vanilla": _Orig("exe", 681475, 95, "77339342f7cee10a07de57b0b9835a553d3a9fb86d60eca6f307acf9f7583fd8", 592033779869490477),
+                "patched": bytes.fromhex("5072616374696365206d6f64657c7c20284d6f642023323629004479696e67207265737461727473207468652063757272656e742062696f6d6520696e7374656164206f6620656e64696e67207468652072756e2e7c7c284d6f6423323629"),
+            },
+            {
+                # v3: Options.load@4027 op 94: a missing enableChroma defaults to false (was true), so fresh options start with Practice mode off
+                "hint_offset": 2432709,
+                "vanilla": _Orig("exe", 2432709, 10, "d71ea374ec02eb21a21398fb0f3f0b05753683a890d3517d7ee0d72a5ea4b8bf", 1594715237969428483),
+                "patched": bytes.fromhex("2f050203020027000802"),
+            },
         ]
     },
     {
         "id": "altar_hold_to_sell",
-        "num": 27,
-        "name": "Dual Item Pedestals: Hold Activate to Sell (from modern Dead Cells)",
-        "before": "On item pedestals (the 'pick one, the others vanish' altars) you can only pick an item up. To get gold instead you have to take it, throw it on the ground, then hold Activate on the dropped item to sell it.",
-        "after":  "Hold Activate to sell it right away, just like regular items.",
+        "num": 26,
+        "name": "Hold Activate to Sell on Dual Item Pedestals",
+        "before": "On \"pick one, the others vanish\" pedestals, you have to pick an item up, drop it, and then hold Activate to sell it.",
+        "after":  "Hold Activate directly on the pedestal to sell the item right away, just like regular drops.",
         "file": "exe",
         "regions": [
             {
@@ -4078,10 +4468,10 @@ PATCHES = [
     },
     {
         "id": "accurate_slowed_attack_warning",
-        "num": 28,
+        "num": 27,
         "name": "Accurate '!' Attack Warning on Slowed Enemies",
-        "before": "The '!' warning appears when an enemy attack has 0.32s of charge left, but that charge is counted without slow. This causes the '!' warning to be inaccurate for slowed enemies.",
-        "after":  "The '!' now appears 0.32 real seconds before the attack on slowed enemies, so that the '!' warning is now accurate.",
+        "before": "The '!' warning appears with 0.32s of un-slowed charge time left, making it come out way too early on slowed enemies.",
+        "after":  "The '!' warning now accounts for slow and appears 0.32 real seconds before the attack lands.",
         "file": "exe",
         "regions": [
             {
@@ -4100,10 +4490,10 @@ PATCHES = [
     },
     {
         "id": "golem_nerf",
-        "num": 29,
+        "num": 28,
         "name": "Golem Nerf (Slumbering Sanctuary)",
-        "before": "Golem's punch has power 25 with a 0.4s charge and 1s cooldown, and its ground stomp stuns for 2s, so it can stun and then chain a heavy punch very quickly.\n(For reference power 25 is how much the exploding green bat does.)",
-        "after":  "Golem's punch has power 20 (same as Comboter's finisher and Zombie's jump), a 0.6s charge (easier to read the '!') and a 2s cooldown. The stomp stun is 1s; stomp damage (15) is unchanged.",
+        "before": "Golem's punch has 25 power (same as an exploding Kamikaze bat) with a 0.4s charge and 1s cooldown, and its stomp stuns for 2s, letting it chain a stomp straight into a heavy punch.",
+        "after":  "Punch power is lowered to 20 (same as a Slasher's finisher or Zombie's leap), with a 0.5s charge and 2s cooldown. Stomp stun is cut to 1s (stomp damage stays 15).",
         "file": "pak",
         "regions": [
             {
@@ -4112,7 +4502,7 @@ PATCHES = [
                 "anchor": b'"id": "Golem"',
                 "search_window": 2500,
                 "vanilla": _Orig("pak", 123797302, 62, "fb222d1670f6a29a5275a1de466cd744edc6362391d4b9b3585b4830b2bdba31", 287859034318660968),
-                "patched": b'"id": "megaPunch",\n\t\t\t\t\t\t\t"charge": 0.6,\n\t\t\t\t\t\t\t"coolDown": 2,',
+                "patched": b'"id": "megaPunch",\n\t\t\t\t\t\t\t"charge": 0.5,\n\t\t\t\t\t\t\t"coolDown": 2,',
             },
             {
                 "file": "pak",
@@ -4134,10 +4524,10 @@ PATCHES = [
     },
     {
         "id": "nutcracker_buff",
-        "num": 30,
-        "name": "Nutcracker Buff (131 power/s, 2.5s stun)",
-        "before": "The Nutcracker hits for 98 power/s over its 2.2s chain, (the weakest Brutality/Survival melee) and stuns for only 1.1s.",
-        "after":  "Nutcracker hits for 131 power/s over it's 2.2s chain. The stun lasts 2.5s.\n(For reference, the Balanced Blade has 112/s, and the Broadsword has 153/s.)",
+        "num": 29,
+        "name": "Nutcracker Buff (131 Power/s, 2.5s Stun)",
+        "before": "Nutcracker hits for 98 power/s over its 2.2s combo (the weakest Brutality/Survival melee) and stuns for 1.1s.",
+        "after":  "Nutcracker hits for 131 power/s over its 2.2s combo and stuns for 2.5s. (For reference, Balanced Blade is 112/s and Broadsword is 153/s.)",
         "file": "pak",
         "regions": [
             {
@@ -4176,10 +4566,10 @@ PATCHES = [
     },
     {
         "id": "disengage_status_immunity",
-        "num": 31,
-        "name": "Disengagement Status Immunity",
-        "before": "Disengagement's forcefield blocks hits, but status effects can still damage you through the shield. YOLO's revive forcefield gives no status protection.",
-        "after":  "While the Disengagement or YOLO revive forcefield is up you cannot gain harmful status effects. Both clear current status effects when they start (YOLO keeps its short revive stun).",
+        "num": 30,
+        "name": "Disengagement & YOLO Forcefield Status Immunity",
+        "before": "Disengagement and YOLO forcefields block direct hits, but status effects still tick through them.",
+        "after":  "While a Disengagement or YOLO revive forcefield is active, you can't gain harmful status effects. Both also clear existing status effects on activation (YOLO keeps its brief revive stun).",
         "file": "exe",
         "regions": [
             {
@@ -4210,7 +4600,7 @@ PATCHES = [
                 "hint_offset": 1338545,
                 "vanilla": _Orig("exe", 1338545, 907, "186ba1d79606f562f82d3bffd144bbd6d890f5e65c2218342a35b8001e9c7a17", 2262882750326732322),
                 "patched": bytes.fromhex("802780ed81bf830d060600030307090606060683dc830d830d4f81e5826981a60681e507068c928c922507650e0d810483b183ad8a5880b78c8d8d288d28280524010601310605022807472d0701430401053a3c0905090909030105013c0a0536090a030105013c0a053a01000a090105693c0b05060d1f0c30020d01080b0b0c090a0a0b1907916a0a2c07030105013c0c05370c030143041a07c000240c00012d07014304240f81ac39010f0d28110c4711261011034710010580ad1a07813b10052d070628131047132612132d47121a048b0c12004304240f81ed39010f4728110c010580ae3c0b050105723c0c0528150c4715261415010a0c0c140a0b0b0c4711261011034710010580af1a07813b10052d07020316013a320105723c170509140b171914913b140105723c17050a141417261011034710010580af1a08813a10054018082e1805471826171801361417020316002c161f0105013c17053717140e2e180d2e180b261a1100471a1a163d1a1847180105013c140527180114261011034710260518001a16813c10053a0e2e18034718271801143a0a5219010580af1b048646190514261011034710010580af1b048139100519261a1100471a1a05341a19031600151b1600161b3a020307000016072d161c240d81ba061c3f071c2d07100105513c0b05180c91330105513c1405090c0c14070b0b0c010551190591480501065109050506010669080505063c0c05090b0b0c3a070105513c0b05180c91330105513c1405090c0c14070b0b0c1f042d020d0b240f81b039010f1b521e051d9d2a271e001d01055f271e01051a078726001e2d0714242181852620210b4720261f2004471f521e051d9d2a271e001d01055f271e01051a0881ca1f1e412208240e81af47222a242284bc47242623240a3f0b23090b0b021f042e030e0b031b258733000102240f81b038010f0b240f81af38010f09240f81ac38010f07240f81ed38010f05240f81ee38010f03240f81bc38010f012f250f281a37471a5226272600012726010a272603022605000f000605160527000f05272602061a05341a260307011f042f0201073a054725260c2501370a0c022725010a1f04310043044242424242424242424242424242424242424242424242011bd8260052863e4656867256c60e01083805000e011b3827001201083805000af004004c32f004004c3e3af004004c0af004004c1e011b3827004a3eb66672e24676728e4e463e2a00"),
-                "patched_variants": [bytes.fromhex("802780ed81bf830d060600030307090606060683dc830d830d4f81e5826981a60681e507068c928c922507650e0d810483b183ad8a5880b78c8d8d288d28280524010601310605022807472d0701430401053a3c0905090909030105013c0a0536090a030105013c0a053a01000a090105693c0b05060d1f0c30020d01080b0b0c090a0a0b1907916a0a2c07030105013c0c05370c030143041a07c000240c00012d07014304240f81ac39010f0d1907c0002e0e002d070b000505000505000505000505470028131047132612132d47121a048b0c12004304240f81ed39010f4728110c010580ae3c0b050105723c0c0528150c4715261415010a0c0c140a0b0b0c4711261011034710010580af1a07813b10052d07020316013a320105723c170509140b171914913b140105723c17050a141417261011034710010580af1a08813a10054018082e1805471826171801361417020316002c161f0105013c17053717140e2e180d2e180b261a1100471a1a163d1a1847180105013c140527180114261011034710260518001a16813c10053a0e2e18034718271801143a0a5219010580af1b048646190514261011034710010580af1b048139100519261a1100471a1a05341a19031600151b1600161b3a020307000016072d161c240d81ba061c3f071c2d07100105513c0b05180c91330105513c1405090c0c14070b0b0c010551190591480501065109050506010669080505063c0c05090b0b0c3a070105513c0b05180c91330105513c1405090c0c14070b0b0c1f042d020d0b240f81b039010f1b521e051d9d2a271e001d01055f271e01051a078726001e2d0714242181852620210b4720261f2004471f521e051d9d2a271e001d01055f271e01051a0881ca1f1e412208240e81af47222a242284bc47242623240a3f0b23090b0b021f042e030e0b031b258733000102240f81b038010f0b240f81af38010f09240f81ac38010f07240f81ed38010f05240f81ee38010f03240f81bc38010f012f250f281a37471a5226272600012726010a272603022605000f000605160527000f05272602061a05341a260307011f042f0201073a054725260c2501370a0c022725010a1f04310043044242424242424242424242424242424242424242424242011bd8260052863e4656867256c60e01083805000e011b3827001201083805000af004004c32f004004c3e3af004004c0af004004c1e011b3827004a3eb66672e24676728e4e463e2a00")],  # with Mod #54 site A (ops 33-39) applied,
+                "patched_variants": [bytes.fromhex("802780ed81bf830d060600030307090606060683dc830d830d4f81e5826981a60681e507068c928c922507650e0d810483b183ad8a5880b78c8d8d288d28280524010601310605022807472d0701430401053a3c0905090909030105013c0a0536090a030105013c0a053a01000a090105693c0b05060d1f0c30020d01080b0b0c090a0a0b1907916a0a2c07030105013c0c05370c030143041a07c000240c00012d07014304240f81ac39010f0d1907c0002e0e002d070b000505000505000505000505470028131047132612132d47121a048b0c12004304240f81ed39010f4728110c010580ae3c0b050105723c0c0528150c4715261415010a0c0c140a0b0b0c4711261011034710010580af1a07813b10052d07020316013a320105723c170509140b171914913b140105723c17050a141417261011034710010580af1a08813a10054018082e1805471826171801361417020316002c161f0105013c17053717140e2e180d2e180b261a1100471a1a163d1a1847180105013c140527180114261011034710260518001a16813c10053a0e2e18034718271801143a0a5219010580af1b048646190514261011034710010580af1b048139100519261a1100471a1a05341a19031600151b1600161b3a020307000016072d161c240d81ba061c3f071c2d07100105513c0b05180c91330105513c1405090c0c14070b0b0c010551190591480501065109050506010669080505063c0c05090b0b0c3a070105513c0b05180c91330105513c1405090c0c14070b0b0c1f042d020d0b240f81b039010f1b521e051d9d2a271e001d01055f271e01051a078726001e2d0714242181852620210b4720261f2004471f521e051d9d2a271e001d01055f271e01051a0881ca1f1e412208240e81af47222a242284bc47242623240a3f0b23090b0b021f042e030e0b031b258733000102240f81b038010f0b240f81af38010f09240f81ac38010f07240f81ed38010f05240f81ee38010f03240f81bc38010f012f250f281a37471a5226272600012726010a272603022605000f000605160527000f05272602061a05341a260307011f042f0201073a054725260c2501370a0c022725010a1f04310043044242424242424242424242424242424242424242424242011bd8260052863e4656867256c60e01083805000e011b3827001201083805000af004004c32f004004c3e3af004004c0af004004c1e011b3827004a3eb66672e24676728e4e463e2a00")],  # with Mod #51 site A (ops 33-39) applied,
             },
             {
                 "hint_offset": 5051883,
@@ -4226,10 +4616,10 @@ PATCHES = [
     },
     {
         "id": "trap_bc_damage_half",
-        "num": 32,
-        "name": "Level Traps: Half Boss Cell Damage Scaling",
-        "before": "Each Boss Cell raises spike, saw/rotating ball and arrow trap damage the same way it raises enemy damage.",
-        "after":  "Each Boss Cell adds half as much trap damage as in vanilla. 0 BC is unchanged. Only trap hits on you are affected.",
+        "num": 31,
+        "name": "Half Boss Cell Damage Scaling on Level Traps",
+        "before": "Each Boss Cell scales spike, spiked ball, saw, and arrow trap damage at the same rate as enemy damage.",
+        "after":  "Each Boss Cell adds half as much trap damage as vanilla. 0 BC is unchanged, and only trap hits on you are affected.",
         "file": "exe",
         "regions": [
             {
@@ -4251,10 +4641,10 @@ PATCHES = [
     },
     {
         "id": "rampart_no_dr",
-        "num": 33,
-        "name": "Rampart: No Passive Damage Reduction",
-        "before": "Rampart gives passive Damage Reduction while equipped, from its NegligibleDamage tag.",
-        "after":  "Rampart no longer gives passive DR. It gets the normal damage bonus instead, like Punishment and Spiked Shield. Its 85% block and 3s parry forcefield are unchanged.",
+        "num": 32,
+        "name": "Rampart Loses Passive Damage Reduction",
+        "before": "Rampart gives passive Damage Reduction while equipped.",
+        "after":  "Rampart no longer gives passive DR and gets standard item-level damage scaling instead (like Punishment and Spiked Shield). Its 85% block and 3s parry forcefield are unchanged.",
         "file": "pak",
         "regions": [
             {
@@ -4269,10 +4659,10 @@ PATCHES = [
     },
     {
         "id": "fire_grenade_no_dr",
-        "num": 41,
-        "name": "Fire Grenade: No Passive Damage Reduction",
-        "before": "Fire Grenade gives passive Damage Reduction while equipped, from its NegligibleDamage tag.",
-        "after":  "Fire Grenade no longer gives passive Damage Reduction. It gets the normal damage bonus instead, like Powerful Grenade.",
+        "num": 39,
+        "name": "Fire Grenade Loses Passive Damage Reduction",
+        "before": "Fire Grenade gives passive Damage Reduction while equipped.",
+        "after":  "Fire Grenade no longer gives passive DR and gets standard item-level damage scaling instead (like Powerful Grenade).",
         "file": "pak",
         "regions": [
             {
@@ -4287,10 +4677,11 @@ PATCHES = [
     },
     {
         "id": "cheaper_food_flask",
-        "num": 34,
-        "name": "Food + Flask Recharge Prices",
-        "before": "Shop base prices (before the shop level multiplier): small food (15% heal) 600, large food (50% heal) 1200, flask recharge 10000 gold.",
-        "after":  "Small food 1200, large food 3500, flask recharge 5000 gold, before the shop level multiplier.",
+        "num": 33,
+        "name": "Food & Flask Shop Pricing",
+        "aliases": ['food_price_low_bc'],
+        "before": "Before the shop level multiplier, small food (15% heal) costs 600 gold, large food (50% heal) costs 1200, and flask recharges cost 10000.\n\nFood shops charge full price on every Boss Cell level.",
+        "after": "Base prices are now 1200 for small food, 3500 for large food, and 5000 for flask recharges (before the shop level multiplier).\n\nFood costs 1/3 price at 0 BC, 1/2 price at 1 BC, and full price from 2 BC onward.",
         "file": "both",
         "regions": [
             {
@@ -4317,32 +4708,111 @@ PATCHES = [
                 "vanilla": _Orig("exe", 7233126, 10, "ce4486412e1d97e4c048f1aebbfe552265b97aef276f0cdc36e2a63f9c3b77c1", 1900302861629047970),
                 "patched": bytes.fromhex("020581aa3e0205000202"),
             },
+            # --- ex-Mod #145 food_price_low_bc ---
+            {
+                "file": "exe",
+                # InventItem.getDefaultPriceWithAffixes@434 ops 12-15 (small food): reg4 = helper @956(base) + Mov/Label filler.
+                "hint_offset": 7233104,
+                "vanilla": _Orig("exe", 7233104, 12, "f11f19295424ec18f7f0730e6a0b771dfb70cdc7ce6dc334f295edaa58c24945", 172730392132862031),
+                "patched": bytes.fromhex("190483bc0200020200040442"),
+            },
+            {
+                "file": "exe",
+                # @434 ops 22-23 (large food): reg4 = helper @956(base) + Label. Works with Mod #33 on or off.
+                "hint_offset": 7233136,
+                "vanilla": _Orig("exe", 7233136, 6, "b2b1948b6150e17c0845a5a63243a81564a419675527e9bcc13164e439c317e6", 67291139885644),
+                "patched": bytes.fromhex("190483bc0242"),
+            },
+            {
+                "file": "exe",
+                # Helper h3d.mat.Pass.unserialize@956 (dead hxbit, 0 callers), type (i32)->f64: base / 3 at bossRuneActivated 0,
+                # / 2 at 1, else base. Applied before the 1.4^(level-1) scaling and rounding. Source tools/dc-patcher/patches/food_price_bc/.
+                "hint_offset": 5485493,
+                "vanilla": _Orig("exe", 5485493, 422, "c565ee5ba5dfee7dfe034f767866b71f6f5b56ea2a4c88777ec777a2d6065a6c", 1733441225070629599),
+                "patched": bytes.fromhex("840683bc8008814b0306836a836b81af0303063c01002402816d260302052e030e260403112e040c26050403010601320506040106003c07060a0101074301010669320506030106513c07060a010107430142424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424203aa4000003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e00"),
+            },
         ],
     },
     {
         "id": "no_invisibility_affix",
-        "num": 43,
-        "name": "Remove Invisibility Amulet Affix",
-        "before": "Amulets can roll the starred affix Invisibility (invisible after 5s without attacking, first attack +150% damage).",
-        "after":  "Invisibility's roll weight is 0, so it never rolls on new amulets. Items that already have it keep it.",
-        "file": "pak",
+        "num": 41,
+        "name": "Trap Armor Amulet Affix (Replaces Invisibility)",
+        "before": "Amulets can roll the starred Invisibility affix (turn invisible after 5s without attacking, first attack deals +150% damage).",
+        "after":  "Replaces Invisibility with Trap Armor (-40% damage from spikes, spiked balls, saws, and arrow traps). It rolls as a normal, non-starred affix with weight 25.\n\nAmulets that already have Invisibility convert to Trap Armor.",
+        "file": "both",
         "regions": [
             {
+                # AttackData.hit@3676 ops 908-921 (bullet check before the BulletArmor count, ops 908-1095) -> Call1 r50 = helper@1647(this); r24 *= r50; jump 1096 + filler. Sources tools/dc-patcher/patches/trap_armor/
+                "file": "exe",
+                "hint_offset": 1244792,
+                "vanilla": _Orig("exe", 1244792, 46, "8aca589f3ca9b1366a90aa693ed5634504e9e2d3beeff7951dad870c3de54054", 2133615574452121877),
+                "patched": bytes.fromhex("1932866f00091818323a80b900800080000080008000008000800000800080000080008000008000004242424242"),
+            },
+            {
+                # helper tool.TwitchIrc.onLogged@1647 (Twitch only) as (AttackData)->f64: x(1-BulletArmor.prct) for projectiles, x(1-Invisibility.prct) for isTrap attacks, if equipped (Game.ME.hero)
+                "file": "exe",
+                "hint_offset": 7375529,
+                "vanilla": _Orig("exe", 7375529, 494, "d1359b85516bb56a8282d0b23321129da0ed87368daf79de72f5d2335ce5b83b", 1859240197962037992),
+                "patched": bytes.fromhex("8c89866f8015808c81f40681bf83d107835381ae81f881be0d0e0383ad83b18104098a588c8d80b706060201142405815d260605052e0639260706132e073726080780962e0835260200062f0202260200052e02192403819a1a0490e502032d04165209050a9a9e2709000a010b5f2709010b1a04817d08092d040f240c8185260d0c0b2e0d0c260e0d042e0e0a1a0f81ca0e0941100f2e10072a111084bc2e11052612110a3f13120214140813141309010113260400192d04165209050a9a662709000a010b5d2709010b1a04817d08092d040f240c8185260d0c0b2e0d0c260e0d042e0e0a1a0f81ca0e0941100f2e10072a111084bc2e11052612110a3f1312021414081314130901011343014242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242420765500b000404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+            },
+            {
+                # Hero.fixedUpdate@3533 op 1409: Invisibility check string length 12 -> 11, so the affix never makes the hero invisible (the +prct first-strike bonus in hit@3676 needs Affect Invisibility, only set here)
+                "file": "exe",
+                "hint_offset": 3163147,
+                "vanilla": _Orig("exe", 3163147, 3, "2833a4a5f31197291e088ed72d69f6d3b2f8ffcef26981900020bfd039ac7821", 67427),
+                "patched": bytes.fromhex("01055f"),
+            },
+            {
+                # data.cdb affix Invisibility: forbiddenAffixes [BombDodge, FireDodge, FireFeet] -> [] (padded)
+                "file": "pak",
+                "hint_offset": 124046509,
+                "vanilla": _Orig("pak", 124046509, 162, "3fb52bbfcd34c3c1b6067594fb4984a7e00d28f18ba6a8ed05c20f8acd888ec0", 870507322939280417),
+                "patched": bytes.fromhex("22666f7262696464656e41666669786573223a205b5d2c20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020"),
+            },
+            {
+                # Invisibility chance 30 -> 25 (Trap Armor weight, same as BulletArmor via Mod #87)
                 "file": "pak",
                 "hint_offset": 124046439,
-                "anchor": b'"id": "Invisibility"',
-                "search_window": 100,
-                "vanilla": _Orig("pak", 124046439, 13, "95299f1598b42442d7cc82f753fbe54082957b1edbcfbdaa4a1f589dc10fa615", 1764885298736961364),
-                "patched": b'"chance": 0 ,',
+                "vanilla": _Orig("pak", 124046439, 12, "3979d1fa5e1c27de8399582d0caa47aaf8abca951038e43172881c3bd9134ead", 1271940659913882523),
+                "patched": b'"chance": 25',
+            },
+            {
+                # Invisibility props.prct 1.5 -> 0.4 (Trap Armor -40%)
+                "file": "pak",
+                "hint_offset": 124046739,
+                "vanilla": _Orig("pak", 124046739, 11, "80e711a8c999d247232b378cf05bde63f683f2f2445618c3476b89f3691e9b9a", 1423710120752003562),
+                "patched": bytes.fromhex("2270726374223a20302e34"),
+            },
+            {
+                # Invisibility group 3 (starred) -> 2 (normal, like BulletArmor)
+                "file": "pak",
+                "hint_offset": 124046764,
+                "vanilla": _Orig("pak", 124046764, 10, "408456973aaed01afd3a325881d01f88cf86110aef80678f211556e3db260a71", 877343168185058570),
+                "patched": bytes.fromhex("2267726f7570223a2032"),
+            },
+            {
+                # English .mo entry 1591 (Invisibility desc) msgstr length 103 -> 39
+                "file": "pak",
+                "hint_offset": 220003217,
+                "vanilla": _Orig("pak", 220003217, 8, "533d1e439f26f94604063f42f7593d7e5b2b4738a1ce2d538226078926dd24c7", 709740405713692294),
+                "patched": bytes.fromhex("270000005ebc0200"),
+            },
+            {
+                # English .mo entry 1591 msgstr -> "Damage from traps reduced by -::prct::%" (BulletArmor wording), rest zeroed
+                "file": "pak",
+                "hint_offset": 220150923,
+                "vanilla": _Orig("pak", 220150923, 103, "53a6f5d77649832146b76c4c6d780f0596e0ba9e80910e6a9b3f002dc4c6f8b3", 2287914988542119310),
+                "patched": bytes.fromhex("44616d6167652066726f6d2074726170732072656475636564206279202d3a3a707263743a3a2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"),
             },
         ],
     },
     {
         "id": "gastronomy_text_fix",
-        "num": 38,
-        "name": "Gastronomy Text Fix",
-        "before": "Gastronomy's description says food effect increases by 200% (the real bonus is +100%).",
-        "after":  "Gastronomy's description now says 100%. The actual bonus is unchanged.",
+        "num": 36,
+        "name": "Mutation Tooltip Fixes",
+        "aliases": ['triage_speed_text'],
+        "before": "Gastronomy's description says food healing increases by 200%, even though the actual bonus is +100%.\n\nEmergency Triage says flask speed increases by 300%, when it actually increases by 200%.",
+        "after": "Gastronomy now says 100%. The actual bonus is unchanged.\n\nEmergency Triage now says 200%.",
         "file": "pak",
         "regions": [
             {
@@ -4353,14 +4823,23 @@ PATCHES = [
                 "vanilla": b"increases by ::prct::%.",
                 "patched": b"increases by 100%.     ",
             },
+            # --- ex-Mod #112 triage_speed_text ---
+            {
+                # lang/main.en.mo msgstr 1435, shared with #92, see SHARED_SPANS["triage_desc_en"].
+                "file": "pak",
+                "hint_offset": 220146219,
+                "shared": "triage_desc_en",
+                "vanilla": SHARED_SPANS["triage_desc_en"]["states"][frozenset()],
+                "patched": SHARED_SPANS["triage_desc_en"]["states"][frozenset({36})],
+            },
         ],
     },
     {
         "id": "speed_combo_timer_stack",
-        "num": 36,
-        "name": "Kill Speed Combo: Decaying Timer Stacking",
-        "before": "Each kill resets the speed-on-kill timer to its default (7s, or 21s with Velocity), so kills made early in the timer are wasted.",
-        "after":  "Each kill sets the timer to max(default, current + bonus x 0.8^(seconds above the default)). The bonus is 3.5s per kill. At or below the default a kill adds the full bonus; each second above it shrinks the bonus by 20%. Default is 7s, or 21s with Velocity.\nYou can also toggle Velocity's bonus to 10.5s with the 'b' key (recommended to keep 3.5s).",
+        "num": 34,
+        "name": "Decaying Timer Stacking for Kill Speed Combo",
+        "before": "Each kill resets the speed-on-kill timer to its default (7s, or 21s with Velocity), wasting kills made while the timer is still high.",
+        "after":  "Each kill sets the timer to max(default, current + 3.5s * 0.8^(seconds above default)). Kills at or below the default add the full 3.5s, and every second above it shrinks the bonus by 20%.\n\nYou can press 'b' to toggle Velocity's per-kill bonus to 10.5s (recommended to keep 3.5s).",
         "file": "exe",
         "regions": [
             {
@@ -4374,10 +4853,10 @@ PATCHES = [
     },
     {
         "id": "yolo_once_per_run",
-        "num": 37,
-        "name": "YOLO at Any Shop, Used Up For the Run",
-        "before": "YOLO can only be picked at the first mutation shop of a run. When it saves you, it is unequipped, freeing up the slot.",
-        "after":  "YOLO can be picked at any mutation shop. Once it has saved you, it is depleted for the rest of the run and can't be unequipped. (Greyed out like disengagement)",
+        "num": 35,
+        "name": "YOLO Available at Any Shop, Permanently Used Up",
+        "before": "YOLO can only be picked at the first mutation shop of a run, and consuming it frees up the mutation slot.",
+        "after":  "YOLO can be picked at any mutation shop. Once it saves you, it stays locked in your slot and greyed out for the rest of the run (like Disengagement).",
         "file": "exe",
         "regions": [
             {
@@ -4423,7 +4902,7 @@ PATCHES = [
                 ),
             },
             {
-                # Mod #37 v3: Hero.tryToPreventDeath@3437 ops 344-348: compare string comes from helper @13411 ('' once YOLO is used, so a used YOLO never revives again)
+                # Mod #35 v3: Hero.tryToPreventDeath@3437 ops 344-348: compare string comes from helper @13411 ('' once YOLO is used, so a used YOLO never revives again)
                 "hint_offset": 2943660,
                 "vanilla": _Orig("exe", 2943660, 19, "ca65aeb820e47254f72c5258a1ad0dcd9165cc48264eb5ef9d694831df1de13c", 1445049204164169637),
                 "patched": bytes.fromhex(
@@ -4431,7 +4910,7 @@ PATCHES = [
                 ),
             },
             {
-                # Mod #37 v3: Hero.tryToPreventDeath@3437 ops 1256-1257: inventory.remove(YOLO) dropped, the used YOLO stays in its slot
+                # Mod #35 v3: Hero.tryToPreventDeath@3437 ops 1256-1257: inventory.remove(YOLO) dropped, the used YOLO stays in its slot
                 "hint_offset": 2946720,
                 "vanilla": _Orig("exe", 2946720, 8, "952d642544f5e5ad8bfbed4e4d3d605b91314b8c04be3ef20da40fbd26a271de", 657789082730364112),
                 "patched": bytes.fromhex(
@@ -4439,7 +4918,7 @@ PATCHES = [
                 ),
             },
             {
-                # Mod #37 v3: Helper A: level.struct.DebugGwen.buildMainRooms@13411 rewritten as (String)->String
+                # Mod #35 v3: Helper A: level.struct.DebugGwen.buildMainRooms@13411 rewritten as (String)->String
                 "hint_offset": 6582488,
                 "vanilla": _Orig("exe", 6582488, 249, "16fa65bba165ac7c26eff3568e2ecf55684b5fbd7d5a97df97a12a740e1ca65d", 1083293090662856211),
                 "patched": bytes.fromhex(
@@ -4454,7 +4933,7 @@ PATCHES = [
                 ),
             },
             {
-                # Mod #37 v3: Helper B: level.struct.DebugSeb.buildMainRooms@13423 rewritten as (Hero, InventItem)->void: remove unless used YOLO
+                # Mod #35 v3: Helper B: level.struct.DebugSeb.buildMainRooms@13423 rewritten as (Hero, InventItem)->void: remove unless used YOLO
                 "hint_offset": 6583577,
                 "vanilla": _Orig("exe", 6583577, 326, "c7095351b2f2c1a3fa42fefd15ba1746467a8e34a2ea72117aef46415b599a24", 240620621703085514),
                 "patched": bytes.fromhex(
@@ -4472,7 +4951,7 @@ PATCHES = [
                 ),
             },
             {
-                # Mod #37 v3: Helper C: level.struct.DebugTipyx.buildMainRooms@13431 rewritten as (String)->f64: HUD icon alpha (used YOLO 0.25, vanilla Disengage rule)
+                # Mod #35 v3: Helper C: level.struct.DebugTipyx.buildMainRooms@13431 rewritten as (String)->f64: HUD icon alpha (used YOLO 0.25, vanilla Disengage rule)
                 "hint_offset": 6584832,
                 "vanilla": _Orig("exe", 6584832, 375, "7c949a7f9996b92aa7d82767ca7989b3ee30569f415ea0ab63f0de30bf9c0e9c", 1540951756359379971),
                 "patched": bytes.fromhex(
@@ -4491,7 +4970,7 @@ PATCHES = [
                 ),
             },
             {
-                # Mod #37 v3: ui.HUD.initItems@1726 ops 407-411: perk icon alpha from helper @13431 (greys out a used YOLO)
+                # Mod #35 v3: ui.HUD.initItems@1726 ops 407-411: perk icon alpha from helper @13431 (greys out a used YOLO)
                 "hint_offset": 7870474,
                 "vanilla": _Orig("exe", 7870474, 19, "6595c0fc2380f47f695ad45823c5b475464e5b92512c0dff4efe6660c2af196b", 510387534051325703),
                 "patched": bytes.fromhex(
@@ -4499,18 +4978,200 @@ PATCHES = [
                 ),
             },
             {
-                # Mod #37 v3: ui.PerkSelect reset closure @15989 ops 73-75: remove via helper @13423, so a used YOLO survives a mutation reset
+                # Mod #35 v3: ui.PerkSelect reset closure @15989 ops 73-75: remove via helper @13423, so a used YOLO survives a mutation reset
                 "hint_offset": 8431247,
                 "vanilla": _Orig("exe", 8431247, 13, "9926ecd84a637325448e67d171cbd10fc4e95e3b0cedc1658fb7cfe5f5c568c2", 1783231869103149428),
                 "patched": bytes.fromhex(
                     "1a02c000346f05084705000404"
                 ),
             },
+            {
+                # Mod #35 v4: Hero.onDamage@3433 ops 645-648 (Disengage perk-bar rebuild): perk icon alpha from helper @13431 (keeps a used YOLO greyed)
+                "hint_offset": 2936317,
+                "vanilla": _Orig("exe", 2936317, 15, "2d6a19cc816c17b24a8d7ceba8606ed1736001b987a9f53a4968c0999cd666ac", 1187408186314699605),
+                "patched": bytes.fromhex(
+                    "190dc0003477442749090d3a283a00"
+                ),
+            },
+            {
+                # Mod #35 v4: Hero.onCooldownEnd@3490 ops 234-237 (Disengage ready perk-bar rebuild): perk icon alpha from helper @13431 (keeps a used YOLO greyed)
+                "hint_offset": 3001800,
+                "vanilla": _Orig("exe", 3001800, 15, "3e4918d542f2b368451642631b7d5d1a7dff827c8e8e255380ac0ea3872ceb00", 286043048571601428),
+                "patched": bytes.fromhex(
+                    "1923c000347717272109233a283a00"
+                ),
+            },
+            {
+                # Mod #35 v4: ui.HUD closure @15364 ops 454-457 (perk-bar rebuild): perk icon alpha from helper @13431 (keeps a used YOLO greyed)
+                "hint_offset": 7875071,
+                "vanilla": _Orig("exe", 7875071, 15, "bce4c423da98286df11dfad0c441e0a7d0d5bd0a8201923b3dd5462d95e2e772", 1855716693360845471),
+                "patched": bytes.fromhex(
+                    "1928c00034771f270f09283a303a00"
+                ),
+            },
+            {
+                # Mod #35 v4: ui.PerkSelect reset closure @15989 ops 308-311 (perk-bar rebuild after a reset): perk icon alpha from helper @13431 (keeps a used YOLO greyed)
+                "hint_offset": 8432059,
+                "vanilla": _Orig("exe", 8432059, 15, "595ddf39478944da66e0e3204beaf5437742bc60d474878dfab4973e76722b90", 256568990009574607),
+                "patched": bytes.fromhex(
+                    "1929c000347711272609293a283a00"
+                ),
+            },
+            {
+                # Mod #35 v4: InventItem.getGameplayDesc@429 ops 108-115: return through helper @1632 (Does nothing. for a used YOLO)
+                "hint_offset": 7225738,
+                "vanilla": _Orig("exe", 7225738, 23, "083b743d1e15bfcd572313964e58c6573fcc3db9509798109d6e8170e745a05c", 1519696303914724721),
+                "patched": bytes.fromhex(
+                    "1a06866000064306008006800600800680064242424306"
+                ),
+            },
+            {
+                # Mod #35 v4: helper tool.TwitchIrc.join@1632 (Twitch-only, no callers) -> (InventItem, String)->String, source patches/yolo_depleted/helper_desc_1632.asm
+                "hint_offset": 7370481,
+                "vanilla": _Orig("exe", 7370481, 174, "9580a47187af119f9fe87963f976774ab98e0205b9b4c4164403061df89c795d", 1387878408535139039),
+                "patched": bytes.fromhex(
+                    "c0002a4c8660800d24490d4a03030d835381ae81ba8104070d0e2f0106520b050c00270b000c010301270b0103430b260200002e02135c030201044b390304105d050208002406815d260706052e070c260807112e080a2609080c2e09081a0a81cb09052d0a06520b050cc0002482270b000c01034f270b0103430b4301424242424242420765980100040404040404040404040404040404040404040404040404040404040404040404040400"
+                ),
+            },
+            {
+                # Mod #35 v4: string pool #9346 'Fountain not found!' (no users) -> 'Does nothing.' + 6 spaces
+                "hint_offset": 522841,
+                "vanilla": _Orig("exe", 522841, 19, "14ec9a67bfb5246224f77113eafdbd9813c457222b3f5bf6440991f8f393371e", 2022483730076833391),
+                "patched": bytes.fromhex(
+                    "446f6573206e6f7468696e672e202020202020"
+                ),
+            },
+            {
+                # Mod #35 v5: ui.Pause ctor @14628 (pause/inventory screen mutation list): icon alpha from helper @13431 (greys a used YOLO); opsplice, spec patches/yolo_depleted/14628_pause_perk_alpha.spec
+                "hint_offset": 8389808,
+                "vanilla": _Orig("exe", 8389808, 3797, "640aa3db2136ab203664dcd2bee32e9f4b47dbf8afc8f44f3e9c516d16b90d23", 1860464790408315134),
+                "patched": bytes.fromhex(
+                    "8066836089da89da00836b836a6d670383ff81ff820083ca83bf0e0d0765823a"
+                    "81ae8353819089db81900781ca839c839b096b81688169823f03824081f8250b"
+                    "08284881c581ca816a06068ce3816a28c0002e4cc0002e4c8183c0002e4b81ca"
+                    "816a28c0002e4c81ca816a28c0002e4c81ca816a28c0002e4c81548159837c81"
+                    "5e81546b81f180b780b76b81546b81546b4981be81ee2503078f5b81684a811b"
+                    "811b81f0c0002e51c0002e50814d4848836283618375820f8208828a820a0001"
+                    "002404816d260304051d02824d02000328060647062605060d240881d6260708"
+                    "251b0281e2000507240c8193260b0c05470b260a0b06470a520e050d8233270e"
+                    "000d010755270e0107030f013b100f1b0988c80a0e102932092413815d261213"
+                    "054712261112204711030f013b100f1a0286ae11102413815d26121305471206"
+                    "141a02820e12145215030f0057140f06161c02c0003923150014162911152815"
+                    "11471503170127151d171902c00039221528050d47052815110107011e020203"
+                    "051507241a818026191a084719520e050dc0004ff2270e000d010760270e0107"
+                    "061b1b0e9037190e1b0610061c1b188fd30e101c29121828050d470528181201"
+                    "07011e020203051807521d061c1a0285d61d1c29131d281d13471d241e82901a"
+                    "1e851c1d1e281d13471d241e82901a1e851b1d1e28050d4705281d130107511e"
+                    "020203051d07521f061c0107620120440317011d028ee9051f1c07201729141f"
+                    "281f14471f26211f1447212413815d2612130547122622121347222607222d03"
+                    "17003b10171b028ee6210710281f14471f26211f1547212413815d2612130547"
+                    "122622121347222607222c0317003b10171b028ee6210710281f14471f26211f"
+                    "1647212413815d2612130547122622121347222607222e0317003b10171b028e"
+                    "e6210710281d13471d281f141a0284991d1f5425c0002e4c0107011a2480ca25"
+                    "07192380cb242916230107012917072226c0003e4400241a818026191a084719"
+                    "520e050dc0002dfc270e000d010756270e0107061b1b0e9037190e1b06270317"
+                    "013b1017281d131c188fd20e27101d4718242881ec1a2884b81828522a190784"
+                    "c4183c2b07190784c3183c2c071c0285d52a2b2c18522d2b2d8206182b2d9fe1"
+                    "2a2b2d92652641302d28231647231a073423302232c0003e4526272a28325b33"
+                    "005e3300005e3301302232c0003e4633272a2432292a18222fc0003e4700241a"
+                    "818026191a084719520e050dc0004ff5270e000d010755270e0107061b1b0e90"
+                    "37190e1b06270317013b1017281d131c298fd20e27101d4729242881ec1a2884"
+                    "b82928522e190784c4293c2b07190784c3293c2c071c0285d52e2b2c29522d2b"
+                    "2d8206292b2d9fe12e2b2d92652f41312d28231647231a073423312232c0003e"
+                    "482f272e28325b33005e3300005e3301312232c0003e4933272e2432292b2922"
+                    "36c0003e4a00241a818026191a084719520e050d96ad270e000d01075e270e01"
+                    "07061b1b0e9037190e1b06270317013b1017281d131c348fd20e27101d473424"
+                    "2881ec1a2884b834285235190784c4343c2b07190784c3343c2c071c0285d535"
+                    "2b2c34522d2b2d8206342b2d9fe1352b2d92653641372d28231647231a073423"
+                    "372232c0003e4b36273528325b33005e3300005e3301372232c0003e4c332735"
+                    "2432292c34223ac0003e4d00241a818026191a084719520e050dc0004e86270e"
+                    "000d01075f270e0107061b1b0e9037190e1b06270317013b1017281d131c388f"
+                    "d20e27101d4738242881ec1a2884b838285239190784c4383c2b07190784c338"
+                    "3c2c071c0285d5392b2c38522d2b2d8206382b2d9fe1392b2d92653a413b2d28"
+                    "231647231a0734233b2232c0003e513a273928325b33005e3300005e33013b22"
+                    "32c0003e523327392432292d38223ec0003e5300241a818026191a084719520e"
+                    "050dc0004ff9270e000d01075e270e0107061b1b0e9037190e1b06270317013b"
+                    "1017281d131c3c8fd20e27101d473c242881ec1a2884b83c28523d190784c43c"
+                    "3c2b07190784c33c3c2c071c0285d53d2b2c3c522d2b2d82063c2b2d9fe13d2b"
+                    "2d92653e413f2d28231647231a0734233f2232c0003e583e273d28325b33005e"
+                    "3300005e33013f2232c0003e5933273d2432292e3c5240244281772641421252"
+                    "0e050dc0004f7f270e000d010763270e01070107013b2707061c1d02861f0540"
+                    "410e271c2643401f4743022b002743042b022b002743052b0317012743011703"
+                    "17002743001729154028050d47052844150107691e020203054407521d061c1a"
+                    "0285d61d1c29181d281d18471d0317011a17851a1d17281d18471d241e82901a"
+                    "1e851b1d1e28050d4705281d180107511e020203051d07281d18524024428177"
+                    "26414212520e050d9526270e000d010755270e01070107013b270706451d0286"
+                    "1f0540410e27452e1d02471d1e0201021d402643401f47430107013c2b072743"
+                    "042b0107013c2b072743052b031701274301170317002743001729194001074c"
+                    "0120013c2b203b472b0120013c2b203b482b281d181c468d340747481d291b46"
+                    "28461b47462226c000391d0027461a26281d1852442442817726414212520e05"
+                    "0dc0004ffa270e000d01075d270e01070107013b270706491d02861f0544410e"
+                    "27492e1d02471d1e0201021d442643441f47430107013c2b072743042b010701"
+                    "3c2b072743052b0317012743011703170027430017291a44521d06491a0285d6"
+                    "1d49291c1d281d1c471d0317011a17851a1d17281d1c471d241e82901a1e851b"
+                    "1d1e28050d4705281d1c0107511e020203051d07281d1c524a24428177264142"
+                    "12520e050d9526270e000d010755270e01070107013b2707064b1d02861f054a"
+                    "410e274b2e1d02471d1e0201021d4a26434a1f47430107013c2b072743042b01"
+                    "07013c2b072743052b0317012743011703170027430017291d4a01075b012001"
+                    "3c2b203b472b0120013c2b203b482b281d1c1c468d340747481d291f4628461f"
+                    "47462226c000391d0027461a26281d1c524c2442817726414212520e050dc000"
+                    "4ffa270e000d01075d270e01070107013b2707064d1d02861f054c410e274d2e"
+                    "1d02471d1e0201021d4c26434c1f47430107013c2b072743042b0107013c2b07"
+                    "2743052b0317012743011703170027430017291e4c2413815d26121305471226"
+                    "2212134722264f228096474f0107011a4e81724f0729204e2413815d26121305"
+                    "4712262212134722264f228096474f0107691a4e81724f0729214e2413815d26"
+                    "1213054712262212134722264f228096474f0107011a4e817f4f0729224e2413"
+                    "815d261213054712262212134722264f228096474f0107691a4e817f4f072923"
+                    "4e5250284e200647064d1d028e880550004e474d29245028050d470528502401"
+                    "07511e0202030550075250284e210647064d1d028e880550004e474d29255028"
+                    "050d47052850250107511e0202030550075250284e220647064d1d028e880550"
+                    "004e474d29265028050d47052850260107511e0202030550075250284e230647"
+                    "064d1d028e880550004e474d29275028050d47052850270107511e0202030550"
+                    "0752502413815d261213054712262212134722264f228096474f194e816c4f06"
+                    "47061c1d028e880550004e471c292f5028050d470528502f0107511e02020305"
+                    "5007521d061c1a0285d61d1c29281d281d28471d0317011a17851a1d17281d28"
+                    "471d241e82901a1e851c1d1e28050d4705281d280107511e020203051d075425"
+                    "c0002e510107011a2480ca2507192380cb240317010107012413815d26121305"
+                    "4712262212134722264f228096474f01205d1a5181764f204247512652510031"
+                    "0752652652510034075202064e3a03262451014d1b2407404e1b160706402c17"
+                    "23281d2852442442817726414212520e050dc0002e04270e000d01205f270e01"
+                    "200120013b272006451d02861f0544410e27452e1d02471d1e0201021d442643"
+                    "441f4743022b042743042b022b042743052b0353012743015303530027430053"
+                    "004044022b0e2744092b281d28471d1a5485191d444754241e82902754061e03"
+                    "5300001753521d2855281a0285d61d55241e82901a1e851c1d1e474e26564e00"
+                    "47565c20564620090104070a0d0f1215181a3a195d0e56000019578fd50e3a16"
+                    "5d0e56010019578fd50e3a135d0e56020019578fd50e3a105d0e56030019578f"
+                    "d50e3a0d06573a0b5d0e56050019578fd50e3a085d0e56060019578fd50e3a05"
+                    "5d0e56070019578fd50e3a025d0e56080019578fd50e52591b02851859571d19"
+                    "2bc00034770e2759092b06271a0e81ad4e2706270353003b10531c188fd20e27"
+                    "101d4723525a275a011d275a0059275a0318275a02401a2034235a3aa069281d"
+                    "28471d5b5b005e5b00015e5b01232226c0003e5a5b271d36260107013c2b0701"
+                    "07013c2c070107013b27070107013b5d070107013b5e0706101d5c8629062b2c"
+                    "275d5e1029295c285c29475c022b0e275c092b28050d4705285c290107691e02"
+                    "0203055c072460816b265f600518619018475f4761520e050dc0004ffb270e00"
+                    "0d010749270e0107246480c61b638fdc610e6440656306471b628fa55f654724"
+                    "13815d26121305471226221213472219028d5c221902c000391d004302424242"
+                    "4242424242424242424242424207d60802000c8a9aba62965a5696260111d003"
+                    "0007d67802004ed6925252965e76767692568a2a0111c407d61003003e3a2426"
+                    "0111a407d63003003e3a242601118407d65003003e3a242601116407d6700300"
+                    "3e3ab4260111d0030007d6543e3a9c3e5e16244e5252563e7a6a523eba525252"
+                    "563e7a6a523eba6a6a6aaa5a565a565a565a162472965252529692463e5e4646"
+                    "3e724a9a8a4e8a3e3e8ea2e21e847252d6be9a3e0e3d98052c9265809386c780"
+                    "a29fe180abc0003b8280b0926580bc86c780cb9fe180d4c0003b8280d9926580"
+                    "e586c780f49fe180fdc0003b8281029265810e86c7811d9fe18126c0003b8281"
+                    "2b9265813786c781469fe1814fc0003b828154858f816b9805816c858f819998"
+                    "05819d858f81c4980581c8858f81f2980581f6858f821d98058221c0002f9c82"
+                    "a88de382a987d582be8ffa82c0858f82ce980582d28ffa82dc8de382e694cf82"
+                    "e9893482f2932d82f3893482f5932d82f6893482f8932d82f9893482fb932d82"
+                    "fc932d82fe89348300932d830189348303932d830489348306932d8307893483"
+                    "09932d8309932d830c8206831482f5833b9806833c"
+                ),
+            },
         ],
     },
     {
         "id": "boss_linear_softcap",
-        "num": 39,
+        "num": 37,
         "name": "Boss Soft Cap: Linear Above Threshold (hidden, adjustable)",
         "before": "Bosses with a soft cap (Concierge, Conjunctivius and her tentacles, Time Keeper, Hand of the King) shrink big hits, so a single hit can never deal more than a small share of their max HP (For most bosses, 5%).\n\nVanilla Formula:\ndamage = min*M + e*K/(e+K)\ne = raw damage above min*M\nK = (max - min)*M",
         "after":  "Hits up to 3% of the boss's max HP do full damage. Damage above that is reduced to 35%, with no upper limit, so big hits still count. Both numbers are defaults and can be changed. Conjunctivius's tentacles were capped at 25% in vanilla, so they get much tankier. Not tested in game yet.\n\nModded formula:\nT = MIN * maxLife\ndamage = T + (raw - T) * MULT      (for raw above T)\n\nAlso you shouldn't mess with this mod if you don't know what you're doing. Vanilla's boss DR curve is plenty rewarding so really don't worry about it.\n(Bosses have really low max HP so you'll probably screw up the balancing. (example: Concierge & Vanilla Conjuntivius: 4096, Time Keeper: 2500, HOTK: 5900.)",
@@ -4531,7 +5192,7 @@ PATCHES = [
     },
     {
         "id": "kill_scaling_timed_doors",
-        "num": 40,
+        "num": 38,
         "name": "Kill-Scaling Timed Doors (archived, bugged)",
         "before": "Timed doors have fixed limits (Promenade 2:00, Ramparts 8:00) no matter how many enemies you kill.",
         "after":  "Each kill adds 1-3 seconds (more at higher Boss Cells) to timed doors in levels you reach afterwards. Known bugs: the bonus is lost when you load a save, and a door already on screen doesn't update.\n\n(shelved as no way to track timer without injecting GUI.)",
@@ -4553,10 +5214,10 @@ PATCHES = [
     },
     {
         "id": "hotk_shield_charge_parry_fix",
-        "num": 42,
-        "name": "Hand of the King: Shield Charge Parry Fix",
-        "before": "Parrying the Hand of the King's shield charge leaves a 1.7s 'already hit' lock on you. His next contacts and follow-up bashes in that window deal no hurtbox at all, so you can't parry them, your shield whiffs, and he just shoves you along (often into the spikes).",
-        "after":  "The lock is cleared each time he bounces off a wall, so every bash is one real attack. You either parry it or get hit once, with no more hits until his next bash.",
+        "num": 40,
+        "name": "Hand of the King Shield Charge Parry Fix",
+        "before": "Parrying Hand of the King's shield charge puts a 1.7s hit lockout on you. Follow-up bashes during that window have no active hitbox to parry, so your shield whiffs while he still shoves you along (often into the spikes).",
+        "after":  "The lockout clears each time he bounces off a wall, so every bash is a real attack you can either parry or get hit by once.",
         "file": "exe",
         "regions": [
             {
@@ -4569,10 +5230,10 @@ PATCHES = [
     },
     {
         "id": "start_items_no_repeat",
-        "num": 44,
+        "num": 42,
         "name": "Starting Items Don't Repeat From Last Run",
-        "before": "The starting room's bow, melee weapon and shield are rolled at random from your unlocked items every run, so a restart can hand you exactly the same item again.",
-        "after":  "Each starting slot avoids the item it gave you last run. (Basically allowing you to click restart in the pause screen to reroll items you don't want easier.)",
+        "before": "The starting bow, melee weapon, and shield roll purely at random, so restarting can hand you the exact same gear again.",
+        "after":  "Each starting slot avoids the item it rolled on the previous run, making pause-menu restarts reroll more reliably.",
         "file": "exe",
         "regions": [
             {
@@ -4627,10 +5288,10 @@ PATCHES = [
     },
     {
         "id": "down_no_auto_climb",
-        "num": 45,
-        "name": "Hold Down: No Auto Ledge Grab / Wall Cling",
-        "before": "Jumping or falling next to a ledge automatically grabs and pulls you up, and with the Spider Rune you automatically cling to walls you touch, with no way to drop past them.",
-        "after":  "Holding Down disables auto ledge-grabbing and wall-clinging. If you hold Down while already climbing a wall with the Spider Rune, you drop off it.",
+        "num": 43,
+        "name": "Hold Down to Skip Auto Ledge Grab & Wall Cling",
+        "before": "Jumping or falling next to a ledge automatically grabs it, and touching a wall with the Spider Rune automatically clings to it, with no way to drop past.",
+        "after":  "Holding Down disables auto ledge-grabbing and wall-clinging. Holding Down while already clinging to a wall drops you off it.",
         "file": "exe",
         "regions": [
             {
@@ -4644,7 +5305,7 @@ PATCHES = [
                 "hint_offset": 3024712,
                 "shared": "cliffgrab_3511",
                 "vanilla": SHARED_SPANS["cliffgrab_3511"]["states"][frozenset()],
-                "patched": SHARED_SPANS["cliffgrab_3511"]["states"][frozenset({45})],
+                "patched": SHARED_SPANS["cliffgrab_3511"]["states"][frozenset({43})],
             },
             {
                 # helper D3 @13425 (DebugSeb.buildSecondaryRooms): keyboard third[DOWN]
@@ -4692,10 +5353,10 @@ PATCHES = [
     },
     {
         "id": "tainted_flask_36s",
-        "num": 69,
+        "num": 63,
         "name": "Tainted Flask Lasts 3x Longer",
-        "before": "Tainted Flask's DPS bonus lasts 12 seconds after drinking a health potion.",
-        "after":  "Tainted Flask's DPS bonus lasts 36 seconds. The description shows the new duration.",
+        "before": "Tainted Flask's DPS buff lasts 12s after drinking a health flask.",
+        "after":  "Extends the buff to 36s and updates the description.",
         "file": "pak",
         "regions": [
             {
@@ -4710,10 +5371,10 @@ PATCHES = [
     },
     {
         "id": "blind_faith_mutation",
-        "num": 70,
-        "name": "New Mutation: Blind Faith (Parries Cut Skill Cooldowns)",
-        "before": "There is no Blind Faith mutation. Survival is the only color that doesn't have a cooldown mutation.",
-        "after":  "Adds Blind Faith, a Survival mutation unlocked from the start. Parries reduce remaining skill cooldowns using a similar formula to the other cooldown mutations, at roughly half the reduction (60% cap vs. 80%).",
+        "num": 64,
+        "name": "Blind Faith Mutation (Parries Cut Skill Cooldowns)",
+        "before": "Survival is the only color without a cooldown-reduction mutation.",
+        "after":  "Adds Blind Faith, a Survival mutation unlocked from the start. Parries cut remaining skill cooldowns using a formula similar to other cooldown mutations, at roughly half the reduction (60% cap vs. 80%).",
         "file": "both",
         "regions": [
             {
@@ -4858,10 +5519,10 @@ PATCHES = [
     },
     {
         "id": "scroll_effective_stats",
-        "num": 71,
-        "name": "Scroll Menu Shows What Each Scroll Is Really Worth",
-        "before": "The scroll menu shows raw HP and damage gains, not that going over a biome's expected scroll count also makes enemies tougher.",
-        "after":  "Adds a line to each scroll showing its real net gain against the next biome after over-limit scaling (e.g. Next biome: +6% dmg, +22% EHP), or how many free scrolls you have left before scaling kicks in. (See #73 for biome caps; works with #73 on or off.)",
+        "num": 65,
+        "name": "Scroll Menu Shows Real Net Scroll Value",
+        "before": "The scroll menu only shows raw HP and damage gains, hiding the enemy scaling penalty when you go over a biome's scroll cap.",
+        "after":  "Adds a line to each scroll showing its real net gain against the next biome after over-limit scaling (e.g., Next biome: +6% dmg, +22% EHP), or how many free scrolls you have left before scaling starts. Works with Mod #67 on or off.",
         "file": "exe",
         "regions": [
             {
@@ -4911,7 +5572,7 @@ PATCHES = [
             },
             {
                 # Helper hxd.fmt.hsd.Serializer.getTexture@12465 (class never constructed) rewritten as (GetText, String, dynamic)->String:
-                # vanilla get@4151 text + (HP line only, colour = template length marker) "\nNext biome: +D% dmg, +E% EHP" or "\nNo penalty, N more free"; #73-aware. Source: tools/dc-patcher/patches/scroll_effective/.
+                # vanilla get@4151 text + (HP line only, colour = template length marker) "\nNext biome: +D% dmg, +E% EHP" or "\nNo penalty, N more free"; #67-aware. Source: tools/dc-patcher/patches/scroll_effective/.
                 "file": "exe",
                 "hint_offset": 5752920,
                 "vanilla": _Orig("exe", 5752920, 1868, "91eafba21bec006dc45f36e897a505bd70aa567f8f9a33e7e3855cdf674b3220", 231854164205798645),
@@ -5212,7 +5873,7 @@ PATCHES = [
     },
     {
         "id": "corrupted_prison_route",
-        "num": 72,
+        "num": 66,
         "name": "Corrupted Prison Route (skip the biome 4 boss)",
         "before": 'The passage before Black Bridge and the passage before the Insufferable Crypt have one exit, to the boss. Corrupted Prison (an unused biome 4 level that leads to the Graveyard) exists in the game files but has no door anywhere.',
         "after":  "In those two passages the last room becomes a fork (the same corridor room as the passage after Black Bridge): one door goes to the boss as usual, the other goes to Corrupted Prison, which leads to the Graveyard passage. Using it skips the biome 4 boss (and its boss cell / drops). Corrupted Prison is unfinished. It has only a start room and an exit (few or no enemies), and its name may show in French. Cheat. Not tested in game. Also you'll end up with less scrolls.",
@@ -5271,14 +5932,14 @@ PATCHES = [
     },
     {
         "id": "scroll_overlimit_split",
-        "num": 73,
-        "name": "Scrolls Over the Limit: Enemies Get HP or Damage, Not Both",
-        "before": "Once you have more scrolls than the level expects, every extra scroll raises the enemy tier by 1 (about +13% enemy damage AND +11% enemy HP at mid-game tiers).\nEffectively this means each overleveled scroll (when you put it on your main stat) only gives you 2% more damage and you lose 11% of your HP.\n\nHere is what each biome expects you to have at 0 BC (add +2 for 1 BC, +5 for 2 BC, +8 for 3 BC, +11 for 4 BC):\nPrisoners' Quarters (Biome 1): 2\nBiome 2: 4 (Prison Depths: 8)\nBiome 3: 7–9\nBiome 4 (Bosses): 12\nBiome 5: 12–13\nBiome 6: 14–17 (Cavern: 14, Sepulcher: 16, Clock Tower: 17)\nBiome 7 (Bosses): 17 (Giant) / 22 (Time Keeper)\nBiome 8 (High Peak Castle): 23\nBiome 9 (Throne Room): 27",
-        "after":  "Over-limit scrolls no longer raise the enemy tier. Instead, they are split by your build, where the share in your main (highest) colour gives enemies +9% HP each and the off-colour share gives enemies +9% damage each. You keep about 35% of every scroll, and an off-colour HP scroll never makes enemies tankier.\n\nNote that enemy level is generated at the beginning of the biome. Meaning going over the limit only does anything when first entering the biome. In higher BCs you often won't get affected by enemy level ups at all.",
+        "num": 67,
+        "name": "Over-Limit Scrolls Raise Enemy HP or Damage, Not Both",
+        "before": "Going past a biome's expected scroll count raises the enemy tier by 1 per extra scroll (roughly +13% enemy damage and +11% enemy HP at mid-game tiers), leaving an over-limit main-stat scroll worth only ~2% net damage at the cost of 11% effective HP.\n\nExpected scroll caps at 0 BC (add +2 for 1 BC, +5 for 2 BC, +8 for 3 BC, +11 for 4 BC).\n\n- Prisoners' Quarters (Biome 1) = 2\n- Biome 2 = 4 (Prison Depths = 8)\n- Biome 3 = 7-9\n- Biome 4 (Bosses) = 12\n- Biome 5 = 12-13\n- Biome 6 = 14-17 (Cavern 14, Sepulcher 16, Clock Tower 17)\n- Biome 7 (Bosses) = 17 (Giant) / 22 (Time Keeper)\n- Biome 8 (High Peak Castle) = 23\n- Biome 9 (Throne Room) = 27",
+        "after":  "Over-limit scrolls no longer bump enemy tier. Instead, they split according to your build. Your main (highest) color's share gives enemies +9% HP per scroll, and your off-color share gives enemies +9% damage per scroll. You keep roughly 35% of every scroll, and off-color HP scrolls never make enemies tankier.\n\nEnemy levels lock in when you enter a biome, so going over the limit only matters at biome entry (and rarely happens on high BC).",
         "file": "exe",
         "regions": [
             {
-                # pr.Level.onMouseMove@2223 stops writing oldMouseX/Y (only read there); Mod #73 caches its per-level HP / damage factors in them.
+                # pr.Level.onMouseMove@2223 stops writing oldMouseX/Y (only read there); Mod #67 caches its per-level HP / damage factors in them.
                 "file": "exe",
                 "hint_offset": 6997596,
                 "vanilla": _Orig("exe", 6997596, 226, "626edfec4b59fce89d07ce9761f17b0f3aa1238aab891e80254708faed6c6db1", 2215906404460854707),
@@ -5304,7 +5965,7 @@ PATCHES = [
                 ),
             },
             {
-                # getAdjustedMobTier@4541 = max(tier, B+T+S-4) -> return tier: over-limit scrolls no longer raise the mob tier. Also Mod #32's trap calls.
+                # getAdjustedMobTier@4541 = max(tier, B+T+S-4) -> return tier: over-limit scrolls no longer raise the mob tier. Also Mod #31's trap calls.
                 "file": "exe",
                 "hint_offset": 1280066,
                 "vanilla": _Orig("exe", 1280066, 48, "169feb1f1f227860381fb801a5f0f3172a97a2d201c4953961ade2e85904e69e", 1108206633012793111),
@@ -5434,14 +6095,14 @@ PATCHES = [
     },
     {
         "id": "perk_rally",
-        "num": 79,
-        "name": "Perk Bonus Damage Heals Rally",
-        "before": "The bonus damage from +DPS mutations (like from Vengeance or Combo) doesn't heal rally.",
-        "after":  "That bonus damage now heals Rally like a normal hit, if the weapon you are using does.",
+        "num": 71,
+        "name": "Mutation Bonus Damage Heals Rally",
+        "before": "Bonus damage from +DPS mutations (like Vengeance or Combo) doesn't heal Rally.",
+        "after":  "Mutation bonus damage now heals Rally whenever the weapon triggering it heals Rally.",
         "file": "exe",
         "regions": [
             {
-                # AttackData.hit@3676 ops 5447-5451 (inside Mod #48 region 1, 'vanilla' = #48 bytes): rally gate calls helper @765(this)
+                # AttackData.hit@3676 ops 5447-5451 (inside Mod #46 region 1, 'vanilla' = #46 bytes): rally gate calls helper @765(this)
                 # instead of @5020(this.source), so a source-less perk proc passes when its isStomp marker is set.
                 "file": "exe",
                 "hint_offset": 1260256,
@@ -5457,7 +6118,7 @@ PATCHES = [
                 "patched": bytes.fromhex("8c8382fd0380b081f40781bf260200052e02021901939c024301260100184301424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424203989001000404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
             },
             {
-                # Combo proc block (Mod #64 region, 'vanilla' = #64 bytes): proc.isStomp = this.allowRally && @5020(this.source)
+                # Combo proc block (Mod #58 region, 'vanilla' = #58 bytes): proc.isStomp = this.allowRally && @5020(this.source)
                 "file": "exe",
                 "hint_offset": 1261682,
                 "vanilla": bytes.fromhex(
@@ -5492,7 +6153,7 @@ PATCHES = [
                 ),
             },
             {
-                # Melee proc block (Mod #64 region, 'vanilla' = #64 bytes): proc.isStomp = this.allowRally && @5020(this.source)
+                # Melee proc block (Mod #58 region, 'vanilla' = #58 bytes): proc.isStomp = this.allowRally && @5020(this.source)
                 "file": "exe",
                 "hint_offset": 1262486,
                 "vanilla": bytes.fromhex(
@@ -5527,7 +6188,7 @@ PATCHES = [
                 ),
             },
             {
-                # Tranquility proc block (Mod #64 region, 'vanilla' = #64 bytes): proc.isStomp = this.allowRally && @5020(this.source)
+                # Tranquility proc block (Mod #58 region, 'vanilla' = #58 bytes): proc.isStomp = this.allowRally && @5020(this.source)
                 "file": "exe",
                 "hint_offset": 1262084,
                 "vanilla": bytes.fromhex(
@@ -5562,7 +6223,7 @@ PATCHES = [
                 ),
             },
             {
-                # Extended Healing proc block (Mod #64 region, 'vanilla' = #64 bytes): proc.isStomp = this.allowRally && @5020(this.source)
+                # Extended Healing proc block (Mod #58 region, 'vanilla' = #58 bytes): proc.isStomp = this.allowRally && @5020(this.source)
                 "file": "exe",
                 "hint_offset": 1263298,
                 "vanilla": bytes.fromhex(
@@ -5597,7 +6258,7 @@ PATCHES = [
                 ),
             },
             {
-                # Tainted Flask proc block (Mod #64 region, 'vanilla' = #64 bytes): proc.isStomp = this.allowRally && @5020(this.source)
+                # Tainted Flask proc block (Mod #58 region, 'vanilla' = #58 bytes): proc.isStomp = this.allowRally && @5020(this.source)
                 "file": "exe",
                 "hint_offset": 1262892,
                 "vanilla": bytes.fromhex(
@@ -5632,7 +6293,7 @@ PATCHES = [
                 ),
             },
             {
-                # Gastronomy proc block (Mod #64 region, 'vanilla' = #64 bytes): proc.isStomp = this.allowRally && @5020(this.source)
+                # Gastronomy proc block (Mod #58 region, 'vanilla' = #58 bytes): proc.isStomp = this.allowRally && @5020(this.source)
                 "file": "exe",
                 "hint_offset": 1263704,
                 "vanilla": bytes.fromhex(
@@ -5667,7 +6328,7 @@ PATCHES = [
                 ),
             },
             {
-                # Vengeance proc block (Mod #64 region, 'vanilla' = #64 bytes): proc.isStomp = this.allowRally && @5020(this.source)
+                # Vengeance proc block (Mod #58 region, 'vanilla' = #58 bytes): proc.isStomp = this.allowRally && @5020(this.source)
                 "file": "exe",
                 "hint_offset": 1264516,
                 "vanilla": bytes.fromhex(
@@ -5702,7 +6363,7 @@ PATCHES = [
                 ),
             },
             {
-                # Support proc block (Mod #64 region, 'vanilla' = #64 bytes): proc.isStomp = this.allowRally && @5020(this.source)
+                # Support proc block (Mod #58 region, 'vanilla' = #58 bytes): proc.isStomp = this.allowRally && @5020(this.source)
                 "file": "exe",
                 "hint_offset": 1264922,
                 "vanilla": bytes.fromhex(
@@ -5740,10 +6401,11 @@ PATCHES = [
     },
     {
         "id": "games_finished_count",
-        "num": 80,
-        "name": "Games Finished Stat Counts Wins",
-        "before": "The \"Games finished\" stat stays at 0 forever. After Hand of the King, the exit cutscene saves and starts the next run first, and only adds +1 after that, so the +1 is never saved.",
-        "after":  "Winning a run adds +1 to \"Games finished\" before the game saves, so the stat now correctly goes up when you win.",
+        "num": 72,
+        "name": "Scribe Stat Tracking Fixes",
+        "aliases": ['forge_cells_spent', 'restart_cells_lost'],
+        "before": "After beating Hand of the King, the exit cutscene saves and starts the next run before adding +1 to \"Games finished\", so the stat stays at 0 forever.\n\nOnly cells spent on Collector blueprints count toward the \"Cells spent\" stat, ignoring Legendary Forge investments.\n\nRestarting a run from the pause menu discards your carried cells without adding them to the \"Cells lost\" stat.",
+        "after": "Adds +1 to \"Games finished\" before saving so wins are recorded properly.\n\nEvery cell put into the Legendary Forge now adds +1 to \"Cells spent\".\n\nRestarting from the pause menu adds your carried cells to \"Cells lost\", the same as dying.",
         "file": "exe",
         "regions": [
             {
@@ -5781,16 +6443,7 @@ PATCHES = [
                 "vanilla": _Orig("exe", 2608828, 3, "804f7db77a56ea1f39c2cfe6c76fccc385328081c2f0fd422eed420058af59ce", 68210),
                 "patched": bytes.fromhex("010801"),
             },
-        ]
-    },
-    {
-        "id": "forge_cells_spent",
-        "num": 81,
-        "name": "Legendary Forge Cells Count As Spent",
-        "before": "Cells poured into the Legendary Forge don't count toward the \"Cells spent\" stat (only the Collector's blueprints do), so cells spent comes out far lower than cells earned minus cells lost.",
-        "after":  "Every cell poured into the Legendary Forge also adds 1 to \"Cells spent\".",
-        "file": "exe",
-        "regions": [
+            # --- ex-Mod #81 forge_cells_spent ---
             {
                 # level.struct.BoatDock.buildMainRooms@13365 (dead Early Access end room, 0 callers) rewritten by fnrewrite
                 # as () -> void (type 40): Main.ME.user.userStats.cellsSpent += 1 (JNull guards). Sources
@@ -5810,15 +6463,35 @@ PATCHES = [
                 "vanilla": _Orig("exe", 7270421, 128, "e3fd28ddc3be374bd1d8a487639e503c672e1617009bbc9d1693e3a027bdb351", 709492735103360682),
                 "patched": bytes.fromhex("c0002a778f54800a1b81b8030007094f03484f031a038f5300012c0302030300430328050247051a03813b05012c030628050247050106693b07061b0281390501073a0a28050247050008051a04813a08014007043f0607010969070606093b07061b0281390501071802c000343503030143030751700f00468a529aaa0e00"),
             },
+            # --- ex-Mod #90 restart_cells_lost ---
+            {
+                # ui.DebugPopUp.close@15224 (DebugPopUp is never built; its only caller is dead closure @15238) rewritten by
+                # fnrewrite as () -> void (type 40): Game.ME.user.userStats.cellsLost += Game.ME.hero.cells (same reads as
+                # the death screen, ui.GameOver ctor @6484 ops 127-142). Sources
+                # tools/dc-patcher/patches/restart_cells_lost/helper_15224.asm + regspec_15224.txt.
+                "file": "exe",
+                "hint_offset": 7777016,
+                "vanilla": _Orig("exe", 7777016, 89, "f0a26df8740fff4f87787503c24a5c1320e15101a0fa9168bc5b612d90026e30", 455186266877799898),
+                "patched": bytes.fromhex("28c0003b7880080f835381ae81f80381af81b903002400815d260100052e0108260201132e0206260302809926040110260504082606051c0706060327051c06430742424207c5780200040404040404040404040404040400"),
+            },
+            {
+                # Whole ui.Pause Restart-confirm callback @15950 (opsplice, spec
+                # tools/dc-patcher/patches/restart_cells_lost/15950_restart_cells_lost.spec): Call0 helper @15224 after
+                # stopMusic, before writeSave. Room: daily-score flags ops 2-5 (0|2) -> Int r4 = 2.
+                "file": "exe",
+                "hint_offset": 8386297,
+                "vanilla": _Orig("exe", 8386297, 288, "290af70d3fbe4def3286f05d1db1f84ca7d37d3cda09caeaa50c1fdf7120b42e", 1211452544670842037),
+                "patched": bytes.fromhex("c0002e4dc0003e4e80158038c0002e4e000703030303836d836b836a0681ba81ae83538a0989da8362836180b784d2655d020000012d02100104512409816d26080905470826070818010580b3030200240d815d260c0d05470c260b0c11470b260a0b08190691670a210ec0003e4f1d01c0003a140607050206040e5d0f000000470f030201270f04022411816b261011054710020a293b120a1a018fa210121801c0003b782409816d26080905470819028f84082409816d2608090547085d020000012d0202241383f63a0a240d815d260c0d05470c260b0c11470b26020b0f2d0202241382b13a0124138297061406121c018f87081314124301424207d6b803004646fe92ce01040a07d6f003000c523e22039806a001825ba001980602"),
+            },
         ]
     },
 
     {
         "id": "flower_keys",
-        "num": 95,
-        "name": "Gardener's Keys Are All Flowers",
-        "before": "The Promenade has three secret rooms with a Gardener's Key. In two of them the big key just lies on the floor. In the third the key is a tiny flower you stomp three times, and it shouts \"Ouch!\", \"What the?!\" and \"Ouch!!\".",
-        "after":  "All three rooms use the stomp flower, so getting the keys works the same way every time. The flower in the stomp room sits on a low step instead of under the ceiling. Only the first flower you stomp in a run talks (all three stomps). Once that one is done, every other flower that run bursts and drops its key on the first stomp, without a word.",
+        "num": 80,
+        "name": "Gardener's Keys Are All Stomp Flowers",
+        "before": "Only one of Promenade's three Gardener's Key rooms uses the talking stomp flower; the other two just leave the key on the floor.",
+        "after":  "All three rooms use the stomp flower, and the original flower now sits on a low step instead of under the ceiling. Only the first flower you stomp in a run talks (3 stomps); the rest burst and drop their key on the first stomp silently.",
         "file": "both",
         "regions": [
             {
@@ -5861,22 +6534,22 @@ PATCHES = [
     },
     {
         "id": "whip_fast",
-        "num": 96,
-        "name": "Valmont's Whip: Faster, Bigger Tip",
-        "before": "Valmont's Whip hits for 40, or 240 if the tip lands (every crit is x2, times the whip's own x3). The tip crit zone is 9 px around the end of the whip (or half a big enemy's body radius). One crack takes about 0.75 s.",
-        "after":  "Everything about the swing is 30% faster (wind-up, animation, recovery). A normal hit does 135 DPS, and 240 for crits. The tip crit zone is 50% wider.",
+        "num": 81,
+        "name": "Valmont's Whip Faster Swing & Bigger Tip",
+        "before": "Valmont's Whip swings every 0.75s for 40 base damage (~53 DPS) or 240 on a tip crit (~320 DPS), with a 9 px crit zone at the tip (or half a big enemy's body radius).",
+        "after":  "Makes the entire swing (wind-up, animation, recovery) 30% faster and widens the tip crit zone by 50%. Damage is rebalanced to 115 base DPS and 204 crit DPS.",
         "file": "both",
         "regions": [
             {
                 # data.cdb weapon Whip strikeChain[0]: charge 0.3 -> 0.231, lockCtrlAfter 0.45 -> 0.346, new animSpd 1.3,
                 # hitFrame 10 -> 8 (Skill starts the attack anim when chargeF <= hitFrame*2, so it must shrink with animSpd
                 # to keep the crack on the hit), power 40 -> 77.9, critMul 3 -> 0.8888888889. Real crit = AttackData base critMul 2 (Const) x weapon critMul:
-                # 240 -> 120. Tooltip (v3 2026-12-05: 0.577 s cycle, same DPS): 135 DPS (240 crit). v2 2026-11-28 (v1: 72 / 160 = 144 / 320 DPS).
+                # 240 -> 120. v4 2026-12-13: power 77.9 -> 66.215 (-15%), tooltip 114.8 DPS (204 crit), real crit 102. v3 2026-12-05: 0.577 s cycle, 135 DPS (240 crit). v2 2026-11-28 (v1: 72 / 160 = 144 / 320 DPS).
                 # Room: one indent tab less per line, padding tabs before "fxStartFrame".
                 "file": "pak",
                 "hint_offset": 123965081,
                 "vanilla": _Orig("pak", 123965081, 641, "63115d9606eb4d2a298da1adfac5cb3fee4ee467a2fc161cb8066a5a4d29c160", 2275058583795558072),
-                "patched": b'"charge": 0.231,\n\t\t\t\t\t\t"coolDown": 0,\n\t\t\t\t\t\t"lockCtrlAfter": 0.346,\n\t\t\t\t\t\t"hitFrame": 8,\n\t\t\t\t\t\t"animSpd": 1.3,\n\t\t\t\t\t\t"area": {\n\t\t\t\t\t\t\t"shape": 1,\n\t\t\t\t\t\t\t"width": 6,\n\t\t\t\t\t\t\t"offsetCaseX": 0,\n\t\t\t\t\t\t\t"offsetCaseY": -0.7,\n\t\t\t\t\t\t\t"height": 3\n\t\t\t\t\t\t},\n\t\t\t\t\t\t"breachBonus": 0,\n\t\t\t\t\t\t"dynamicCharge": 0,\n\t\t\t\t\t\t"canCrit": true,\n\t\t\t\t\t\t"props": {},\n\t\t\t\t\t\t"power": [77.9],\n\t\t\t\t\t\t"animId": "atkWhip",\n\t\t\t\t\t\t"critMul": 0.8888888889,\n\t\t\t\t\t\t"glowColor": 16777215,\n\t\t\t\t\t\t"sfxCharge": "sfx/weapon_whip_charge.wav",\n\t\t\t\t\t\t"sfxRelease": "sfx/weapon_whip_release.wav",\n\t\t\t\t\t\t"sfxHit": "sfx/weapon_whip_hit.wav",\n\t\t\t\t\t\t"fxId": "fxWhip",\n\t\t\t\t\t\t\t\t\t"fxStartFrame": 0',
+                "patched": b'"charge": 0.231,\n\t\t\t\t\t\t"coolDown": 0,\n\t\t\t\t\t\t"lockCtrlAfter": 0.346,\n\t\t\t\t\t\t"hitFrame": 8,\n\t\t\t\t\t\t"animSpd": 1.3,\n\t\t\t\t\t\t"area": {\n\t\t\t\t\t\t\t"shape": 1,\n\t\t\t\t\t\t\t"width": 6,\n\t\t\t\t\t\t\t"offsetCaseX": 0,\n\t\t\t\t\t\t\t"offsetCaseY": -0.7,\n\t\t\t\t\t\t\t"height": 3\n\t\t\t\t\t\t},\n\t\t\t\t\t\t"breachBonus": 0,\n\t\t\t\t\t\t"dynamicCharge": 0,\n\t\t\t\t\t\t"canCrit": true,\n\t\t\t\t\t\t"props": {},\n\t\t\t\t\t\t"power": [66.215],\n\t\t\t\t\t\t"animId": "atkWhip",\n\t\t\t\t\t\t"critMul": 0.8888888889,\n\t\t\t\t\t\t"glowColor": 16777215,\n\t\t\t\t\t\t"sfxCharge": "sfx/weapon_whip_charge.wav",\n\t\t\t\t\t\t"sfxRelease": "sfx/weapon_whip_release.wav",\n\t\t\t\t\t\t"sfxHit": "sfx/weapon_whip_hit.wav",\n\t\t\t\t\t\t"fxId": "fxWhip",\n\t\t\t\t\t\t\t"fxStartFrame": 0',
             },
             {
                 # tool.weap.Whip.onExecute@15085 (whole function, opsplice re-encodes it): tip distance / 1.5 (v2 2026-12-04; v1 * 0.8 = x1.25) before
@@ -5891,10 +6564,10 @@ PATCHES = [
     },
     {
         "id": "sandals_wall_kick",
-        "num": 97,
-        "name": "Spartan Sandals: Faster Kicks, Wall Slams",
-        "before": "Spartan Sandals kick slowly (40 dmg every 0.75s for 53 DPS) with a low, 1-cell hitbox. Knockback fades after 5 kicks on the same enemy and is only 25% on elites. Kicks interrupt enemy windups, and wall slams add bonus damage and a 1s stun. Only the kick itself heals Rally.",
-        "after":  "Half the cooldown, double knockback with no decay (50% on elites), and 140 base / 170 wall-slam DPS (shown as crit). Hitbox is now 2.7 cells and centred, like the Rusty Sword. Wall slams and fall damage heal Rally, and kicks only stun on wall hits.",
+        "num": 82,
+        "name": "Spartan Sandals Faster Kicks & Wall Slams",
+        "before": "Spartan Sandals kick slowly (40 damage every 0.75s, 53 DPS) with a low 1-cell hitbox. Knockback decays after 5 kicks on the same enemy and is only 25% on elites. Kicks interrupt wind-ups, wall slams deal bonus damage plus a 1s stun, and only the kick itself heals Rally.",
+        "after":  "Halves the cooldown, doubles knockback with no decay (50% on elites), and sets DPS to 140 base / 170 wall slam (shown as a crit). Hitbox is now 2.7 cells and centered like the Rusty Sword. Wall slams and fall damage heal Rally, and kicks only stun on wall hits.",
         "file": "both",
         "regions": [
             {
@@ -5938,7 +6611,7 @@ PATCHES = [
             },
             {
                 # Helper hl.types.ArrayBytes_Single.map@127 (unreferenced, deadlow) via fnrewrite with createFromHeroAndHit@3682's type:
-                # createFromHero + isStomp = true + hit. Mod #79's Rally gate (@765: null source -> isStomp) then lets the wall slam heal Rally.
+                # createFromHero + isStomp = true + hit. Mod #71's Rally gate (@765: null source -> isStomp) then lets the wall slam heal Rally.
                 # (v5's forced crit display was reverted: user found it ugly.)
                 # Source tools/dc-patcher/patches/sandals_wall_kick/helper_127.asm (fnrewrite 127 3682 "3682:0,3682:1,3682:2,3682:3,3682:4,3676:85,3682:6").
                 "file": "exe",
@@ -5998,10 +6671,10 @@ PATCHES = [
     },
     {
         "id": "shop_swap_prompt",
-        "num": 98,
-        "name": "Shops + Altars Always Ask Which Item to Swap",
-        "before": "Buying a weapon or skill at a shop, or taking one from a 'take only 1' altar, goes straight into a free slot. The 'which item do you want to swap?' screen only shows up when both slots are full.",
-        "after":  "At shops and 'take only 1' altars, weapons and skills always open the swap screen. so you don't accidentally buy an item you didn't want.",
+        "num": 83,
+        "name": "Shops & Altars Always Show the Swap Screen",
+        "before": "Buying gear at a shop or picking from a \"take only 1\" altar automatically fills an empty slot without asking, only opening the swap screen when both slots are full.",
+        "after":  "Always opens the swap screen at shops and altars so you don't accidentally buy or pick up an item you didn't want.",
         "file": "exe",
         "regions": [
             {
@@ -6039,10 +6712,10 @@ PATCHES = [
     },
     {
         "id": "ramparts_blueprint_end",
-        "num": 99,
-        "name": "Ramparts Always Has Your Missing Blueprint Ending",
-        "before": "The Ramparts dead end you drop down to is random. About 70% of runs have one, and then it's a 1 in 3 draw between the Nerves of Steel blueprint room, the Stun Grenade blueprint room and an empty room (about 23% each blueprint).",
-        "after":  "If you don't have the Nerves of Steel blueprint yet, the Ramparts always has its ending. Once you have it, but not Stun Grenade, it always has the Stun Grenade ending. With both, it's random as in vanilla. 'Have' = unlocked at the Collector or carried this run.",
+        "num": 84,
+        "name": "Ramparts Guarantees Missing Blueprint Endings",
+        "before": "The Ramparts drop-down dead end only spawns ~70% of the time and splits evenly between Nerves of Steel, Stun Grenade, and an empty room (~23% each).",
+        "after":  "Guarantees the Nerves of Steel room if you don't have it yet, then the Stun Grenade room once you do (\"have\" = unlocked or currently carried). Once you have both, it's random like vanilla.",
         "file": "exe",
         "regions": [
             {
@@ -6066,10 +6739,11 @@ PATCHES = [
     },
     {
         "id": "homunculus_free",
-        "num": 100,
-        "name": "Homunculus Rune: Tap to Throw, Hold to Steer, No Stun",
-        "before": "Pressing the Homunculus key always locks your body to steer the head, freezes you briefly on throw and landing, and cancels if you attack or roll.",
-        "after":  "Tap to throw your head while keeping full body control (returns on landing or after 1s unless it latches onto an enemy). Hold (~0.5s) to steer like vanilla with no freeze frames—and you can still attack, parry, roll, or pause while steering.",
+        "num": 85,
+        "name": "Homunculus Feel",
+        "aliases": ['homunc_bite_every_tick'],
+        "before": "Pressing the Homunculus key always locks your body to steer the head, freezes you briefly on throw and landing, and cancels if you attack or roll.\n\nThe thrown Homunculus head only checks for enemies to bite every 0.1s, letting it fly right past them.",
+        "after": "Tap to throw your head while keeping full body control (it returns on landing or after 1s unless it latches onto an enemy). Hold (~0.5s) to steer like vanilla with no freeze frames, and you can still attack, parry, roll, or pause while steering.\n\nChecks for enemies on every physics frame (30 times a second) from the moment it leaves your body.",
         "file": "exe",
         "regions": [
             {
@@ -6172,14 +6846,21 @@ PATCHES = [
                 "vanilla": _Orig("pak", 219991745, 8, "b131bb7f0b77d0130088125b3a5fb520f346d8de0d6db5098febd1ce1b2c6b91", 740511597233941894),
                 "patched": bytes.fromhex("120000004d9e0200"),
             },
+            # --- ex-Mod #176 homunc_bite_every_tick ---
+            {
+                # Homunculus.fixedUpdate@5537 op 3729: victim search throttle cd.hasSetMs(-1887436800, 100) -> 1 ms (Float pool 21=100 -> 20=1); gone by the next Entity.preUpdate cd tick. The 99999 s "already bit" set at ops 5464-5499 is untouched.
+                "hint_offset": 3307375,
+                "vanilla": _Orig("exe", 3307375, 15, "aeca3c616356d845b2e6b3ef755bf91ade615cdbc369ff876dcbce65e65943b2", 1835890049623128322),
+                "patched": bytes.fromhex("2f4f4628090c020e140106723c0f06"),
+            },
         ],
     },
     {
         "id": "secret_walls_visible",
-        "num": 91,
-        "name": "Prisoners Quarters Secret Walls Look Passable",
-        "before": "The game has two kinds of walls you can walk through. One looks crumbly with holes in it, so you can tell it's passable. The other looks exactly like solid wall, which is how the Disengagement blueprint in the Prisoners' Quarters stays hidden.",
-        "after":  "In the Prisoners' Quarters every walk-through wall uses the crumbly, holey look, so its secrets can be spotted. Every other biome looks like vanilla.",
+        "num": 78,
+        "name": "Prisoners' Quarters Secret Walls Look Passable",
+        "before": "Some walk-through walls in Prisoners' Quarters (including the Disengagement blueprint secret) look completely solid instead of using the crumbly, holey passable wall texture.",
+        "after":  "Every walk-through wall in Prisoners' Quarters uses the crumbly passable look. Other biomes are unchanged.",
         "file": "exe",
         "regions": [
             {
@@ -6204,9 +6885,9 @@ PATCHES = [
     },
     {
         "id": "interact_keeps_roll",
-        "num": 101,
-        "name": "Interact Doesn't Cancel Roll",
-        "before": "Pressing Interact (R) during a roll (picking up an item, opening a door, using an altar) cancels the roll.",
+        "num": 86,
+        "name": "Interacting Doesn't Cancel Rolls",
+        "before": "Pressing Interact (R) mid-roll to pick up items, open doors, or use altars cancels the roll.",
         "after":  "Interacting during a roll no longer cancels it.",
         "file": "exe",
         "regions": [
@@ -6222,32 +6903,12 @@ PATCHES = [
     },
 
     {
-        "id": "rally_cine_pause",
-        "num": 102,
-        "name": "Rally Doesn't Drain During Cutscenes",
-        "before": "The orange Rally bar keeps draining during cutscenes (like going through a door, teleportation, etc), so Rally you could have won back is gone by the time you get control again.",
-        "after":  "The Rally bar freezes while a cutscene is playing and resumes draining once you have control again.",
-        "file": "exe",
-        "regions": [
-            {
-                # Hero.fixedUpdate@3533 ops 58-135 (Hero.hx:4412-4416, the Rally drain), same 78 ops / 279 B: after the curRally > life
-                # test, the hasCinematic check from ops 217-229 (curCine alive || global@414.ME) jumps to op 136. Room from the duplicate
-                # "P_Rally" string build (86-90, reg21 still holds it) and the "Rally ended" debug log (110-132); Mov r0=r0 pads.
-                # Builder tools/dc-patcher/patches/rally_cine_pause/build.py.
-                "file": "exe",
-                "hint_offset": 3158534,
-                "vanilla": _Orig("exe", 3158534, 279, "c61b0b924d0631415bedc643bedc1452a987452f9ffef087f0c68430fd29369d", 1807484936173447078),
-                "patched": bytes.fromhex("280480822805243c06053606044a2810104710260910114709261f091e2e1f02261e1f042d1e422422819e262122052f213f26040080822805253c060502070c090606070105583c07050a06060728138096471352150514c00029472715001401055e271501051a02817e13152d02110105693c0705241a818526191a0847192618190447181a0381ca1815411b03471b2a171b84bc4717261617093f05163c08050a0707083a020105693c070509060607080404062700808204280480822805243c0605370604142805243c04052980820400c0000000c000000000c0000000c000000000c0000000800000800000000000000000000000000000000000000000000000000000000000000000000000000000000000"),
-            },
-        ]
-    },
-    {
         "id": "legend_star_rework",
-        "num": 105,
-        "name": "Legendary Stars Rework: 2 Stars, Duplicates Stack",
-        "aliases": ['119', 'volley_affix_stacks', '116', 'runspeed_affixes_stack'],
-        "before": "Legendaries get 1 guaranteed starred affix plus a 15% chance for a fixed item-specific star (which deletes 1–2 normal affixes and is often already in the normal pool). Duplicate affixes can't roll, and multiple speed stars across your gear don't stack.",
-        "after":  "Removes fixed special stars and affix deletion. Legendaries get 1 guaranteed star plus a 17% chance for a second star from the normal pool (new drops only). Selected stars can now roll twice and stack:\n\nDouble/Quad Damage, Leech, Bleed/Poison on hit, and Full-HP damage (e.g. 2x Double = 3x dealt & taken, 2x Bleed = 2 stacks).\n\nArrow Volley (skills/grenades): adds a second 8-arrow volley in the same burst.\n\nSpeed stars (+20% kill/crit, +40% skill): stack across duplicates and all equipped items (affects running, climbing, and rolling).",
+        "num": 88,
+        "name": "Legendary Stars Rework (Up to 2 Stars, Duplicates Stack)",
+        "aliases": ['volley_affix_stacks', 'runspeed_affixes_stack'],
+        "before": "Legendaries get 1 guaranteed starred affix plus a 15% chance for a fixed item-specific star that deletes 1-2 normal affixes. Duplicate affixes can't roll, and speed stars don't stack across gear.",
+        "after":  "Removes fixed item-specific stars and affix deletion. Legendaries now drop with 1 guaranteed star plus a 17% chance for a second star from the normal pool (new drops only).\n\nSelected stars can now roll twice and stack.\n\n- Double/Quad Damage, Leech, Bleed/Poison on hit, and Full-HP damage (e.g., 2x Double = 3x dealt and taken, 2x Bleed = 2 stacks).\n- Arrow Volley on skills/grenades adds a second 8-arrow volley in the same burst.\n- Speed stars (+20% on kill/crit, +40% on skill) stack across duplicates and all equipped gear, affecting running, climbing, and rolling.",
         "file": "exe",
         "regions": [
             {
@@ -6714,10 +7375,10 @@ PATCHES = [
 
     {
         "id": "rampart_full_forcefield",
-        "num": 92,
-        "name": "Rampart Parry Forcefield Always 3s",
-        "before": "Rampart's parry forcefield is 3s x (0.2 + 0.8 x a diminishing factor). The factor drops after 5 parries on the same enemy (0 at 20) and is 0 when that enemy is dead. The parry's counter hit lands first, so a parry that kills the attacker gives only a 0.6s forcefield.",
-        "after":  "Rampart's parry forcefield always lasts its full 3s, as in the modern game.",
+        "num": 79,
+        "name": "Rampart Parry Forcefield Always Lasts 3s",
+        "before": "Rampart's parry forcefield shrinks after 5 parries on the same enemy and drops to 0.6s whenever the parry's counter hit kills the attacker.",
+        "after":  "Rampart's parry forcefield always lasts the full 3s, matching modern Dead Cells.",
         "file": "exe",
         "regions": [
             {
@@ -6731,42 +7392,13 @@ PATCHES = [
         ]
     },
 
-    {
-        "id": "restart_cells_lost",
-        "num": 90,
-        "name": "Restart Counts Cells As Lost",
-        "before": "Restarting a run from the pause menu throws away the cells you carry, but they don't count toward the \"Cells lost\" stat (only dying adds them).",
-        "after":  "Restarting from the pause menu adds the cells you carried to \"Cells lost\", the same as dying does.",
-        "file": "exe",
-        "regions": [
-            {
-                # ui.DebugPopUp.close@15224 (DebugPopUp is never built; its only caller is dead closure @15238) rewritten by
-                # fnrewrite as () -> void (type 40): Game.ME.user.userStats.cellsLost += Game.ME.hero.cells (same reads as
-                # the death screen, ui.GameOver ctor @6484 ops 127-142). Sources
-                # tools/dc-patcher/patches/restart_cells_lost/helper_15224.asm + regspec_15224.txt.
-                "file": "exe",
-                "hint_offset": 7777016,
-                "vanilla": _Orig("exe", 7777016, 89, "f0a26df8740fff4f87787503c24a5c1320e15101a0fa9168bc5b612d90026e30", 455186266877799898),
-                "patched": bytes.fromhex("28c0003b7880080f835381ae81f80381af81b903002400815d260100052e0108260201132e0206260302809926040110260504082606051c0706060327051c06430742424207c5780200040404040404040404040404040400"),
-            },
-            {
-                # Whole ui.Pause Restart-confirm callback @15950 (opsplice, spec
-                # tools/dc-patcher/patches/restart_cells_lost/15950_restart_cells_lost.spec): Call0 helper @15224 after
-                # stopMusic, before writeSave. Room: daily-score flags ops 2-5 (0|2) -> Int r4 = 2.
-                "file": "exe",
-                "hint_offset": 8386297,
-                "vanilla": _Orig("exe", 8386297, 288, "290af70d3fbe4def3286f05d1db1f84ca7d37d3cda09caeaa50c1fdf7120b42e", 1211452544670842037),
-                "patched": bytes.fromhex("c0002e4dc0003e4e80158038c0002e4e000703030303836d836b836a0681ba81ae83538a0989da8362836180b784d2655d020000012d02100104512409816d26080905470826070818010580b3030200240d815d260c0d05470c260b0c11470b260a0b08190691670a210ec0003e4f1d01c0003a140607050206040e5d0f000000470f030201270f04022411816b261011054710020a293b120a1a018fa210121801c0003b782409816d26080905470819028f84082409816d2608090547085d020000012d0202241383f63a0a240d815d260c0d05470c260b0c11470b26020b0f2d0202241382b13a0124138297061406121c018f87081314124301424207d6b803004646fe92ce01040a07d6f003000c523e22039806a001825ba001980602"),
-            },
-        ]
-    },
 
     {
         "id": "yolo_shield_6s",
-        "num": 82,
+        "num": 73,
         "name": "YOLO Revive Forcefield Lasts 6s",
-        "before": "A YOLO revive gives a 3s forcefield (Disengagement's is 6s).",
-        "after":  "A YOLO revive gives a 6s forcefield, as long as Disengagement's.",
+        "before": "A YOLO revive gives a 3s forcefield (compared to Disengagement's 6s).",
+        "after":  "Extends the YOLO revive forcefield to 6s.",
         "file": "exe",
         "regions": [
             {
@@ -6781,11 +7413,11 @@ PATCHES = [
     },
     {
         "id": "louder_clock_tower_bells",
-        "num": 83,
-        "name": "Better Clock Tower Bells (Louder, Forward or Backward, Bell-Ringer's Key)",
-        "aliases": ['88', 'bell_shake_volume', '94', 'clock_tower_bells_forward_or_backward', '93', 'bell_key_name'],
-        "before": "Clock Tower secret bells are much quieter than other sounds (easily drowned out by music), only work in one fixed order, and drop a \"Bell Tower Key\".",
-        "after":  "Makes the bells much louder (playing at your loudest volume slider) and adds screen shake when hit. You can now ring them in forward or reverse order, and the key is renamed to \"Bell-Ringer's Key\".",
+        "num": 74,
+        "name": "Better Clock Tower Bells (Louder, Either Order, Bell-Ringer's Key)",
+        "aliases": ['bell_shake_volume', 'clock_tower_bells_forward_or_backward', 'bell_key_name'],
+        "before": "Clock Tower secret bells are quiet enough to be drowned out by music, only accept one fixed order, and drop a \"Bell Tower Key\".",
+        "after":  "Bells play at your loudest volume slider with screen shake on hit, can be rung in either forward or reverse order, and drop a renamed \"Bell-Ringer's Key\".",
         "file": "both",
         "regions": [
             {
@@ -9015,7 +9647,7 @@ PATCHES = [
                 "hint_offset": 3668416,
                 "shared": "bellring_9711",
                 "vanilla": SHARED_SPANS["bellring_9711"]["states"][frozenset()],
-                "patched": SHARED_SPANS["bellring_9711"]["states"][frozenset({83})],
+                "patched": SHARED_SPANS["bellring_9711"]["states"][frozenset({74})],
             },
             # Was Mod #93 (Bell-Ringer's Key name).
             # English lang .mo inside res.pak (starts at 219971629). The new name is longer than the old
@@ -9046,7 +9678,7 @@ PATCHES = [
     },
     {
         "id": "block_no_malaise",
-        "num": 84,
+        "num": 75,
         "name": "Shield Blocks Don't Give Malaise",
         "before": "Parrying a Malaise-carrying enemy adds no Malaise, but a normal held-shield block (reduced damage) still adds pips.",
         "after":  "Held-shield blocks add no Malaise either: only hits that actually get through your guard add pips. Parries are unchanged.\n\n(parked due to not a necessary change & reducing mod # bloat.)",
@@ -9078,7 +9710,7 @@ PATCHES = [
     },
     {
         "id": "dupe_items_reroll",
-        "num": 87,
+        "num": 77,
         "name": "Duplicate Items: 50% Reroll",
         "before": "Map item drops come from per-colour shuffled pools that ignore what you carry, so a weapon or skill you already hold can drop again at full odds (only its affixes are forced to differ).",
         "after":  "When a map drop would be a weapon or skill you already carry, it has a 50% chance to be swapped for the next item in the pool. Uses the level's seeded random, so seeded runs stay the same.",
@@ -9190,14 +9822,14 @@ PATCHES = [
 
     {
         "id": "melee_fast_announce",
-        "num": 106,
-        "name": "'!!' Warning on Melee Attacks Too Fast to React To",
-        "before": "Elites charge their attacks 2x faster. The game never says so, and a Runner's 0.45s slash becomes 0.225s, with the same '!' as a slow attack.",
-        "after":  "When a melee attack winds up in less than 0.3s, its warning shows as '!!'. Projectile and bomb attacks keep the normal '!' because their travel time adds reaction time.",
+        "num": 89,
+        "name": "'!!' Warning on Unreactable Melee Attacks",
+        "before": "Elites wind up attacks 2x faster (turning a Runner's 0.45s slash into 0.225s) while still showing the standard '!' warning.",
+        "after":  "Melee attacks with less than 0.3s of wind-up display '!!' instead of '!'. Projectiles and bombs keep '!' since their travel time adds reaction time.",
         "file": "exe",
         "regions": [
             {
-                # Helper level.struct.T_BoatDock.buildMainRooms@13538 (0 callers) rewritten as (MobAttack)->void: the attackAnnounce part of vanilla announce (announced/onAnnounce now in announce@2163), but a melee attack (onTouchEntity != ctor default @2168, via fun_compare@5209) with total windup (chargeMaxF via Mod #28 helper @9235) < 0.28 s draws Fx.attackAnnounce twice at owner.xr -/+0.25, each "!" (fx.pool.all[nalloc] read before the call) at scale 1.6 = 80% (vanilla 2), the second copies the first one's tile (v10 2026-12-08). Source tools/dc-patcher/patches/melee_fast_announce/
+                # Helper level.struct.T_BoatDock.buildMainRooms@13538 (0 callers) rewritten as (MobAttack)->void: the attackAnnounce part of vanilla announce (announced/onAnnounce now in announce@2163), but a melee attack (onTouchEntity != ctor default @2168, via fun_compare@5209) with total windup (chargeMaxF via Mod #27 helper @9235) < 0.28 s draws Fx.attackAnnounce twice at owner.xr -/+0.25, each "!" (fx.pool.all[nalloc] read before the call) at scale 1.6 = 80% (vanilla 2), the second copies the first one's tile (v10 2026-12-08). Source tools/dc-patcher/patches/melee_fast_announce/
                 "file": "exe",
                 "hint_offset": 6632712,
                 "vanilla": _Orig("exe", 6632712, 249, "efbea47f1fdd3b342fe02aed7a29a2ad03b8ffc2f3aead5a0e1bf22f9e9519ef", 2209579561482465426),
@@ -9214,10 +9846,10 @@ PATCHES = [
     },
     {
         "id": "elite_push_iframes",
-        "num": 107,
+        "num": 90,
         "name": "Elite Push Gives Invisible Iframes",
-        "before": "When an elite gets angry it pushes you away and stuns you for 0.35s, and enemies can still hit you during that stun.",
-        "after":  "The elite push also makes you invincible (no visual) for the stun plus 0.3s, 0.65s in total. The push and the stun are unchanged.",
+        "before": "When an elite aggros and pushes you away, you're stunned for 0.35s and can be hit during the stun.",
+        "after":  "The elite push now gives invisible iframes for the stun plus 0.3s (0.65s total). The push and stun are unchanged.",
         "file": "exe",
         "regions": [
             {
@@ -9241,10 +9873,10 @@ PATCHES = [
 
     {
         "id": "necromancy_double",
-        "num": 110,
+        "num": 91,
         "name": "Necromancy Heals Twice as Much",
-        "before": "Necromancy heals 2 HP per kill (scaled up by your tier).",
-        "after":  "Necromancy heals 4 HP per kill (scaled the same way). The tooltip shows the new number.",
+        "before": "Necromancy heals 2 HP per kill (scaled by tier).",
+        "after":  "Necromancy heals 4 HP per kill (scaled the same way), with an updated tooltip.",
         "file": "pak",
         "regions": [
             {
@@ -9254,17 +9886,17 @@ PATCHES = [
                 "anchor": b'"id": "P_HealOnKill"',
                 "search_window": 400,
                 "vanilla": _Orig("pak", 123720372, 11, "1a88ac2f0c38fdefe24c8cb0f054b8e2136597b7292a7a13bbd4c2225daecf10", 1147289069727429648),
-                "patched": b'"power": 4,',
+                "patched": _Orig("pak", 123617220, 11, "df01b92f2fc17682889214ebbb4bd1d48cc803d2d7640314f4563655cb3c4b66", 1147289069727430162),
             },
         ]
     },
 
     {
         "id": "triage_forcefield_6s",
-        "num": 111,
-        "name": "Emergency Triage: Full Heal",
-        "before": "Emergency Triage protects you for 3s after drinking a health flask, but flasks only heal 45% of max HP instead of 60%.",
-        "after":  "Emergency Triage keeps its 3s forcefield and flasks heal the normal 60%. The description no longer mentions reduced healing.",
+        "num": 92,
+        "name": "Emergency Triage Keeps Full Flask Heal",
+        "before": "Emergency Triage adds a 3s forcefield after drinking a flask, but cuts flask healing from 60% to 45% max HP.",
+        "after":  "Keeps the 3s forcefield while restoring full 60% flask healing, and removes the heal penalty line from the description.",
         "file": "pak",
         "regions": [
             {
@@ -9277,40 +9909,22 @@ PATCHES = [
                 "patched": b'"prct2": 0.6 ',
             },
             {
-                # lang/main.en.mo msgstr 1435 (Triage description), shared with #112, see SHARED_SPANS["triage_desc_en"].
+                # lang/main.en.mo msgstr 1435 (Triage description), shared with #36, see SHARED_SPANS["triage_desc_en"].
                 "file": "pak",
                 "hint_offset": 220146219,
                 "shared": "triage_desc_en",
                 "vanilla": SHARED_SPANS["triage_desc_en"]["states"][frozenset()],
-                "patched": SHARED_SPANS["triage_desc_en"]["states"][frozenset({111})],
-            },
-        ]
-    },
-    {
-        "id": "triage_speed_text",
-        "num": 112,
-        "name": "Emergency Triage Shows the Real Flask Speed",
-        "before": "Emergency Triage says flask use speed is increased by 300%, when it is actually increased by 200%.",
-        "after":  "The description says the use speed is increased by 200%.",
-        "file": "pak",
-        "regions": [
-            {
-                # lang/main.en.mo msgstr 1435, shared with #111, see SHARED_SPANS["triage_desc_en"].
-                "file": "pak",
-                "hint_offset": 220146219,
-                "shared": "triage_desc_en",
-                "vanilla": SHARED_SPANS["triage_desc_en"]["states"][frozenset()],
-                "patched": SHARED_SPANS["triage_desc_en"]["states"][frozenset({112})],
+                "patched": SHARED_SPANS["triage_desc_en"]["states"][frozenset({92})],
             },
         ]
     },
     {
         "id": "malaise_rework",
-        "num": 113,
-        "name": "Malaise Damage Rework (1%/s at 10/10, Capped at 10, LETHAL! Log, Forcefield Block + Bar Warning)",
-        "aliases": ['86', 'malaise_lethal_title', '89', 'malaise_hp_flash', 'malaise_flash', 'forcefield_malaise', '108', 'malaise_cap_10', '109', 'malaise_tick_raw'],
-        "before": "10/10 Malaise kills you in 1–2s through OSP and forcefields, can stack past 10/10, and gives no log or health bar warning at lethal levels.",
-        "after":  "Caps Malaise at 10/10 and changes 10/10 drain to a flat 1% max HP/s (ignores DR/+damage taken, blocked by Disengagement). Logs Malaise infection level: LETHAL! at 10/10 and flashes your health bar from 9/10 onward whenever Disengagement isn't ready.",
+        "num": 76,
+        "name": "Malaise Rework",
+        "aliases": ['malaise_lethal_title', 'malaise_hp_flash', 'malaise_flash', 'forcefield_malaise', 'malaise_cap_10', 'malaise_tick_raw'],
+        "before": "10/10 Malaise kills you in 1-2s through OSP and forcefields, can stack past 10/10, and gives no log or health bar warning.\n\n10/10 Malaise ticks also wipe out your orange Rally bar.",
+        "after": "Caps Malaise at 10/10 and changes 10/10 damage to a flat 1% max HP/s (ignores DR and +damage taken, blocked by Disengagement).\n\nLogs \"Malaise infection level: LETHAL!\" at 10/10 and flashes your health bar from 9/10 onward whenever Disengagement isn't ready.\n\n10/10 Malaise ticks no longer affect your Rally bar.",
         "file": "exe",
         "regions": [
             # From Mod #12 (region 1): Hero.fixedUpdate@3533 ops 1288-1295, 10-pip Malaise tick = 0.2 * 0.01 * maxLife (1% max HP/s).
@@ -9319,7 +9933,7 @@ PATCHES = [
                 "vanilla": _Orig("exe", 3162731, 28, "abfd45a5760d1981b424f96f85081a1e8f1aae180b91e8518c621623d9f1f6a4", 2174611898454534370),
                 "patched": bytes.fromhex("2805253c0605020b3e0906060b090b0b0b090b0b0b090b0b0b000b0b"),
             },
-            # ---- from Mod #86 ----
+            # ---- from Mod #76 ----
             {
                 # Hero.setInfection@3392 (whole function, opsplice --drop-assigns): insert before op 426: if old ratio (r10) < 1 and new (r17) >= 1
                 # -> Call1 helper@12473(this), jump to Ret. Spec tools/dc-patcher/patches/malaise_lethal/3392_lethal.spec.
@@ -9404,7 +10018,7 @@ PATCHES = [
                     "4d616c6169736520696e66656374696f6e206c6576656c3a204c455448414c212020202020202020202000"
                 ),
             },
-            # ---- from Mod #89 ----
+            # ---- from Mod #76 ----
             {
                 # ui.HUD.postUpdate@1737 ops 96-105 inside Mod #4 region 0 ('vanilla' = Mod #4 layout): life-ratio check ->
                 # Call2 reg10 = helper@15231(hero, reg10 = OSP cooldown running) + 4x JAlways +0 + 5x Nop (same op count). Needs Mod #4.
@@ -9434,7 +10048,7 @@ PATCHES = [
                 "vanilla": _Orig("exe", 7109963, 106, "34bf926c722587de4ccee15c4581482917023c1795fd9230b50ef8d1ab281829", 194350809520426488),
                 "patched": bytes.fromhex("8c90939d80091781f481bf002103030e0606260301362e030a26050300010482be31040507260603010105000e0404054c0706040208043608070143021a028e5c0001430242424242424242424207464801000404040404040404040404040404040404040404040400"),
             },
-            # ---- from Mod #108 ----
+            # ---- from Mod #76 ----
             {
                 # Hero.addInfection@3393 (every Malaise increase: enemy hits, food, YOLO) rewritten: round(current) + amount, capped at 10. Source tools/dc-patcher/patches/malaise_cap10/
                 "file": "exe",
@@ -9442,7 +10056,7 @@ PATCHES = [
                 "vanilla": _Orig("exe", 2893093, 112, "76c56ae14818e8eccba7b24a3acb5c4ebdc1e4424e2dfbfd3ac852f102446a2e", 627626481104436510),
                 "patched": bytes.fromhex("800a1b81f803650706830d000306062f02020303013b0203240581bd1a04872e0005020900070804093e070807070701010160330701010007011b068d400007024306424242424242424242424242420183100f00040404040404040404040404040404040404040404040404040400"),
             },
-            # ---- from Mod #109 ----
+            # ---- from Mod #76 ----
             {
                 # Helper en.inter.TwitchChest.onOutOfGameChange@10259 rewritten as (AttackData)->f64: Malaise tick (Poison, triggersGlobalHitShield false, source null) = baseDmg * dmgMultiplier (0 stays 0); else rawFinalDmg * (1 + dmgBonusMul). Source tools/dc-patcher/patches/malaise_tick_raw/
                 "file": "exe",
@@ -9457,28 +10071,32 @@ PATCHES = [
                 "vanilla": _Orig("exe", 1256736, 17, "162dd58d2eb58284f3d9e7bec3cde90b63565c28354a437b4302b11fc8b9990a", 222065403685154284),
                 "patched": bytes.fromhex("2901311931c00028130000800080004242"),
             },
+            {
+                # Malaise half of the Rally filter (from #12, 2026-12-17), shared with #12 and #57, see SHARED_SPANS["rally_3438"].
+                "file": "exe",
+                "hint_offset": 2949294,
+                "shared": "rally_3438",
+                "vanilla": SHARED_SPANS["rally_3438"]["states"][frozenset()],
+                "patched": SHARED_SPANS["rally_3438"]["states"][frozenset({76})],
+            },
         ]
     },
     {
         "id": "timed_dual_scrolls",
-        "num": 114,
-        "name": "Timed Doors Give Dual Scrolls, Levels Get the Power Scroll",
-        "before": "Timed-door rooms give a power scroll.",
-        "after":  "Timed-door rooms give a dual scroll.\nThe level has a dual scroll swapped with a power scroll. (Total number of power & dual stay the same)",
+        "num": 93,
+        "name": "Timed Doors Give Dual Scrolls, Biomes Get the Power Scroll",
+        "before": "Timed-door rooms contain a Power Scroll.",
+        "after":  "Swaps each timed door's Power Scroll with one of the biome's Dual Scrolls, keeping total Power and Dual Scrolls unchanged. (The timed door gets the biome's first Dual Scroll, which has a 17% chance to include your main stat.)",
         "file": "both",
         "regions": [
             {
                 # LootGen.generate@13605 ops 5559-5600 (TimedTreasure genData tierUps loop: Twitch / group-4 AllUp / AnyUp item name)
                 # -> copy of ops 1466-1496 (RandList from the doubleUps weight map reg81, draw -> reg7; Null uses reg37, not reg46)
-                # + Mov r0 r0 filler; first op restores reg81 from reg15 (see next region). Same op count and bytes, so Mod #44's later regions in generate don't move. reg81 is reused at op 2938, hence the reg15 park. Hand-encoded (opsplice would re-encode generate).
+                # + Mov r0 r0 filler; first op restores reg81 from reg15 (see next region). Same op count and bytes, so Mod #42's later regions in generate don't move. reg81 is reused at op 2938, hence the reg15 park. Hand-encoded (opsplice would re-encode generate).
                 "file": "exe",
                 "hint_offset": 6142342,
                 "vanilla": _Orig("exe", 6142342, 145, "43f9dab183fe6a91154c186b55f3b97c81eea4f6edf91142c45b25391a6752a9", 546359741869088598),
-                "patched": bytes.fromhex(
-                    "40510f524b2810064710222789b51006253f1e251b02c00027204b271e47511e0e02015142470e2a580e97f34758201958002d190c2a590e83bc475920035900"
-                    "474b47511e0f0302510341520f4752263552003b4c351b5ac00027174b034c3aa012474b06271a0ec000271b4b2740070e400f51000000000000000000000000"
-                    "0000000000000000000000000080008000"
-                ),
+                "patched": bytes.fromhex("060c1b078300000f0c2f072740510f524b2810064710222789b51006253f1e251b02c00027204b271e47511e0e02015142470e2a580e97f34758201958002d190c2a590e83bc475920035900474b47511e0f0302510341520f4752263552003b4c351b5ac00027174b034c3aa012474b06271a0ec000271b4b2740070e400f5100800080000000000000000000003a0042"),
             },
             {
                 # generate@13605 op 2206 (colour of the "Mobs (" debug log line) -> UnsafeCast reg15 = reg81 (2-byte reg varint):
@@ -9526,7 +10144,9 @@ PATCHES = [
             },
             {
                 # data.cdb level Cemetery (Graveyard): tripleUps 2 -> 4, doubleUps 3 -> 1 (2 timed scrolls = 2 swaps).
+                # Shared with Mod #132, see SHARED_SPANS["graveyard_scrolls"].
                 "file": "pak",
+                "shared": "graveyard_scrolls",
                 "hint_offset": 124093719,
                 "vanilla": _Orig("pak", 124093719, 35, "cfc1acb35cbc21e456041b02ce096e2e4cd8a3a4cbadf96590addfd0bb641210", 944879522778995266),
                 "patched": b'"tripleUps": 4,\n\t\t\t\t\t"doubleUps": 1',
@@ -9538,14 +10158,39 @@ PATCHES = [
                 "vanilla": _Orig("pak", 124097024, 35, "86640a5e808ff0a3624e56b9c3ac3a70ac0187b928f0445653ded64c288b790a", 297195042586556731),
                 "patched": b'"tripleUps": 5,\n\t\t\t\t\t"doubleUps": 0',
             },
+            {
+                # v3 2026-12-14: generate@13605 ops 1460-1462 (reg49 = doubleUps + extra) -> Call2 reg49 = @769(this, reg37):
+                # + T = timed-door scrolls in this level's rooms, so the Dual loop draws T more.
+                "file": "exe",
+                "hint_offset": 6127425,
+                "vanilla": _Orig("exe", 6127425, 11, "ed511a0e71e30f0bcc1f7f5324737dccd62c6239fa343b01151fd91651eee2c6", 1277473605114935080),
+                "patched": bytes.fromhex("1a31830100253a00000000"),
+            },
+            {
+                # v3: ops 1778-1798 -> Label; Call3 reg12 = @768(this, reg81, reg3); JNotNull reg12 -> 1463 (the first T draws,
+                # after vanilla's +40/x3 weight update, are kept for the timed block, no item); twitch checks kept, their duplicate ME check dropped.
+                "file": "exe",
+                "hint_offset": 6128542,
+                "vanilla": _Orig("exe", 6128542, 70, "97640a558115d5afcf6921fe006a65ad72f9ff022fb07dd63c06177f960d5a16", 2115987977122856792),
+                "patched": bytes.fromhex("421b0c83000051032f0ca13e2449815d264849052e48402449815d264849054748264a4811474a26194a0f2d1939422449815d264849054748264a4811474a26194a122d1931"),
+            },
+            {
+                # v3: helpers h3d.col.Bounds.customSerialize@768 (keep/pop pair, stored in the weight map as a weight<=0 entry
+                # "TimedTreasure") and customUnserialize@769 (count). Dead hxbit, 0 callers. Source patches/timed_dual_weights/.
+                "file": "exe",
+                "hint_offset": 5454042,
+                "vanilla": _Orig("exe", 5454042, 775, "ff99a3333503aaef18db5dc4306f59309dc89c3a294fa2f2c99442001b28ef5a", 2289911721107352865),
+                "patched": bytes.fromhex("847a83008016810a0d0d0d03510d0e0309c000244c0303030303030309030e0d004004012e043d52050506c00040672705000601074f27050107010e01010d521e08030204052f080452092709000e1e1501030405093a01410908260a0900140a0a2e021f06111a1083010011010b01000c0a42330c0e03160b0a0c0c0d3aa005310b10222607020139070d2026130200010f690506c00027dc1b12903513060738120e09010f510506c00027db1b12903513060738120e05010f000506c00027dd1b12903513060738120e013a12090a0a0d070a0a0f140a0a2709000a43020c0f0a0d0a0a0a0d14070a270900070112690506c00027dc380f12080112510506c00027db380f12050112000506c00027dd380f1202061443145214271400062714010d431442424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242420398080c003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e2a008af483018012806e0909c00024192503030b0984910d0e0e038494480381a903400200010f01260302022e031a010401422605030031040516260603014d07060440080716042e08a008260908012e09a00a260c090101114f390c11a00d260b0900050ac00040671b0c90350b0a0c011101390c11a012260d081b2e0da014260e0d112e0ea0163f0c0e070f0f0c3aa0192e0107261002042e1005260c1004070f0f0c400e013f0c0e070f0f0c430f42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242420398480c003e3e3e3e3e3e3e1200"),
+            },
         ]
     },
     {
         "id": "fire_grenade_burn_double_damage",
-        "num": 115,
-        "name": "Fire Grenade Burn Gets +100% Damage Affix",
-        "before": "The Fire Grenade's \"+100% damage inflicted on enemies, +100% damage taken\" affix only doubles the impact hit. The burn (DPS) ignores it.",
-        "after":  "That affix now also doubles the burn DPS (x3 with two copies), the same way it multiplies the impact. The \"+100% damage taken\" part is unchanged. The tooltip DPS still shows the value without it.",
+        "num": 94,
+        "name": "Fire Grenade Burn Affix Fixes",
+        "aliases": ['fire_grenade_burn_kill_speed'],
+        "before": "The \"+100% damage dealt, +100% damage taken\" affix on Fire Grenade only doubles impact damage and ignores the burn DPS.\n\n\"Speed after a kill\" on Fire Grenade only triggers if the grenade's impact hit the enemy within the last 5s, missing later burn kills and enemies that walk into the fire.",
+        "after": "The affix now multiplies burn DPS as well (x3 with two copies). Damage taken is unchanged, and the tooltip still displays base DPS.\n\nAny burn kill now triggers the speed boost while your Fire Grenade has the affix. Impact-hit kills still work like vanilla.",
         "file": "exe",
         "regions": [
             {
@@ -9580,16 +10225,7 @@ PATCHES = [
                     "0404040404040404040404040404040404040404"
                 ),
             },
-        ]
-    },
-    {
-        "id": "fire_grenade_burn_kill_speed",
-        "num": 118,
-        "name": "Fire Grenade Burn Kills Give Speed After a Kill",
-        "before": "\"Speed after a kill\" on the Fire Grenade only triggers if the grenade's impact hit that enemy in the last 5 seconds. The fire burns for 7 seconds, so later burn kills, and enemies that walk into the fire, give nothing.",
-        "after":  "An enemy that dies to burn damage now triggers it whenever your equipped Fire Grenade has the affix. The vanilla rule still applies too, so impact-hit kills work as before.",
-        "file": "exe",
-        "regions": [
+            # --- ex-Mod #118 fire_grenade_burn_kill_speed ---
             {
                 # Mob.onDie@1956 ops 1092-1097 (build "RunSpeedOnKill"; Call2 hasReceivedAffix@1830) -> Call2 r91 = K@10254(r0, r20)
                 # with 4-byte varints, 4 Labels, Int r8 = 14.
@@ -9623,10 +10259,10 @@ PATCHES = [
     },
     {
         "id": "pirate_bomb_fuse",
-        "num": 120,
-        "name": "Pirate Captain: Cannonball Fuse Doubled",
-        "before": "The Pirate Captain's cannonball explodes 2 s after it is fired.",
-        "after":  "The cannonball explodes after 4 s. Damage and attack rate are unchanged.",
+        "num": 95,
+        "name": "Pirate Captain Cannonball Fuse Doubled",
+        "before": "Pirate Captain's cannonballs explode 2s after being fired.",
+        "after":  "Cannonballs explode after 4s. Damage and attack rate are unchanged.",
         "file": "pak",
         "regions": [
             {
@@ -9640,10 +10276,10 @@ PATCHES = [
     },
     {
         "id": "malaise_persist",
-        "num": 121,
-        "name": "Malaise Survives Reload",
-        "before": 'Malaise is not saved. Quitting the game resets it to 0/10.',
-        "after":  "Reloading restores the Malaise you had at the last save.",
+        "num": 96,
+        "name": "Malaise Survives Reloading",
+        "before": "Malaise isn't saved, so quitting and reloading resets it to 0/10.",
+        "after":  "Reloading restores the Malaise count you had when the game saved.",
         "regions": [
             {
                 # GameData.sync@355: calls the save helper at the end
@@ -9673,10 +10309,10 @@ PATCHES = [
     },
     {
         "id": "trap_shared_immunity",
-        "num": 122,
-        "name": "Any Trap Hit Gives Immunity to All Traps (2s)",
-        "before": "Each trap type has its own short immunity after it hits you (spikes 2 s, spiked balls 1 s, saw blades none), so a different trap can hit you again right away.",
-        "after":  "Getting hit by any level trap (spikes, spiked balls, saw blades) makes you immune to ALL traps for 2 s, the spike immunity.",
+        "num": 97,
+        "name": "Any Trap Hit Gives 2s Immunity to All Traps",
+        "before": "Each trap type has its own separate post-hit immunity (spikes 2s, spiked balls 1s, saw blades none), so a different trap can hit you immediately.",
+        "after":  "Getting hit by any level trap (spikes, spiked balls, or saw blades) grants 2s of immunity to all traps.",
         "regions": [
             {
                 # AttackData.hit@3676 ops 10-15 (dead/destroyed target -> Miss): NullCheck; Call2 reg85 = @12572(this, target); JFalse -> 19; 3 Labels
@@ -9694,10 +10330,10 @@ PATCHES = [
     },
     {
         "id": "dot_affix_bonus",
-        "num": 123,
-        "name": "Weapon +Damage Affixes Boost That Weapon's Bleed / Poison / Burn",
-        "before": "+Damage affixes (like +100% on burning enemies) only raise the hit itself. It does not affect damage over time dealt by the weapon/skill.",
-        "after":  "Those +damage bonuses now affect DoT.",
+        "num": 98,
+        "name": "Weapon +Damage Affixes Boost That Weapon's DoT",
+        "before": "Situational +damage affixes (like +100% to burning enemies) only boost direct hits and ignore bleed, poison, and burn applied by that item.",
+        "after":  "Those +damage affixes now boost DoT dealt by the weapon or skill as well.",
         "regions": [
             {
                 # Mob.applyAttackResult@1957 op 0: Call2 applyAttackResult@1818 -> helper @676 (calls 1818, then stores the hero hit's dmgBonusMul on the mob for 1 tick, cd key 1013)
@@ -9706,7 +10342,7 @@ PATCHES = [
                 "patched": bytes.fromhex("1a0282a40001"),
             },
             {
-                # Entity.setParameteredAffectS@1839 ops 9-15 (Mod #31 layout, inside #31's region; REQUIRES 31): r10 = r9 (the max(0) was redundant: dur <= 0 returns at op 26); Call2 r12 = @677(this, affect); val *= r12; 4 Labels
+                # Entity.setParameteredAffectS@1839 ops 9-15 (Mod #30 layout, inside #30's region; REQUIRES 31): r10 = r9 (the max(0) was redundant: dur <= 0 returns at op 26); Call2 r12 = @677(this, affect); val *= r12; 4 Labels
                 "hint_offset": 1338635,
                 "vanilla": bytes.fromhex("0105013c0a0536090a030105013c0a053a01000a09"),
                 "patched": bytes.fromhex("00800a80091a0c82a5000109800280020c42424242"),
@@ -9727,10 +10363,10 @@ PATCHES = [
     },
     {
         "id": "bc_blueprint_drops",
-        "num": 124,
-        "name": "Boss Cells Raise Enemy Blueprint Drops (Same Ramp as Cells)",
-        "before": "Enemy blueprint drop chances are the same at every Boss Cell level (Common 10%, Uncommon 1.7%, Rare 0.4%, Legendary 0.03%). Boss Cells only multiply cells (1x / 1x / 2x / 2x / 3x at 0-4 BC).",
-        "after":  "Enemy blueprint drop chances use the same multiplier as cells. The Boss Cell screen line now reads \"2x / 3x more cells and blueprints found on enemies\".",
+        "num": 99,
+        "name": "Boss Cells Multiply Enemy Blueprint Drops",
+        "before": "Enemy blueprint drop rates stay flat across all Boss Cells (Common 10%, Uncommon 1.7%, Rare 0.4%, Legendary 0.03%), while cells scale 1x / 1x / 2x / 2x / 3x across 0-4 BC.",
+        "after":  "Enemy blueprint drop rates now scale with the same multiplier as cells, and the Boss Cell screen updates to say \"2x / 3x more cells and blueprints found on enemies\".",
         "file": "both",
         "regions": [
             {
@@ -9782,27 +10418,27 @@ PATCHES = [
     },
     {
         "id": "rapier_crit_window",
-        "num": 125,
-        "name": "Rapier Crit Window After a Roll 0.4s -> 0.55s",
-        "before": "The Rapier crits for 0.4s after a roll ends. Starting with the first attack, the second swing usually comes too late to crit.",
-        "after":  "The window is 0.55s, so the first two swings after a roll both crit.",
+        "num": 100,
+        "name": "Rapier Post-Roll Crit Window Extended (0.4s to 0.45s)",
+        "before": "Rapier crits for 0.4s after a roll, which is usually just shy of covering the second swing.",
+        "after":  "Extends the crit window to 0.45s so the first two swings after a roll both crit.",
         "file": "pak",
         "regions": [
             {
-                # data.cdb item Rapier props.duration 0.4 -> 0.55 (space dropped to keep the length). tool.weap.Rapier ctor @15054: dodgeFramesMax = 30 x duration.
+                # data.cdb item Rapier props.duration 0.4 -> 0.45 (space dropped to keep the length). tool.weap.Rapier ctor @15054: dodgeFramesMax = 30 x duration.
                 "file": "pak",
                 "hint_offset": 123636590,
                 "vanilla": _Orig("pak", 123636590, 39, "af4130eb7966581797a1ec0f02d334c9b818ea3041113eea243966aad1e7f7fc", 1945630715551750348),
-                "patched": b'"duration":0.55\n\t\t\t\t\t},\n\t\t\t\t\t"group": 4',
+                "patched": b'"duration":0.45\n\t\t\t\t\t},\n\t\t\t\t\t"group": 4',
             },
         ]
     },
     {
         "id": "toxic_water_tier",
-        "num": 126,
+        "num": 101,
         "name": "Toxic Water Poison Scales With Mob Tier (Half BC Bonus)",
-        "before": "Toxic water poisons you for a flat 1 damage every 0.2s in every biome at every Boss Cell level.",
-        "after":  "Toxic water poison scales with the biome's mob tier like enemy hits, with half the Boss Cell bonus like traps. About 45% of spike damage.",
+        "before": "Toxic water deals a flat 1 poison damage every 0.2s in every biome and on every Boss Cell.",
+        "after":  "Toxic water scales with biome mob tier and half the Boss Cell bonus (like traps), with doubled base damage, landing at roughly 90% of spike damage.",
         "file": "exe",
         "regions": [
             {
@@ -9815,16 +10451,30 @@ PATCHES = [
                 # helper h3d.mat.Pass.serialize@953, type of 3471: val = (scale(val, t0) + scale(val, map.mobDmgTier)) / 2, then the vanilla call. Source tools/dc-patcher/patches/toxic_water_tier/
                 "hint_offset": 5484178,
                 "vanilla": _Orig("exe", 5484178, 826, "5a575d89a0793da77cf076316139c426f537727361e9e66ee506fb67974f46eb", 1389556027831801929),
-                "patched": bytes.fromhex("91a183b9800f82a581f8830d06060081a681a781a903030306060609260500102e0512260605102e0610260706082e070e260807012609002d260a002e0709090a260a002c0709090a1a0891bd0809260906093b0e021a0b90de0e081a0c90de0e09070b0b0c020d0009020b0d1c048d8f0001020343044242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424203aa4000003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e0600"),
+                "patched": bytes.fromhex(
+                    "91a183b9800f82a581f8830d06060081a681a781a903030306060609260500102e0512260605102e0610260706082e070e260807012609002d260a002e070909"
+                    "0a260a002c0709090a1a0891bd0809260906093b0e021a0b90de0e081a0c90de0e09070b0b0c020d1409020b0d1c048d8f000102034304424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424203aa4000003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e0600"
+                ),
             },
         ]
     },
     {
         "id": "rusty_items_upgrades",
-        "num": 127,
-        "name": "Starting Rusty Sword / Bow / Shield Get Forge Upgrades",
-        "before": "The Rusty Sword, Beginner's Bow and Old Wooden Shield never get + / ++ / S upgrades from the forge, at any Boss Cell level.",
-        "after":  "They get forge upgrades like the random starting weapons do, capped by your Boss Cell level the same way.",
+        "num": 102,
+        "name": "Starting Rusty Sword, Bow & Shield Get Forge Upgrades",
+        "before": "The Rusty Sword, Beginner's Bow, and Old Wooden Shield never receive + / ++ / S Forge upgrades at any Boss Cell level.",
+        "after":  "They now get Forge upgrades like random starting gear, capped by Boss Cell level the same way.",
         "file": "exe",
         "regions": [
             {
@@ -9838,10 +10488,11 @@ PATCHES = [
     },
     {
         "id": "homunc_roll_buffer",
-        "num": 128,
-        "name": "Roll Pressed During the Homunculus Throw Is Queued",
-        "before": "While the Homunculus head has control after a throw (V), a roll press is ignored completely, not queued like during other actions.",
-        "after":  "A roll pressed then is queued for 0.3s and fires as soon as you can move, like other actions.",
+        "num": 103,
+        "name": "Missing Roll Input Buffers",
+        "aliases": ['stun_roll_buffer'],
+        "before": "Pressing roll right after throwing your Homunculus head is ignored instead of queued.\n\nRoll inputs queue for 0.3s during most action locks, except stuns where they get dropped.",
+        "after": "A roll pressed during the throw is queued for 0.3s and fires as soon as you can move.\n\nRoll inputs now queue for 0.3s during stuns too, firing as soon as the stun ends.",
         "file": "exe",
         "regions": [
             {
@@ -9856,22 +10507,3189 @@ PATCHES = [
                 "vanilla": _Orig("exe", 5488622, 666, "439dc111d381564e4ebad6a83eef29d247c1cf977ad674c9611bed0f443fdd16", 53741097166532759),
                 "patched": bytes.fromhex("917283ce8014817e81f80781ff82001b03030e030381e54f098c9200250681a64f25260a000c2e0a3e260b0a03010880df1a01813b0b082c0144261100102e11382612111a2e1236010882291a0c813a12082e0c333f130c2e1331260813000109013109082e26020080892e022c260302002e032a0105690109510e060509010901260403092608040035050804260704014c0807061a0188ca03082c01212604030a2608040035050804260704014c0807061a0188ca03082c011a2604030b2608040035050805260704014c08070630080902190191ad082c01122604030c2608040035050805260704014c08070630080902190191ad082c010a2604030d2608040035050805260704014c08070630080902190191ad082c010203010043010210817b010880df520d1b0e86460d08101b0e81390b080d260f0a001a08340f0d03010143014242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424203ac4000003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e1a00"),
             },
+            # --- ex-Mod #130 stun_roll_buffer ---
+            {
+                # Hero.preUpdate@3517 op 9237: roll buffer arming skips when affects[8] (Stun) > 0 -> JSLt offset 0 (never skips).
+                # Frost (affects[20], op 9250), cutscenes and Homunculus heads still skip as in vanilla.
+                "hint_offset": 3069675,
+                "vanilla": _Orig("exe", 3069675, 4, "aa643a08e51a88d65be2434e2282b4580616926863be9989639ce82d19dab540", 817094839),
+                "patched": bytes.fromhex("30230a00"),
+            },
         ]
+    },
+    {
+        "id": "homunc_bite_root",
+        "num": 104,
+        "name": "Homunculus Bite Roots Without Damaging",
+        "before": "The Homunculus head bites for 17.5 power every 0.5s (flinching the enemy) while rooting for 3.5s, and stays attached until the enemy dies or you recall it.",
+        "after":  "The bite deals no damage, roots the enemy for 3.5s, and automatically detaches when the root ends.",
+        "file": "exe",
+        "regions": [
+            {
+                # Homunculus.fixedUpdate@5537 0.5 s bite tick ops 5660-5667: createFromHeroAndHit(35*0.5) -> if victim.getAffectDurationS@1834(Root) <= 0
+                # comeBack@5523 (+2 JAlways fillers). clobber 0. Root stays vanilla 3.5 s (latch op 5426). History: v1 root 8 s + same check;
+                # v2 root 3.5 s + detach on an 8 s cd (user then remembered the head's own cooldown and asked for detach on root end).
+                "hint_offset": 3313856,
+                "vanilla": _Orig("exe", 3313856, 29, "aa2066b983991e7ee0996f3f2e3a0a52dc92f30d1a7fb2bd8aeae2ce2885cf48", 1905319933881985013),
+                "patched": bytes.fromhex("285072247083381a0e872a5070020f04300f0e0119029593003a003a00"),
+            },
+        ]
+    },
+    {
+        "id": "boss_blueprint_order",
+        "num": 105,
+        "name": "Reordered Conjunctivius & Time Keeper Blueprints",
+        "before": "Bosses drop blueprints in a fixed order.\n\n- Conjunctivius drops Tonic, Cursed Sword, Counterattack, Gastronomy, Recovery.\n- Time Keeper drops Ice Shard, Ice Crossbow, Velocity, Tainted Flask, Vengeance, Emergency Triage.",
+        "after":  "Reorders the drop lists.\n\n- Conjunctivius drops Recovery, Gastronomy, Counterattack, Cursed Sword, Tonic.\n- Time Keeper drops Vengeance, Emergency Triage, Velocity, Tainted Flask, Ice Crossbow, Ice Shard.",
+        "file": "pak",
+        "regions": [
+            {
+                "file": "pak",
+                "hint_offset": 123811930,
+                "anchor": b'"id": "Beholder"',
+                "search_window": 4000,
+                "vanilla": _Orig("pak", 123811930, 372, "9d9fc133591fa74ec8fcd61db272996e5e1e50c38163e91b29500cffb0c4e56a", 446608062354756496),
+                "patched": b'"blueprints": [\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"rarity": "Always",\n\t\t\t\t\t\t\t"item": "P_Rally"\n\t\t\t\t\t\t},\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"rarity": "Always",\n\t\t\t\t\t\t\t"item": "P_Food"\n\t\t\t\t\t\t},\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"rarity": "Always",\n\t\t\t\t\t\t\t"item": "P_DmgParry"\n\t\t\t\t\t\t},\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"item": "EvilSword",\n\t\t\t\t\t\t\t"rarity": "Always"\n\t\t\t\t\t\t},\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"rarity": "Always",\n\t\t\t\t\t\t\t"item": "ExtraHeal"\n\t\t\t\t\t\t}\n\t\t\t\t\t]',
+            },
+            {
+                "file": "pak",
+                "hint_offset": 123818541,
+                "anchor": b'"id": "Berserk"',
+                "search_window": 5500,
+                "vanilla": _Orig("pak", 123818541, 469, "5bd67e5bc69f0d4af8a027bdb06e8e9154badc843df7e874bab28c18aaeb1628", 862959047566293271),
+                "patched": b'"blueprints": [\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"rarity": "Always",\n\t\t\t\t\t\t\t"item": "P_DmgRevenge"\n\t\t\t\t\t\t},\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"rarity": "Always",\n\t\t\t\t\t\t\t"item": "P_QuickHeal"\n\t\t\t\t\t\t},\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"rarity": "Always",\n\t\t\t\t\t\t\t"item": "P_SpeedBuff"\n\t\t\t\t\t\t},\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"rarity": "Always",\n\t\t\t\t\t\t\t"item": "P_CorruptedHealing"\n\t\t\t\t\t\t},\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"rarity": "Always",\n\t\t\t\t\t\t\t"item": "FrostCrossBow"\n\t\t\t\t\t\t},\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"rarity": "Always",\n\t\t\t\t\t\t\t"item": "ThrowingIce"\n\t\t\t\t\t\t}\n\t\t\t\t\t]',
+            },
+        ],
+    },
+    {
+        "id": "swift_sword_fast",
+        "num": 106,
+        "name": "Swift Sword 25% Faster",
+        "before": "Swift Sword's 3-hit combo takes 1.2s and hits for 35 / 40 / 60 (112.5 DPS).",
+        "after":  "Every swing is 25% faster (wind-up, animation, and recovery) and hits for 30 / 35 / 52 (122 DPS).",
+        "file": "pak",
+        "regions": [
+            {
+                # data.cdb weapon SpeedBlade strikeChain (whole array): charge /1.25 (0.25/0.2/0.35 -> 0.2/0.16/0.28),
+                # lockCtrlAfter /1.25 (0.1/0.1/0.2 -> 0.08/0.08/0.16), new animSpd 1.25, hitFrame 9/5/8 -> 7/4/6 (Mod #81 recipe:
+                # anim starts at chargeF <= hitFrame*2), power 35/40/60 -> 30/35/52. Chain 0.96 s, 121.9 DPS (vanilla 112.5), crit 185.1.
+                # Room: power arrays and props objects collapsed to one line, spare bytes as spaces before the array's closing bracket.
+                "file": "pak",
+                "hint_offset": 123897858,
+                "vanilla": _Orig("pak", 123897858, 2065, "2eb2629214daeea62afe159602df132a9f580d58dd4c2fa384da405c53e2113f", 434612926287424645),
+                "patched": b'"strikeChain": [\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"charge": 0.2,\n\t\t\t\t\t\t\t"coolDown": 0,\n\t\t\t\t\t\t\t"lockCtrlAfter": 0.08,\n\t\t\t\t\t\t\t"animSpd": 1.25,\n\t\t\t\t\t\t\t"animId": "atkSwordB",\n\t\t\t\t\t\t\t"power": [30],\n\t\t\t\t\t\t\t"dynamicCharge": 0,\n\t\t\t\t\t\t\t"breachBonus": 0.25,\n\t\t\t\t\t\t\t"props": {"bump": 0.2, "duration": 1.1},\n\t\t\t\t\t\t\t"hitFrame": 7,\n\t\t\t\t\t\t\t"canCrit": true,\n\t\t\t\t\t\t\t"area": {\n\t\t\t\t\t\t\t\t"shape": 0,\n\t\t\t\t\t\t\t\t"width": 3.7,\n\t\t\t\t\t\t\t\t"height": 0,\n\t\t\t\t\t\t\t\t"offsetCaseY": 0,\n\t\t\t\t\t\t\t\t"offsetCaseX": 0.15\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t"glowColor": 14855679,\n\t\t\t\t\t\t\t"fxInnerColor": 983851,\n\t\t\t\t\t\t\t"sfxRelease": "sfx/weapon_swipe_release1.wav",\n\t\t\t\t\t\t\t"fxId": "fxSwordAtkB",\n\t\t\t\t\t\t\t"sfxHit": "sfx/hit_blade.wav",\n\t\t\t\t\t\t\t"critMul": 0.7\n\t\t\t\t\t\t},\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"charge": 0.16,\n\t\t\t\t\t\t\t"coolDown": 0,\n\t\t\t\t\t\t\t"lockCtrlAfter": 0.08,\n\t\t\t\t\t\t\t"animSpd": 1.25,\n\t\t\t\t\t\t\t"hitFrame": 4,\n\t\t\t\t\t\t\t"area": {\n\t\t\t\t\t\t\t\t"shape": 0,\n\t\t\t\t\t\t\t\t"width": 3.2,\n\t\t\t\t\t\t\t\t"height": 0,\n\t\t\t\t\t\t\t\t"offsetCaseY": 0,\n\t\t\t\t\t\t\t\t"offsetCaseX": 0\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t"breachBonus": 0.25,\n\t\t\t\t\t\t\t"dynamicCharge": 0,\n\t\t\t\t\t\t\t"canCrit": true,\n\t\t\t\t\t\t\t"props": {"bump": 0.2, "duration": 1.1},\n\t\t\t\t\t\t\t"animId": "atkSaberB",\n\t\t\t\t\t\t\t"glowColor": 14855679,\n\t\t\t\t\t\t\t"fxInnerColor": 983851,\n\t\t\t\t\t\t\t"power": [35],\n\t\t\t\t\t\t\t"sfxRelease": "sfx/weapon_swipe_release2.wav",\n\t\t\t\t\t\t\t"sfxHit": "sfx/hit_blade.wav",\n\t\t\t\t\t\t\t"fxId": "fxSaberB",\n\t\t\t\t\t\t\t"critMul": 0.75\n\t\t\t\t\t\t},\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\t"charge": 0.28,\n\t\t\t\t\t\t\t"coolDown": 0,\n\t\t\t\t\t\t\t"lockCtrlAfter": 0.16,\n\t\t\t\t\t\t\t"animSpd": 1.25,\n\t\t\t\t\t\t\t"hitFrame": 6,\n\t\t\t\t\t\t\t"area": {\n\t\t\t\t\t\t\t\t"shape": 0,\n\t\t\t\t\t\t\t\t"width": 4.4,\n\t\t\t\t\t\t\t\t"height": 0,\n\t\t\t\t\t\t\t\t"offsetCaseY": -0.6,\n\t\t\t\t\t\t\t\t"offsetCaseX": 0\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t"breachBonus": 0.25,\n\t\t\t\t\t\t\t"dynamicCharge": 0,\n\t\t\t\t\t\t\t"canCrit": true,\n\t\t\t\t\t\t\t"props": {"bump": 0.2, "duration": 1.1},\n\t\t\t\t\t\t\t"animId": "atkSwordB",\n\t\t\t\t\t\t\t"glowColor": 14855679,\n\t\t\t\t\t\t\t"fxInnerColor": 16765739,\n\t\t\t\t\t\t\t"power": [52],\n\t\t\t\t\t\t\t"sfxRelease": "sfx/weapon_swipe_release3.wav",\n\t\t\t\t\t\t\t"sfxHit": "sfx/hit_blade.wav",\n\t\t\t\t\t\t\t"fxId": "fxHammerC",\n\t\t\t\t\t\t\t"critMul": 0.8\n\t\t\t\t\t\t}                                                   \n\t\t\t\t\t]',
+            },
+        ],
+    },
+    {
+        "id": "no_min_damage_floor",
+        "num": 107,
+        "name": "Damage Reduction Applies Properly to Weak Hits",
+        "before": "Incoming damage is clamped to a minimum of 1 before tier scaling, so stacked reductions (projectile resist, shield block) barely work against weak hits like Conjunctivius's spikes.",
+        "after":  "Removes the minimum-1 floor before tier scaling so all reductions apply in full.",
+        "file": "exe",
+        "regions": [
+            {
+                # AttackData.hit@3676 op 4418 ToSFloat reg49 = reg4 (the "if 0 < raw < 1 then raw = 1" floor) -> Mov reg49 = reg49.
+                # Floor is pre-tier (scaleMobValueToTier comes later), same in modern 1.25.3 AttackUtils.hx:250. Live trace 2026-12-13.
+                "hint_offset": 1256696,
+                "vanilla": _Orig("exe", 1256696, 3, "5cd69733fe42d849636727122d37d641714a45ce9e05002aaf034f88e43a0888", 3975537),
+                "patched": bytes.fromhex("003131"),
+            },
+        ],
+    },
+    {
+        "id": "bullet_armor_40",
+        "num": 108,
+        "name": "Amulet Projectile Resist Lowered to 40%",
+        "before": "The \"Damage from projectiles reduced\" amulet affix gives -75%.",
+        "after":  "Lowers it to -40%.",
+        "file": "pak",
+        "regions": [
+            {
+                # data.cdb affix BulletArmor props.prct 0.75 -> 0.40 (text follows ::prct::)
+                "file": "pak",
+                "hint_offset": 124000423,
+                "vanilla": _Orig("pak", 124000423, 12, "0d1215800d40f541a2decd967debee7dd102482ee91c4eba4dc7e58c77de8f37", 1570305577484297150),
+                "patched": bytes.fromhex("2270726374223a20302e3430"),
+            },
+        ],
+    },
+    {
+        "id": "cursed_affix_real",
+        "num": 109,
+        "name": "Cursed-Chest Items (+40% Damage Dealt & Taken)",
+        "before": "Cursed-chest items list +20% damage taken, which the game never actually applies.",
+        "after":  "Each cursed-chest item multiplies its own damage (including DoT) by 1.4x and all damage you take by 1.4x.",
+        "file": "both",
+        "regions": [
+            {
+                # helper tool.TwitchIrc.readData@1639 (Twitch only) as (InventItem)->f64: damage bonus b, or (1+b)*(1+prct*n)-1 with n Cursed copies. Sources tools/dc-patcher/patches/cursed_affix/
+                "file": "exe",
+                "hint_offset": 7372525,
+                "vanilla": _Orig("exe", 7372525, 909, "4496c2437d8b262c40d34f90861071bf7b347f7d54b89c18c798f387dcdecc3b", 1755794940269426366),
+                "patched": bytes.fromhex("c0002a3e86678018817649070603062503030b090d0d0e0383ad83b18104098a588c8d80b70606061901819b000202042d010419038193003c020302041909020204260500032e0523520b050cc0004121270b000c010756270b0107010d01010601422607050031060707260805014d090806400a091606390a0ba008160d3aa00a01070131070d10240e8185260f0e0b26100f041a1181ca100b4112112a131284bc2614130a2e14083f15143c040d09040415021614070404160717021609040417080204164302424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424207652806000404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+            },
+            {
+                # helper tool.TwitchIrc.__ircConnect@1634 (Twitch only) as (InventItem)->f64: -(prct2*n) for n Cursed copies, else 0
+                "file": "exe",
+                "hint_offset": 7371156,
+                "vanilla": _Orig("exe", 7371156, 228, "f58eeb81ba5171029f58fee19f1d88fad59925bcbcae96931f41ae1cafb8e267", 1730578217073475778),
+                "patched": bytes.fromhex("c0002a3e86628018803049070603062503030b090d0d0e0383ad83b18104098a588c8d80b7060606020204260500032e051f520b050cc0004121270b000c010756270b0107010d01010601422607050031060707260805014d090806400a091606390a0ba008160d3aa00a01070131070d0c240e8185260f0e0b26100f041a1181ca100b4112112a131284bc2614130b2e14043f15143c040d090404151402044302424242424242424242424242420765f00200040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+            },
+            {
+                # InventItem.getDamageBonus@404 whole body -> Call1 r3 = helper@1639(this); Ret r3; 8 filler Movs
+                "file": "exe",
+                "hint_offset": 7209641,
+                "vanilla": _Orig("exe", 7209641, 33, "059057a1e05086a17f9629c8813da560cd7a417d8b6335f6622e28712269de31", 1238427267253110198),
+                "patched": bytes.fromhex("190386670043030000000000000000000000000000000000000080000000800000"),
+            },
+            {
+                # InventItem.getDamageReduction@409 ops 2-4 (no-DR path, return 0) -> Call1 r3 = helper@1634(this); Ret r3; Label
+                "file": "exe",
+                "hint_offset": 7210436,
+                "vanilla": _Orig("exe", 7210436, 8, "d42133a7c5d651d3887802f08ac8f10173a5b48ac942b1dd129a2469089225c6", 74628816100743307),
+                "patched": bytes.fromhex("1903866200430342"),
+            },
+            {
+                # data.cdb affix Cursed rewritten compactly (same bytes, space padded): props prct 0.2 -> 0.4 (dealt), new prct2 0.4 (taken),
+                # desc = DoubleDamage's text so the existing English line shows "+40% damage inflicted ..., +40% damage taken"
+                "file": "pak",
+                "hint_offset": 123984272,
+                "vanilla": _Orig("pak", 123984272, 547, "ad8682f054000eb049bbdb6d1331e7ae9b292039ee39f6d06f60f14561d6e7cc", 372285970946374254),
+                "patched": bytes.fromhex("226964223a22437572736564222c226368616e6365223a302c22636f7374496d70616374223a302c22726571756972656454616773223a5b5d2c22666f7262696464656e54616773223a5b5d2c22666f7262696464656e41666669786573223a5b5d2c22666f7262696464656e4974656d223a5b5d2c22736f72745072696f72697479223a382c2270726f7073223a7b2270726374223a302e342c227072637432223a302e342c2269734261644166666978223a747275657d2c22616c6c6f77537461636b696e67223a66616c73652c22696e646578223a382c2267726f7570223a312c2269636f6e223a7b2266696c65223a226361726449636f6e732e706e67222c2273697a65223a32342c2278223a36342c2279223a337d2c2264657363223a222b3a3a707263743a3a252064c3a967c3a2747320696e666c6967c3a9732061757820656e6e656d69732c202b3a3a70726374323a3a252064c3a967c3a274732073756269732021222c226974656d5265737472696374696f6e223a322c226b6565704f6e5265726f6c6c223a747275652c227069636b466f72547769746368223a66616c73652020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020"),
+            },
+            {
+                # helper h3d.scene.Graphics.customUnserialize@711 (InventItem)->f64 for the item card: 0 without a scroll bonus (shields), else @404 x 1.001 (ToInt gave 39 for 40)
+                "file": "exe",
+                "hint_offset": 5566277,
+                "vanilla": _Orig("exe", 5566277, 105, "22083271f2d0bd7eb4b05eeff76384114e6fa22da8ec47870b7bd7a80cd110fc", 390751722164082110),
+                "patched": bytes.fromhex("c0002a3e82c780043e490706061901819b000202042d010319028194000203809a0902020343024242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424203cb4809003e3e3e3e0600"),
+            },
+            {
+                # setWeaponMainInfo@3718 op 801: @404 -> @711
+                "file": "exe",
+                "hint_offset": 7957151,
+                "vanilla": _Orig("exe", 7957151, 5, "07bd4a51123ef05df8d2bb585cb20f9aea8031e7f88b9948703d104036be35b3", 109477708647),
+                "patched": bytes.fromhex("191882c721"),
+            },
+            {
+                # setWeaponMainInfo@3718 op 824: @404 -> @711
+                "file": "exe",
+                "hint_offset": 7957227,
+                "vanilla": _Orig("exe", 7957151, 5, "07bd4a51123ef05df8d2bb585cb20f9aea8031e7f88b9948703d104036be35b3", 109477708647),
+                "patched": bytes.fromhex("191882c721"),
+            },
+        ],
+    },
+    {
+        "id": "ossuary_music_keep",
+        "num": 110,
+        "name": "Ossuary Lever Music Doesn't Restart",
+        "before": "After pulling the Ossuary lever, entering each side-area door for the first time restarts the biome music from the beginning.",
+        "after":  "The music keeps playing smoothly through those doors.",
+        "file": "exe",
+        "regions": [
+            {
+                # pr.Level.playMusic@2181 (opsplice, whole function): with an atManager (Ossuary + sub-levels) and current music
+                # music/templecutpart2.ogg, keep it. Vanilla switched to part 1, then AncientTempleManager.onResume@2620 restarted
+                # part 2. Room: duplicate combatMusic lookup ops 58-71. Live trace 2026-12-13. Spec tools/dc-patcher/patches/ossuary_music/
+                "hint_offset": 6969989,
+                "vanilla": _Orig("exe", 6969989, 359, "d8855b0f180f573a98cddf5bd719cb4352de167186b51e2448030014f8a93c32", 499474740100100293),
+                "patched": bytes.fromhex("c00028c68885801b805581a681a981a7000d8fbf0d83628361820a8b5c820a820f820a820a078c9109810483b183ad82688a5e80b70e03826b28021047022601020847012a050184bc4705260405072e04412a050184bc4705260405072408816b2607080547072606071838040639281a342e1a0652040518c000488b2704001801194d27040119380406312a050184bc470526040507190a902e04470a1909902b0a2a050184bc4705260405062e04072a050184bc470526040506190a902e04470a190b902b0a3a01060b2408816b2607080547071b0c8fa107090b190f8886002d0f19241481852613140947132612130447122815144715260415671a1181ca120441161147162a101684bc4710260410082e040a2408816b26070805470742190a902e04470a190d902b0a060e06171c038fa3070d0e174303424242424242424242424201077020004a767a525e46923e4a3e1e03c0003ef603c00023c71ec00023c62a"),
+            },
+        ],
+    },
+    {
+        "id": "hit_resets_stun",
+        "num": 111,
+        "name": "Taking a Hit Ends Long Stuns",
+        "before": "Getting hit while under a long stun (like a scream or stomp) leaves the long stun running.",
+        "after":  "Any real hit ends the long stun and replaces it with normal short hit stun.",
+        "file": "exe",
+        "regions": [
+            {
+                # Hero.onDamage@3433 op 1097: heroHitStun setAffectS@1835 -> helper @977 (findex 872b -> 83d1).
+                "hint_offset": 2937900,
+                "vanilla": _Orig("exe", 2937900, 7, "63271dc5b18dd98090851f8a454cc05401d815996bae85053ba33d9bc7c9f5f9", 7782525776132375),
+                "patched": bytes.fromhex("1b0283d1002f19"),
+            },
+            {
+                # Hero.onDamage@3433 op 1104: heroHitStun setAffectS@1835 -> helper @977 (findex 872b -> 83d1).
+                "hint_offset": 2937927,
+                "vanilla": _Orig("exe", 2937900, 7, "63271dc5b18dd98090851f8a454cc05401d815996bae85053ba33d9bc7c9f5f9", 7782525776132375),
+                "patched": bytes.fromhex("1b0283d1002f19"),
+            },
+            {
+                # Hero.onDamage@3433 op 1109: heroHitStun setAffectS@1835 -> helper @977 (findex 872b -> 83d1).
+                "hint_offset": 2937947,
+                "vanilla": _Orig("exe", 2937900, 7, "63271dc5b18dd98090851f8a454cc05401d815996bae85053ba33d9bc7c9f5f9", 7782525776132375),
+                "patched": bytes.fromhex("1b0283d1002f19"),
+            },
+            {
+                # Helper h3d.mat.Stencil.unserialize@977 (dead hxbit, 0 callers) as setAffectS's type: if Stun left > new hit
+                # stun -> removeAffect(Stun); then setAffectS. Spec tools/dc-patcher/patches/stun_hit_reset/ (build.sh).
+                "hint_offset": 5489534,
+                "vanilla": _Orig("exe", 5489534, 270, "0884796773c72de094432c3c10de6976bf9499ff3a71c76240e4a888ef402acd", 396171606775934033),
+                "patched": bytes.fromhex("8d2683d1800680d281bf83dc0683dc0006240381ba1a05872a0003360205011a0487370003421b04872b0001024304424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424203ac4000003e3e3e3e3e3e3e3e3e3e3e3e3e3a00"),
+            },
+        ],
+    },
+    {
+        "id": "shield_tap_buffer",
+        "num": 112,
+        "name": "Shield Tap Input Buffer",
+        "before": "Tapping your shield while locked in attack recovery, an Assault Shield dash, or a stun does nothing.",
+        "after":  "Shield taps buffer for 0.3s and fire as soon as you're able to act, including coming out of stuns (like hitting a Shieldbearer) or chaining Assault Shield dashes.",
+        "file": "exe",
+        "regions": [
+            {
+                # Helper h3d.mat.Pass.getSerializeSchema@954 (dead 3D hxbit) -> v2 (Hero, i32 action)->bool: picks main/side weapon,
+                # runs the shield buffer (also while stunned), returns true = weapon null or stunned (updateWeapon returns).
+                # Source tools/dc-patcher/patches/shield_tap_buffer/helper_954_v2.asm (FNREWRITE_RLE=1, t:4523).
+                "hint_offset": 5485004,
+                "vanilla": _Orig("exe", 5485004, 466, "d3c112275fb20e38f7f927ff82e781de38dbb20bcc9bb68c4f2e154b35561dae", 1193318781504884169),
+                "patched": bytes.fromhex("91ab83ba801a806b81f80381fb000781ff82000d0d06061b0e03030382a081e54f8c922509832c030303010e51260200808b39010e01260200808a2e02642416813d1a0490e502162d045f2611000c2e115d261211032e125b010f86df070f0f0126050080892e0551260405022c044f260605002e064d260406082c044b260706022e070226080501390708471809919f260a060630090a440e0d010e01170130011741260b06092e0b06260e0b0035010e04260c0b014c0e0c0d1a0488ca060e2c0429260b060a2e0b06260e0b0035010e04260c0b014c0e0c0d1a0488ca060e2c042126180600241080d426191006111818193818172c260b060b2e0b07260e0b0035010e05260c0b014c0e0c0d300e1702190491ad0e2c0413260b060c2e0b07260e0b0035010e05260c0b014c0e0c0d300e1702190491ad0e2c040a260b060d2e0b18260e0b0035010e16260c0b014c0e0c0d300e1713190491ad0e2c04013a10030401270207040209817b1a15813a120f2e15043f13152e1302271301093a0d52131b038646130f091b038139120f13261411002e14081a0d3414133a06260402072d04041a04813b120f2c040203040027020704190487030043040304014304011cb815003e3e3e3e3e3e3e0600"),
+            },
+            {
+                # Hero.updateWeapon@3516 ops 272-280 (Mod #85 layout): requireRelease block repacked; op 277 (v1 Call3 @954) is now
+                # a 7-byte no-op Int reg6 (padded varints, reg6 dead there).
+                "hint_offset": 3031243,
+                "vanilla": bytes.fromhex("2d19032604010d2d040143032c19042604010d2d040203040027010d04"),
+                "patched": bytes.fromhex("2604010d2d04032d1901430327010d19018006c0000000470047004700"),
+            },
+            {
+                # v2: Hero.updateWeapon@3516 ops 0-3 "if weapon null or isUnconscious -> return" -> Call2 r4 = @954(hero, action);
+                # JFalse r4 -> op 4; JAlways +0; Ret. Shield taps made during a stun are buffered and fire when it ends.
+                "hint_offset": 3030320,
+                "vanilla": bytes.fromhex("2e01021904870300 2d04014303".replace(" ", "")),
+                "patched": bytes.fromhex("1a0483ba00022d04023a004303"),
+            },
+        ],
+    },
+    {
+        "id": "homunc_rebind",
+        "num": 113,
+        "name": "Rebindable Homunculus Rune",
+        "before": "The Homunculus Rune key can't be rebound in the Controls menu even though the engine supports it.",
+        "after":  "Adds a Homunculus Rune binding row (keyboard and gamepad) under Heal in the Controls menu.",
+        "file": "exe",
+        "regions": [
+            {
+                # String pool 13415 "Bad formated string" (only the h2d.Console parse error) -> "Rune de l'Homoncule", the
+                # French msgid of the rune's name, translated in every .mo. Same 19 bytes.
+                "hint_offset": 585673,
+                "vanilla": _Orig("exe", 585673, 19, "97ea1510fd2d2b9c04e8a757e38aa0faead3e5cbe471094f61470a76598c2070", 637352469615202367),
+                "patched": bytes.fromhex("52756e65206465206c27486f6d6f6e63756c65"),
+            },
+            {
+                # ui.Options.setSection@14675 (opsplice, whole function): after the Heal row (action 7) on the gamepad and keyboard
+                # pages, the same inlined row code runs again with action 28 (HOMUNCULUS) and Lang "Rune de l'Homoncule". Row
+                # closures are generic (setPadMapping/setKeyMapping with the captured id). Room: 6 "Castle - GUI : there is no
+                # float value for" error builders throw the key directly. Spec tools/dc-patcher/patches/homunc_rebind/
+                "hint_offset": 8264617,
+                "vanilla": _Orig("exe", 8264617, 98516, "7573d90081c2868a0fd5ca2d108bea44aed0abc8093d8bc81af61ec186131599", 826693275455016056),
+                "patched": bytes.fromhex("bb89d989d60789d689d600070381606b81ca814d81548168816948630380eb89db0d89db0e80b709810483b183ad0d8cc780b70d81cb0380b70d81cb0606060603816880b70d81cb8168250325c0002e110bc0002e1108836e839c839b820083ca83bf28288168068f5b65816a8183c0002e190d81ca8367836b836a078159837c0d815e815e8154815d811b0603815ec0002e1c0d0d81260d81ca81528168816881681b034881f1816706816781f28242c0002e1ec0002e20c0002e22060606060606060606060606060606060606060681688168816803c0002e25816bc0002e2406060606c0002e27c0002e29c0002e2b06060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060606060681900707070606837f821b2148814d821bc0002e2dc0002e2f06060683a081f06580c2c0002e3280b784688468070707070707c0002e1107815481540680b706060680b7060606060606060303030606066b4f698a09836ec0002e3d8e3d80f1c0002e36c0002e3ec0002e380d070d81540dc0002e110781680d81540d0303c0002e1181ae8353859581688168070d0d030380f1c0002e3bc0002e3a68280317390301020302003a010302012d0205280317240487183903040228071a291b072d0202010701291a0729170128081f2e081f28081f2e08064708260908022e09032609080247091e05060209080608291f08280a1e470a0306001a0684980a06280b20470b190586280b060b29200b280c212e0c06470c26090c022e090326090c0247091e050602090c060c29210c060d29220d280d15470d1e0508010d280d15470d240e828c1a0e851b0d0e280d15470d0306011a06851a0d06280d15470d060f1a0f85350d0f280d15470d24101d260710050111013111070324101d260710053a031812844347121907842c123b0f071a0f85320d0f280d1524101d260710060111013111070324101d260710063a031812844347121907842d1228131247132606131e2d060652140516c0004dce2714001601114f271401113a0552140516c0004dcd2714001601114f27140111241b8185261a1b1b471a26191a0447191a1881ca1914411d18471d26171d042f170144142620131624101d261110060121013121110324101d261110063a031812844347121911842d122606131d2d0606521c0516c0004dcd271c001601214f271c01213a05521c0516c0004dce271c001601214f271c0121241b8185261a1b1b471a26191a0447191a1881ca191c411d18471d261e1d042f1e01441c262413163c25073f261702273e092626273c2711092626273f271e02283e0927272824101d262110060129013129210324101d262110063a031812844347121921842d123c2821092727280726262708252526470d3e21253b0f211a0f85330d0f282a1528151247152606151e2d0606521f0516c0004dce271f001601214f271f01213a05521f0516c0004dcd271f001601214f271f0121241b8185261a1b1b471a26191a0447191a1881ca191f411d18471d26221d042f2201441f262d151624101d262110060129013129210324101d262110063a031812844347121921842d12192682490001294c3c2729092626273f272202283e092727283c2821092727283e29263c282907272728472a030601272a1106272a0427282a15472a240e828e1a0e851c2a0e282a152803172404871839030406521f0516c0004f59271f0016012162271f01213a05521f0516c0004f5a271f0016012161271f0121241b8185261a1b1b471a26191a0447191a1881ca191f411d18471d26221d042f2201441f3f2622192782490009262627472a3e21261a2185382a21012101282f1842472f26302f003121301026302f003421300206323a0326332f014d18332140321816212e32064732260932022e09032609320247091e05060209323aa0145435c0002e110121011a3380ca3521192f80cb3329182f030600291906280317240486b538030402063629253628031747035c210346210b01823f8a93c00027acc0002b4dc0002f4bc0002fd1c00030b8c00030b9c0003826c0003c06c0004d6a3ac0004d69280a13470a2438818026373808473752230516c0004f5b2723001601215e2723012106181b2390373723181a2384d80a232438818026373808473752230516c0004f5c2723001601215e2723012106181b239037372318243b8193263a3b05473a26393a064739262f3904472f26212f000129013129212d223cc0003c4a005232282e151b05c000396332002e282f18472f1a21342f32223dc0003c4b3c2732393d522e1a0585d62e320306011a06851a2e0619278249000121553c2821092727283e21271a2185382e2119288249000121553c3f210928283f3e21281a408519322e474027400121060f0306013b41061c0a8fd2230f412e2642322547422243c0003c4c32274228432642322547425b44005e4400005e4401322243c0003c4d4427422443223dc0003c4e322732373d1905853d3224388180263738084737522c0516c0004f5e272c001601214e272c012106181b2c9037372c18223cc0003c4f005232282e151b05c000396332002e282f18472f1a21342f32223dc0003c503c2732393d522e1a0585d62e320306011a06851a2e0619278249000121553c2821092727283e21271a2185382e2119288249000121553c3f210928283f3e21281a408519322e474027400121060f0306013b41061c0a8fd22c0f412e2642322547422243c0003c5132274228432642322547425b44005e4400005e4401322243c0003c524427422443223dc0003c53322732373d1905853d3224388180263738084737522c0516c0004f60272c0016012155272c012106181b2c9037372c18223cc0003c54005232282e151b05c000396332002e282f18472f1a21342f32223dc0003c553c2732393d522e1a0585d62e320306011a06851a2e0619278249000121553c2821092727283e21271a2185382e2119288249000121553c3f210928283f3e21281a408519322e474027400121060f0306013b41061c0a8fd22c0f412e2642322547422243c0003c5632274228432642322547425b44005e4400005e4401322243c0003c574427422443223dc0003c58322732373d1905853d3224388180263738084737522c0516c0004f61272c0016012152272c012106181b2c9037372c18223cc0003c59005232282e151b05c000396332002e282f18472f1a21342f32223dc0003c5a3c2732393d522e1a0585d62e320306011a06851a2e0619278249000121553c2821092727283e21271a2185382e2119288249000121553c3f210928283f3e21281a408519322e474027400121060f0306013b41061c0a8fd22c0f412e2642322547422243c0003c5b32274228432642322547425b44005e4400005e4401322243c0003c5c4427422443223dc0003c5d322732373d1905853d3224388180263738084737522c0516c0004f62272c0016012156272c012106181b2c9037372c18223cc0003c5e005232282e151b05c000396332002e282f18472f1a21342f32223dc0003c5f3c2732393d522e1a0585d62e320306011a06851a2e0619278249000121553c2821092727283e21271a2185382e2119288249000121553c3f210928283f3e21281a408519322e474027400121060f0306013b41061c0a8fd22c0f412e2642322547422243c0003c6032274228432642322547425b44005e4400005e4401322243c0003c614427422443223dc0003c62322732373d1905853d3224388180263738084737522c0516c0004f63272c0016012162272c012106181b2c9037372c18223cc0003c63005232282e151b05c000396332002e282f18472f1a21342f32223dc0003c643c2732393d522e1a0585d62e320306011a06851a2e0619278249000121553c2821092727283e21271a2185382e2119288249000121553c3f210928283f3e21281a408519322e474027400121060f0306013b41061c0a8fd22c0f412e2642322547422243c0003c6532274228432642322547425b44005e4400005e4401322243c0003c664427422443223dc0003c67322732373d1905853d3224388180263738084737522c0516c0004f64272c001601214b272c012106181b2c9037372c18223cc0003c68005232282e151b05c000396332002e282f18472f1a21342f32223dc0003c693c2732393d522e1a0585d62e320306011a06851a2e0619278249000121553c2821092727283e21271a2185382e2119288249000121553c3f210928283f3e21281a408519322e474027400121060f0306013b41061c0a8fd22c0f412e2642322547422243c0003c6a32274228432642322547425b44005e4400005e4401322243c0003c6b4427422443223dc0003c6c322732373d1905853d3224388180263738084737522c0516c0004f65272c001601215b272c012106181b2c9037372c18223cc0003c6d005232282e151b05c000396332002e282f18472f1a21342f32223dc0003c6e3c2732393d522e1a0585d62e320306011a06851a2e0619278249000121553c2821092727283e21271a2185382e2119288249000121553c3f210928283f3e21281a408519322e474027400121060f0306013b41061c0a8fd22c0f412e2642322547422243c0003c6f32274228432642322547425b44005e4400005e4401322243c0003c704427422443223dc0003c71322732373d1905853d3224388180263738084737522c0516c0004f66272c001601215e272c012106181b2c9037372c18223cc0003c72005232282e151b05c000396332002e282f18472f1a21342f32223dc0003c733c2732393d522e1a0585d62e320306011a06851a2e0619278249000121553c2821092727283e21271a2185382e2119288249000121553c3f210928283f3e21281a408519322e474027400121060f0306013b41061c0a8fd22c0f412e2642322547422243c0003c7432274228432642322547425b44005e4400005e4401322243c0003c754427422443223dc0003c76322732373d1905853d3224388180263738084737522c0516c0004f67272c0016012162272c012106181b2c9037372c18223cc0003c77005232282e151b05c000396332002e282f18472f1a21342f32223dc0003c7a3c2732393d522e1a0585d62e320306011a06851a2e0619278249000121553c2821092727283e21271a2185382e2119288249000121553c3f210928283f3e21281a408519322e474027400121060f0306013b41061c0a8fd22c0f412e2642322547422243c0003c7b32274228432642322547425b44005e4400005e4401322243c0003c7c4427422443223dc0003c7d322732373d1905853d323ac0004b2b2438818026373808473752230516c0004f5c2723001601215e2723012106181b239037372318280a134723192c0123470a1a4584d80a2c2438818026373808473752450516c0004f69274500160121582745012106181b4590373745182449816d264849054748264748104747260647165232282e151b05c000396332002e034a0027323c4a282f18472f1a21342f32520c244c8177264b4c122d0606524d0516c0004f6b274d001601215e274d01213a05524d0516c0004f6c274d001601214b274d01210121013b0f2106091d05861f050c4b4d0f092e32011a058499320c264e0c1f474e022704274e0427022704274e0527034a01274e014a034a00274e004a1927824900034a01270c114a270c0527034a01270c114a270c0627522e1a0585d62e32034a011a4a851a2e4a19278249000121553c2821092727283e21271a2185382e21060f034a013b414a1c468fd2450f412e24101d262110050129013129210324101d262110053a031812844347121921842c122629321e08212129264a0c202c4a50264b0c1a2e4b4e264d0c1b2e4d4c26510c1e26520c234752475126295101263051021b0584ed52293026520c23475226295103263051041b0584ee522930264e0c1f474e264a4e002c4a19264a4e012c4a17264f0c1f474f26284f02262951053c3f290728283f3e292826520c23475214302927520530264f0c1f474f263f4f03263051063c5330073f3f533e303f26520c234752145430275206543a22264f0c1f474f264a4f002c4a1e264a4f012d4a1c262951073c282926550c1f4755263f55040928283f262951053c3f290728283f3e292826520c23475214302927520530263051083c3f3026550c1f475526535505093f3f53263051063c5330073f3f533e303f26520c234752145430275206543a37264e0c1f474e264a4e002c4a13264a4e012c4a11264f0c1f474f26284f023e292826520c23475214302927520530264f0c1f474f263f4f033e303f26520c234752145430275206543a20264f0c1f474f264a4f002c4a1c264a4f012d4a1a26520c234752262952093c282926550c1f4755263f55040928283f3e292826520c2347521430292752053026520c2347522630520a3c3f3026550c1f475526535505093f3f533e303f26520c234752145430275206543c282126520c234752262952093c3f291953824900093f3f530828283f262932223c3f290828283f3e29283b0f291a0f85322e0f1e0510012e1905853d325b56005e5600005e5601325e56020c223cc0003c7e562732393c2642322547422243c0003c7f32274228432642322547425b44005e4400005e4401322243c0003c804427422443223cc0003c81322732373c24388180263738084737524d0516c0004f6d274d001601218108274d012106181b4d9037374d182438818026373808473752570516c0004f6f27570016012184ed2757012106181b5790373757182449816d264849054748264748104747260647155232282e151b05c000396332002e034a0027323c4a282f18472f1a21342f32520c244c8177264b4c122d060652580516c0004f6b2758001601215e275801213a0552580516c0004f6c2758001601214b275801210121013b0f2106091d05861f050c4b580f092e32011a058499320c264e0c1f474e022704274e0427022704274e0527034a01274e014a034a00274e004a1927824900034a01270c114a270c0527034a01270c114a270c0627522e1a0585d62e32034a011a4a851a2e4a19278249000121553c2821092727283e21271a2185382e21060f034a013b414a1c468fd24d0f412e2e571f24598082261959054719525a0516c0004de7275a0016012151275a01211a1881ca195a400f18034a013b414a1c468fd2570f412e24101d262110050129013129210324101d262110053a031812844347121921842c123c2821023f0d0928283f3e21283c3f2147462746363f190584d94624101d262110050129013129210324101d262110053a031812844347121921842c122629321e08212129264a0c202c4a50264b0c1a2e4b4e26580c1b2e584c26510c1e26520c234752475126295101263051021b0584ed52293026520c23475226295103263051041b0584ee522930264e0c1f474e264a4e002c4a19264a4e012c4a17264f0c1f474f26284f02262951053c3f290728283f3e292826520c23475214302927520530264f0c1f474f263f4f03263051063c5330073f3f533e303f26520c234752145430275206543a22264f0c1f474f264a4f002c4a1e264a4f012d4a1c262951073c282926550c1f4755263f55040928283f262951053c3f290728283f3e292826520c23475214302927520530263051083c3f3026550c1f475526535505093f3f53263051063c5330073f3f533e303f26520c234752145430275206543a37264e0c1f474e264a4e002c4a13264a4e012c4a11264f0c1f474f26284f023e292826520c23475214302927520530264f0c1f474f263f4f033e303f26520c234752145430275206543a20264f0c1f474f264a4f002c4a1c264a4f012d4a1a26520c234752262952093c282926550c1f4755263f55040928283f3e292826520c2347521430292752053026520c2347522630520a3c3f3026550c1f475526535505093f3f533e303f26520c234752145430275206543c282126520c234752262952093c3f291953824900093f3f530828283f262932223c3f290828283f3e29283b0f291a0f85322e0f1e0510012e1905853d325b56005e5600005e5601325e56020c223cc0003c82562732393c2642322547422243c0003c8332274228432642322547425b44005e4400005e4401322243c0003c844427422443223cc0003c85322732373c282e15472e1e0510012e022780861a5cc00039540027282e162438818026373808473752580516c000294a275800160121562758012106181b58903737581801210152321b05c000396332002e240e82901a0e851c320e03060127323d0603060127323c060129011a298526322919278249000129623c2829092727283e29273b0f291a0f8536320f523e1a0585d63e32240e82911a0e851b3e0e24101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85323e0f1a0f85353e0f19288249000130583c3f300928283f3e30281a3085273e30060f0306013b41061c468fd2580f413e525d1a0585d65d3224101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85325d0f1a0f85355d0f193f82490001305a3c5330093f3f533e303f1a3085265d30243b8193263a3b05473a26393a06473926603909476026546000342154020130013a04261660010154510e5421544c3016540161013130610206623a013b623052630253005764530154013c65545766651c058d366364665d5a670001621a058d3363675b69005e6900005e6901632268c0003c866927323f685b69005e6900005e6901632268c0003c8769273240685b6a005e6a00005e6a01325e6a0263223cc0003c886a2732393c5b6b005e6b00215e6b01005e6b0263223cc0003c896b27323a3c2642322547425b44005e4400005e4401322243c0003c8a44274228432642322547425b44005e4400005e4401322243c0003c8b442742244326423225474203060127421e06282f18472f1a54342f32282e162438818026373808473752580516c0004f732758001601215e2758012106181b58903737581801216952321b05c000396332002e240e82901a0e851c320e03060127323d0603060127323c060129011a298526322919278249000129623c2829092727283e29273b0f291a0f8536320f523e1a0585d63e32240e82911a0e851b3e0e24101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85323e0f1a0f85353e0f19288249000130583c3f300928283f3e30281a3085273e30060f0306013b41061c468fd2580f413e525d1a0585d65d3224101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85325d0f1a0f85355d0f193f82490001305a3c6c30093f3f6c3e303f1a3085265d30243b8193263a3b05473a26393a06473926603909476026546000342154020130013a04261660010154510e5421544c3016540161013130610206623a013b62305263026c0057646c0154013c6d5457666d1c058d366364665d5a670001621a058d3363675b69005e6900005e6901632268c0003c8c6927323f685b69005e6900005e6901632268c0003c8d69273240685b6a005e6a00005e6a01325e6a0263223cc0003c8e6a2732393c5b6b005e6b00215e6b01005e6b0263223cc0003c8f6b27323a3c2642322547425b44005e4400005e4401322243c0003c9044274228432642322547425b44005e4400005e4401322243c0003c91442742244326423225474203060127421e06282f18472f1a54342f32282e162438818026373808473752580516c000294b2758001601214a2758012106181b58903737581801215152321b05c000396332002e240e82901a0e851c320e03060127323d0603060127323c060129011a298526322919278249000129623c2829092727283e29273b0f291a0f8536320f523e1a0585d63e32240e82911a0e851b3e0e24101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85323e0f1a0f85353e0f19288249000130583c3f300928283f3e30281a3085273e30060f0306013b41061c468fd2580f413e525d1a0585d65d3224101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85325d0f1a0f85355d0f193f82490001305a3c6e30093f3f6e3e303f1a3085265d30243b8193263a3b05473a26393a06473926603909476026546000342154020130013a04261660010154510e5421544c3016540161013130610206623a013b62305263026e0057646e0154013c6f5457666f1c058d366364665d5a670001621a058d3363675b69005e6900005e6901632268c0003c926927323f685b69005e6900005e6901632268c0003c9369273240685b6a005e6a00005e6a01325e6a0263223cc0003c946a2732393c5b6b005e6b00215e6b01005e6b0263223cc0003c956b27323a3c2642322547425b44005e4400005e4401322243c0003c9644274228432642322547425b44005e4400005e4401322243c0003c97442742244326423225474203060127421e06282f18472f1a54342f32282e162438818026373808473752580516c000294c2758001601214a2758012106181b58903737581801210052321b05c000396332002e240e82901a0e851c320e03060127323d0603060127323c060129011a298526322919278249000129623c2829092727283e29273b0f291a0f8536320f523e1a0585d63e32240e82911a0e851b3e0e24101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85323e0f1a0f85353e0f19288249000130583c3f300928283f3e30281a3085273e30060f0306013b41061c468fd2580f413e525d1a0585d65d3224101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85325d0f1a0f85355d0f193f82490001305a3c7030093f3f703e303f1a3085265d30243b8193263a3b05473a26393a06473926603909476026546000342154020130013a04261660010154510e5421544c3016540161013130610206623a013b623052630270005764700154013c71545766711c058d366364665d5a670001621a058d3363675b69005e6900005e6901632268c0003c986927323f685b69005e6900005e6901632268c0003c9969273240685b6a005e6a00005e6a01325e6a0263223cc0003c9a6a2732393c5b6b005e6b00215e6b01005e6b0263223cc0003c9b6b27323a3c2642322547425b44005e4400005e4401322243c0003c9c44274228432642322547425b44005e4400005e4401322243c0003c9d442742244326423225474203060127421e06282f18472f1a54342f32282e162438818026373808473752580516c0004f74275800160121612758012106181b58903737581801215552321b05c000396332002e240e82901a0e851c320e03060127323d0603060127323c060129011a298526322919278249000129623c2829092727283e29273b0f291a0f8536320f523e1a0585d63e32240e82911a0e851b3e0e24101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85323e0f1a0f85353e0f19288249000130583c3f300928283f3e30281a3085273e30060f0306013b41061c468fd2580f413e525d1a0585d65d3224101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85325d0f1a0f85355d0f193f82490001305a3c7230093f3f723e303f1a3085265d30243b8193263a3b05473a26393a06473926603909476026546000342154020130013a04261660010154510e5421544c3016540161013130610206623a013b623052630272005764720154013c73545766731c058d366364665d5a670001621a058d3363675b69005e6900005e6901632268c0003c9e6927323f685b69005e6900005e6901632268c0003c9f69273240685b6a005e6a00005e6a01325e6a0263223cc0003ca06a2732393c5b6b005e6b00215e6b01005e6b0263223cc0003ca16b27323a3c2642322547425b44005e4400005e4401322243c0003ca244274228432642322547425b44005e4400005e4401322243c0003ca3442742244326423225474203060127421e06282f18472f1a54342f32282e162438818026373808473752580516c0004f75275800160121612758012106181b58903737581801215252321b05c000396332002e240e82901a0e851c320e03060127323d0603060127323c060129011a298526322919278249000129623c2829092727283e29273b0f291a0f8536320f523e1a0585d63e32240e82911a0e851b3e0e24101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85323e0f1a0f85353e0f19288249000130583c3f300928283f3e30281a3085273e30060f0306013b41061c468fd2580f413e525d1a0585d65d3224101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85325d0f1a0f85355d0f193f82490001305a3c7430093f3f743e303f1a3085265d30243b8193263a3b05473a26393a06473926603909476026546000342154020130013a04261660010154510e5421544c3016540161013130610206623a013b623052630274005764740154013c75545766751c058d366364665d5a670001621a058d3363675b69005e6900005e6901632268c0003ca46927323f685b69005e6900005e6901632268c0003ca569273240685b6a005e6a00005e6a01325e6a0263223cc0003ca66a2732393c5b6b005e6b00215e6b01005e6b0263223cc0003ca76b27323a3c2642322547425b44005e4400005e4401322243c0003ca844274228432642322547425b44005e4400005e4401322243c0003ca9442742244326423225474203060127421e06282f18472f1a54342f32282e162438818026373808473752580516c000294e275800160121602758012106181b58903737581801215e4252321b05c000396332002e240e82901a0e851c320e03060127323d0603060127323c060129011a298526322919278249000129623c2829092727283e29273b0f291a0f8536320f523e1a0585d63e32240e82911a0e851b3e0e24101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85323e0f1a0f85353e0f19288249000130583c3f300928283f3e30281a3085273e30060f0306013b41061c468fd2580f413e525d1a0585d65d3224101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85325d0f1a0f85355d0f193f82490001305a3c7630093f3f763e303f1a3085265d30243b8193263a3b05473a26393a06473926603909476026546000342154020130013a04261660010154510e5421544c3016540161013130610206623a013b623052630276005764760154013c77545766771c058d366364665d5a670001621a058d3363675b69005e6900005e6901632268c0003caa6927323f685b69005e6900005e6901632268c0003cab69273240685b6a005e6a00005e6a01325e6a0263223cc0003cac6a2732393c5b6b005e6b00215e6b01005e6b0263223cc0003cad6b27323a3c2642322547425b44005e4400005e4401322243c0003cae44274228432642322547425b44005e4400005e4401322243c0003caf442742244326423225474203060127421e06282f18472f1a54342f3201545e3921540d282e162438818026373808473752580516c0003467275800160121472758012106181b5890373758180121493aa09d282e162438818026373808473752580516c0002c842758001601214b2758012106181b58903737581801215652321b05c000396332002e240e82901a0e851c320e03060127323d0603060127323c060129011a298526322919278249000129623c2829092727283e29273b0f291a0f8536320f523e1a0585d63e32240e82911a0e851b3e0e24101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85323e0f1a0f85353e0f19288249000130583c3f300928283f3e30281a3085273e30060f0306013b41061c468fd2580f413e525d1a0585d65d3224101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85325d0f1a0f85355d0f193f82490001305a3c7830093f3f783e303f1a3085265d30243b8193263a3b05473a26393a06473926603909476026546000342154020130013a04261660010154510e5421544c3016540161013130610206623a013b623052630278005764780154013c79545766791c058d366364665d5a670001621a058d3363675b69005e6900005e6901632268c0003cb06927323f685b69005e6900005e6901632268c0003cb169273240685b6a005e6a00005e6a01325e6a0263223cc0003cb26a2732393c5b6b005e6b00215e6b01005e6b0263223cc0003cb36b27323a3c2642322547425b44005e4400005e4401322243c0003cb444274228432642322547425b44005e4400005e4401322243c0003cb5442742244326423225474203060127421e06282f18472f1a54342f32282e162438818026373808473752580516c0004ee9275800160121552758012106181b58903737581801214b52321b05c000396332002e240e82901a0e851c320e03060127323d0603060127323c060129011a298526322919278249000129623c2829092727283e29273b0f291a0f8536320f523e1a0585d63e32240e82911a0e851b3e0e24101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85323e0f1a0f85353e0f19288249000130583c3f300928283f3e30281a3085273e30060f0306013b41061c468fd2580f413e525d1a0585d65d3224101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85325d0f1a0f85355d0f193f82490001305a3c7a30093f3f7a3e303f1a3085265d30243b8193263a3b05473a26393a06473926603909476026546000342154020130013a04261660010154510e5421544c3016540161013130610206623a013b62305263027a0057647a0154013c7b5457667b1c058d366364665d5a670001621a058d3363675b69005e6900005e6901632268c0003cb66927323f685b69005e6900005e6901632268c0003cb769273240685b6a005e6a00005e6a01325e6a0263223cc0003cb86a2732393c5b6b005e6b00215e6b01005e6b0263223cc0003cb96b27323a3c2642322547425b44005e4400005e4401322243c0003cba44274228432642322547425b44005e4400005e4401322243c0003cbb442742244326423225474203060127421e06282f18472f1a54342f32282e162438818026373808473752580516c0004f762758001601214f2758012106181b58903737581801216352321b05c000396332002e240e82901a0e851c320e03060127323d0603060127323c060129011a298526322919278249000129623c2829092727283e29273b0f291a0f8536320f523e1a0585d63e32240e82911a0e851b3e0e24101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85323e0f1a0f85353e0f19288249000130583c3f300928283f3e30281a3085273e30060f0306013b41061c468fd2580f413e525d1a0585d65d3224101d263010050154013154300324101d263010053a031812844347121930842c120154690f3030543b0f301a0f85325d0f1a0f85355d0f193f82490001305a3c7c30093f3f7c3e303f1a3085265d30243b8193263a3b05473a26393a06473926603909476026546000342154020130013a04261660010154510e5421544c3016540161013130610206623a013b62305263027c0057647c0154013c7d5457667d1c058d366364665d5a670001621a058d3363675b69005e6900005e6901632268c0003cbc6927323f685b69005e6900005e6901632268c0003cbd69273240685b6a005e6a00005e6a01325e6a0263223cc0003cbe6a2732393c5b6b005e6b00215e6b01005e6b0263223cc0003cbf6b27323a3c2642322547425b44005e4400005e4401322243c0003cc044274228432642322547425b44005e4400005e4401322243c0003cc1442742244326423225474203060127421e06282f18472f1a54342f32282e16472e1e0510012e3ac00042d7280a13470a2438818026373808473752230516c0004f772723001601214e2723012106181b2390373723181a2384d80a232438818026373808473752230516c0004f782723001601214a2723012106181b23903737231824388180263738084737522c0516c0004f79272c0016012181e8272c012106181b2c9037372c182449816d264849054748264748104747260647105232282e151b05c000396332002e034a0027323c4a282f18472f1a21342f32520c244c8177264b4c122d060652450516c0004f6b2745001601215e274501213a0552450516c0004f6c2745001601214b274501210121013b0f2106091d05861f050c4b450f092e32011a058499320c264e0c1f474e022704274e0427022704274e0527034a01274e014a034a00274e004a1927824900034a01270c114a270c0527034a01270c114a270c0627522e1a0585d62e32034a011a4a851a2e4a19278249000121553c2821092727283e21271a2185382e21060f034a013b414a1c0a8fd2230f412e2e2c1f24598082261959054719524d0516c0004de7274d0016012151274d01211a1881ca194d400f18034a013b414a1c0a8fd22c0f412e24101d262110050129013129210324101d262110053a031812844347121921842c123c2821023f0d0928283f3e21283c3f21470a270a363f190584d90a24101d262110050129013129210324101d262110053a031812844347121921842c122629321e08212129264a0c202c4a50264b0c1a2e4b4e26450c1b2e454c26510c1e26520c234752475126295101263051021b0584ed52293026520c23475226295103263051041b0584ee522930264e0c1f474e264a4e002c4a19264a4e012c4a17264f0c1f474f26284f02262951053c3f290728283f3e292826520c23475214302927520530264f0c1f474f263f4f03263051063c7e30073f3f7e3e303f26520c234752145430275206543a22264f0c1f474f264a4f002c4a1e264a4f012d4a1c262951073c282926550c1f4755263f55040928283f262951053c3f290728283f3e292826520c23475214302927520530263051083c3f3026550c1f4755267e5505093f3f7e263051063c7e30073f3f7e3e303f26520c234752145430275206543a37264e0c1f474e264a4e002c4a13264a4e012c4a11264f0c1f474f26284f023e292826520c23475214302927520530264f0c1f474f263f4f033e303f26520c234752145430275206543a20264f0c1f474f264a4f002c4a1c264a4f012d4a1a26520c234752262952093c282926550c1f4755263f55040928283f3e292826520c2347521430292752053026520c2347522630520a3c3f3026550c1f4755267e5505093f3f7e3e303f26520c234752145430275206543c282126520c234752262952093c3f29197e824900093f3f7e0828283f262932223c3f290828283f3e29283b0f291a0f85322e0f1e0510012e1905853d325b56005e5600005e5601325e56020c223cc0003cc2562732393c2642322547422243c0003cc332274228432642322547425b44005e4400005e4401322243c0003cc44427422443223cc0003cc5322732373c2438818026373808473752230516c0004f7b2723001601214d2723012106181b23903737231824388180263738084737522c0516c0004f7c272c00160121809b272c012106181b2c9037372c18223cc0003cc6005232282e151b05c000396332002e282f18472f1a21342f32223dc0003cc73c2732393d522e1a0585d62e320306011a06851a2e0619278249000121553c2821092727283e21271a2185382e2119288249000121809a3c3f210928283f3e21281a408519322e474027400121060f0306013b41061c0a8fd2230f412e2e2c1f24598082261959054719524d0516c0004de7274d0016012951274d01291a1881ca194d400f180306013b41061c0a8fd22c0f412e24101d262910050130013130290324101d262910053a031812844347121929842c123c3f29027e0d093f3f7e3e293f3c7e29470a270a367e190584d90a2642322547422243c0003cc832274228432642322547425b44005e4400005e4401322243c0003cc94427422443223dc0003cca322732373d1905853d32282e15472e1e0510012e0121003c27211a5cc00039540027282e1624101d262110050129013129210324101d262110053a031812844347121921842c123c2721022818092727283e2127192882490001295a3c3f290928283f472e3e3028072921301a2985262e29283e16285d1624101d262910050130013130290324101d262910053a031812844347121929842c123c3f29027e05093f3f7e473e475d3e293f3b0f291a0f85325d0f1a0f85353e0f285e1628081f2438818026373808473752230516c0002034272300160129522723012906181b23903737231801296052321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c7e30027f19097e7e7f3e547e3b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c7e30027f19097e7e7f3e617e3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c7e6157647e0161013c7f6157667f1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003ccb808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003ccc808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80873002808819098087808780883e6180873b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c808761576480870161013c808861576680881c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003ccd808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cce808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80893002808a190980898089808a3e6180893b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c808961576480890161013c808a615766808a1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003ccf808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cd08086274224435b808b005e808b00005e808b012f2268c0003cd1808b27323f685b808b005e808b00005e808b012f2268c0003cd2808b273240685b808c005e808c00005e808c01325e808c022f223cc0003cd3808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003cd4808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0002033272300160129562723012906181b23903737231801295f52321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c808e3002808f1909808e808e808f3e54808e3b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c808e3002808f1909808e808e808f3e61808e3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c808e615764808e0161013c808f615766808f1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cd5808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cd6808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80903002809119098090809080913e6180903b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c809061576480900161013c809161576680911c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cd7808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cd8808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80923002809319098092809280933e6180923b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c809261576480920161013c809361576680931c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cd9808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cda8086274224435b808b005e808b00005e808b012f2268c0003cdb808b27323f685b808b005e808b00005e808b012f2268c0003cdc808b273240685b808c005e808c00005e808c01325e808c022f223cc0003cdd808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003cde808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0002036272300160129002723012906181b23903737231801295d52321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80943002809519098094809480953e5480943b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80943002809519098094809480953e6180943b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c809461576480940161013c809561576680951c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cdf808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003ce0808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80963002809719098096809680973e6180963b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c809661576480960161013c809761576680971c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003ce1808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003ce2808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80983002809919098098809880993e6180983b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c809861576480980161013c809961576680991c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003ce3808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003ce48086274224435b808b005e808b00005e808b012f2268c0003ce5808b27323f685b808b005e808b00005e808b012f2268c0003ce6808b273240685b808c005e808c00005e808c01325e808c022f223cc0003ce7808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003ce8808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0002035272300160129562723012906181b23903737231801294f52321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c809a3002809b1909809a809a809b3e54809a3b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c809a3002809b1909809a809a809b3e61809a3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c809a615764809a0161013c809b615766809b1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003ce9808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cea808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c809c3002809d1909809c809c809d3e61809c3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c809c615764809c0161013c809d615766809d1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003ceb808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cec808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c809e3002809f1909809e809e809f3e61809e3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c809e615764809e0161013c809f615766809f1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003ced808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cee8086274224435b808b005e808b00005e808b012f2268c0003cef808b27323f685b808b005e808b00005e808b012f2268c0003cf0808b273240685b808c005e808c00005e808c01325e808c022f223cc0003cf1808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003cf2808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c000294a272300160129562723012906181b23903737231801290152321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80a0300280a1190980a080a080a13e5480a03b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80a0300280a1190980a080a080a13e6180a03b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80a061576480a00161013c80a161576680a11c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cf3808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cf4808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80a2300280a3190980a280a280a33e6180a23b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80a261576480a20161013c80a361576680a31c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cf5808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cf6808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80a4300280a5190980a480a480a53e6180a43b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80a461576480a40161013c80a561576680a51c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cf7808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cf88086274224435b808b005e808b00005e808b012f2268c0003cf9808b27323f685b808b005e808b00005e808b012f2268c0003cfa808b273240685b808c005e808c00005e808c01325e808c022f223cc0003cfb808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003cfc808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f732723001601295e2723012906181b23903737231801296952321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80a6300280a7190980a680a680a73e5480a63b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80a6300280a7190980a680a680a73e6180a63b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80a661576480a60161013c80a761576680a71c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cfd808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cfe808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80a8300280a9190980a880a880a93e6180a83b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80a861576480a80161013c80a961576680a91c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003cff808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d00808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80aa300280ab190980aa80aa80ab3e6180aa3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80aa61576480aa0161013c80ab61576680ab1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d01808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d028086274224435b808b005e808b00005e808b012f2268c0003d03808b27323f685b808b005e808b00005e808b012f2268c0003d04808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d05808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d06808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c000294b2723001601294a2723012906181b23903737231801295152321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80ac300280ad190980ac80ac80ad3e5480ac3b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80ac300280ad190980ac80ac80ad3e6180ac3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80ac61576480ac0161013c80ad61576680ad1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d07808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d08808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80ae300280af190980ae80ae80af3e6180ae3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80ae61576480ae0161013c80af61576680af1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d09808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d0a808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80b0300280b1190980b080b080b13e6180b03b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80b061576480b00161013c80b161576680b11c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d0b808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d0c8086274224435b808b005e808b00005e808b012f2268c0003d0d808b27323f685b808b005e808b00005e808b012f2268c0003d0e808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d0f808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d10808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c000294c2723001601294a2723012906181b23903737231801290052321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80b2300280b3190980b280b280b33e5480b23b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80b2300280b3190980b280b280b33e6180b23b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80b261576480b20161013c80b361576680b31c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d11808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d12808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80b4300280b5190980b480b480b53e6180b43b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80b461576480b40161013c80b561576680b51c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d13808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d14808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80b6300280b7190980b680b680b73e6180b63b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80b661576480b60161013c80b761576680b71c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d15808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d168086274224435b808b005e808b00005e808b012f2268c0003d17808b27323f685b808b005e808b00005e808b012f2268c0003d18808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d19808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d1a808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f74272300160129612723012906181b23903737231801295552321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80b8300280b9190980b880b880b93e5480b83b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80b8300280b9190980b880b880b93e6180b83b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80b861576480b80161013c80b961576680b91c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d1b808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d1c808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80ba300280bb190980ba80ba80bb3e6180ba3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80ba61576480ba0161013c80bb61576680bb1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d1d808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d1e808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80bc300280bd190980bc80bc80bd3e6180bc3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80bc61576480bc0161013c80bd61576680bd1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d1f808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d208086274224435b808b005e808b00005e808b012f2268c0003d21808b27323f685b808b005e808b00005e808b012f2268c0003d22808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d23808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d24808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f75272300160129612723012906181b23903737231801295252321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80be300280bf190980be80be80bf3e5480be3b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80be300280bf190980be80be80bf3e6180be3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80be61576480be0161013c80bf61576680bf1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d25808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d26808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80c0300280c1190980c080c080c13e6180c03b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80c061576480c00161013c80c161576680c11c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d27808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d28808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80c2300280c3190980c280c280c33e6180c23b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80c261576480c20161013c80c361576680c31c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d29808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d2a8086274224435b808b005e808b00005e808b012f2268c0003d2b808b27323f685b808b005e808b00005e808b012f2268c0003d2c808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d2d808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d2e808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0002c842723001601294b2723012906181b23903737231801295652321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80c4300280c5190980c480c480c53e5480c43b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80c4300280c5190980c480c480c53e6180c43b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80c461576480c40161013c80c561576680c51c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d2f808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d30808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80c6300280c7190980c680c680c73e6180c63b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80c661576480c60161013c80c761576680c71c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d31808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d32808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80c8300280c9190980c880c880c93e6180c83b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80c861576480c80161013c80c961576680c91c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d33808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d348086274224435b808b005e808b00005e808b012f2268c0003d35808b27323f685b808b005e808b00005e808b012f2268c0003d36808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d37808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d38808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c000294e272300160129602723012906181b23903737231801295e4252321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80ca300280cb190980ca80ca80cb3e5480ca3b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80ca300280cb190980ca80ca80cb3e6180ca3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80ca61576480ca0161013c80cb61576680cb1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d39808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d3a808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80cc300280cd190980cc80cc80cd3e6180cc3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80cc61576480cc0161013c80cd61576680cd1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d3b808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d3c808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80ce300280cf190980ce80ce80cf3e6180ce3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80ce61576480ce0161013c80cf61576680cf1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d3d808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d3e8086274224435b808b005e808b00005e808b012f2268c0003d3f808b27323f685b808b005e808b00005e808b012f2268c0003d40808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d41808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d42808d27323a3c28311847311a5434313201545e3929540e285e1628081f2438818026373808473752230516c0003467272300160129472723012906181b2390373723180129493aa133285e1628081f2438818026373808473752230516c0004ee9272300160129552723012906181b23903737231801294b52321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80d0300280d1190980d080d080d13e5480d03b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80d0300280d1190980d080d080d13e6180d03b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80d061576480d00161013c80d161576680d11c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d43808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d44808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80d2300280d3190980d280d280d33e6180d23b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80d261576480d20161013c80d361576680d31c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d45808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d46808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80d4300280d5190980d480d480d53e6180d43b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80d461576480d40161013c80d561576680d51c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d47808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d488086274224435b808b005e808b00005e808b012f2268c0003d49808b27323f685b808b005e808b00005e808b012f2268c0003d4a808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d4b808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d4c808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f762723001601294f2723012906181b23903737231801296352321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80d6300280d7190980d680d680d73e5480d63b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80d6300280d7190980d680d680d73e6180d63b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80d661576480d60161013c80d761576680d71c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d4d808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d4e808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80d8300280d9190980d880d880d93e6180d83b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80d861576480d80161013c80d961576680d91c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d4f808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d50808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80da300280db190980da80da80db3e6180da3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80da61576480da0161013c80db61576680db1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d51808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d528086274224435b808b005e808b00005e808b012f2268c0003d53808b27323f685b808b005e808b00005e808b012f2268c0003d54808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d55808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d56808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f812723001601294f2723012906181b23903737231801294752321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80dc300280dd190980dc80dc80dd3e5480dc3b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80dc300280dd190980dc80dc80dd3e6180dc3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80dc61576480dc0161013c80dd61576680dd1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d57808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d58808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80de300280df190980de80de80df3e6180de3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80de61576480de0161013c80df61576680df1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d59808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d5a808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80e0300280e1190980e080e080e13e6180e03b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80e061576480e00161013c80e161576680e11c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d5b808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d5c8086274224435b808b005e808b00005e808b012f2268c0003d5d808b27323f685b808b005e808b00005e808b012f2268c0003d5e808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d5f808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d60808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f82272300160129622723012906181b23903737231801296152321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80e2300280e3190980e280e280e33e5480e23b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80e2300280e3190980e280e280e33e6180e23b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80e261576480e20161013c80e361576680e31c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d61808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d62808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80e4300280e5190980e480e480e53e6180e43b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80e461576480e40161013c80e561576680e51c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d63808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d64808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80e6300280e7190980e680e680e73e6180e63b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80e661576480e60161013c80e761576680e71c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d65808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d668086274224435b808b005e808b00005e808b012f2268c0003d67808b27323f685b808b005e808b00005e808b012f2268c0003d68808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d69808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d6a808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f832723001601294c2723012906181b23903737231801296252321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80e8300280e9190980e880e880e93e5480e83b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80e8300280e9190980e880e880e93e6180e83b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80e861576480e80161013c80e961576680e91c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d6b808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d6c808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80ea300280eb190980ea80ea80eb3e6180ea3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80ea61576480ea0161013c80eb61576680eb1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d6d808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d6e808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80ec300280ed190980ec80ec80ed3e6180ec3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80ec61576480ec0161013c80ed61576680ed1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d6f808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d708086274224435b808b005e808b00005e808b012f2268c0003d71808b27323f685b808b005e808b00005e808b012f2268c0003d72808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d73808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d74808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f842723001601295d2723012906181b23903737231801294652321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80ee300280ef190980ee80ee80ef3e5480ee3b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80ee300280ef190980ee80ee80ef3e6180ee3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80ee61576480ee0161013c80ef61576680ef1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d75808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d76808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80f0300280f1190980f080f080f13e6180f03b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80f061576480f00161013c80f161576680f11c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d77808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d78808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80f2300280f3190980f280f280f33e6180f23b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80f261576480f20161013c80f361576680f31c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d79808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d7a8086274224435b808b005e808b00005e808b012f2268c0003d7b808b27323f685b808b005e808b00005e808b012f2268c0003d7c808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d7d808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d7e808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f85272300160129442723012906181b23903737231801294d52321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80f4300280f5190980f480f480f53e5480f43b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80f4300280f5190980f480f480f53e6180f43b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80f461576480f40161013c80f561576680f51c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d7f808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d80808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80f6300280f7190980f680f680f73e6180f63b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80f661576480f60161013c80f761576680f71c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d81808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d82808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80f8300280f9190980f880f880f93e6180f83b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80f861576480f80161013c80f961576680f91c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d83808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d848086274224435b808b005e808b00005e808b012f2268c0003d85808b27323f685b808b005e808b00005e808b012f2268c0003d86808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d87808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d88808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f862723001601295f2723012906181b23903737231801295452321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c80fa300280fb190980fa80fa80fb3e5480fa3b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80fa300280fb190980fa80fa80fb3e6180fa3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80fa61576480fa0161013c80fb61576680fb1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d89808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d8a808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80fc300280fd190980fc80fc80fd3e6180fc3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80fc61576480fc0161013c80fd61576680fd1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d8b808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d8c808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c80fe300280ff190980fe80fe80ff3e6180fe3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c80fe61576480fe0161013c80ff61576680ff1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d8d808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d8e8086274224435b808b005e808b00005e808b012f2268c0003d8f808b27323f685b808b005e808b00005e808b012f2268c0003d90808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d91808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d92808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f87272300160129442723012906181b2390373723180129809a52321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c81003002810119098100810081013e5481003b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c81003002810119098100810081013e6181003b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c810061576481000161013c810161576681011c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d93808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d94808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c81023002810319098102810281033e6181023b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c810261576481020161013c810361576681031c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d95808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d96808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c81043002810519098104810481053e6181043b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c810461576481040161013c810561576681051c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d97808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d988086274224435b808b005e808b00005e808b012f2268c0003d99808b27323f685b808b005e808b00005e808b012f2268c0003d9a808b273240685b808c005e808c00005e808c01325e808c022f223cc0003d9b808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003d9c808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f882723001601295e2723012906181b23903737231801295752321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c81063002810719098106810681073e5481063b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c81063002810719098106810681073e6181063b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c810661576481060161013c810761576681071c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d9d808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d9e808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c81083002810919098108810881093e6181083b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c810861576481080161013c810961576681091c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003d9f808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003da0808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c810a3002810b1909810a810a810b3e61810a3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c810a615764810a0161013c810b615766810b1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003da1808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003da28086274224435b808b005e808b00005e808b012f2268c0003da3808b27323f685b808b005e808b00005e808b012f2268c0003da4808b273240685b808c005e808c00005e808c01325e808c022f223cc0003da5808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003da6808d27323a3c28311847311a54343132285e1628081f2438818026373808473752230516c0004f89272300160129632723012906181b23903737231801294352321b05c000396332005e240e82901a0e851c320e0306001a068539320603060127323c0603060127323d060130011a30853732300130011a3085263230475e260f5e173f300f26545e1e08303054525f1a0585d65f323c810c3002810d1909810c810c810d3e54810c3b0f541a0f85325f0f1a0f85355f0f060f0306013b41061c0a8fd2230f415f5435c0002e250154011a3380ca3554192f80cb33243b8193263a3b05473a26393a0647392660390b476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c810c3002810d1909810c810c810d3e61810c3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c810c615764810c0161013c810d615766810d1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d3363675280842780840080802780840163472f1a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003da7808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003da8808627422443243b8193263a3b05473a26393a0647392660390c476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c810e3002810f1909810e810e810f3e61810e3b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c810e615764810e0161013c810f615766810f1c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003da9808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003daa808627422443243b8193263a3b05473a26393a0647392660390d476026616000342961020154013a04261660010161510e6129614c5416615280801a0585d68080323c81103002811119098110811081113e6181103b0f611a0f853280800f1a0f853580800f19618523323b0f611a0f853680800f240e82901a0e851b80800e52630161013c811061576481100161013c811161576681111c058d366364668080018083013154808302060f3a013b0f545a6701010f1a058d33636752808427808400808027808401631a61342f80840306011a0685398080062642808025474224808584981a808585824280852642808025474203060127421e06264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003dab808627422843264280802547425b8086005e808600005e808601325e8086022f5e80860380842243c0003dac8086274224435b808b005e808b00005e808b012f2268c0003dad808b27323f685b808b005e808b00005e808b012f2268c0003dae808b273240685b808c005e808c00005e808c01325e808c022f223cc0003daf808c2732393c5b808d005e808d00295e808d01005e808d022f223cc0003db0808d27323a3c28311847311a543431323ac00025be280a13470a2438818026373808473752230516c0004f8a272300160121552723012106181b2390373723181a2384d80a232438818026373808473752230516c0004f8b2723001601215f2723012106181b239037372318062c213cc0003db12449816d2648490547482647481047472621470a012969382129020306003a0103060157811206062e1d32c00039590600232c3c81122e2438818026373808473752230516c0004f8c272300160121472723012106181b239037372318062c213cc0003db22449816d2648490547482647481047472621470a01295138212902034a003a01034a015781124a062e1d32c00039590600232c3c81122e2438818026373808473752230516c0004f8d2723001601215e2723012106181b239037372318062c213cc0003db32449816d2648490547482647481047472621470a01290138212902038113003a01038113015781128113062e1d32c00039590600232c3c81122e282e1501214c3c2721192882490009272728472e3e21271a05852c2e212438818026373808473752230516c0004f8e2723001601214f2723012106181b2390373723182449816d264849054748264748104747268114470c5232283e151b05c000396332003e0381150027323c8115282f18472f1a21342f32520c244c8177264b4c122d811406522c0516c0004f6b272c001601215e272c01213a05522c0516c0004f6c272c001601214b272c01210121013b0f2106091d05861f050c4b2c0f092e32011a058499320c264e0c1f474e022804274e0428022804274e052803811501274e01811503811500274e008115192882490003811501270c118115270c052803811501270c118115270c0628523e1a0585d63e32038115011a8115851a3e811519288249000121553c3f210928283f3e21281a2185383e21060f038115013b4181151c0a8fd2230f413e24101d262110050129013129210324101d262110053a031812844347121921842c122629321e082121292681150c202c811550264b0c1a2e4b4e262c0c1b2e2c4c26510c1e26520c234752475126295101263051021b0584ed52293026520c23475226295103263051041b0584ee522930264e0c1f474e2681154e002c8115192681154e012c811517264f0c1f474f263f4f02262951053c811629073f3f81163e293f26520c23475214302927520530264f0c1f474f2681164f03263051063c811730078116811681173e30811626520c234752145430275206543a22264f0c1f474f2681154f002c81151e2681154f012d81151c262951073c3f2926550c1f47552681165504093f3f8116262951053c811629073f3f81163e293f26520c23475214302927520530263051083c81163026550c1f4755268117550509811681168117263051063c811730078116811681173e30811626520c234752145430275206543a37264e0c1f474e2681154e002c8115132681154e012c811511264f0c1f474f263f4f023e293f26520c23475214302927520530264f0c1f474f2681164f033e30811626520c234752145430275206543a20264f0c1f474f2681154f002c81151c2681154f012d81151a26520c234752262952093c3f2926550c1f47552681165504093f3f81163e293f26520c2347521430292752053026520c2347522630520a3c81163026550c1f47552681175505098116811681173e30811626520c234752145430275206543c3f2126520c234752262952093c81162919811782490009811681168117083f3f8116262932223c811629083f3f81163e293f3b0f291a0f85323e0f1e0510013e1905853d325b56005e5600005e5601325e56020c223cc0003db4562732393c2642322547422243c0003db532274228432642322547425b44005e4400005e4401322243c0003db64427422443223cc0003db7322732373c2438818026373808473752230516c0004f8f272300160121442723012106181b23903737231824388180263738084737522c0516c0004f90272c001601218807272c012106181b2c9037372c182449816d264849054748264748104747268114470d5232283e151b05c000396332003e0381150027323c8115282f18472f1a21342f32520c244c8177264b4c122d81140652450516c0004f6b2745001601215e274501213a0552450516c0004f6c2745001601214b274501210121013b0f2106091d05861f050c4b450f092e32011a058499320c264e0c1f474e022804274e0428022804274e052803811501274e01811503811500274e008115192882490003811501270c118115270c052803811501270c118115270c0628523e1a0585d63e32038115011a8115851a3e811519288249000121553c3f210928283f3e21281a2185383e21060f038115013b4181151c0a8fd2230f413e2e2c1f24598082261959054719524d0516c0004de7274d0016012151274d01211a1881ca194d400f18038115013b4181151c0a8fd22c0f413e24101d262110050129013129210324101d262110053a031812844347121921842c123c3f210281160d093f3f81163e213f3c811621470a270a368116190584d90a24101d262110050129013129210324101d262110053a031812844347121921842c122629321e082121292681150c202c811550264b0c1a2e4b4e26450c1b2e454c26510c1e26520c234752475126295101263051021b0584ed52293026520c23475226295103263051041b0584ee522930264e0c1f474e2681154e002c8115192681154e012c811517264f0c1f474f263f4f02262951053c811629073f3f81163e293f26520c23475214302927520530264f0c1f474f2681164f03263051063c811730078116811681173e30811626520c234752145430275206543a22264f0c1f474f2681154f002c81151e2681154f012d81151c262951073c3f2926550c1f47552681165504093f3f8116262951053c811629073f3f81163e293f26520c23475214302927520530263051083c81163026550c1f4755268117550509811681168117263051063c811730078116811681173e30811626520c234752145430275206543a37264e0c1f474e2681154e002c8115132681154e012c811511264f0c1f474f263f4f023e293f26520c23475214302927520530264f0c1f474f2681164f033e30811626520c234752145430275206543a20264f0c1f474f2681154f002c81151c2681154f012d81151a26520c234752262952093c3f2926550c1f47552681165504093f3f81163e293f26520c2347521430292752053026520c2347522630520a3c81163026550c1f47552681175505098116811681173e30811626520c234752145430275206543c3f2126520c234752262952093c81162919811782490009811681168117083f3f8116262932223c811629083f3f81163e293f3b0f291a0f85323e0f1e0510013e1905853d325b56005e5600005e5601325e56020c223cc0003db8562732393c2642322547422243c0003db932274228432642322547425b44005e4400005e4401322243c0003dba4427422443223cc0003dbb322732373c244c81772681184c244781182681148118052d811481062438818026373808473752230516c0004f912723001601214e2723012106181b2390373723182449816d26484905474826474810474726811447115232283e151b05c000396332003e0381150027323c8115282f18472f1a21342f32520c244c8177264b4c122d811406522c0516c0004f6b272c001601215e272c01213a05522c0516c0004f6c272c001601214b272c01210121013b0f2106091d05861f050c4b2c0f092e32011a058499320c264e0c1f474e022804274e0428022804274e052803811501274e01811503811500274e008115192882490003811501270c118115270c052803811501270c118115270c0628523e1a0585d63e32038115011a8115851a3e811519288249000121553c3f210928283f3e21281a2185383e21060f038115013b4181151c0a8fd2230f413e24101d262110050129013129210324101d262110053a031812844347121921842c122629321e082121292681150c202c811550264b0c1a2e4b4e262c0c1b2e2c4c26510c1e26520c234752475126295101263051021b0584ed52293026520c23475226295103263051041b0584ee522930264e0c1f474e2681154e002c8115192681154e012c811517264f0c1f474f263f4f02262951053c811629073f3f81163e293f26520c23475214302927520530264f0c1f474f2681164f03263051063c811730078116811681173e30811626520c234752145430275206543a22264f0c1f474f2681154f002c81151e2681154f012d81151c262951073c3f2926550c1f47552681165504093f3f8116262951053c811629073f3f81163e293f26520c23475214302927520530263051083c81163026550c1f4755268117550509811681168117263051063c811730078116811681173e30811626520c234752145430275206543a37264e0c1f474e2681154e002c8115132681154e012c811511264f0c1f474f263f4f023e293f26520c23475214302927520530264f0c1f474f2681164f033e30811626520c234752145430275206543a20264f0c1f474f2681154f002c81151c2681154f012d81151a26520c234752262952093c3f2926550c1f47552681165504093f3f81163e293f26520c2347521430292752053026520c2347522630520a3c81163026550c1f47552681175505098116811681173e30811626520c234752145430275206543c3f2126520c234752262952093c81162919811782490009811681168117083f3f8116262932223c811629083f3f81163e293f3b0f291a0f85323e0f1e0510013e1905853d325b56005e5600005e5601325e56020c223cc0003dbc562732393c2642322547422243c0003dbd32274228432642322547425b44005e4400005e4401322243c0003dbe4427422443223cc0003dbf322732373c0381150127323e81153ac000221d280a13470a2438818026373808473752230516c0004f92272300160121522723012106181b2390373723181a2384d80a232438818026373808473752230516c0004f93272300160121522723012106181b2390373723182449816d264849054748264748104747268114470b5232282e151b05c000396332002e0381150027323c8115282f18472f1a21342f32520c244c8177264b4c122d811406522c0516c0004f6b272c001601215e272c01213a05522c0516c0004f6c272c001601214b272c01210121013b0f2106091d05861f050c4b2c0f092e32011a058499320c264e0c1f474e022704274e0427022704274e052703811501274e01811503811500274e008115192782490003811501270c118115270c052703811501270c118115270c0627522e1a0585d62e32038115011a8115851a2e811519278249000121553c2821092727283e21271a2185382e21060f038115013b4181151c0a8fd2230f412e24101d262110050129013129210324101d262110053a031812844347121921842c122629321e082121292681150c202c811550264b0c1a2e4b4e262c0c1b2e2c4c26510c1e26520c234752475126295101263051021b0584ed52293026520c23475226295103263051041b0584ee522930264e0c1f474e2681154e002c8115192681154e012c811517264f0c1f474f26284f02262951053c3f290728283f3e292826520c23475214302927520530264f0c1f474f263f4f03263051063c811630073f3f81163e303f26520c234752145430275206543a22264f0c1f474f2681154f002c81151e2681154f012d81151c262951073c282926550c1f4755263f55040928283f262951053c3f290728283f3e292826520c23475214302927520530263051083c3f3026550c1f47552681165505093f3f8116263051063c811630073f3f81163e303f26520c234752145430275206543a37264e0c1f474e2681154e002c8115132681154e012c811511264f0c1f474f26284f023e292826520c23475214302927520530264f0c1f474f263f4f033e303f26520c234752145430275206543a20264f0c1f474f2681154f002c81151c2681154f012d81151a26520c234752262952093c282926550c1f4755263f55040928283f3e292826520c2347521430292752053026520c2347522630520a3c3f3026550c1f47552681165505093f3f81163e303f26520c234752145430275206543c282126520c234752262952093c3f29198116824900093f3f81160828283f262932223c3f290828283f3e29283b0f291a0f85322e0f1e0510012e1905853d325b56005e5600005e5601325e56020c223cc0003dc0562732393c2642322547422243c0003dc132274228432642322547425b44005e4400005e4401322243c0003dc24427422443223cc0003dc3322732373c2438818026373808473752230516c0004f942723001601214e2723012106181b239037372318218119c0003dc401214b191690d4210121012449816d264849054748264748104747262747000129000e2921295016292716210121691a811a2f16215232282e151b05c000396332002e0381140127323b8114038114011a8114851a3281140121603c27211928824900092727283e21271a2985383221282f18472f1a29342f32060f038114013b4181141c0a8fd2230f413224101d262910050130013130290324101d262910053a031812844347121929842c123c2829023f000928283f0129603c3f29198116824900093f3f81160129013b0f290129013b6229012987ef3b811b2906411d0b862906283f0f62811b411a058499320b520c244c8177264b4c12522c0516c0004f00272c001601294a272c01290129013b0f2906091d05861f050c4b2c0f092e32011a058499320c264e0c1f474e022800274e0428022800274e052803811401274e01811403811400274e008114192882490003811401270c118114270c052803811401270c118114270c06281a408519320c4740038114011a811485404081141905853d325b811e005e811e0081195e811e01811a5e811e020b5e811e030c22811dc0003dc5811e012952191690d4290129010130010154510e5429545016543016290129691a602c16295b811f005e811f00005e811f01325e811f020c5e811f03811d5e811f0460223cc0003dc6811f27323a3c2642322547422243c0003dc7811d27422a432642322547425b44005e4400005e4401322243c0003dc84427422443470b26280b0326290b1626300b183c3f3019811686200b093f3f81163e543f01615109545461073029543c81173047811a0130012654811a0034305402028120043a042616811a010154000e5430544c81201654098117811781200781162881172681170b0426300b1726540b193c81205419812186200b098120812081213e618120018083510961618083075430610161690f5454613c8122540781218117812203811401270c118114270c03811603811401270c118114270c0481212438818026373808473752230516c0004f98272300160121442723012106181b239037372318218119c0003dc901214b191690d4210121012449816d264849054748264748104747262747020129000e2921295016292716210121691a811a2f16215232282e151b05c000396332002e0381140127323b8114038114011a8114851a3281140121603c27211928824900092727283e21271a2985383221282f18472f1a29342f32060f038114013b4181141c0a8fd2230f413224101d262910050130013130290324101d262910053a031812844347121929842c123c2829023f000928283f0129603c3f29198116824900093f3f81160129013b0f290129013b6229012987ef3b811b2906411d0b862906283f0f62811b411a058499320b520c244c8177264b4c12522c0516c0004f00272c001601294a272c01290129013b0f2906091d05861f050c4b2c0f092e32011a058499320c264e0c1f474e022800274e0428022800274e052803811401274e01811403811400274e008114192882490003811401270c118114270c052803811401270c118114270c06281a408519320c4740038114011a811485404081141905853d325b811e005e811e0081195e811e01811a5e811e020b5e811e030c22811dc0003dca811e012952191690d4290129010130010154510e5429545016543016290129691a602c16295b811f005e811f00005e811f01325e811f020c5e811f03811d5e811f0460223cc0003dcb811f27323a3c2642322547422243c0003dcc811d27422a432642322547425b44005e4400005e4401322243c0003dcd4427422443470b26280b0326290b1626300b183c3f3019811686200b093f3f81163e543f01615109545461073029543c81173047811a0130012654811a0034305402028120043a042616811a010154000e5430544c81201654098117811781200781162881172681170b0426300b1726540b193c81205419812186200b098120812081213e618120018083510961618083075430610161690f5454613c8122540781218117812203811401270c118114270c03811603811401270c118114270c0481212438818026373808473752230516c0004f992723001601214f2723012106181b239037372318218119c0003dce01214b191690d4210121012449816d264849054748264748104747262747010129000e2921295016292716210121691a811a2f16215232282e151b05c000396332002e0381140127323b8114038114011a8114851a3281140121603c27211928824900092727283e21271a2985383221282f18472f1a29342f32060f038114013b4181141c0a8fd2230f413224101d262910050130013130290324101d262910053a031812844347121929842c123c2829023f000928283f0129603c3f29198116824900093f3f81160129013b0f290129013b6229012987ef3b811b2906411d0b862906283f0f62811b411a058499320b520c244c8177264b4c12522c0516c0004f00272c001601294a272c01290129013b0f2906091d05861f050c4b2c0f092e32011a058499320c264e0c1f474e022800274e0428022800274e052803811401274e01811403811400274e008114192882490003811401270c118114270c052803811401270c118114270c06281a408519320c4740038114011a811485404081141905853d325b811e005e811e0081195e811e01811a5e811e020b5e811e030c22811dc0003dcf811e012952191690d4290129010130010154510e5429545016543016290129691a602c16295b811f005e811f00005e811f01325e811f020c5e811f03811d5e811f0460223cc0003dd0811f27323a3c2642322547422243c0003dd1811d27422a432642322547425b44005e4400005e4401322243c0003dd24427422443470b26280b0326290b1626300b183c3f3019811686200b093f3f81163e543f01615109545461073029543c81173047811a0130012654811a0034305402028120043a042616811a010154000e5430544c81201654098117811781200781162881172681170b0426300b1726540b193c81205419812186200b098120812081213e618120018083510961618083075430610161690f5454613c8122540781218117812203811401270c118114270c03811603811401270c118114270c0481212438818026373808473752230516c0004f9a2723001601214a2723012106181b239037372318218119c0003dd301214b191690d4210121012449816d264849054748264748104747262747030129000e2921295016292716210121691a811a2f16215232282e151b05c000396332002e0381140127323b8114038114011a8114851a3281140121603c27211928824900092727283e21271a2985383221282f18472f1a29342f32060f038114013b4181141c0a8fd2230f413224101d262910050130013130290324101d262910053a031812844347121929842c123c2829023f000928283f0129603c3f29198116824900093f3f81160129013b0f290129013b6229012987ef3b811b2906411d0b862906283f0f62811b411a058499320b520c244c8177264b4c12522c0516c0004f00272c001601294a272c01290129013b0f2906091d05861f050c4b2c0f092e32011a058499320c264e0c1f474e022800274e0428022800274e052803811401274e01811403811400274e008114192882490003811401270c118114270c052803811401270c118114270c06281a408519320c4740038114011a811485404081141905853d325b811e005e811e0081195e811e01811a5e811e020b5e811e030c22811dc0003dd4811e012952191690d4290129010130010154510e5429545016543016290129691a602c16295b811f005e811f00005e811f01325e811f020c5e811f03811d5e811f0460223cc0003dd5811f27323a3c2642322547422243c0003dd6811d27422a432642322547425b44005e4400005e4401322243c0003dd74427422443470b26280b0326290b1626300b183c3f3019811686200b093f3f81163e543f01615109545461073029543c81173047811a0130012654811a0034305402028120043a042616811a010154000e5430544c81201654098117811781200781162881172681170b0426300b1726540b193c81205419812186200b098120812081213e618120018083510961618083075430610161690f5454613c8122540781218117812203811401270c118114270c03811603811401270c118114270c0481213a9e1f280a13470a2438818026373808473752230516c0004f9b272300160121562723012106181b2390373723181a2384d80a2318058fe70121693c27211a5cc0003954002701210124388180262f380742472f26302f003121305a26302f00342130020681233a0326332f014d183321418123181621282e164781232623812305192390e123262c8123022438818026453805264d81230239454d02038114003a01038114013b418114264581230052321b05c000396332002e0381140127323c811428311847311a29343132528124244c8177264b4c12474b3f8114412d811406524d0516c0004f9d274d0016012944274d01293a05524d0516c0004f9e274d001601294f274d0129012901578126290227045764270228045766281d528615054b4d812664661b05851881245232193f82490003811401278124118114278124053f03811401278124118114278124063f060f038114013b812581141c0a8fd2230f812532470a1a0584d60a455b8127005e8127002c5e81270100223cc0003dd881272732393c2642322547422243c0003dd932274228432642322547425b44005e4400005e4401322243c0003dda44274224432642322547420381140127421e8114223cc0003ddb322732373c3aa05e1905c000395500280c21470c280b20470b475c282e16472e192185232e28081f47082630081532213002038114003a01038114011a811484985c81141a811484980b81141a811484980c81143a9d99280a13470a2438818026373808473752230516c0004f9f272300160121622723012106181b2390373723181a2384d80a232438818026373808473752230516c0004fa027230016012184ed2723012106181b23903737231824598082261959054719522c0516c0004de7272c0016012151272c01211a1881ca192c400f18038114013b418114282e151c0a8fd2230f412e52230516c0004f532723001601216127230121241b8185261a1b1b471a26191a0447191a1881ca1923411d18471d262b1d042f2b0144233f3f2b0281163e093f3f811624101d262110050130013130210324101d262110053a031812844347121921842c123c811621093f3f81163e213f282e15472e1a4085192e0a47402740012124388180263738084737522c0516c0004fa1272c0016013063272c013006181b2c9037372c180645213cc0003ddc2449816d2648490547482647481047471981298faf4724812a8227388129812a02038114003a01038114015781128114062e1d32c000395906002c453c81122e24388180263738084737522c0516c0004fa2272c001601304a272c013006181b2c9037372c180645213cc0003ddd2449816d2648490547482647481047471981298faf4724812a8722388129812a02038115003a01038115015781128115062e1d32c000395906002c453c81122e24388180263738084737522c0516c0004fa3272c0016013060272c013006181b2c9037372c180645213cc0003dde2449816d2648490547482647481047471981298faf4724812a8723388129812a0203812b003a0103812b01578112812b062e1d32c000395906002c453c81122e24388180263738084737522c0516c0002015272c0016013063272c013006181b2c9037372c180645213cc0003ddf2449816d2648490547482647481047471981298faf4724812a8724388129812a0203812c003a0103812c01578112812c062e1d32c000395906002c453c81122e24388180263738084737522c0516c0004fa4272c0016013060272c013006181b2c9037372c180645213cc0003de02449816d2648490547482647481047471981298faf4724812a8725388129812a0203812d003a0103812d01578112812d062e1d32c000395906002c453c81122e24388180263738084737522c0516c0002017272c001601304b272c013006181b2c9037372c180645213cc0003de12449816d2648490547482647481047471981298faf4724812a8726388129812a0203812e003a0103812e01578112812e062e1d32c000395906002c453c81122e3a9cb23a9cb1280a13470a2438818026373808473752230516c0004fa52723001601214b2723012106181b2390373723181a2384d80a23023f0d1a5cc0003954003f2438818026373808473752230516c0004fa6272300160121622723012106181b23903737231824388180263738084737522c0516c0004fa7272c001601218210272c012106181b2c9037372c182449816d26484905474826474810474726812f4706282e1652322f2e03283e1500093e3a0100092e1b05c0003963320009065d392e5d02038130003a010381300127323c8130282f18472f1a21342f32520c244c8177264b4c122d812f0652450516c0004f6b2745001601215e274501213a0552450516c0004f6c2745001601214b274501210121013b0f2106091d05861f050c4b450f092e32011a058499320c264e0c1f474e023f04274e043f023f04274e053f03813001274e01813003813000274e008130193f82490003813001270c118130270c053f03813001270c118130270c063f523e1a0585d63e32038130011a8130851a3e8130193f8249000121553c811621093f3f81163e213f1a2185383e21060f038130013b4181301c0a8fd2230f413e2e2c1f24598082261959054719524d0516c0004de7274d0016012151274d01211a1881ca194d400f18038130013b4181301c0a8fd22c0f413e24101d262110050130013130210324101d262110053a031812844347121921842c123c8116210281170d098116811681173e2181163c811721470a270a368117190584d90a24101d262110050130013130210324101d262110053a031812844347121921842c122630321e082121302681300c202c813050264b0c1a2e4b4e26450c1b2e454c26510c1e26520c234752475126305101265451021b0584ed52305426520c23475226305103265451041b0584ee523054264e0c1f474e2681304e002c8130192681304e012c813017264f0c1f474f2681164f02263051053c811730078116811681173e30811626520c23475214543027520554264f0c1f474f2681174f03265451063c812054078117811781203e54811726520c234752146154275206613a22264f0c1f474f2681304f002c81301e2681304f012d81301c263051073c81163026550c1f4755268117550409811681168117263051053c811730078116811681173e30811626520c23475214543027520554265451083c81175426550c1f4755268120550509811781178120265451063c812054078117811781203e54811726520c234752146154275206613a37264e0c1f474e2681304e002c8130132681304e012c813011264f0c1f474f2681164f023e30811626520c23475214543027520554264f0c1f474f2681174f033e54811726520c234752146154275206613a20264f0c1f474f2681304f002c81301c2681304f012d81301a26520c234752263052093c81163026550c1f47552681175504098116811681173e30811626520c2347521454302752055426520c2347522654520a3c81175426550c1f47552681205505098117811781203e54811726520c234752146154275206613c81162126520c234752263052093c8117301981208249000981178117812008811681168117263032223c811730088116811681173e3081163b0f301a0f85323e0f1e0510013e1905853d325b56005e5600005e5601325e56020c223cc0003de2562732393c2642322547422243c0003de332274228432642322547425b44005e4400005e4401322243c0003de44427422443223cc0003de5322732373c2438818026373808473752450516c0004fa82745001601304f2745013006181b45903737451824388180263738084737524d0516c0004fa9274d001601308226274d013006181b4d9037374d182449816d2648490547482647481047472681304704285d165281312f5d03285e1500095e3a0100095d1b05c000396381310009065f395d5f02038132003a01038132012781313c8132282f18472f1a30342f81315250244c8177264b4c122d81300652570516c0004f6b2757001601305e275701303a0552570516c0004f6c2757001601304b275701300130013b0f3006091d05861f05504b570f092e8131011a058499813150264e501f474e02811704274e04811702811704274e05811703813201274e01813203813200274e00813219811782490003813201275011813227500581170381320127501181322750068117525e1a0585d65e8131038132011a8132851a5e81321981178249000130553c812030098117811781203e3081171a3085385e30060f038132013b4181321c0a8fd2450f415e2e4d1f2459808226195905471952580516c0004de727580016013051275801301a1881ca1958400f18038132013b4181321c0a8fd24d0f415e24101d263010050154013154300324101d263010053a031812844347121930842c123c8120300281210d098120812081213e3081203c812130470a270a368121190584d90a24101d263010050154013154300324101d263010053a031812844347121930842c12265481311e0830305426813250202c813250264b501a2e4b4e2657501b2e574c2651501e265250234752475126545101266151021b0584ed52546126525023475226545103266151041b0584ee525461264e501f474e2681324e002c8132192681324e012c813217264f501f474f2681204f02265451053c812154078120812081213e54812026525023475214615427520561264f501f474f2681214f03266151063c812261078121812181223e6181212652502347521480836127520680833a22264f501f474f2681324f002c81321e2681324f012d81321c265451073c8120542655501f4755268121550409812081208121265451053c812154078120812081213e54812026525023475214615427520561266151083c8121612655501f4755268122550509812181218122266151063c812261078121812181223e6181212652502347521480836127520680833a37264e501f474e2681324e002c8132132681324e012c813211264f501f474f2681204f023e54812026525023475214615427520561264f501f474f2681214f033e6181212652502347521480836127520680833a20264f501f474f2681324f002c81321c2681324f012d81321a265250234752265452093c8120542655501f47552681215504098120812081213e548120265250234752146154275205612652502347522661520a3c8121612655501f47552681225505098121812181223e6181212652502347521480836127520680833c812030265250234752265452093c812154198122824900098121812181220881208120812126548131223c812154088120812081213e5481203b0f541a0f85325e0f1e0510015e1905853d81315b56005e5600005e560181315e560250223cc0003de656278131393c264281312547422243c0003de7813127422843264281312547425b44005e4400005e440181312243c0003de84427422443223cc0003de98131278131373c2438818026373808473752450516c0004faa2745001601304c2745013006181b45903737451824388180263738084737524d0516c0004fab274d0016013029274d013006181b4d9037374d182449816d264849054748264748104747268130470e285d165281312f5d03285e1500095e3a0100095d1b05c000396381310009065f395d5f02038132003a01038132012781313c8132282f18472f1a30342f81315250244c8177264b4c122d81300652570516c0004f6b2757001601305e275701303a0552570516c0004f6c2757001601304b275701300130013b0f3006091d05861f05504b570f092e8131011a058499813150264e501f474e02811704274e04811702811704274e05811703813201274e01813203813200274e00813219811782490003813201275011813227500581170381320127501181322750068117525e1a0585d65e8131038132011a8132851a5e81321981178249000130553c812030098117811781203e3081171a3085385e30060f038132013b4181321c0a8fd2450f415e2e4d1f2459808226195905471952580516c0004de727580016013051275801301a1881ca1958400f18038132013b4181321c0a8fd24d0f415e24101d263010050154013154300324101d263010053a031812844347121930842c123c8120300281210d098120812081213e3081203c812130470a270a368121190584d90a24101d263010050154013154300324101d263010053a031812844347121930842c12265481311e0830305426813250202c813250264b501a2e4b4e2657501b2e574c2651501e265250234752475126545101266151021b0584ed52546126525023475226545103266151041b0584ee525461264e501f474e2681324e002c8132192681324e012c813217264f501f474f2681204f02265451053c812154078120812081213e54812026525023475214615427520561264f501f474f2681214f03266151063c812261078121812181223e6181212652502347521480836127520680833a22264f501f474f2681324f002c81321e2681324f012d81321c265451073c8120542655501f4755268121550409812081208121265451053c812154078120812081213e54812026525023475214615427520561266151083c8121612655501f4755268122550509812181218122266151063c812261078121812181223e6181212652502347521480836127520680833a37264e501f474e2681324e002c8132132681324e012c813211264f501f474f2681204f023e54812026525023475214615427520561264f501f474f2681214f033e6181212652502347521480836127520680833a20264f501f474f2681324f002c81321c2681324f012d81321a265250234752265452093c8120542655501f47552681215504098120812081213e548120265250234752146154275205612652502347522661520a3c8121612655501f47552681225505098121812181223e6181212652502347521480836127520680833c812030265250234752265452093c812154198122824900098121812181220881208120812126548131223c812154088120812081213e5481203b0f541a0f85325e0f1e0510015e1905853d81315b56005e5600005e560181315e560250223cc0003dea56278131393c264281312547422243c0003deb813127422843264281312547425b44005e4400005e440181312243c0003dec4427422443223cc0003ded8131278131373c2438818026373808473752450516c0004fac274500160130622745013006181b45903737451824388180263738084737524d0516c0004fad274d001601308095274d013006181b4d9037374d182449816d2648490547482647481047472681304705285d165281312f5d03285e1500095e3a0100095d1b05c000396381310009065f395d5f02038132003a01038132012781313c8132282f18472f1a30342f81315250244c8177264b4c122d81300652570516c0004f6b2757001601305e275701303a0552570516c0004f6c2757001601304b275701300130013b0f3006091d05861f05504b570f092e8131011a058499813150264e501f474e02811704274e04811702811704274e05811703813201274e01813203813200274e00813219811782490003813201275011813227500581170381320127501181322750068117525e1a0585d65e8131038132011a8132851a5e81321981178249000130553c812030098117811781203e3081171a3085385e30060f038132013b4181321c0a8fd2450f415e2e4d1f2459808226195905471952580516c0004de727580016013051275801301a1881ca1958400f18038132013b4181321c0a8fd24d0f415e24101d263010050154013154300324101d263010053a031812844347121930842c123c8120300281210d098120812081213e3081203c812130470a270a368121190584d90a24101d263010050154013154300324101d263010053a031812844347121930842c12265481311e0830305426813250202c813250264b501a2e4b4e2657501b2e574c2651501e265250234752475126545101266151021b0584ed52546126525023475226545103266151041b0584ee525461264e501f474e2681324e002c8132192681324e012c813217264f501f474f2681204f02265451053c812154078120812081213e54812026525023475214615427520561264f501f474f2681214f03266151063c812261078121812181223e6181212652502347521480836127520680833a22264f501f474f2681324f002c81321e2681324f012d81321c265451073c8120542655501f4755268121550409812081208121265451053c812154078120812081213e54812026525023475214615427520561266151083c8121612655501f4755268122550509812181218122266151063c812261078121812181223e6181212652502347521480836127520680833a37264e501f474e2681324e002c8132132681324e012c813211264f501f474f2681204f023e54812026525023475214615427520561264f501f474f2681214f033e6181212652502347521480836127520680833a20264f501f474f2681324f002c81321c2681324f012d81321a265250234752265452093c8120542655501f47552681215504098120812081213e548120265250234752146154275205612652502347522661520a3c8121612655501f47552681225505098121812181223e6181212652502347521480836127520680833c812030265250234752265452093c812154198122824900098121812181220881208120812126548131223c812154088120812081213e5481203b0f541a0f85325e0f1e0510015e1905853d81315b56005e5600005e560181315e560250223cc0003dee56278131393c264281312547422243c0003def813127422843264281312547425b44005e4400005e440181312243c0003df04427422443223cc0003df18131278131373c2438818026373808473752450516c0004fae27450016013081e62745013006181b45903737451824388180263738084737524d0516c0004fb0274d0016013061274d013006181b4d9037374d182449816d2648490547482647481047472681304709285d165281312f5d03285e1500095e3a0100095d1b05c000396381310009065f395d5f02038132003a01038132012781313c8132282f18472f1a30342f81315250244c8177264b4c122d81300652570516c0004f6b2757001601305e275701303a0552570516c0004f6c2757001601304b275701300130013b0f3006091d05861f05504b570f092e8131011a058499813150264e501f474e02811704274e04811702811704274e05811703813201274e01813203813200274e00813219811782490003813201275011813227500581170381320127501181322750068117525e1a0585d65e8131038132011a8132851a5e81321981178249000130553c812030098117811781203e3081171a3085385e30060f038132013b4181321c0a8fd24d0f415e2e451f2459808226195905471952580516c0004de727580016013051275801301a1881ca1958400f18038132013b4181321c0a8fd2450f415e24101d263010050154013154300324101d263010053a031812844347121930842c123c8120300281210d098120812081213e3081203c812130470a270a368121190584d90a24101d263010050154013154300324101d263010053a031812844347121930842c12265481311e0830305426813250202c813250264b501a2e4b4e2657501b2e574c2651501e265250234752475126545101266151021b0584ed52546126525023475226545103266151041b0584ee525461264e501f474e2681324e002c8132192681324e012c813217264f501f474f2681204f02265451053c812154078120812081213e54812026525023475214615427520561264f501f474f2681214f03266151063c812261078121812181223e6181212652502347521480836127520680833a22264f501f474f2681324f002c81321e2681324f012d81321c265451073c8120542655501f4755268121550409812081208121265451053c812154078120812081213e54812026525023475214615427520561266151083c8121612655501f4755268122550509812181218122266151063c812261078121812181223e6181212652502347521480836127520680833a37264e501f474e2681324e002c8132132681324e012c813211264f501f474f2681204f023e54812026525023475214615427520561264f501f474f2681214f033e6181212652502347521480836127520680833a20264f501f474f2681324f002c81321c2681324f012d81321a265250234752265452093c8120542655501f47552681215504098120812081213e548120265250234752146154275205612652502347522661520a3c8121612655501f47552681225505098121812181223e6181212652502347521480836127520680833c812030265250234752265452093c812154198122824900098121812181220881208120812126548131223c812154088120812081213e5481203b0f541a0f85325e0f1e0510015e1905853d81315b56005e5600005e560181315e560250223cc0003df256278131393c264281312547422243c0003df3813127422843264281312547425b44005e4400005e440181312243c0003df44427422443223cc0003df58131278131373c24388180263738084737524d0516c0004fb1274d00160130809a274d013006181b4d9037374d182438818026373808473752570516c0004fb2275700160130222757013006181b5790373757182449816d2648490547482647481047472681304708285d165281312f5d03285e1500095e3a0100095d1b05c000396381310009065f395d5f02038132003a01038132012781313c8132282f18472f1a30342f81315250244c8177264b4c122d81300652580516c0004f6b2758001601305e275801303a0552580516c0004f6c2758001601304b275801300130013b0f3006091d05861f05504b580f092e8131011a058499813150264e501f474e02811704274e04811702811704274e05811703813201274e01813203813200274e00813219811782490003813201275011813227500581170381320127501181322750068117525e1a0585d65e8131038132011a8132851a5e81321981178249000130553c812030098117811781203e3081171a3085385e30060f038132013b4181321c0a8fd24d0f415e2e571f24598082261959054719525a0516c0004de7275a0016013051275a01301a1881ca195a400f18038132013b4181321c0a8fd2570f415e24101d263010050154013154300324101d263010053a031812844347121930842c123c8120300281210d098120812081213e3081203c812130470a270a368121190584d90a24101d263010050154013154300324101d263010053a031812844347121930842c12265481311e0830305426813250202c813250264b501a2e4b4e2658501b2e584c2651501e265250234752475126545101266151021b0584ed52546126525023475226545103266151041b0584ee525461264e501f474e2681324e002c8132192681324e012c813217264f501f474f2681204f02265451053c812154078120812081213e54812026525023475214615427520561264f501f474f2681214f03266151063c812261078121812181223e6181212652502347521480836127520680833a22264f501f474f2681324f002c81321e2681324f012d81321c265451073c8120542655501f4755268121550409812081208121265451053c812154078120812081213e54812026525023475214615427520561266151083c8121612655501f4755268122550509812181218122266151063c812261078121812181223e6181212652502347521480836127520680833a37264e501f474e2681324e002c8132132681324e012c813211264f501f474f2681204f023e54812026525023475214615427520561264f501f474f2681214f033e6181212652502347521480836127520680833a20264f501f474f2681324f002c81321c2681324f012d81321a265250234752265452093c8120542655501f47552681215504098120812081213e548120265250234752146154275205612652502347522661520a3c8121612655501f47552681225505098121812181223e6181212652502347521480836127520680833c812030265250234752265452093c812154198122824900098121812181220881208120812126548131223c812154088120812081213e5481203b0f541a0f85325e0f1e0510015e1905853d81315b56005e5600005e560181315e560250223cc0003df656278131393c264281312547422243c0003df7813127422843264281312547425b44005e4400005e440181312243c0003df84427422443223cc0003df98131278131373c1905c0003955002850214750280b20470b475c285d16475d193085235d28081f47082654081532305402038130003a01038130011a813084985c81301a813084980b81301a813084985081303a9544280a13470a2438818026373808473752230516c0004fb32723001601215e2723012106181b2390373723181a2384d80a23282e15281512471526812f151e2d812f0652230516c0004dce2723001601214f272301213a0552230516c0004dcd2723001601214f27230121241b8185261a1b1b471a26191a0447191a1881ca1923411d18471d262b1d042f2b014423262d151624101d262110060130013130210324101d262110063a031812844347121921842d12193f8249003f81162b0281173e098116811681173c811721098116811681173e303f3c81173007811681168117472e03812f01272e11812f272e048116282e15472e0121011a2185382e2124101d262110050130013130210324101d262110053a031812844347121921842c1224101d263010060154013154300324101d263010063a031812844347121930842d123c3f30282e15472e2681162e04083f3f8116281512471526812f151d2d812f0652230516c0004dcd2723001601304f272301303a0552230516c0004dce2723001601304f27230130241b8185261a1b1b471a26191a0447191a1881ca1923411d18471d262b1d042f2b07522c0516c0002dff272c00160130808e272c01301a2c142c23442c262d15163f81172b0281203e0981178117812024101d263010060154013154300324101d263010063a031812844347121930842d123c812030098117811781200881163f811752083e54811606091c0585a608215409291f08282e15472e28081f1a0584992e08524228081f4708263008143c81173028081f4708263008153c81203028081f1c0585d5428117812008525c28081f1a0585595c08013001578126300281170e576481171b0585495c8126640154013c8120540154013c81215428081f4708265408143c81225428081f4708265408153c8135541d05854c055c81208121812281351905854b5c522e28081f1a0585d62e0829222e282e2219812082490001544c3c81215409812081208121472e3e5481201a5485262e54283e221981218249000154553c81225409812181218122473e3e5481211a5485293e54285d22475d03812f001a812f851a5d812f285d22475d240e828e1a0e851c5d0e525d285e221a0585d65d5e24101d265410050161013161540324101d265410053a031812844347121954842c120161690f5454613b0f541a0f85325d0f1a0f85355d0f03812f011a812f851a5d812f522c0516c0004f53272c0016015461272c0154241b8185261a1b1b471a26191a0447191a1881ca192c411d18471d2681281d042f81280752450516c0002dff274500160154808e274501541a4514452c44453f812281280281353e0981228122813524101d265410050161013161540324101d265410053a031812844347121954842c123c8135540981228122813502813500098122812281353e5481221a5485265d541981358249000154553c813754098135813581373e5481351a5485385d542438818026373808473752450516c000233e2745001601545f274501541a4590363745060f03812f013b41812f1c0a8fd2450f415d2438818026373808473752450516c0004fb4274500160154492745015406181b45903737451824598082261959054719524d0516c0004de7274d0016015451274d01541a1881ca194d400f1803812f013b41812f1c0a8fd2450f415d2438818026373808473752450516c0004fb5274500160154492745015406181b45903737451824598082261959054719524d0516c0004de7274d0016015451274d01541a1881ca194d400f1803812f013b41812f1c0a8fd2450f415d2438818026373808473752450516c0004fb6274500160154809a2745015406181b45903737451824598082261959054719524d0516c0004de7274d0016015451274d01541a1881ca194d400f1803812f013b41812f1c0a8fd2450f415d2438818026373808473752450516c0004fb7274500160154572745015406181b45903737451824598082261959054719524d0516c0004de7274d0016015451274d01541a1881ca194d400f1803812f013b41812f1c0a8fd2450f415d2438818026373808473752450516c0004fb8274500160154432745015406181b45903737451824598082261959054719524d0516c0004de7274d0016015451274d01541a1881ca194d400f1803812f013b41812f1c0a8fd2450f415d2438818026373808473752450516c0004fb927450016015481162745015406181b45903737451824598082261959054719524d0516c0004de7274d0016015451274d01541a1881ca194d400f1803812f013b41812f1c0a8fd2450f415d2438818026373808473752450516c0004fba274500160154809b2745015406181b45903737451824598082261959054719524d0516c0004de7274d0016015451274d01541a1881ca194d400f1803812f013b41812f1c0a8fd2450f415d2438818026373808473752450516c0004fbb2745001601544d2745015406181b45903737451824598082261959054719524d0516c0004de7274d0016015451274d01541a1881ca194d400f1803812f013b41812f1c0a8fd2450f415d1981378249000154603c813854098137813781383e5481371a05852c5d542438818026373808473752450516c0004fbc274500160154442745015406181b459037374518060f03812f013b41812f1c0a8fd2450f415d2438818026373808473752450516c0004fbd274500160154432745015406181b45903737451824598082261959054719524d0516c0004de7274d0016015451274d01541a1881ca194d400f1803812f013b41812f1c0a8fd2450f415d1981388249000154603c813954098138813881393e5481381a05852c5d542438818026373808473752450516c000234b2745001601546e2745015406181b459037374518060f03812f013b41812f1c0a8fd2450f415d2438818026373808473752450516c0004fbe2745001601544c2745015406181b45903737451824598082261959054719524d0516c0004de7274d0016015451274d01541a1881ca194d400f1803812f013b41812f1c0a8fd2450f415d2438818026373808473752450516c0004fbf2745001601545b2745015406181b45903737451824598082261959054719524d0516c0004de7274d0016015451274d01541a1881ca194d400f1803812f013b41812f1c0a8fd2450f415d2438818026373808473752450516c0004fc0274500160154542745015406181b45903737451824598082261959054719524d0516c0004de7274d0016015451274d01541a1881ca194d400f1803812f013b41812f1c0a8fd2450f415d1e0510015d525e285f221a0585d65e5f03812f011a812f851a5e812f24101d265410050161013161540324101d265410053a031812844347121954842c120161690f5454613b0f541a0f85325e0f1a0f85355e0f52450516c0004f532745001601546127450154241b8185261a1b1b471a26191a0447191a1881ca1945411d18471d2681361d042f813607524d0516c0002dff274d00160154808e274d01541a4d144d45444d3f8139813602813b3e0981398139813b24101d265410050161013161540324101d265410053a031812844347121954842c123c813b540981398139813b02813b000981398139813b3e5481391a5485275e5419813b8249000154553c813c5409813b813b813c3e54813b1a5485385e5424388180263738084737524d0516c0004fc1274d001601544f274d015406181b4d9037374d18060f03812f013b41812f1c0a8fd24d0f415e520c244c8177264b4c12524d0516c0004fc2274d001601545e274d01540154013b0f5406091d05861f050c4b4d0f092e5e011a0584995e0c264e0c1f474e02813c04274e04813c02813c04274e05813c03812f01274e01812f03812f00274e00812f03812f013b41812f270c164119813c82490002813d2a09813c813c813d03812f01270c11812f270c05813c03812f01270c11812f270c06813c24388180263738084737524d0516c0004fc4274d0016015483d1274d015406181b4d9037374d182459808226195905471952570516c0004de727570016015451275701541a1881ca1957400f1803812f013b41812f1c0a8fd24d0f415e19813c8249000154603c813d5409813c813c813d3e54813c1a05852c5e5424388180263738084737524d0516c0004fc5274d001601548808274d015406181b4d9037374d182459808226195905471952570516c0004de727570016015451275701541a1881ca1957400f1803812f013b41812f1c0a8fd24d0f415e19813d8249000154603c813e5409813d813d813e3e54813d1a05852c5e5424388180263738084737524d0516c0004fc6274d0016015481f6274d015406181b4d9037374d182459808226195905471952570516c0004de727570016015451275701541a1881ca1957400f1803812f013b41812f1c0a8fd24d0f415e19813e8249000154603c813f5409813e813e813f3e54813e3c813f5428081f4708265408153c8140540281410f098140814081410154013b0f540154013b6254015487ef3b811b5406411d0b862906813f81400f62811b4129200b280b20524d0516c0004f53274d0016015461274d0154241b8185261a1b1b471a26191a0447191a1881ca194d411d18471d26813a1d042f813a0752570516c0002dff275700160154808e275701541a5714574d44573f813f813a0281403e09813f813f814024101d265410050161013161540324101d265410053a031812844347121954842c123c81405409813f813f81403e54813f28811c2047811c2661811c16268083811c183c814080831981418620811c098140814081413e8143814001814451098143814381440781426181430880835481421981418249000181424c3c81458142098141814181453e81438141088142808381433c81458142470b03812f01270b11812f270b03814503812f01270b11812f28081f470826814208153c814681420281473b09814681468147270b04814628081f4708280b201a058499080b28081f5250244c8177264b4c12524d0516c0004f00274d001601544a274d01540154013b0f540681481d05861f05504b4d0f81482e080247081e0501020850264e501f474e02813f00274e04813f02813f00274e05813f03812f01274e01812f03812f00274e00812f2921502881332119813f82490047813303812f0127813311812f27813305813f03812f0127813311812f27813306813f28813321280b20470b26813f0b03280b20470b26540b1626610b183c81406119814186200b098140814081413e8083814001814251098083808381420761548083018083690f616180833c814561078141813f814547813303812f0127813311812f27813303814103812f0127813311812f28811c2047811c268145811c042781330481452243c0003dfa0027422a431e0510015e285f22475f1e0510015f2850214750280b20470b285f22475f195485235f28081f4708266108153254610203812f003a0103812f011a812f84985c812f1a812f84980b812f1a812f849850812f3a9164280a132438818026373808473752230516c0004f652723001601215b2723012106181b239037372318472319230123470a1a2c84d80a232836252f362e282e15472e240e82901a0e851b2e0e282e15472e283e15473e24101d262110050154013154210324101d262110053a031812844347121921842c123b0f211a0f85323e0f1a0f85352e0f24388180263738084737522c0516c0004f02272c001601214f272c012106181b2c9037372c18060f03812f013b41812f282e151c468fd22c0f412e28814a0b47814a268149814a01478149012182bb1a812f813b8149212c812f0222814bc000395800190593bd814b3a912428362547365c2136462102012891203a911f5d2c360000282e15472e240e82901a0e851b2e0e282e15472e283e15473e24101d262110050154013154210324101d262110053a031812844347121921842c123b0f211a0f85323e0f1a0f85352e0f2438818026373808473752450516c0004fc7274500160121492745012152814d27814d002c1b4590373745814d060f03812f013b41812f282e151c468fd2450f412e3a90f85d1836010041814e1824388180263738084737522c0516c0004fc8272c0016012181e8272c012106181b2c9037372c18060f03812f013b41812f282e151c468fd22c0f412e474624598082261959054719522c0516c0004be8272c0016012151272c01211a1881ca192c400f183f210f1a2184d24621522c0516c0004f52272c0016012162272c0121241b8185261a1b1b471a26191a0447191a1881ca192c411d18471d262b1d042f2b0752450516c0002dff274500160121808e274501211a4514452c44453f3f2b0281163e093f3f811624101d262110050154013154210324101d262110053a031812844347121921842c123c811621093f3f811602811640093f3f81163e213f282e15472e1a4085192e46474027400121282e151981168249000154603c81205409811681168120472e3e5481161a05852c2e5422814fc0003dfb002438818026373808473752450516c0004fcb274500160154809b2745015406181b4590373745182449816d26484905474826474810474726812f471d5232283e151b05c000396332003e0381300027323c8130282f18472f1a54342f32520c244c8177264b4c122d812f06524d0516c0004f6b274d001601545e274d01543a05524d0516c0004f6c274d001601544b274d01540154013b0f5406091d05861f050c4b4d0f092e32011a058499320c264e0c1f474e02812004274e04812002812004274e05812003813001274e01813003813000274e00813019812082490003813001270c118130270c05812003813001270c118130270c068120523e1a0585d63e32038130011a8130851a3e81301981208249000154553c812154098120812081213e5481201a5485383e54060f038130013b4181301c5b8fd2450f413e24101d265410050161013161540324101d265410053a031812844347121954842c122661321e085454612681300c202c813050264b0c1a2e4b4e264d0c1b2e4d4c26510c1e26520c23475247512661510126808351021b0584ed5261808326520c2347522661510326808351041b0584ee52618083264e0c1f474e2681304e002c8130192681304e012c813017264f0c1f474f2681214f02266151053c812261078121812181223e61812126520c234752148083612752058083264f0c1f474f2681224f0326808351063c81358083078122812281353e8083812226520c234752148142808327520681423a22264f0c1f474f2681304f002c81301e2681304f012d81301c266151073c81216126550c1f4755268122550409812181218122266151053c812261078121812181223e61812126520c23475214808361275205808326808351083c8122808326550c1f475526813555050981228122813526808351063c81358083078122812281353e8083812226520c234752148142808327520681423a37264e0c1f474e2681304e002c8130132681304e012c813011264f0c1f474f2681214f023e61812126520c234752148083612752058083264f0c1f474f2681224f033e8083812226520c234752148142808327520681423a20264f0c1f474f2681304f002c81301c2681304f012d81301a26520c234752266152093c81216126550c1f47552681225504098121812181223e61812126520c23475214808361275205808326520c234752268083520a3c8122808326550c1f47552681355505098122812281353e8083812226520c234752148142808327520681423c81215426520c234752266152093c8122611981358249000981228122813508812181218122266132223c812261088121812181223e6181213b0f611a0f85323e0f1e0510013e1905853d325b8150005e815000814f5e815001005e815002325e8150030c223cc0003dfc81502732393c2642322547422243c0003dfd32274228432642322547425b44005e4400005e4401322243c0003dfe4427422443223cc0003dff322732373c0381300127323e81302449816d264849054748264748104747268130471d2d81308f9547814e264d814e002f4d0b24388180263738084737524d0516c0004fcc274d0016016104274d016106181b4d9037374d183a0e24388180263738084737524d0516c0004fcd274d0016016182be274d01615281512657814e0227815101572657814e0027815100571b4d9037374d81512657814e032e575c2438818026373808473752570516c0004fd0275700160161602757016106181b5790373757185b8152005e815200005e815201814e223cc0003e0081520161015234285d151b05c000396334005d282f18472f1a8083342f34223dc0003e013c2734393d525d1a0585d65d34038130011a8130851a5d8130198122824900018083553c81358083098122812281353e808381221a808385385d80830181420138618142071981358249003c813761098135813581373e808381351a408519345d47402740018083060f038130013b4181301c5b8fd2570f415d2e4d1f24598082261959054719525a0516c0004de7275a001601808351275a0180831a1881ca195a400f18038130013b4181301c5b8fd24d0f415d24101d26808310050181420131814280830324101d26808310053a03181284434712198083842c123c813580830281370d098135813581373e808381353c81378083475b275b368137190584d95b2642342547422243c0003e0234274228432642342547425b44005e4400005e4401342243c0003e034427422443223dc0003e04342734373d1905853d3428814c252e814c8f192657814e002e578f170281223d1a5cc00039540081222438818026373808473752570516c0004fd1275700160161612757016106181b5790373757182438818026373808473752580516c0004fd227580016016182d42758016106181b5890373758182449816d264849054748264748104747268130471e285d1652342f5d03285e1500095e3a0100095d1b05c0003963340009065f395d5f02038132003a010381320127343c8132282f18472f1a61342f345250244c8177264b4c122d813006525a0516c0004f6b275a001601615e275a01613a05525a0516c0004f6c275a001601614b275a01610161013b0f6106091d05861f05504b5a0f092e34011a0584993450264e501f474e02812204274e04812202812204274e05812203813201274e01813203813200274e00813219812282490003813201275011813227500581220381320127501181322750068122525e1a0585d65e34038132011a8132851a5e81321981228249000161553c813561098122812281353e6181221a6185385e61060f038132013b4181321c5b8fd2570f415e2e581f245980822619590547195281530516c0004de7278153001601615127815301611a1881ca198153400f18038132013b4181321c5b8fd2580f415e24101d2661100501808301318083610324101d266110053a031812844347121961842c123c8135610281370d098135813581373e6181353c813761475b275b368137190584d95b24101d2661100501808301318083610324101d266110053a031812844347121961842c12268083341e086161808326813250202c813250264b501a2e4b4e265a501b2e5a4c2651501e2652502347524751268083510126814251021b0584ed5280838142265250234752268083510326814251041b0584ee5280838142264e501f474e2681324e002c8132192681324e012c813217264f501f474f2681354f0226808351053c81378083078135813581373e8083813526525023475214814280832752058142264f501f474f2681374f0326814251063c81388142078137813781383e81428137265250234752148143814227520681433a22264f501f474f2681324f002c81321e2681324f012d81321c26808351073c813580832655501f475526813755040981358135813726808351053c81378083078135813581373e808381352652502347521481428083275205814226814251083c813781422655501f475526813855050981378137813826814251063c81388142078137813781383e81428137265250234752148143814227520681433a37264e501f474e2681324e002c8132132681324e012c813211264f501f474f2681354f023e8083813526525023475214814280832752058142264f501f474f2681374f033e81428137265250234752148143814227520681433a20264f501f474f2681324f002c81321c2681324f012d81321a26525023475226808352093c813580832655501f47552681375504098135813581373e8083813526525023475214814280832752058142265250234752268142520a3c813781422655501f47552681385505098137813781383e81428137265250234752148143814227520681433c81356126525023475226808352093c81378083198138824900098137813781380881358135813726808334223c81378083088135813581373e808381353b0f80831a0f85325e0f1e0510015e1905853d345b56005e5600005e5601345e560250223cc0003e05562734393c2642342547422243c0003e0634274228432642342547425b44005e4400005e4401342243c0003e074427422443223cc0003e08342734373c0381320127343e813224388180263738084737525a0516c0004fd3275a001601808384f0275a01808306181b5a9037375a18243881802637380847375281530516c0004fd427815300160180835927815301808306181b81539037378153182449816d264849054748264748104747268132471f285f165281312f5f0328808015000980803a0100095f1b05c000396381310009068081395f808102038154003a01038154012781313c8154282f18472f1a8083342f8131528134244c8177264b4c122d8132065281550516c0004f6b27815500160180835e2781550180833a055281550516c0004f6c27815500160180834b278155018083018083013b0f808306091d05861f0581344b81550f092e8131011a05849981318134264e81341f474e02813704274e04813702813704274e05813703815401274e01815403815400274e00815419813782490003815401278134118154278134058137038154012781341181542781340681375280801a0585d680808131038154011a8154851a80808154198137824900018083553c81388083098137813781383e808381371a8083853880808083060f038154013b4181541c5b8fd25a0f4180802e81531f245980822619590547195281570516c0004de72781570016018083512781570180831a1881ca198157400f18038154013b4181541c5b8fd281530f41808024101d26808310050181420131814280830324101d26808310053a03181284434712198083842c123c813880830281390d098138813881393e808381383c81398083475b275b368139190584d95b24101d26808310050181420131814280830324101d26808310053a03181284434712198083842c1226814281311e088083808381422681548134202c815450264b81341a2e4b4e26815581341b2e81554c265181341e265281342347524751268142510126814351021b0584ed528142814326528134234752268142510326814351041b0584ee5281428143264e81341f474e2681544e002c8154192681544e012c815417264f81341f474f2681384f0226814251053c81398142078138813881393e814281382652813423475214814381422752058143264f81341f474f2681394f0326814351063c813b81430781398139813b3e8143813926528134234752148144814327520681443a22264f81341f474f2681544f002c81541e2681544f012d81541c26814251073c81388142265581341f475526813955040981388138813926814251053c81398142078138813881393e81428138265281342347521481438142275205814326814351083c81398143265581341f475526813b55050981398139813b26814351063c813b81430781398139813b3e8143813926528134234752148144814327520681443a37264e81341f474e2681544e002c8154132681544e012c815411264f81341f474f2681384f023e814281382652813423475214814381422752058143264f81341f474f2681394f033e8143813926528134234752148144814327520681443a20264f81341f474f2681544f002c81541c2681544f012d81541a2652813423475226814252093c81388142265581341f47552681395504098138813881393e81428138265281342347521481438142275205814326528134234752268143520a3c81398143265581341f475526813b55050981398139813b3e8143813926528134234752148144814327520681443c813880832652813423475226814252093c8139814219813b8249000981398139813b088138813881392681428131223c81398142088138813881393e814281383b0f81421a0f853280800f1e05100180801905853d81315b56005e5600005e560181315e56028134223cc0003e0956278131393c264281312547422243c0003e0a813127422843264281312547425b44005e4400005e440181312243c0003e0b4427422443223cc0003e0c8131278131373c198139824900018142809a3c813b81420981398139813b3e81428139288081164780811a4085198081813147402740018142243881802637380847375281550516c0004fd52781550016018143811627815501814306181b8155903737815518243881802637380847375281570516c0004fd627815700160181433a27815701814306181b81579037378157182449816d2648490547482647481047472681544720288081165281582f80810328808215000980823a01000980811b05c00039638158000906815a398081815a02038159003a01038159012781583c8159282f18472f1a8143342f8158528156244c8177264b4c122d81540652815b0516c0004f6b27815b00160181435e27815b0181433a0552815b0516c0004f6c27815b00160181434b27815b018143018143013b0f814306091d05861f0581564b815b0f092e8158011a05849981588156264e81561f474e02813b04274e04813b02813b04274e05813b03815901274e01815903815900274e00815919813b8249000381590127815611815927815605813b0381590127815611815927815606813b5280821a0585d680828158038159011a8159851a8082815919813b824900018143553c813c814309813b813b813c3e8143813b1a8143853880828143060f038159013b4181591c5b8fd281550f4180822e81571f2459808226195905471952815d0516c0004de727815d00160181435127815d0181431a1881ca19815d400f18038159013b4181591c5b8fd281570f41808224101d26814310050181440131814481430324101d26814310053a03181284434712198143842c123c813c814302813d0d09813c813c813d3e8143813c3c813d8143475b275b36813d190584d95b24101d26814310050181440131814481430324101d26814310053a03181284434712198143842c1226814481581e088143814381442681598156202c815950264b81561a2e4b4e26815b81561b2e815b4c265181561e265281562347524751268144510126815e51021b0584ed528144815e26528156234752268144510326815e51041b0584ee528144815e264e81561f474e2681594e002c8159192681594e012c815917264f81561f474f26813c4f0226814451053c813d814407813c813c813d3e8144813c2652815623475214815e8144275205815e264f81561f474f26813d4f0326815e51063c813e815e07813d813d813e3e815e813d2652815623475214815f815e275206815f3a22264f81561f474f2681594f002c81591e2681594f012d81591c26814451073c813c8144265581561f475526813d550409813c813c813d26814451053c813d814407813c813c813d3e8144813c2652815623475214815e8144275205815e26815e51083c813d815e265581561f475526813e550509813d813d813e26815e51063c813e815e07813d813d813e3e815e813d2652815623475214815f815e275206815f3a37264e81561f474e2681594e002c8159132681594e012c815911264f81561f474f26813c4f023e8144813c2652815623475214815e8144275205815e264f81561f474f26813d4f033e815e813d2652815623475214815f815e275206815f3a20264f81561f474f2681594f002c81591c2681594f012d81591a2652815623475226814452093c813c8144265581561f475526813d550409813c813c813d3e8144813c2652815623475214815e8144275205815e2652815623475226815e520a3c813d815e265581561f475526813e550509813d813d813e3e815e813d2652815623475214815f815e275206815f3c813c81432652815623475226814452093c813d814419813e82490009813d813d813e08813c813c813d2681448158223c813d814408813c813c813d3e8144813c3b0f81441a0f853280820f1e05100180821905853d81585b56005e5600005e560181585e56028156223cc0003e0d56278158393c264281582547422243c0003e0e815827422843264281582547425b44005e4400005e440181582243c0003e0f4427422443223cc0003e108158278158373c19813d824900018144809a3c813e814409813d813d813e3e8144813d28815a1647815a1a408519815a815847402740018144248162815d2681618162052e816145248162815d2681618162054781612681598161042c8159401881639efa2e81633e2438818026373808473752815b0516c0004fd727815b001601815e5727815b01815e06181b815b903737815b18213cc0003e1128815a165281602f815a0328816415000981643a010009815a1b05c000396381600009282f18472f1a815e342f8160223dc0003e123c278160393d5281641a0585d681648160038159011a8159851a8164815919813e82490001815e553c813f815e09813e813e813f3e815e813e1a815e85388164815e060f038159013b4181591c5b8fd2815b0f418164264281602547422243c0003e13816027422843264281602547425b44005e4400005e440181602243c0003e144427422443223dc0003e158160278160373d1905853d816019813f82490001815e809a3c8140815e09813f813f81403e815e813f288165164781651a408519816581604740274001815e2438818026373808473752815b0516c0004fda27815b001601815e5427815b01815e06181b815b903737815b182438818026373808473752815d0516c0004fdb27815d001601815e81f827815d01815e06181b815d903737815d182449816d264849054748264748104747268159472928815a165281602f815a0328816415000981643a010009815a1b05c00039638160000906816539815a816502038166003a01038166012781603c8166282f18472f1a815e342f816052815c244c8177264b4c122d8159065281670516c0004f6b278167001601815e5e27816701815e3a055281670516c0004f6c278167001601815e4b27816701815e01815e013b0f815e06091d05861f05815c4b81670f092e8160011a0584998160815c264e815c1f474e02813e04274e04813e02813e04274e05813e03816601274e01816603816600274e00816619813e8249000381660127815c11816627815c05813e0381660127815c11816627815c06813e5281641a0585d681648160038166011a8166851a8164816619813e82490001815e553c813f815e09813e813e813f3e815e813e1a815e85388164815e060f038166013b4181661c5b8fd2815b0f4181642e815d1f245980822619590547195281680516c0004de7278168001601815e5127816801815e1a1881ca198168400f18038166013b4181661c5b8fd2815d0f41816424101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c123c813f815e0281400d09813f813f81403e815e813f3c8140815e475b275b368140190584d95b24101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c1226815f81601e08815e815e815f268166815c202c816650264b815c1a2e4b4e268167815c1b2e81674c2651815c1e2652815c234752475126815f510126816951021b0584ed52815f81692652815c23475226815f510326816951041b0584ee52815f8169264e815c1f474e2681664e002c8166192681664e012c816617264f815c1f474f26813f4f0226815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f0326816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a22264f815c1f474f2681664f002c81661e2681664f012d81661c26815f51073c813f815f2655815c1f4755268140550409813f813f814026815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f275205816926816951083c814081692655815c1f475526814155050981408140814126816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a37264e815c1f474e2681664e002c8166132681664e012c816611264f815c1f474f26813f4f023e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f033e816981402652815c23475214816a8169275206816a3a20264f815c1f474f2681664f002c81661c2681664f012d81661a2652815c23475226815f52093c813f815f2655815c1f4755268140550409813f813f81403e815f813f2652815c234752148169815f27520581692652815c234752268169520a3c814081692655815c1f47552681415505098140814081413e816981402652815c23475214816a8169275206816a3c813f815e2652815c23475226815f52093c8140815f1981418249000981408140814108813f813f814026815f8160223c8140815f08813f813f81403e815f813f3b0f815f1a0f853281640f1e05100181641905853d81605b56005e5600005e560181605e5602815c223cc0003e1656278160393c264281602547422243c0003e17816027422843264281602547425b44005e4400005e440181602243c0003e184427422443223cc0003e198160278160373c01815e003c813e815e3e815e813e01815f0131815f815e81372438818026373808473752815b0516c0004fdc27815b001601815e6e27815b01815e06181b815b903737815b182438818026373808473752815d0516c0004fdd27815d001601815e6827815d01815e06181b815d903737815d182449816d264849054748264748104747268159472128815a165281602f815a0328816415000981643a010009815a1b05c00039638160000906816539815a816502038166003a01038166012781603c8166282f18472f1a815e342f816052815c244c8177264b4c122d8159065281670516c0004f6b278167001601815e5e27816701815e3a055281670516c0004f6c278167001601815e4b27816701815e01815e013b0f815e06091d05861f05815c4b81670f092e8160011a0584998160815c264e815c1f474e02813e04274e04813e02813e04274e05813e03816601274e01816603816600274e00816619813e8249000381660127815c11816627815c05813e0381660127815c11816627815c06813e5281641a0585d681648160038166011a8166851a8164816619813e82490001815e553c813f815e09813e813e813f3e815e813e1a815e85388164815e060f038166013b4181661c5b8fd2815b0f4181642e815d1f245980822619590547195281680516c0004de7278168001601815e5127816801815e1a1881ca198168400f18038166013b4181661c5b8fd2815d0f41816424101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c123c813f815e0281400d09813f813f81403e815e813f3c8140815e475b275b368140190584d95b24101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c1226815f81601e08815e815e815f268166815c202c816650264b815c1a2e4b4e268167815c1b2e81674c2651815c1e2652815c234752475126815f510126816951021b0584ed52815f81692652815c23475226815f510326816951041b0584ee52815f8169264e815c1f474e2681664e002c8166192681664e012c816617264f815c1f474f26813f4f0226815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f0326816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a22264f815c1f474f2681664f002c81661e2681664f012d81661c26815f51073c813f815f2655815c1f4755268140550409813f813f814026815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f275205816926816951083c814081692655815c1f475526814155050981408140814126816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a37264e815c1f474e2681664e002c8166132681664e012c816611264f815c1f474f26813f4f023e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f033e816981402652815c23475214816a8169275206816a3a20264f815c1f474f2681664f002c81661c2681664f012d81661a2652815c23475226815f52093c813f815f2655815c1f4755268140550409813f813f81403e815f813f2652815c234752148169815f27520581692652815c234752268169520a3c814081692655815c1f47552681415505098140814081413e816981402652815c23475214816a8169275206816a3c813f815e2652815c23475226815f52093c8140815f1981418249000981408140814108813f813f814026815f8160223c8140815f08813f813f81403e815f813f3b0f815f1a0f853281640f1e05100181641905853d81605b56005e5600005e560181605e5602815c223cc0003e1a56278160393c264281602547422243c0003e1b816027422843264281602547425b44005e4400005e440181602243c0003e1c4427422443223cc0003e1d8160278160373c2438818026373808473752815b0516c0004fde27815b001601815e6e27815b01815e06181b815b903737815b182438818026373808473752815d0516c0004fdf27815d001601815e1227815d01815e06181b815d903737815d182449816d264849054748264748104747268159472228815a165281602f815a0328816415000981643a010009815a1b05c00039638160000906816539815a816502038166003a01038166012781603c8166282f18472f1a815e342f816052815c244c8177264b4c122d8159065281670516c0004f6b278167001601815e5e27816701815e3a055281670516c0004f6c278167001601815e4b27816701815e01815e013b0f815e06091d05861f05815c4b81670f092e8160011a0584998160815c264e815c1f474e02813e04274e04813e02813e04274e05813e03816601274e01816603816600274e00816619813e8249000381660127815c11816627815c05813e0381660127815c11816627815c06813e5281641a0585d681648160038166011a8166851a8164816619813e82490001815e553c813f815e09813e813e813f3e815e813e1a815e85388164815e060f038166013b4181661c5b8fd2815b0f4181642e815d1f245980822619590547195281680516c0004de7278168001601815e5127816801815e1a1881ca198168400f18038166013b4181661c5b8fd2815d0f41816424101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c123c813f815e0281400d09813f813f81403e815e813f3c8140815e475b275b368140190584d95b24101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c1226815f81601e08815e815e815f268166815c202c816650264b815c1a2e4b4e268167815c1b2e81674c2651815c1e2652815c234752475126815f510126816951021b0584ed52815f81692652815c23475226815f510326816951041b0584ee52815f8169264e815c1f474e2681664e002c8166192681664e012c816617264f815c1f474f26813f4f0226815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f0326816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a22264f815c1f474f2681664f002c81661e2681664f012d81661c26815f51073c813f815f2655815c1f4755268140550409813f813f814026815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f275205816926816951083c814081692655815c1f475526814155050981408140814126816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a37264e815c1f474e2681664e002c8166132681664e012c816611264f815c1f474f26813f4f023e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f033e816981402652815c23475214816a8169275206816a3a20264f815c1f474f2681664f002c81661c2681664f012d81661a2652815c23475226815f52093c813f815f2655815c1f4755268140550409813f813f81403e815f813f2652815c234752148169815f27520581692652815c234752268169520a3c814081692655815c1f47552681415505098140814081413e816981402652815c23475214816a8169275206816a3c813f815e2652815c23475226815f52093c8140815f1981418249000981408140814108813f813f814026815f8160223c8140815f08813f813f81403e815f813f3b0f815f1a0f853281640f1e05100181641905853d81605b56005e5600005e560181605e5602815c223cc0003e1e56278160393c264281602547422243c0003e1f816027422843264281602547425b44005e4400005e440181602243c0003e204427422443223cc0003e218160278160373c2438818026373808473752815b0516c0004fe027815b001601815e4527815b01815e06181b815b903737815b182438818026373808473752815d0516c0004fe127815d001601815e81ee27815d01815e06181b815d903737815d182449816d264849054748264748104747268159472328815a165281602f815a0328816415000981643a010009815a1b05c00039638160000906816539815a816502038166003a01038166012781603c8166282f18472f1a815e342f816052815c244c8177264b4c122d8159065281670516c0004f6b278167001601815e5e27816701815e3a055281670516c0004f6c278167001601815e4b27816701815e01815e013b0f815e06091d05861f05815c4b81670f092e8160011a0584998160815c264e815c1f474e02813e04274e04813e02813e04274e05813e03816601274e01816603816600274e00816619813e8249000381660127815c11816627815c05813e0381660127815c11816627815c06813e5281641a0585d681648160038166011a8166851a8164816619813e82490001815e553c813f815e09813e813e813f3e815e813e1a815e85388164815e060f038166013b4181661c5b8fd2815b0f4181642e815d1f245980822619590547195281680516c0004de7278168001601815e5127816801815e1a1881ca198168400f18038166013b4181661c5b8fd2815d0f41816424101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c123c813f815e0281400d09813f813f81403e815e813f3c8140815e475b275b368140190584d95b24101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c1226815f81601e08815e815e815f268166815c202c816650264b815c1a2e4b4e268167815c1b2e81674c2651815c1e2652815c234752475126815f510126816951021b0584ed52815f81692652815c23475226815f510326816951041b0584ee52815f8169264e815c1f474e2681664e002c8166192681664e012c816617264f815c1f474f26813f4f0226815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f0326816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a22264f815c1f474f2681664f002c81661e2681664f012d81661c26815f51073c813f815f2655815c1f4755268140550409813f813f814026815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f275205816926816951083c814081692655815c1f475526814155050981408140814126816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a37264e815c1f474e2681664e002c8166132681664e012c816611264f815c1f474f26813f4f023e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f033e816981402652815c23475214816a8169275206816a3a20264f815c1f474f2681664f002c81661c2681664f012d81661a2652815c23475226815f52093c813f815f2655815c1f4755268140550409813f813f81403e815f813f2652815c234752148169815f27520581692652815c234752268169520a3c814081692655815c1f47552681415505098140814081413e816981402652815c23475214816a8169275206816a3c813f815e2652815c23475226815f52093c8140815f1981418249000981408140814108813f813f814026815f8160223c8140815f08813f813f81403e815f813f3b0f815f1a0f853281640f1e05100181641905853d81605b56005e5600005e560181605e5602815c223cc0003e2256278160393c264281602547422243c0003e23816027422843264281602547425b44005e4400005e440181602243c0003e244427422443223cc0003e258160278160373c2438818026373808473752815b0516c0004fe227815b001601815e811627815b01815e06181b815b903737815b182438818026373808473752815d0516c0004fe327815d001601815e1427815d01815e06181b815d903737815d182449816d264849054748264748104747268159472428815a165281602f815a0328816415000981643a010009815a1b05c00039638160000906816539815a816502038166003a01038166012781603c8166282f18472f1a815e342f816052815c244c8177264b4c122d8159065281670516c0004f6b278167001601815e5e27816701815e3a055281670516c0004f6c278167001601815e4b27816701815e01815e013b0f815e06091d05861f05815c4b81670f092e8160011a0584998160815c264e815c1f474e02813e04274e04813e02813e04274e05813e03816601274e01816603816600274e00816619813e8249000381660127815c11816627815c05813e0381660127815c11816627815c06813e5281641a0585d681648160038166011a8166851a8164816619813e82490001815e553c813f815e09813e813e813f3e815e813e1a815e85388164815e060f038166013b4181661c5b8fd2815b0f4181642e815d1f245980822619590547195281680516c0004de7278168001601815e5127816801815e1a1881ca198168400f18038166013b4181661c5b8fd2815d0f41816424101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c123c813f815e0281400d09813f813f81403e815e813f3c8140815e475b275b368140190584d95b24101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c1226815f81601e08815e815e815f268166815c202c816650264b815c1a2e4b4e268167815c1b2e81674c2651815c1e2652815c234752475126815f510126816951021b0584ed52815f81692652815c23475226815f510326816951041b0584ee52815f8169264e815c1f474e2681664e002c8166192681664e012c816617264f815c1f474f26813f4f0226815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f0326816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a22264f815c1f474f2681664f002c81661e2681664f012d81661c26815f51073c813f815f2655815c1f4755268140550409813f813f814026815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f275205816926816951083c814081692655815c1f475526814155050981408140814126816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a37264e815c1f474e2681664e002c8166132681664e012c816611264f815c1f474f26813f4f023e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f033e816981402652815c23475214816a8169275206816a3a20264f815c1f474f2681664f002c81661c2681664f012d81661a2652815c23475226815f52093c813f815f2655815c1f4755268140550409813f813f81403e815f813f2652815c234752148169815f27520581692652815c234752268169520a3c814081692655815c1f47552681415505098140814081413e816981402652815c23475214816a8169275206816a3c813f815e2652815c23475226815f52093c8140815f1981418249000981408140814108813f813f814026815f8160223c8140815f08813f813f81403e815f813f3b0f815f1a0f853281640f1e05100181641905853d81605b56005e5600005e560181605e5602815c223cc0003e2656278160393c264281602547422243c0003e27816027422843264281602547425b44005e4400005e440181602243c0003e284427422443223cc0003e298160278160373c01815e013c813e815e3e815e813e01815f0131815f815e81372438818026373808473752815b0516c0004fe427815b001601815e809527815b01815e06181b815b903737815b182438818026373808473752815d0516c0004fe527815d001601815e6727815d01815e06181b815d903737815d182449816d264849054748264748104747268159472528815a165281602f815a0328816415000981643a010009815a1b05c00039638160000906816539815a816502038166003a01038166012781603c8166282f18472f1a815e342f816052815c244c8177264b4c122d8159065281670516c0004f6b278167001601815e5e27816701815e3a055281670516c0004f6c278167001601815e4b27816701815e01815e013b0f815e06091d05861f05815c4b81670f092e8160011a0584998160815c264e815c1f474e02813e04274e04813e02813e04274e05813e03816601274e01816603816600274e00816619813e8249000381660127815c11816627815c05813e0381660127815c11816627815c06813e5281641a0585d681648160038166011a8166851a8164816619813e82490001815e553c813f815e09813e813e813f3e815e813e1a815e85388164815e060f038166013b4181661c5b8fd2815b0f4181642e815d1f245980822619590547195281680516c0004de7278168001601815e5127816801815e1a1881ca198168400f18038166013b4181661c5b8fd2815d0f41816424101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c123c813f815e0281400d09813f813f81403e815e813f3c8140815e475b275b368140190584d95b24101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c1226815f81601e08815e815e815f268166815c202c816650264b815c1a2e4b4e268167815c1b2e81674c2651815c1e2652815c234752475126815f510126816951021b0584ed52815f81692652815c23475226815f510326816951041b0584ee52815f8169264e815c1f474e2681664e002c8166192681664e012c816617264f815c1f474f26813f4f0226815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f0326816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a22264f815c1f474f2681664f002c81661e2681664f012d81661c26815f51073c813f815f2655815c1f4755268140550409813f813f814026815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f275205816926816951083c814081692655815c1f475526814155050981408140814126816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a37264e815c1f474e2681664e002c8166132681664e012c816611264f815c1f474f26813f4f023e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f033e816981402652815c23475214816a8169275206816a3a20264f815c1f474f2681664f002c81661c2681664f012d81661a2652815c23475226815f52093c813f815f2655815c1f4755268140550409813f813f81403e815f813f2652815c234752148169815f27520581692652815c234752268169520a3c814081692655815c1f47552681415505098140814081413e816981402652815c23475214816a8169275206816a3c813f815e2652815c23475226815f52093c8140815f1981418249000981408140814108813f813f814026815f8160223c8140815f08813f813f81403e815f813f3b0f815f1a0f853281640f1e05100181641905853d81605b56005e5600005e560181605e5602815c223cc0003e2a56278160393c264281602547422243c0003e2b816027422843264281602547425b44005e4400005e440181602243c0003e2c4427422443223cc0003e2d8160278160373c2438818026373808473752815b0516c0004fe627815b001601815e4d27815b01815e06181b815b903737815b182438818026373808473752815d0516c0004fe727815d001601815e81fa27815d01815e06181b815d903737815d1822816bc0003e2e002449816d264849054748264748104747268159472628815a165281602f815a0328816415000981643a010009815a1b05c00039638160000906816539815a816502038166003a01038166012781603c8166282f18472f1a815e342f816052815c244c8177264b4c122d8159065281670516c0004f6b278167001601815e5e27816701815e3a055281670516c0004f6c278167001601815e4b27816701815e01815e013b0f815e06091d05861f05815c4b81670f092e8160011a0584998160815c264e815c1f474e02813e04274e04813e02813e04274e05813e03816601274e01816603816600274e00816619813e8249000381660127815c11816627815c05813e0381660127815c11816627815c06813e5281641a0585d681648160038166011a8166851a8164816619813e82490001815e553c813f815e09813e813e813f3e815e813e1a815e85388164815e060f038166013b4181661c5b8fd2815b0f4181642e815d1f245980822619590547195281680516c0004de7278168001601815e5127816801815e1a1881ca198168400f18038166013b4181661c5b8fd2815d0f41816424101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c123c813f815e0281400d09813f813f81403e815e813f3c8140815e475b275b368140190584d95b24101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c1226815f81601e08815e815e815f268166815c202c816650264b815c1a2e4b4e268167815c1b2e81674c2651815c1e2652815c234752475126815f510126816951021b0584ed52815f81692652815c23475226815f510326816951041b0584ee52815f8169264e815c1f474e2681664e002c8166192681664e012c816617264f815c1f474f26813f4f0226815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f0326816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a22264f815c1f474f2681664f002c81661e2681664f012d81661c26815f51073c813f815f2655815c1f4755268140550409813f813f814026815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f275205816926816951083c814081692655815c1f475526814155050981408140814126816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a37264e815c1f474e2681664e002c8166132681664e012c816611264f815c1f474f26813f4f023e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f033e816981402652815c23475214816a8169275206816a3a20264f815c1f474f2681664f002c81661c2681664f012d81661a2652815c23475226815f52093c813f815f2655815c1f4755268140550409813f813f81403e815f813f2652815c234752148169815f27520581692652815c234752268169520a3c814081692655815c1f47552681415505098140814081413e816981402652815c23475214816a8169275206816a3c813f815e2652815c23475226815f52093c8140815f1981418249000981408140814108813f813f814026815f8160223c8140815f08813f813f81403e815f813f3b0f815f1a0f853281640f1e05100181641905853d81605b8150005e815000816b5e815001005e81500281605e815003815c223cc0003e2f8150278160393c264281602547422243c0003e30816027422843264281602547425b44005e4400005e440181602243c0003e314427422443223cc0003e328160278160373c2438818026373808473752815b0516c0004fe827815b001601815e5827815b01815e06181b815b903737815b182438818026373808473752815d0516c0004fe927815d001601815e880927815d01815e06181b815d903737815d1822816bc0003e33002449816d264849054748264748104747268159472728815a165281602f815a0328816415000981643a010009815a1b05c00039638160000906816539815a816502038166003a01038166012781603c8166282f18472f1a815e342f816052815c244c8177264b4c122d8159065281670516c0004f6b278167001601815e5e27816701815e3a055281670516c0004f6c278167001601815e4b27816701815e01815e013b0f815e06091d05861f05815c4b81670f092e8160011a0584998160815c264e815c1f474e02813e04274e04813e02813e04274e05813e03816601274e01816603816600274e00816619813e8249000381660127815c11816627815c05813e0381660127815c11816627815c06813e5281641a0585d681648160038166011a8166851a8164816619813e82490001815e553c813f815e09813e813e813f3e815e813e1a815e85388164815e060f038166013b4181661c5b8fd2815b0f4181642e815d1f245980822619590547195281680516c0004de7278168001601815e5127816801815e1a1881ca198168400f18038166013b4181661c5b8fd2815d0f41816424101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c123c813f815e0281400d09813f813f81403e815e813f3c8140815e475b275b368140190584d95b24101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c1226815f81601e08815e815e815f268166815c202c816650264b815c1a2e4b4e268167815c1b2e81674c2651815c1e2652815c234752475126815f510126816951021b0584ed52815f81692652815c23475226815f510326816951041b0584ee52815f8169264e815c1f474e2681664e002c8166192681664e012c816617264f815c1f474f26813f4f0226815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f0326816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a22264f815c1f474f2681664f002c81661e2681664f012d81661c26815f51073c813f815f2655815c1f4755268140550409813f813f814026815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f275205816926816951083c814081692655815c1f475526814155050981408140814126816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a37264e815c1f474e2681664e002c8166132681664e012c816611264f815c1f474f26813f4f023e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f033e816981402652815c23475214816a8169275206816a3a20264f815c1f474f2681664f002c81661c2681664f012d81661a2652815c23475226815f52093c813f815f2655815c1f4755268140550409813f813f81403e815f813f2652815c234752148169815f27520581692652815c234752268169520a3c814081692655815c1f47552681415505098140814081413e816981402652815c23475214816a8169275206816a3c813f815e2652815c23475226815f52093c8140815f1981418249000981408140814108813f813f814026815f8160223c8140815f08813f813f81403e815f813f3b0f815f1a0f853281640f1e05100181641905853d81605b8150005e815000816b5e815001005e81500281605e815003815c223cc0003e348150278160393c264281602547422243c0003e35816027422843264281602547425b44005e4400005e440181602243c0003e364427422443223cc0003e378160278160373c2438818026373808473752815b0516c0004fea27815b001601815e809a27815b01815e06181b815b903737815b182438818026373808473752815d0516c0004feb27815d001601815e5b27815d01815e06181b815d903737815d1821816bc0003e382449816d264849054748264748104747268159472828815a165281602f815a0328816415000981643a010009815a1b05c00039638160000906816539815a816502038166003a01038166012781603c8166282f18472f1a815e342f816052815c244c8177264b4c122d8159065281670516c0004f6b278167001601815e5e27816701815e3a055281670516c0004f6c278167001601815e4b27816701815e01815e013b0f815e06091d05861f05815c4b81670f092e8160011a0584998160815c264e815c1f474e02813e04274e04813e02813e04274e05813e03816601274e01816603816600274e00816619813e8249000381660127815c11816627815c05813e0381660127815c11816627815c06813e5281641a0585d681648160038166011a8166851a8164816619813e82490001815e553c813f815e09813e813e813f3e815e813e1a815e85388164815e060f038166013b4181661c5b8fd2815b0f4181642e815d1f245980822619590547195281680516c0004de7278168001601815e5127816801815e1a1881ca198168400f18038166013b4181661c5b8fd2815d0f41816424101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c123c813f815e0281400d09813f813f81403e815e813f3c8140815e475b275b368140190584d95b24101d26815e100501815f0131815f815e0324101d26815e10053a0318128443471219815e842c1226815f81601e08815e815e815f268166815c202c816650264b815c1a2e4b4e268167815c1b2e81674c2651815c1e2652815c234752475126815f510126816951021b0584ed52815f81692652815c23475226815f510326816951041b0584ee52815f8169264e815c1f474e2681664e002c8166192681664e012c816617264f815c1f474f26813f4f0226815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f0326816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a22264f815c1f474f2681664f002c81661e2681664f012d81661c26815f51073c813f815f2655815c1f4755268140550409813f813f814026815f51053c8140815f07813f813f81403e815f813f2652815c234752148169815f275205816926816951083c814081692655815c1f475526814155050981408140814126816951063c81418169078140814081413e816981402652815c23475214816a8169275206816a3a37264e815c1f474e2681664e002c8166132681664e012c816611264f815c1f474f26813f4f023e815f813f2652815c234752148169815f2752058169264f815c1f474f2681404f033e816981402652815c23475214816a8169275206816a3a20264f815c1f474f2681664f002c81661c2681664f012d81661a2652815c23475226815f52093c813f815f2655815c1f4755268140550409813f813f81403e815f813f2652815c234752148169815f27520581692652815c234752268169520a3c814081692655815c1f47552681415505098140814081413e816981402652815c23475214816a8169275206816a3c813f815e2652815c23475226815f52093c8140815f1981418249000981408140814108813f813f814026815f8160223c8140815f08813f813f81403e815f813f3b0f815f1a0f853281640f1e05100181641905853d81605b8150005e815000816b5e815001005e81500281605e815003815c223cc0003e398150278160393c264281602547422243c0003e3a816027422843264281602547425b44005e4400005e440181602243c0003e3b4427422443223cc0003e3c8160278160373c28815c2147815c280b20470b475c28815a1647815a19815e8523815a28081f470826815f081532815e815f02038159003a01038159011a815984985c81591a815984980b81591a81598498815c81591905c0003955003a003a00282e15472e1e0510012e2803172404871839030441282e15281512471526812f151e2d812f0652230516c0004dce2723001601214f272301213a0552230516c0004dcd2723001601214f27230121241b8185261a1b1b471a26191a0447191a1881ca1923411d18471d262b1d042f2b07522c0516c0002dff272c00160121808e272c01211a2c142c23442c262d15163f3f2b0281163e093f3f811624101d262110060154013154210324101d262110063a031812844347121921842d123c811621093f3f8116283e15473e260f3e1a3f210f283e15473e195485233e082121540154690f2121543c811621073f3f8116472e03812f01272e11812f272e043f280a13470a190584d90a280a1324101d262110050154013154210324101d262110053a031812844347121921842c122846134746195484c4463c3f542681164605093f3f81163e613f085421613c8116543e5481160161690f5454613c812054470a03812f01270a11812f270a038120280a13281512471526812f151e2d812f0652230516c0004dce2723001601214f272301213a0552230516c0004dcd2723001601214f27230121241b8185261a1b1b471a26191a0447191a1881ca1923411d18471d262b1d042f2b07522c0516c0002dff272c00160121808e272c01211a2c142c23442c262d151624101d262110060154013154210324101d262110063a031812844347121921842d122846134746195484c3463c3f542681164606093f3f81163f81162b0281203e098116811681203c812021098116811681203e543f3c812054088116811681200281200009811681168120470a03812f01270a11812f270a048116281512471526812f151e2d812f0d280a13470a263f0a041981168249000121553c812021098116811681203e2181163c8121210781203f812103812f01270a11812f270a048120282f18472f28211a26542f003421540206323a0326332f014d1833214032182e3222282f18472f28211a26542f003421540206323a0326332f014d183321403218473226812f323c2d812f1522816cc000395a002d0207280317240487183903040228211b3a010121013a0128211a5b816d005e816d00816c5e816d0121223cc0003e3d816d28816e0a47816e06230154693c3f541c058c75816e233c3f3a13280317240487193903040528211a03812f01578112812f1b05c000395a002181123a0b2d0207280317240487183903040228211b3a010121013a0128211a0681121b05c000395a002181122449816d2648490547482647481047470681121a058fb2478112430542424242424242424242424242424242424242424242424242424242424242424207d5c0060092528a468a064446628a924e4a624aca8e5252527a3e3e3e3e3e3e6a3e3e3ea6523e3e8a7aa2568a4eca563e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e523e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e4a3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e663e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e7a3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e4a3e3e3e3e3e3e3e3e7a3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e5a463e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e6e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e4a3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3ef28e4e3e3e3e3e964e3e763e3e3e3e9252b63e663e5a4e96ae3e3e2e8749858f00c0004f580598051298052582f54e82f95898055989346783b97098057382f97d8934808a83b980939805809682f980ad980580b2980580b3893480c183b980ca980580cd83b980d782f980db83b980e382f580ec893480fa83b9810382f98108c00034938118c0004f5d81499bfa8154c000349381579673815e82f9816482f9816a82f5816bc0004f5f818a9bfa818bc0003493818e9673819582f9819b82f981a182f581a2c0004f5f81c19bfa81c2c000349381c5967381cc82f981d282f981d882f581d9c0004f5f81f89bfa81f9c000349381fc9673820382f9820982f9820f82f58210c0004f5f822f9bfa8230c000349382339673823a82f9824082f9824682f58247c0004f5f82669bfa8267c0003493826a9673827182f9827782f9827d82f5827ec0004f5f829d9bfa829ec000349382a1967382a882f982ae82f982b482f582b5c0004f5f82d49bfa82d5c000349382d8967382df82f982e582f982eb82f582ecc0004f5f830b9bfa830cc0003493830f9673831682f9831c82f9832282f58323c0004f5f83429bfa8343c000349383469673834d82f9835382f9835982f5835ac0004f5d837a82f5837b9806837dc0004f6a83898117838fc00034938392858f83aa980583ad83b983b7967383bf82f983c582f983d79df383de980583ea82f983f582f983f682f9840082f984019805840782f9841582f9841682f9842382f984249805842a82f9843282f9843382f9843a82f9843b9805844182f9844e82f9844f82f9845b82f9845c82f9846bc0004f6e848dc0004f7084978117849dc000349384a0858f84b8980584bb83b984c5967384cd82f984d3c000382084e782f984f483b984f682f985059df3850c9805851882f9852382f9852482f9852e82f9852f9805853582f9854382f9854482f9855182f985529805855882f9856082f9856182f9856882f985699805856f82f9857c82f9857d82f9858982f9858a82f985998c0485b7983485c1934785c2c000349385c482f985d082f585d1c0004f7185d582f985ea86c785f0c0004f7285f282f9860583b9861694fb86228c0486509834865a9347865bc0003493865d82f9866982f5866ac0004f71866e82f9868386c78689c0004f72868b82f9869e83b986af94fb86bb8c0486e9983486f3934786f4c000349386f682f9870282f58703c0004f71870782f9871c86c78722c0004f72872482f9873783b9874894fb87548c0487829834878c9347878dc0003493878f82f9879b82f5879cc0004f7187a082f987b586c787bbc0004f7287bd82f987d083b987e194fb87ed8c04881b9834882593478826c0003493882882f9883482f58835c0004f71883982f9884e86c78854c0004f72885682f9886983b9887a94fb88868c0488b4983488be934788bfc000349388c182f988cd82f588cec0004f7188d282f988e786c788edc0004f7288ef82f9890283b9891394fb891f8c04894d9834895793478958c0003493895b82f9896782f58968c0004f71896c82f9898186c78987c0004f72898982f9899c83b989ad94fb89b98c0489f698348a0093478a01c00034938a0382f98a0f82f58a10c0004f718a1482f98a2986c78a2fc0004f728a3182f98a4483b98a5594fb8a618c048a8f98348a9993478a9ac00034938a9c82f98aa882f58aa9c0004f718aad82f98ac286c78ac8c0004f728aca82f98add83b98aee94fb8afa8c048b2898348b3293478b33c00034938b3582f98b4182f58b42c0004f718b4682f98b5b86c78b61c0004f728b6382f98b7683b98b8794fb8b93c0004f5f8bdbc0004f7a8be581178bebc00034938bee858f8c0698058c0983b98c1396738c1b82f98c21c00038208c3582f98c4283b98c4482f98c539df38c5a98058c6682f98c7182f98c7282f98c7c82f98c7d98058c8382f98c9182f98c9282f98c9f82f98ca098058ca682f98cae82f98caf82f98cb682f98cb798058cbd82f98cca82f98ccb82f98cd782f98cd882f98ce7c0004f5f8d09c0004f7a8d139bfa8d14c00034938d1796738d1e82f98d2482f98d2a82f58d2bc00038208d4082f98d4d83b98d4f82f58d6782f98d7482f58d7582f98d7982f58d7e82f58d7f82f98d8c8c048d93c0004f7d8d9498348d9e93478d9fc00034938da1c0004f7e8db2c0004f718db486c78dbf84b08dc383b98dd2c000274b8dd494fb8de881238df283b98e1fc000274b8e2194fb8e3581238e3f83b98e6bc000274b8e6d94fb8e8181238e8b8c048ec2c0004f7d8ec398348ecd93478ecec00034938ed0c0004f7e8ee1c0004f718ee386c78eee84b08ef283b98f01c000274b8f0394fb8f1781238f2183b98f4ec000274b8f5094fb8f6481238f6e83b98f9ac000274b8f9c94fb8fb081238fba8c048ff1c0004f7d8ff298348ffc93478ffdc00034938fffc0004f7e9010c0004f71901286c7901d84b0902183b99030c000274b903294fb90468123905083b9907dc000274b907f94fb90938123909d83b990c9c000274b90cb94fb90df812390e98c049120c0004f7d91219834912b9347912cc0003493912ec0004f7e913fc0004f71914186c7914c84b0915083b9915fc000274b916194fb91758123917f83b991acc000274b91ae94fb91c2812391cc83b991f8c000274b91fa94fb920e812392188c04924fc0004f7d92509834925a9347925bc0003493925dc0004f7e926ec0004f71927086c7927b84b0927f83b9928ec000274b929094fb92a4812392ae83b992dbc000274b92dd94fb92f1812392fb83b99327c000274b932994fb933d812393478c04937ec0004f7d937f983493899347938ac0003493938cc0004f7e939dc0004f71939f86c793aa84b093ae83b993bdc000274b93bf94fb93d3812393dd83b9940ac000274b940c94fb94208123942a83b99456c000274b945894fb946c812394768c0494adc0004f7d94ae983494b8934794b9c000349394bbc0004f7e94ccc0004f7194ce86c794d984b094dd83b994ecc000274b94ee94fb95028123950c83b99539c000274b953b94fb954f8123955983b99585c000274b958794fb959b812395a58c0495dcc0004f7d95dd983495e7934795e8c000349395eac0004f7e95fbc0004f7195fd86c7960884b0960c83b9961bc000274b961d94fb96318123963b83b99668c000274b966a94fb967e8123968883b996b4c000274b96b694fb96ca812396d48c04970bc0004f7d970c9834971693479717c00034939719c0004f7e972ac0004f71972c86c7973784b0973b83b9974ac000274b974c94fb97608123976a83b99797c000274b979994fb97ad812397b783b997e3c000274b97e594fb97f9812398038c04983ac0004f7d983b9834984593479846c00034939848c0004f7e9859c0004f71985b86c7986684b0986a83b99879c000274b987b94fb988f8123989983b998c6c000274b98c894fb98dc812398e683b99912c000274b991494fb9928812399328c049969c0004f7d996a9834997493479975c00034939977c0004f7e9988c0004f71998a86c7999584b0999983b999a8c000274b99aa94fb99be812399c883b999f5c000274b99f794fb9a0b81239a1583b99a41c000274b9a4394fb9a5781239a618c049a98c0004f7d9a9998349aa393479aa4c00034939aa7c0004f7e9ab8c0004f719aba86c79ac584b09ac983b99ad8c000274b9ada94fb9aee81239af883b99b25c000274b9b2794fb9b3b81239b4583b99b71c000274b9b7394fb9b8781239b918c049bd8c0004f7d9bd998349be393479be4c00034939be6c0004f7e9bf7c0004f719bf986c79c0484b09c0883b99c17c000274b9c1994fb9c2d81239c3783b99c64c000274b9c6694fb9c7a81239c8483b99cb0c000274b9cb294fb9cc681239cd08c049d07c0004f7d9d0898349d1293479d13c00034939d15c0004f7e9d26c0004f719d2886c79d3384b09d3783b99d46c000274b9d4894fb9d5c81239d6683b99d93c000274b9d9594fb9da981239db383b99ddfc000274b9de194fb9df581239dff8c049e36c0004f7d9e3798349e4193479e42c00034939e44c0004f7e9e55c0004f719e5786c79e6284b09e6683b99e75c000274b9e7794fb9e8b81239e9583b99ec2c000274b9ec494fb9ed881239ee283b99f0ec000274b9f1094fb9f2481239f2e8c049f65c0004f7d9f6698349f7093479f71c00034939f73c0004f7e9f84c0004f719f8686c79f9184b09f9583b99fa4c000274b9fa694fb9fba81239fc483b99ff1c000274b9ff394fbc00020078123c000201183b9c000203dc000274bc000203f94fbc00020538123c000205d8c04c0002094c0004f7dc00020959834c000209f9347c00020a0c0003493c00020a2c0004f7ec00020b3c0004f71c00020b586c7c00020c084b0c00020c483b9c00020d3c000274bc00020d594fbc00020e98123c00020f383b9c0002120c000274bc000212294fbc00021368123c000214083b9c000216cc000274bc000216e94fbc00021828123c000218c8c04c00021c3c0004f7dc00021c49834c00021ce9347c00021cfc0003493c00021d1c0004f7ec00021e2c0004f71c00021e486c7c00021ef84b0c00021f383b9c0002202c000274bc000220494fbc00022188123c000222283b9c000224fc000274bc000225194fbc00022658123c000226f83b9c000229bc000274bc000229d94fbc00022b18123c00022bb8c04c00022f2c0004f7dc00022f39834c00022fd9347c00022fec0003493c0002300c0004f7ec0002311c0004f71c000231386c7c000231e84b0c000232283b9c0002331c000274bc000233394fbc00023478123c000235183b9c000237ec000274bc000238094fbc00023948123c000239e83b9c00023cac000274bc00023cc94fbc00023e08123c00023ea8c04c0002421c0004f7dc00024229834c000242c9347c000242dc0003493c000242fc0004f7ec0002440c0004f71c000244286c7c000244d84b0c000245183b9c0002460c000274bc000246294fbc00024768123c000248083b9c00024adc000274bc00024af94fbc00024c38123c00024cd83b9c00024f9c000274bc00024fb94fbc000250f8123c00025198c04c0002550c0004f7dc00025519834c000255b9347c000255cc0003493c000255ec0004f7ec000256fc0004f71c000257186c7c000257c84b0c000258083b9c000258fc000274bc000259194fbc00025a58123c00025af83b9c00025dcc000274bc00025de94fbc00025f28123c00025fc83b9c0002628c000274bc000262a94fbc000263e8123c00026488c04c000267fc0004f7dc00026809834c000268a9347c000268bc0003493c000268dc0004f7ec000269ec0004f71c00026a086c7c00026ab84b0c00026af83b9c00026bec000274bc00026c094fbc00026d48123c00026de83b9c000270bc000274bc000270d94fbc00027218123c000272b83b9c0002757c000274bc000275994fbc000276d8123c00027778c04c00027aec0004f7dc00027af9834c00027b99347c00027bac0003493c00027bcc0004f7ec00027cdc0004f71c00027cf86c7c00027da84b0c00027de83b9c00027edc000274bc00027ef94fbc00028038123c000280d83b9c000283ac000274bc000283c94fbc00028508123c000285a83b9c0002886c000274bc000288894fbc000289c8123c00028a682f5c000293982f9c000293dc0004f5fc000294a8117c0002950c0003493c0002953858fc000296b9805c000296e83b9c00029789673c000298082f9c000298682f9c00029989df3c000299f9805c00029ab82f9c00029b682f9c00029b782f9c00029c182f9c00029c29805c00029c882f9c00029d682f9c00029d782f9c00029e482f9c00029e59805c00029eb82f9c00029f382f9c00029f482f9c00029fb82f9c00029fc9805c0002a0282f9c0002a0f82f9c0002a1082f9c0002a1c82f9c0002a1d82f9c0002a2cc0004f5fc0002a4ec0004f7ac0002a588117c0002a5ec0003493c0002a61858fc0002a799805c0002a7c83b9c0002a869673c0002a8e82f9c0002a94c0003820c0002aa882f9c0002ab583b9c0002ab782f9c0002ac69df3c0002acd9805c0002ad982f9c0002ae482f9c0002ae582f9c0002aef82f9c0002af09805c0002af682f9c0002b0482f9c0002b0582f9c0002b1282f9c0002b139805c0002b1982f9c0002b2182f9c0002b2282f9c0002b2982f9c0002b2a9805c0002b3082f9c0002b3d82f9c0002b3e82f9c0002b4a82f9c0002b4b82f9c0002b5ac0004f5fc0002b818117c0002b87c0003493c0002b8a858fc0002ba29805c0002ba583b9c0002baf9673c0002bb782f9c0002bbd82f9c0002bcf9df3c0002bd69805c0002be282f9c0002bed82f9c0002bee82f9c0002bf882f9c0002bf99805c0002bff82f9c0002c0d82f9c0002c0e82f9c0002c1b82f9c0002c1c9805c0002c2282f9c0002c2a82f9c0002c2b82f9c0002c3282f9c0002c339805c0002c3982f9c0002c4682f9c0002c4782f9c0002c5382f9c0002c5482f9c0002c63c0004f5fc0002c958117c0002c9bc0003493c0002c9e858fc0002cb69805c0002cb983b9c0002cc39673c0002ccb82f9c0002cd182f9c0002ce39df3c0002cea9805c0002cf682f9c0002d0182f9c0002d0282f9c0002d0c82f9c0002d0d9805c0002d1382f9c0002d2182f9c0002d2282f9c0002d2f82f9c0002d309805c0002d3682f9c0002d3e82f9c0002d3f82f9c0002d4682f9c0002d479805c0002d4d82f9c0002d5a82f9c0002d5b82f9c0002d6782f9c0002d6882f9c0002d779834c0002d998945c0002d9a83b9c0002da9c0003493c0002dac82f9c0002db482f5c0002db58891c0002dd6858fc0002de39805c0002de683b9c0002df0c0004f96c0002e018d03c0002e0b8891c0002e208891c0002e2182f9c0002e2582f9c0002e368891c0002e378891c0002e3882f9c0002e3c82fac0002e449834c0002e548945c0002e5583b9c0002e64c0003493c0002e6782f9c0002e6f82f5c0002e708891c0002e91858fc0002e9e9805c0002ea183b9c0002eabc0004f96c0002ebc8d03c0002ec68891c0002edb8891c0002edc82f9c0002ee082f9c0002ef18891c0002ef28891c0002ef382f9c0002ef782fac0002eff9834c0002f0f8945c0002f1083b9c0002f1fc0003493c0002f2282f9c0002f2a82f5c0002f2b8891c0002f4c858fc0002f599805c0002f5c83b9c0002f66c0004f96c0002f778d03c0002f818891c0002f968891c0002f9782f9c0002f9b82f9c0002fac8891c0002fad8891c0002fae82f9c0002fb282fac0002fba9834c0002fca8945c0002fcb83b9c0002fdac0003493c0002fdd82f9c0002fe582f5c0002fe68891c0003007858fc00030149805c000301783b9c0003021c0004f96c00030328d03c000303c8891c00030518891c000305282f9c000305682f9c00030678891c00030688891c000306982f9c000306d82fac0003075c0004f9cc000308d9f23c000309b8c04c000309d9806c00030a09501c00030a19a0bc00030a986f6c00030aac0003493c00030ac932dc00030ca83b9c00030cb8c6ec00030d58206c00031278934c000312c83b9c000313582f9c000314682f5c0003147c0004f9cc00031f9c0004f5fc0003203c0004f7ac000320d8117c0003213c00024f9c0003214c0003493c000321b858fc00032379805c000323a83b9c00032449673c000324c82f9c0003252c0003820c000326682f9c000327383b9c000327582f9c00032849df3c000328b9805c000329782f9c00032a282f9c00032a382f9c00032ad82f9c00032ae9805c00032b482f9c00032c282f9c00032c382f9c00032d082f9c00032d19805c00032d782f9c00032df82f9c00032e082f9c00032e782f9c00032e89805c00032ee82f9c00032fb82f9c00032fc82f9c000330882f9c000330982f9c0003318c0004f5fc000333ac0004f7ac00033448117c000334ac00024f9c000334bc0003493c0003352858fc000336e9805c000337183b9c000337b9673c000338382f9c0003389c0003820c000339d82f9c00033aa83b9c00033ac82f9c00033bb9df3c00033c29805c00033ce82f9c00033d982f9c00033da82f9c00033e482f9c00033e59805c00033eb82f9c00033f982f9c00033fa82f9c000340782f9c00034089805c000340e82f9c000341682f9c000341782f9c000341e82f9c000341f9805c000342582f9c000343282f9c000343382f9c000343f82f9c000344082f9c000344fc0004f5fc0003471c0004f7ac000347b8117c0003481c00024f9c0003482c0003493c0003489858fc00034a59805c00034a883b9c00034b29673c00034ba82f9c00034c0c0003820c00034d482f9c00034e183b9c00034e382f9c00034f29df3c00034f99805c000350582f9c000351082f9c000351182f9c000351b82f9c000351c9805c000352282f9c000353082f9c000353182f9c000353e82f9c000353f9805c000354582f9c000354d82f9c000354e82f9c000355582f9c00035569805c000355c82f9c000356982f9c000356a82f9c000357682f9c000357782f9c0003586c0004f5fc00035a8c0004f7ac00035b28117c00035b8c00024f9c00035b9c0003493c00035c0858fc00035dc9805c00035df83b9c00035e99673c00035f182f9c00035f7c0003820c000360b82f9c000361883b9c000361a82f9c00036299df3c00036309805c000363c82f9c000364782f9c000364882f9c000365282f9c00036539805c000365982f9c000366782f9c000366882f9c000367582f9c00036769805c000367c82f9c000368482f9c000368582f9c000368c82f9c000368d9805c000369382f9c00036a082f9c00036a182f9c00036ad82f9c00036ae82f9c00036bdc0004fafc00036dfc0004f5fc00036e98117c00036efc00024f9c00036f0c0003493c00036f7858fc00037139805c000371683b9c00037209673c000372882f9c000372ec0003820c000374282f9c000374f83b9c000375182f9c00037609df3c00037679805c000377382f9c000377e82f9c000377f82f9c000378982f9c000378a9805c000379082f9c000379e82f9c000379f82f9c00037ac82f9c00037ad9805c00037b382f9c00037bb82f9c00037bc82f9c00037c382f9c00037c49805c00037ca82f9c00037d782f9c00037d882f9c00037e482f9c00037e582f9c00037f4c0004f5fc0003816c0004f7ac00038208117c0003826c00024f9c0003827c0003493c000382e858fc000384a9805c000384d83b9c00038579673c000385f82f9c0003865c0003820c000387982f9c000388683b9c000388882f9c00038979df3c000389e9805c00038aa82f9c00038b582f9c00038b682f9c00038c082f9c00038c19805c00038c782f9c00038d582f9c00038d682f9c00038e382f9c00038e49805c00038ea82f9c00038f282f9c00038f382f9c00038fa82f9c00038fb9805c000390182f9c000390e82f9c000390f82f9c000391b82f9c000391c82f9c000392b9805c00039659805c00039668934c000397483b9c000397d9805c000398083b9c000398a82f9c000398b83b9c000399382f5c00039a582f9c00039b49805c00039b58934c00039c383b9c00039cc9805c00039d582f9c00039e5875ec00039f98910c00039fc82f5c0003a1482f9c0003a1882f5c0003a1c82f9c0003a208c04c0003a2e8934c0003a4483b9c0003a4d82f9c0003a6682f9c0003a6c82f9c0003b3782f9c0003b628c04c0003bbb8934c0003bd183b9c0003bda82f9c0003bf382f9c0003bf9858fc0003c159805c0003c1883b9c0003c2782f9c0003c4882f9c0003c6582f9c0003c829805c0003c948934c0003c9983b9c0003ca282f9c0003cb982f9c0003cba9805c0003cbb9805c0003cbd82f9c0003cc182f9c0003cc682f9c0003cca82f9c0003ccd858fc0003ceb9805c0003cef9805c0003cfa83b9c0003cfb9805c0003d0382f9c0003d069805c0003d079805c0003d0982f9c0003d0d82f9c0003d1582f5c0003d389806c0003d448094c0003d7c8d03c0003da4c0004fc9c0003db38934c0003dc583b9c0003dce82f9c0003de782f5c0003de882f5c0003dee82f9c0003df2c0004fcac0003df6c0004f5fc0003e008117c0003e06c0003493c0003e09858fc0003e219805c0003e2483b9c0003e2e9673c0003e3682f9c0003e3c82f9c0003e4e9df3c0003e559805c0003e6182f9c0003e6c82f9c0003e6d82f9c0003e7782f9c0003e789805c0003e7e82f9c0003e8c82f9c0003e8d82f9c0003e9a82f9c0003e9b9805c0003ea182f9c0003ea982f9c0003eaa82f9c0003eb182f9c0003eb29805c0003eb882f9c0003ec582f9c0003ec682f9c0003ed282f9c0003ed382f9c0003ee28ff9c0003f20c0004f5fc0003f2c9bfac0003f30878dc0003f31c0003493c0003f349673c0003f3b82f9c0003f4182f9c0003f4882f5c0003f49c0003820c0003f5e82f9c0003f6b83b9c0003f6dc0004f9cc0003f84c0004f5fc0003f8ec0004f7ac0003f988117c0003f9ec00024f9c0003f9fc0003493c0003fa6858fc0003fc29805c0003fc583b9c0003fcf9673c0003fd782f9c0003fddc0003820c0003ff182f9c0003ffe83b9c000400082f9c000400f9df3c00040169805c000402282f9c000402d82f9c000402e82f9c000403882f9c00040399805c000403f82f9c000404d82f9c000404e82f9c000405b82f9c000405c9805c000406282f9c000406a82f9c000406b82f9c000407282f9c00040739805c000407982f9c000408682f9c000408782f9c000409382f9c000409482f9c00040a3c0004f5fc00040c7c0004f7ac00040d18117c00040d7c00024f9c00040d8c0003493c00040df858fc00040fb9805c00040fe83b9c00041089673c000411082f9c0004116c0003820c000412a82f9c000413783b9c000413982f9c00041489df3c000414f9805c000415b82f9c000416682f9c000416782f9c000417182f9c00041729805c000417882f9c000418682f9c000418782f9c000419482f9c00041959805c000419b82f9c00041a382f9c00041a482f9c00041ab82f9c00041ac9805c00041b282f9c00041bf82f9c00041c082f9c00041cc82f9c00041cd82f9c00041dc82f9c00041f882f5c00041f9c0004f5fc0004208c0004f7ac00042128117c0004218c00024f9c0004219c0003493c0004220858fc000423c9805c000423f83b9c00042499673c000425182f9c0004257c0003820c000426b82f9c000427883b9c000427a82f9c00042899df3c00042909805c000429c82f9c00042a782f9c00042a882f9c00042b282f9c00042b39805c00042b982f9c00042c782f9c00042c882f9c00042d582f9c00042d69805c00042dc82f9c00042e482f9c00042e582f9c00042ec82f9c00042ed9805c00042f382f9c000430082f9c000430182f9c000430d82f9c000430e82f9c000431d82f9c000433982f5c000433ac0004f5fc00043539bfac0004354c00024f9c0004355c0003493c000435c9673c000436382f9c000436982f9c000438182f5c0004382c0004f5fc0004391c0004f7ac000439b8117c00043a1c00024f9c00043a2c0003493c00043a9858fc00043c59805c00043c883b9c00043d29673c00043da82f9c00043e0c0003820c00043f482f9c000440183b9c000440382f9c00044129df3c00044199805c000442582f9c000443082f9c000443182f9c000443b82f9c000443c9805c000444282f9c000445082f9c000445182f9c000445e82f9c000445f9805c000446582f9c000446d82f9c000446e82f9c000447582f9c00044769805c000447c82f9c000448982f9c000448a82f9c000449682f9c000449782f9c00044a6c0004f5fc00044cdc0004f7ac00044d78117c00044ddc00024f9c00044dec0003493c00044e5858fc00045019805c000450483b9c000450e9673c000451682f9c000451cc0003820c000453082f9c000453d83b9c000453f82f9c000454e9df3c00045559805c000456182f9c000456c82f9c000456d82f9c000457782f9c00045789805c000457e82f9c000458c82f9c000458d82f9c000459a82f9c000459b9805c00045a182f9c00045a982f9c00045aa82f9c00045b182f9c00045b29805c00045b882f9c00045c582f9c00045c682f9c00045d282f9c00045d382f9c00045e2c0004f5fc0004604c0004f7ac000460e8117c0004614c00024f9c0004615c0003493c000461c858fc00046389805c000463b83b9c00046459673c000464d82f9c0004653c0003820c000466782f9c000467483b9c000467682f9c00046859df3c000468c9805c000469882f9c00046a382f9c00046a482f9c00046ae82f9c00046af9805c00046b582f9c00046c382f9c00046c482f9c00046d182f9c00046d29805c00046d882f9c00046e082f9c00046e182f9c00046e882f9c00046e99805c00046ef82f9c00046fc82f9c00046fd82f9c000470982f9c000470a82f9c0004719c0004f5fc000473bc0004f7ac00047458117c000474bc00024f9c000474cc0003493c0004753858fc000476f9805c000477283b9c000477c9673c000478482f9c000478ac0003820c000479e82f9c00047ab83b9c00047ad82f9c00047bc9df3c00047c39805c00047cf82f9c00047da82f9c00047db82f9c00047e582f9c00047e69805c00047ec82f9c00047fa82f9c00047fb82f9c000480882f9c00048099805c000480f82f9c000481782f9c000481882f9c000481f82f9c00048209805c000482682f9c000483382f9c000483482f9c000484082f9c000484182f9c0004850c0004f5fc0004872c0004f7ac000487c8117c0004882c00024f9c0004883c0003493c000488a858fc00048a69805c00048a983b9c00048b39673c00048bb82f9c00048c1c0003820c00048d582f9c00048e283b9c00048e482f9c00048f39df3c00048fa9805c000490682f9c000491182f9c000491282f9c000491c82f9c000491d9805c000492382f9c000493182f9c000493282f9c000493f82f9c00049409805c000494682f9c000494e82f9c000494f82f9c000495682f9c00049579805c000495d82f9c000496a82f9c000496b82f9c000497782f9c000497882f9c0004987c0004f5fc00049aec0004f7ac00049b88117c00049bec00024f9c00049bfc0003493c00049c6858fc00049e29805c00049e583b9c00049ef9673c00049f782f9c00049fdc0003820c0004a1182f9c0004a1e83b9c0004a2082f9c0004a2f9df3c0004a369805c0004a4282f9c0004a4d82f9c0004a4e82f9c0004a5882f9c0004a599805c0004a5f82f9c0004a6d82f9c0004a6e82f9c0004a7b82f9c0004a7c9805c0004a8282f9c0004a8a82f9c0004a8b82f9c0004a9282f9c0004a939805c0004a9982f9c0004aa682f9c0004aa782f9c0004ab382f9c0004ab482f9c0004ac3c0004f5fc0004ae5c0004f7ac0004aef9bfac0004af08117c0004af6c00024f9c0004af7c0003493c0004afe858fc0004b1a9805c0004b1d83b9c0004b279673c0004b2f82f9c0004b35c0003820c0004b4982f9c0004b5683b9c0004b5882f9c0004b679df3c0004b6e9805c0004b7a82f9c0004b8582f9c0004b8682f9c0004b9082f9c0004b919805c0004b9782f9c0004ba582f9c0004ba682f9c0004bb382f9c0004bb49805c0004bba82f9c0004bc282f9c0004bc382f9c0004bca82f9c0004bcb9805c0004bd182f9c0004bde82f9c0004bdf82f9c0004beb82f9c0004bec82f9c0004bfbc0004f5fc0004c1ec0004f7ac0004c289bfac0004c298117c0004c2fc00024f9c0004c30c0003493c0004c37858fc0004c539805c0004c5683b9c0004c609673c0004c6882f9c0004c6ec0003820c0004c8282f9c0004c8f83b9c0004c9182f9c0004ca09df3c0004ca79805c0004cb382f9c0004cbe82f9c0004cbf82f9c0004cc982f9c0004cca9805c0004cd082f9c0004cde82f9c0004cdf82f9c0004cec82f9c0004ced9805c0004cf382f9c0004cfb82f9c0004cfc82f9c0004d0382f9c0004d049805c0004d0a82f9c0004d1782f9c0004d1882f9c0004d2482f9c0004d2582f9c0004d34c0004f5fc0004d57c0004f7ac0004d619bfac0004d628117c0004d68c00024f9c0004d69c0003493c0004d70858fc0004d8c9805c0004d8f83b9c0004d999673c0004da182f9c0004da7c0003820c0004dbb82f9c0004dc883b9c0004dca82f9c0004dd99df3c0004de09805c0004dec82f9c0004df782f9c0004df882f9c0004e0282f9c0004e039805c0004e0982f9c0004e1782f9c0004e1882f9c0004e2582f9c0004e269805c0004e2c82f9c0004e3482f9c0004e3582f9c0004e3c82f9c0004e3d9805c0004e4382f9c0004e5082f9c0004e5182f9c0004e5d82f9c0004e5e82f9c0004e6d9805c0004ea29805c0004ea38934c0004eb183b9c0004eba9805c0004ec383b9c0004ede9805c0004ee682f9c0004ef09805c0004ef182f9c0004ef682f9c0004ef983b9c0004efd9805c0004f029805c0004f038934c0004f1183b9c0004f1a9805c0004f2383b9c0004f2d9805c0004f2e82f9c0004f3383b9c0004f3d82f9c0004f4c83b9c0004f4f8c04c0004f6b8097c0004f7482f5c0004f78"),
+            },
+        ],
+    },
+    {
+        "id": "malaise_rally_link",
+        "num": 114,
+        "name": "Malaise Gain Linked to Rally Bar",
+        "before": "Enemy hits have a 0.2s Malaise lockout so a second hit within 0.2s doesn't add another pip.",
+        "after":  "Only hits that start a new Rally bar add Malaise; follow-up hits that merge into your current Rally bar (within 0.8s with Mod #49) add none.",
+        "file": "exe",
+        "regions": [
+            {
+                # Hero.applyAttackResult@3438 op 102: Call2 Entity.applyAttackResult@1818 -> helper @1638 (same args)
+                "hint_offset": 2949657,
+                "vanilla": _Orig("exe", 3373597, 6, "d9c4694f38089158e4642981717409d467cae344c3a7b00fed9ab4f8ac385ef1", 29161045447614),
+                "patched": bytes.fromhex("1a0286660001"),
+            },
+            {
+                # AttackData.hit@3676 op 4812: Malaise lock (hero cd key 117440512) 0.2 s (Float[14]) -> 100 s (Float[21]); cleared by the helper
+                "hint_offset": 1258052,
+                "vanilla": _Orig("exe", 1258052, 3, "f521d46c23f5fd34dbbdd66b740f72b68f4b9f15b140eb9b1ee45a920f08e323", 144705),
+                "patched": bytes.fromhex("023115"),
+            },
+            {
+                # helper tool.TwitchIrc.send@1638 (Twitch only) as (Hero, AttackData)->void: if curRally == life (this hit started a
+                # new Rally bar) remove cd key 117440512; then Entity.applyAttackResult@1818. Sources tools/dc-patcher/patches/malaise_rally_link/
+                "hint_offset": 7371994,
+                "vanilla": _Orig("exe", 7371994, 531, "7ce7d61ebd1a72a6d7c5bc60a8228d970a02ebaefe3bdb1ead9ea1b1936fcfad", 754003205005176463),
+                "patched": bytes.fromhex("91928666802580c981f881f4000603060781048393838f0e0d80c20d4881e50681e5094f8c928c922581f681f6826981a6839c839b210381fb81bf060381bf65280380822804243c050439030510280f0c2e0f0e26130f032e130c0104781a12813a13044014122e140826160f002e16061a063d16140104013c050427140105260414001a06813c13041a02871a0001430242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242420765780500040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+            },
+        ],
+    },
+    {
+        "id": "scrolls_left_line",
+        "num": 115,
+        "name": "Scroll Menu Shows Remaining Biome Scrolls",
+        "before": "Nothing indicates how many Scrolls of Power are still left in the current biome.",
+        "after":  "Adds a second line to the scroll menu title reading \"Scrolls left in this biome: 2/4\" (counting pedestals plus scrolls held or dropped by enemies, with the scroll you're picking already subtracted). Timed-door scrolls aren't counted, and \"(+timed door)\" appears while one is still available.",
+        "file": "exe",
+        "regions": [
+            {
+                # ui.TierSelect ctor @8044 ops 69-78: title build + get@4151 -> Call1 helper @696(item) (same op count, Mov r0 r0 / Label filler)
+                "file": "exe",
+                "hint_offset": 8592130,
+                "vanilla": _Orig("exe", 8592130, 39, "f5a2dc1c9fcc613f526dbb7a1d26b9141b13c286232fcf04604356f59ef57c0e", 1247014667405594977),
+                "patched": bytes.fromhex("191382b80300c0000000c000000000c0000000c0000000008000c0000000000080004242424242"),
+            },
+            {
+                # helper h3d.scene.Skin.syncJoints@696 (Skin never constructed) as (InventItem)->String: vanilla title + scrolls-left line. Sources tools/dc-patcher/patches/scrolls_left_line/
+                "file": "exe",
+                "hint_offset": 5577921,
+                "vanilla": _Orig("exe", 5577921, 2190, "4c3507dfae821f9b891b49aa80d372535f635db61629c8820723c957163b51d4", 1636789961043483125),
+                "patched": bytes.fromhex("c0002a4882b8803a82e0490d839c839b0e0309835381ae81a681a725038491250384e0250384be49070d0303250381bf84f88598834584f5859a8253250384be490303030b09030303030d0d25c00028c5030780c20d8491030e240381802602030852010504c00050c7270100040105809a2701010506061b0190370201062407815d260807052e0880d8260908142e0980d6260a09102e0a80d4260b0a032e0b80d2261909152e1980d026310924241c82a6241d831c241e815152160504c00024152716000401055f2716010552300504c00040672730000401054f27300105011701011801010c014226330b00310c336826290b014d2a290c400d2a160c2e0da008260e0d172e0ea00a010f014226330e00310f33a00e26290e014d2a290f40102a160f2e10a008261110072e11a00a0112014226331100311233a00e262911014d2a291240132a16122e13a0085c0513012d5239052da00b5d141304002e14a00d1a1581a314162d15a00f1617381400a011011a014226331900311a332c262919014d2a291a401b2a161a2e1ba0081a1590e51b1e2d15173f211b261521472c15a00d26052124012d0133052da0102622217a2e22a0120123014226332200312333a016262922014d2a292340242a16232e24a0085c0524012d5239052da00b5d25240400382514213aa00e1a1590e51b1d2d15063f201b261520472c15a02626252068382514193aa0291a1590e51b1c2d15a02b3f1f1b26251f68382514133aa02f2e31a042011a014226333100311a33a046262931014d2a291a41322a161a2e32a008262432022e24a00a5c0524012d5239052da00d5d25240400382514013aa01016183aa055012601012701012801011a014226331900311a332b262919014d2a291a401b2a161a2e1ba0081a1590e51b1c2d15a00a3f1f1b26151f472c15a00d26251f68262b1f11262c1f120138014226330b003138331526290b014d2a293840372a16382e37a008262f3701392f30a00a262d3705302b2da00c262e3707072d2d2e312b2da00f262d3706302c2da011262e3708072d2d2e312c2da0142e25a026382500a02716283aa02916262e25a02b382500a02c16273aa02e0726261707272718012d0133262d1e52360504c00039ff2736000401058116273601051a011401360005275735051a39914305351a361039051a01140136523605049bc427360004010569273601051a011401360005265735051a39914305351a361039051a01140136012d0133282d0652360504c0002a9927360004010544273601051a01140136430142424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424203d108060004040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+            },
+            {
+                # String 14847 'Animated cursor not supported' (throw-only, setNativeCursor@12314) -> '\\nScrolls left in this biome: '
+                "file": "exe",
+                "hint_offset": 602587,
+                "vanilla": _Orig("exe", 602587, 29, "392e3b3d66d2aae607062e9263402ac1360b6d48fde789e56d9a7cbdfd6e85ac", 480593026034231113),
+                "patched": bytes.fromhex("0a5363726f6c6c73206c65667420696e20746869732062696f6d653a20"),
+            },
+            {
+                # String 10905 'Unknown Skill ' (throw-only, getSkill@1934) -> ' (+timed door)'
+                "file": "exe",
+                "hint_offset": 545095,
+                "vanilla": _Orig("exe", 545095, 14, "2c2175249b8e735b77c29303419b2aeaa547ca96c578972e5202f512166243c9", 1099345493001096914),
+                "patched": bytes.fromhex("20282b74696d656420646f6f7229"),
+            },
+        ]
+    },
+    {
+        "id": "hit_shield_all_builds",
+        "num": 116,
+        "name": "Hit Shield Without a Shield",
+        "before": "Only builds with a shield get the 0.5 s forcefield after being hit.",
+        "after":  "Every build gets it.\n\nMay be put in the main list; need to play a lot more tactics to decide.",
+        "file": "exe",
+        "regions": [
+            {
+                # Hero.onDamage@3433 op 1055 JFalse hasEquipedTag("Shield") +9 -> +0 (jump byte only). The rest of the
+                # vanilla test stays (triggersGlobalHitShield, not Darkness). Goes through Mod #44's helper when that is on.
+                "hint_offset": 2937734,
+                "vanilla": _Orig("exe", 2937734, 1, "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9", 9),
+                "patched": bytes.fromhex("00"),
+            },
+        ],
+    },
+    {
+        "id": "ammo_instant_retrieve",
+        "num": 117,
+        "name": "Instant Arrow Return",
+        "aliases": ['immune_arrow_return'],
+        "before": "Returning arrows don't refill ammo until they finish flying back to you, and arrows knocked out of enemies sit on the floor for up to ~1.3s and only return when you're nearby.\n\nArrows stay stuck in bosses during invincible phases (Hand of the King's jump, Conjunctivius hiding or summoning tentacles).",
+        "after": "Arrows count as ammo the instant they start returning (the flight is visual only), and arrows dislodged by death, parry, or anything else return immediately from any distance.\n\nArrows stuck in a boss are refunded immediately when it goes invincible and fly back visually.",
+        "file": "exe",
+        "regions": [
+            {
+                # en.loot.Ammo.startMagnet@7835 (whole function, 51 B): after the base startMagnet, if hero != null call retrieve@7843
+                # (ammo +1 capped at max, HUD setAmmo, item = null). On landing pickUp@7844 plays the fx and retrieve returns early;
+                # dispose@7845 also skips it. Room: dx * -1 -> Neg. Spec tools/dc-patcher/patches/ammo_instant/ (opsplice --drop-assigns).
+                "hint_offset": 4352708,
+                "vanilla": _Orig("exe", 4352708, 51, "e9189569e768eb41e13914f749f78a2c092af3dce11fe75a76480426d3b5fef5", 1781920109463562921),
+                "patched": bytes.fromhex("96cd9e9b800607858d81f8000603061a02964e000126030015140303270015032e01011a029ea30001430203146002000c1600"),
+            },
+            {
+                # v2: en.loot.Ammo.fallFromEntity@7850 (whole function, 481 B, opsplice + 3 addreg): ends with startMagnet@7835(Game.ME.hero),
+                # so arrows leaving an enemy (death, parry, AmmoRetrieval, ammo-on-hit, 12 s timeout, Mod #117) fly back at once from any
+                # distance (no pickup lock / range wait). Room: dead inlined if(null) branch ops 8-24. Spec patches/ammo_instant/7850_fall_magnet.spec
+                "hint_offset": 4361259,
+                "vanilla": _Orig("exe", 4361259, 481, "d3f0f621c0139a929f9e02aba3ad60d269251c2371f696366f03ca4c30f53a08", 1583870257034694746),
+                "patched": bytes.fromhex("96d29eaa8011808a858d65070065060606030381bf815e815481e7835381ae81f82f01020302003b01022802462d020143033f02012d02070205181806913302074509060607070505061a03964400053a1706043f02042d020e020548180691330207640906060707050506010851190891480801095109080809010969080808093c0608090505063a050205481806913302076409060607070505061a0396440005060a29780a280c00470c260b0c1f470b020500270b0405020500270b0505030201270b0102030200270b000219038708001805913302060e09050506010851190891480801095109080809010969080808093c06080905050629150506043f02042d020e020503180691330207570906060707050506010851190891480801095109080809010969080808093c0608090505063a0502050318069133020757090606070705050614050529160502050e1806913302070e0906060707050506010851190891480801095109080809010969080808093c060809050506297305240d81e529340d030201294602240e815d260f0e052e0f0326100f132e10011a039e9b0010430342424242424242424242424242424242424242424242424203147007004a4a864a9e3e624a7246723e667a4a3e3e0e02c00030230098052b"),
+            },
+            # --- ex-Mod #148 immune_arrow_return ---
+            {
+                # en.loot.Ammo.fixedUpdate@7852 op 0: Call1 Loot.fixedUpdate@5713 -> helper @1651 (same arg)
+                "hint_offset": 4363820,
+                "vanilla": _Orig("exe", 4363820, 5, "1079d119e61cceda4d6cd5bb8beab13e1821a6e54710b518eb4ef40cea907bae", 109088662785),
+                "patched": bytes.fromhex("1901867300"),
+            },
+            {
+                # helper tool.TwitchMessage.__constructor__@1651 (0 callers) as (Ammo)->void: Loot.fixedUpdate@5713, then if
+                # snappedEnt has affect global@822 (immune): fallFromEntity@7850(true), retrieve@7843(hero) (ammo refunded at once), then
+                # Ammo.startMagnet@7835 (visual fly-back; landing retrieve is a no-op). Sources tools/dc-patcher/patches/immune_arrow_return/
+                "hint_offset": 7376138,
+                "vanilla": _Orig("exe", 7376138, 709, "269989d5d6ed5f38f08158c9ef124cc86a471783737cf51ac881aec339cc71ff", 544527707043562441),
+                "patched": bytes.fromhex("96cc8673800c8137858d0081bf0783dc06060365835381ae81f819019651002802782e020f240483361a05872a02040107013c06073606050a0303013b08031a019eaa00082409815d260a09052e0a04260b0a132e0b021a019ea3000b1a019e9b000b4301424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242420766b800000404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+            },
+        ],
+    },
+    {
+        "id": "tonic_vampirism_buff",
+        "num": 118,
+        "aliases": ['tonic_heal70', 'vampirism_buff'],
+        "name": "Tonic & Vampirism Buff and Dual-Scaling",
+        "before": "Tonic heals 30 base HP and Vampirism heals 4 base HP per hit. Vampirism only scales with Tactics despite being Tactics/Survival.",
+        "after":  "Tonic heals 70 base HP and Vampirism heals 8 base HP per hit, with both scaling off Tactics or Survival (whichever is higher) using base * 1.15^(scrolls - 1).\n\nAverage healing per use as a share of max HP (without health mutations; Vampirism lasts 10s).\n\n- Tactics runs get ~35% from Tonic and ~80% from Vampirism (~4% per hit over 20 hits).\n- Survival runs get ~15% from Tonic and ~35% from Vampirism (~2% per hit over 20 hits, same flat heal against a larger HP pool).",
+        "file": "both",
+        "regions": [
+            {
+                # data.cdb item ExtraHeal props.power 30 -> 70 (pow.ExtraHeal.onCooldownEnd@8357: scaleHeroValueToTier(power,
+                # getRelevantTierFor = max(Tactic, Survival)) x (1 + damage bonus), healed over healDuration 2.5 s)
+                "file": "pak",
+                "hint_offset": 123618631,
+                "anchor": b'"id": "ExtraHeal"',
+                "search_window": 400,
+                "vanilla": _Orig("pak", 123618631, 12, "100b12b0f343b29a3a32215d73314adca794bba1ea34ca08286787d6653657ab", 2011228749810354880),
+                "patched": b'"power": 70,',
+            },
+            {
+                # data.cdb item LeechBuff props.power 4 -> 8 (read per hit in AttackData.hit@3676 op 1286)
+                "file": "pak",
+                "hint_offset": 123617220,
+                "anchor": b'"id": "LeechBuff"',
+                "search_window": 400,
+                "vanilla": _Orig("pak", 123617220, 11, "df01b92f2fc17682889214ebbb4bd1d48cc803d2d7640314f4563655cb3c4b66", 1147289069727430162),
+                "patched": b'"power": 8,',
+            },
+            {
+                # AttackData.hit@3676 ops 1282-1289: drop redundant GetThis reg6=source (1282) and NullCheck reg20 (1288) -> Label;
+                # op 1289 Field reg4 = reg20.tacticTier -> Call2 reg4 = getRelevantPerkTier@1756(reg20, reg39 "LeechBuff", padded varint)
+                # = max(Tactic, Survival) like Tonic's getRelevantTierFor. Same size, same op count.
+                "file": "exe",
+                "hint_offset": 1246068,
+                "vanilla": _Orig("exe", 1246068, 25, "7a1f6fb9fcc89d3e2a12c8e94211459b3c1c2d010139690c9a215a8b4b1a6c96", 134197904254001437),
+                "patched": bytes.fromhex("42474d2a4c4d84bc474c26284c1e281405421a0486dc148027"),
+            },
+        ],
+    },
+    {
+        "id": "empty_shop_blueprints",
+        "num": 119,
+        "name": "Triple Blueprint Drops When Collector Has Nothing to Sell",
+        "before": "Enemy blueprint drop rates ignore whether the Collector has anything left to buy.",
+        "after":  "While the Collector has nothing you can buy and you aren't carrying a blueprint, enemy blueprint drop rates are tripled. Stacks with Mod #99 (3x at 0-1 BC, 6x at 2-3 BC, 9x at 4 BC).",
+        "file": "exe",
+        "regions": [
+            {
+                # Mod #99's helper @975 op 0: Call1 get_rarity@4530 -> helper @761 (findex varint only, 91b2 -> 82f9)
+                "hint_offset": 5489314,
+                "vanilla": bytes.fromhex("190191b200"),
+                "patched": bytes.fromhex("190182f900"),
+            },
+            {
+                # helper h3d.prim.BigPrimitive.customUnserialize@761 (dead 3D hxbit, 0 callers), type 2669 (bp entry)->rarity:
+                # get_rarity, then if !itemMeta.hasItemToUnlock@3909 and Game.ME.data.blueprints is empty, a new rarity copy with
+                # chance * 3. Source tools/dc-patcher/patches/empty_shop_blueprints/
+                "hint_offset": 5526293,
+                "vanilla": _Orig("exe", 5526293, 1090, "118124c6245a31e22adea04d9ff3a44a6efebd9d6ad44b4e8c94416585ed6d0e", 1829702390729760332),
+                "patched": bytes.fromhex("8a6d82f9801183898a6e83e183e1836a836b81af81b807835381ae81ba25030606030d190191b2002e011d2403816d260403052e041a260504112e0518260605072e061619078f45062c07142408815d260908052e0907260a09112e0a05260b0a172e0b03260c0b00010f01300f0c0a020d80a3260e0100090e0e0d52022702000e260f01012702010f26100102270202104302430142424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424203be300a003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e1200"),
+            },
+        ],
+    },
+    {
+        "id": "dead_inside_35",
+        "num": 120,
+        "name": "Dead Inside Gives +35% HP",
+        "before": "Dead Inside grants +30% max HP.",
+        "after":  "Dead Inside grants +35% max HP.",
+        "file": "pak",
+        "regions": [
+            {
+                # data.cdb item P_Health props.prct 0.3 -> 0.35 (the space after the colon is dropped to keep the length)
+                "file": "pak",
+                "hint_offset": 123725082,
+                "anchor": b'"id": "P_Health"',
+                "search_window": 500,
+                "vanilla": _Orig("pak", 123725082, 12, "ff6aa526489949eea4ef0b4d2b1a20b12a6c7b877e50822125f51b8dd03c5f9e", 1570305577484296079),
+                "patched": b'"prct":0.35\n',
+            },
+        ]
+    },
+    {
+        "id": "homunc_throw_far",
+        "num": 121,
+        "name": "Homunculus Throw Travels Farther",
+        "before": "The Homunculus head is thrown at normal velocity.",
+        "after":  "Throws the Homunculus head about 30% harder.",
+        "file": "exe",
+        "regions": [
+            {
+                # Hero.onHomunculus@3491 ops 57-60: horizontal bump 1.25 (Float[262]) -> 1.64 (Float[1398]), x dir; vertical -0.2 unchanged
+                "hint_offset": 3002483,
+                "vanilla": _Orig("exe", 3002483, 14, "bbd19b2bee167ff5b576e0b738e5d0d4aec070260d36914f9ebad76f11a791a1", 314273317515310932),
+                "patched": bytes.fromhex("2802213c14020215857609141415"),
+            },
+        ]
+    },
+    {
+        "id": "side_item_half_taken",
+        "num": 122,
+        "name": "Half Damage Taken Penalty on Skills & Shields",
+        "before": "Skills, grenades, traps, and shields with \"+damage dealt, +damage taken\" affixes carry the same damage-taken penalty as main weapons, and shields can't roll the +100% affix.",
+        "after":  "Halves the damage-taken penalty on skills and shields (+100% dealt / +50% taken; cursed-chest +40% / +20%). Non-DR shields can now roll +100% dealt / +50% taken.",
+        "file": "both",
+        "regions": [
+            # REQUIRES #109 (helper @4251 calls its @1634). Sources tools/dc-patcher/patches/side_item_half_taken/
+            {
+                # helper h3d.mat.Pass.customUnserialize@951 (InventItem)->f64: 0.5 for skill-slot items and shields, else 1
+                "file": "exe",
+                "hint_offset": 5484001,
+                "vanilla": _Orig("exe", 5484001, 150, "d25c91ae8dcf49aa1230db97577cd5df6d4d42a1b4f4aaa09d98095de8fc668b", 2219755375393612571),
+                "patched": bytes.fromhex("c0002a3e83b78008805649064a03030d0e07020100260200005c03020104693803040852050506998a27050006010456270501041a0781a300052c0701020114430142424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424203aad806003e3e3e3e3e2a00"),
+            },
+            {
+                # helper h3d.scene.Interactive.getSerializeSchema@4249 (Inventory)->f64: DoubleDamage copies x @951 over the 4 slots
+                "file": "exe",
+                "hint_offset": 5568463,
+                "vanilla": _Orig("exe", 5568463, 408, "f4fe14ec7307a77966a7d760dd0f223dc7b233a4d847190e73bcb9a63fe1c527", 1290122194289069869),
+                "patched": bytes.fromhex("c0002a6590998010810481be0603034925090b0d0d0e03030606030201045208050a9ad72708000a01035d27080103010201420103523102031d010351310203021a04817200023a02080f02031a04817f000f16022e04a00b260504032e05a00d010b01010c014226030500310b0307260705014d06070b400906160b390908a008160c3aa00a01030131030ca01b190d83b7043c0e0c090d0d0e0701010d3aa020430142424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242011cb815003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e1200"),
+            },
+            {
+                # helper h3d.scene.Interactive.unserialize@4251 (Inventory)->f64: getDamageReduction@378 with the Cursed penalty x @951, also on items with DR (shields)
+                "file": "exe",
+                "hint_offset": 5568957,
+                "vanilla": _Orig("exe", 5568957, 324, "44a7cd46b3c3f01b53d93a96ddf2a6a39edfba8a139290875ac28f1adda1402d", 795184665391567710),
+                "patched": bytes.fromhex("c0002a65909b800c80cf81be0603250349090b060606071908817a000209140801090801020126030000422604030031020411260703014d06070240050616022e05a0081908866205020a0436080aa00b190a83b705090a0a08080a090a0901010a190b819c052c0ba011080a09080a01010a3aa014080109014301424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242011c7816003e3e3e3e3e3e3e3e3e3e3e3e3e2e00"),
+            },
+            {
+                # helper h3d.anim.Animation.unserialize@674: getAffixDesc@430 with prct2 x @951 in the text
+                "file": "exe",
+                "hint_offset": 5450929,
+                "vanilla": _Orig("exe", 5450929, 475, "67a49a274508b1e790c56b0f106eb947960f1259625b7217f7d9631c3fd3a071", 491396297670142173),
+                "patched": bytes.fromhex("c0002a4c82a28016811f490d09810483b183ad0d8a58839c839b8c8d0765480680b78c8d0d0e030680b7240581852604050b260304041a0281ca03014107022409818026080908470847072606070406021b0690370806022a0a0784bc2e0a19521105129ad72711001201135d271101133801110652110512c000412127110012011356271101133901110d190e83b700021414360e140a260f0a0b2e0f083f140f0914140e521026150a0a27100a153b0f1427100b0f000a10030b013b0c0b060d1d0681af0500060a0c0d43064242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242420396d000003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e0600"),
+            },
+            {
+                # AttackData.hit@3676 op 873: getDamageReduction@378 -> @4251
+                "file": "exe",
+                "hint_offset": 1244671,
+                "vanilla": _Orig("exe", 1244671, 5, "b3b1a26a5359460b6b762b38088e29b2e4933e4ba67f9cc9166683e5deba45cd", 109919041415),
+                "patched": bytes.fromhex("1932909b41"),
+            },
+            {
+                # hit ops 1900-1901: r87 = @4249(inventory), jump to 1926 (was the amulet's DoubleDamage count; amulets can't roll it)
+                "file": "exe",
+                "hint_offset": 1248178,
+                "vanilla": _Orig("exe", 1248178, 8, "aaa29d3355d0f26323171e8c5d2acc1ce3c6e487ac16d5e9004cb6e9132c57a6", 1864102104690602721),
+                "patched": bytes.fromhex("19579099413a8018"),
+            },
+            {
+                # hit op 1926: r72 = r70, the plain copy count (> 0 gate)
+                "file": "exe",
+                "hint_offset": 1248259,
+                "vanilla": _Orig("exe", 1248259, 4, "ed9fc8bf51d02bb3ae0a18dcb6f67d14620048253a4104df4701f58a0ae703c7", 123595742),
+                "patched": bytes.fromhex("00488046"),
+            },
+            {
+                # hit op 2120: multiplier = r87 instead of the plain count
+                "file": "exe",
+                "hint_offset": 1248913,
+                "vanilla": _Orig("exe", 1248913, 3, "64d525041a3b5061a7336f21de093f96312f20dcebb1dca26ed1a63603d6e6c6", 3976119),
+                "patched": bytes.fromhex("003357"),
+            },
+            {
+                # InventItem.getAffixDesc@430 ops 0-1 -> Call2 @674; Ret
+                "file": "exe",
+                "hint_offset": 7225937,
+                "vanilla": _Orig("exe", 7225937, 8, "50dc21801885ae5b96c9cd9651ac084dd979afab185a9dd8ffe8d0539bd5425c", 361584627793736554),
+                "patched": bytes.fromhex("1a0682a200014306"),
+            },
+            {
+                # data.cdb affix DoubleDamage forbiddenTags: "Shield" -> a second "NoDamage" (a tab is dropped to keep the length)
+                "file": "pak",
+                "hint_offset": 124038274,
+                "anchor": b'"id": "DoubleDamage"',
+                "search_window": 600,
+                "vanilla": _Orig("pak", 124038274, 16, "019f846a921e1a6b7df072f4f5e49c30cd956befaa904aedb31c598b05fc6fd8", 1904297071770323012),
+                "patched": b'"tag":"NoDamage"',
+            },
+        ]
+    },
+    {
+        "id": "status_affix_numbers",
+        "num": 123,
+        "name": "Rebalanced Status Damage Affixes",
+        "before": "+100% to burning, +50% to poisoned (weapon affix), +30% to bleeding, and +25% to stunned targets (weapons only).",
+        "after":  "+80% to burning, +70% to poisoned (weapon affix), +60% to bleeding, and +40% to stunned targets (now also rolls on skills).",
+        "file": "pak",
+        "regions": [
+            {
+                # data.cdb affix FireDamage props.prct
+                "file": "pak",
+                "hint_offset": 123987735,
+                "anchor": b'"id": "FireDamage"',
+                "search_window": 900,
+                "vanilla": _Orig("pak", 123987735, 11, "c46dd4c649e965082e79f47f4a22dbf3c8f3fe78d74c7245e4958951c0b282a7", 1479862161760084923),
+                "patched": b'"prct":0.8\n',
+            },
+            {
+                # data.cdb affix BleedDamage props.prct
+                "file": "pak",
+                "hint_offset": 123988660,
+                "anchor": b'"id": "BleedDamage"',
+                "search_window": 900,
+                "vanilla": _Orig("pak", 123725082, 12, "ff6aa526489949eea4ef0b4d2b1a20b12a6c7b877e50822125f51b8dd03c5f9e", 1570305577484296079),
+                "patched": b'"prct": 0.6\n',
+            },
+            {
+                # data.cdb affix StunDamage props.prct
+                "file": "pak",
+                "hint_offset": 123993182,
+                "anchor": b'"id": "StunDamage"',
+                "search_window": 900,
+                "vanilla": _Orig("pak", 123993182, 13, "751bdd15e1d98da35119473be319c134cfd1fc1e9395b473f8f0656e6a05e706", 46006801067595890),
+                "patched": b'"prct": 0.40\n',
+            },
+            {
+                # data.cdb affix PoisonDamageWeap props.prct (weapons)
+                "file": "pak",
+                "hint_offset": 123991421,
+                "anchor": b'"id": "PoisonDamageWeap"',
+                "search_window": 900,
+                "vanilla": _Orig("pak", 123991421, 12, "34fa35f3191cb6a15901026cc000bc7ee9dc7dded787af941ed5a2d25abba91d", 1570305577484296593),
+                "patched": b'"prct": 0.7\n',
+            },
+            {
+                # data.cdb affix StunDamage itemRestriction: Weapon (0) -> WeaponOrActive (2)
+                "file": "pak",
+                "hint_offset": 123993382,
+                "anchor": b'"id": "StunDamage"',
+                "search_window": 900,
+                "vanilla": _Orig("pak", 123993382, 20, "ea7ed7c044904d7e4a528e7c6692e1b35181d8406d9956dc370a6496cf941ef1", 1024186024173493311),
+                "patched": b'"itemRestriction": 2',
+            },
+        ]
+    },
+    {
+        "id": "root_damage_affix",
+        "num": 124,
+        "name": "New Affix (+40% Damage to Rooted Targets)",
+        "before": "No affix boosts damage against rooted enemies.",
+        "after":  "Weapons and skills can roll +40% damage to rooted targets (excluded from shields, Wolf Trap, and Root Grenade).",
+        "file": "both",
+        "regions": [
+            # REQUIRES #88 (no legendAffix rolls). Source tools/dc-patcher/patches/status_affixes/install.py
+            {
+                # AttackData.hit@3676 ops 2721-2733 (DoubleDamageFree block, prct type switch): add prct only when target.affects[12 Root] > 0
+                "file": "exe",
+                "hint_offset": 1250928,
+                "vanilla": _Orig("exe", 1250928, 49, "fc89a81466d2434c8ddbcf014ef0dabc5906075de53c0624bc58865c6f2e5907", 303264533445196631),
+                "patched": bytes.fromhex("2616013647160180075d261f160035071f80ac2617160101801f000e1f071f4c31171f02320436323180a63f31393a80a0"),
+            },
+            {
+                # InventItem.getBaseWeaponDPS@440 op 963: "DoubleDamageFree" length 16 -> 8, so the card DPS ignores the conditional bonus
+                "file": "exe",
+                "hint_offset": 7242072,
+                "vanilla": _Orig("exe", 7242072, 3, "9575e0d3e95376e03547c5b1d21a62257084fe774050c76e2356886a75ff0cb3", 69982),
+                "patched": bytes.fromhex("010f4b"),
+            },
+            {
+                # data.cdb affix DoubleDamageFree rewritten compactly (same bytes, space padded) as the rooted affix
+                "file": "pak",
+                "hint_offset": 124040021,
+                "vanilla": _Orig("pak", 124040021, 595, "239852e2367027dad65254317b0d5d4c597ed15edfafdb925f0e3f98f0560cb6", 650757058589047022),
+                "patched": bytes.fromhex("226964223a22446f75626c6544616d61676546726565222c226368616e6365223a32302c22636f7374496d70616374223a302c22726571756972656454616773223a5b5d2c22666f7262696464656e54616773223a5b7b22746167223a224e6f44616d616765227d2c7b22746167223a22536869656c64227d2c7b22746167223a224e65676c696769626c6544616d616765227d5d2c22666f7262696464656e41666669786573223a5b7b226166666978223a2246756c6c4c69666544616d616765227d2c7b226166666978223a22537570657243726974227d5d2c22666f7262696464656e4974656d223a5b7b226974656d223a22526f6f74426f6d62227d2c7b226974656d223a22526f6f7454726170227d2c7b226974656d223a224c6f6e67426f77227d5d2c22736f72745072696f72697479223a322c2270726f7073223a7b2270726374223a302e347d2c22616c6c6f77537461636b696e67223a66616c73652c226b6565704f6e5265726f6c6c223a66616c73652c22696e646578223a38322c2267726f7570223a322c2269636f6e223a7b2266696c65223a226361726449636f6e732e706e67222c2273697a65223a32342c2278223a392c2279223a307d2c2264657363223a222b3a3a707263743a3a252064616d61676520746f206120726f6f746564207461726765742e222c226974656d5265737472696374696f6e223a322c227069636b466f72547769746368223a66616c7365202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020"),
+            },
+        ]
+    },
+    {
+        "id": "collector_auto_handover",
+        "num": 125,
+        "name": "Auto Blueprint Turn-In on Passage Entry",
+        "before": "Blueprints are only handed in when you talk to the Collector.",
+        "after":  "Carried blueprints are turned in automatically as soon as you enter the Collector's passage.",
+        "file": "exe",
+        "regions": [
+            {
+                # Collector.fixedUpdate@5416 op 0: super fixedUpdate@5402 -> helper @1125 (findex varint only, 951a -> 8465)
+                "hint_offset": 4239911,
+                "vanilla": _Orig("exe", 4239911, 5, "eddea22edbce20025452420f845ee3dd5829bcdefa58bc5603de9960f8ba4d39", 109088582601),
+                "patched": bytes.fromhex("1901846500"),
+            },
+            {
+                # helper tool.TwitchVote.sendChoices@1125 (Twitch mode only), type 4119 (Collector)->void: calls @5402, then reveals
+                # hero.blueprints + stats + empties the list like CollectorPanel ctor@6883. Source patches/collector_auto_handover/
+                "hint_offset": 7377892,
+                "vanilla": _Orig("exe", 7377892, 479, "46b41e16bbc51a79573e4e0c7beea1575d74c55f9abaeb132d5d73aabe33f0e7", 2042774713094146112),
+                "patched": bytes.fromhex("90178465158110849700835381ae81f82503030b090d81af81b80781b983ad83b181045e03081901951a002402815d260302052e0330260403132e042e26050480972e052c0106012607050031060729260b03102e0b27260c0b072e0c25260e0b082e0e2342260705003106071b260805014d090806400a0916062e0aa008030d011b0d8f3a0c0a0d2d0da00b240f818526100f08261110041a0981ca110a2e09a010411209261312050107523013070601075e311307a01626130e0e1613270e0e133aa01a26130e0f1613270e0f133aa01e54140d0106011a0880ca1406190580cb082704809705430142424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424207678803003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e0600"),
+            },
+        ],
+    },
+    {
+        "id": "sanctuary_fountain",
+        "num": 126,
+        "name": "Normalized 1-2 BC Healing Fountains",
+        "aliases": ['sepulcher_passage_fountain', 'two_bc_single_flasks'],
+        "before": "At 1 BC, the healing fountain after Conjunctivius leading to Slumbering Sanctuary is broken, unlike the Graveyard and Black Bridge passages.\n\nAt 1 BC, the passage into Forgotten Sepulcher keeps a working healing fountain, giving that route 5 fountains while Clock Tower and Cavern routes get 4.\n\nAt 2 BC, only the passages after the first boss and before Time Keeper have a single flask refill.",
+        "after": "Fixes that passage's 1 BC healing fountain so it works like the other routes. Other difficulties are unchanged.\n\nBreaks that fountain at 1 BC to match Clock Tower, giving every route 4 fountains.\n\nEvery passage that has a fountain at 1 BC now has a single flask refill at 2 BC, giving every route 4.",
+        "file": "pak",
+        "regions": [
+            {
+                # data.cdb level T_AncientTemple flags 3072 -> 3584: adds bit 9 KeepFountainDiff1 (only reader Transition.applyDifficulty@13523)
+                "file": "pak",
+                "hint_offset": 124117899,
+                "anchor": b'"id": "T_AncientTemple"',
+                "search_window": 500,
+                "vanilla": _Orig("pak", 124117899, 13, "0ee897e2e5b34ddd14c5c8375167db404b0e064e69a6b41a0a62464c9f732311", 1630529225238138185),
+                "patched": b'"flags": 3584',
+            },
+            # --- ex-Mod #180 sepulcher_passage_fountain ---
+            {
+                # data.cdb level T_Crypt flags 512 -> 0 (removes bit 9 KeepFountainDiff1; spaces keep the length). Reader: Transition.applyDifficulty@13523
+                "file": "pak",
+                "hint_offset": 124119168,
+                "anchor": b'"id": "T_Crypt"',
+                "search_window": 500,
+                "vanilla": _Orig("pak", 124119168, 13, "9ef89315134ad1465f19c29de78bf35492dcc43b55316f4834a67d0d786716b8", 1630529225272152129),
+                "patched": b'"flags":   0,',
+            },
+            # --- ex-Mod #181 two_bc_single_flasks ---
+            {
+                # data.cdb level T_Roof flags 512 -> 1536 (adds bit 10 HasMinorFlaskRefill: 2 BC single flask refill). Reader: Transition.applyDifficulty@13523
+                "file": "pak",
+                "hint_offset": 124113309,
+                "anchor": b'"id": "T_Roof"',
+                "search_window": 500,
+                "vanilla": _Orig("pak", 124119168, 13, "9ef89315134ad1465f19c29de78bf35492dcc43b55316f4834a67d0d786716b8", 1630529225272152129),
+                "patched": b'"flags":1536,',
+            },
+            {
+                # data.cdb level T_Ossuary flags 512 -> 1536 (adds bit 10 HasMinorFlaskRefill: 2 BC single flask refill). Reader: Transition.applyDifficulty@13523
+                "file": "pak",
+                "hint_offset": 124113901,
+                "anchor": b'"id": "T_Ossuary"',
+                "search_window": 500,
+                "vanilla": _Orig("pak", 124119168, 13, "9ef89315134ad1465f19c29de78bf35492dcc43b55316f4834a67d0d786716b8", 1630529225272152129),
+                "patched": b'"flags":1536,',
+            },
+            {
+                # data.cdb level T_OssuaryAfterPrison flags 512 -> 1536 (adds bit 10 HasMinorFlaskRefill: 2 BC single flask refill). Reader: Transition.applyDifficulty@13523
+                "file": "pak",
+                "hint_offset": 124114600,
+                "anchor": b'"id": "T_OssuaryAfterPrison"',
+                "search_window": 500,
+                "vanilla": _Orig("pak", 124119168, 13, "9ef89315134ad1465f19c29de78bf35492dcc43b55316f4834a67d0d786716b8", 1630529225272152129),
+                "patched": b'"flags":1536,',
+            },
+            {
+                # data.cdb level T_SewerDepths flags 520 -> 1544 (adds bit 10 HasMinorFlaskRefill: 2 BC single flask refill). Reader: Transition.applyDifficulty@13523
+                "file": "pak",
+                "hint_offset": 124115163,
+                "anchor": b'"id": "T_SewerDepths"',
+                "search_window": 500,
+                "vanilla": _Orig("pak", 124115163, 13, "72b376d2eabd11da13f2de02b35e91116574b82b4df4b60676ad47bbc74275bd", 1630529225272217664),
+                "patched": b'"flags":1544,',
+            },
+            {
+                # data.cdb level T_Castle flags 2560 -> 3584 (adds bit 10 HasMinorFlaskRefill: 2 BC single flask refill). Reader: Transition.applyDifficulty@13523
+                "file": "pak",
+                "hint_offset": 124123037,
+                "anchor": b'"id": "T_Castle"',
+                "search_window": 500,
+                "vanilla": _Orig("pak", 124123037, 14, "6e360776212a0d69c993c4bd319c0ddec4cb0e5305b3b7d66512d410e4a980d5", 1688426214245244459),
+                "patched": b'"flags": 3584,',
+            },
+        ]
+    },
+    {
+        "id": "scribe_missing_items",
+        "num": 127,
+        "name": "Better Scribe Menu",
+        "aliases": ['scribe_fast_scroll', 'pause_scribe_menu'],
+        "before": "The Scribe only lists items you've already unlocked.\n\nThe Scribe's lists scroll slowly, making it tedious to reach the bottom.\n\nThe Scribe's Progress screen can only be opened by talking to the Scribe in Prisoners' Quarters.",
+        "after": "Lists missing items at the bottom as dark ??? rows with location hints for biomes you've visited, shows missing runes once obtainable, displays completion counts (e.g., 46/57), and adds Mutations and Locked Blueprints tabs.\n\nScrolls 2.4x faster, and Left/Right jump to the previous/next section.\n\nAdds a Progress button to the Pause menu so you can check it anytime during a run.",
+        "file": "exe",
+        "regions": [
+            {
+                # fStats closure @16089: 9th category "Mutations" + 10th "Locked Blueprints" after Skills (16089_tab.spec)
+                "hint_offset": 8535010,
+                "vanilla": _Orig("exe", 8535010, 1165, "40217eaeb1c3ca6d8affac9247b3356669bc391705c8aca6f1bad474a7ec5a82", 1345273069583663125),
+                "patched": bytes.fromhex("c0002ebcc0003ed9208111c0002ebd06488168903e0306000348630380eb06480603250b0881ca0d839c839b0e090765060306035d040000004704260304164703260203173f05023c01050206808f090101063e05015d0300000147033b02051a02853203025d0300000147031a0985350302240a1d26080a06010b01310b0803240a1d26080a063a03180c8443470c1908842d0c3c0608020d0d0906060d3e08065d0300000147033b09081a09853303095d0300000147031a0e853603095d040000004704190d824904010b553c0f0b090d0d0f3e0b0d5d0300000147031a108526030b5d0300000147031a108527030b5d040000004704190d824904010b003c0f0b090d0d0f3e0b0d5d0300000147031a108538030b5d0300000147031e070801035d040000004704541381ca0110011a1280ca1310191180cb1227041b115d0400000047042611041b47112417818026161708471652150518c000505d2715001801104f2715011006191b159037161519060e031a013b1b1a5d030000011c148fd2150e1b031a103411145d040000004704190f8249040110603c1c10090f0f1c3e100f5d0300000147031a07852c03105d0400000047042611041b47112417818026161708471652150518c000505e27150018011d552715011d06191b159037161519060e031a013b1b1a5d030000011c148fd2150e1b031a1d3411145d0400000047042611041b47112417818026161708471652150518c000505f27150018011d5f2715011d06191b159037161519060e031a013b1b1a5d030000011c148fd2150e1b031a1d341114521505189f5d27150018011d632715011d06191b1590371615191c148fd2150e1b031a1d34111452150518c000331c27150018011d612715011d1c148fd2150e1b031a1d3411145d040000004704191c824904011d603c1e1d091c1c1e3e1d1c5d0300000147031a07852c031d52150518c000506027150018011f5e2715011f06191b159037161519060e031a013b1b1a5d030000011c148fd2150e1b031a1f34111452150518c000506127150018011f5f2715011f06191b159037161519060e031a013b1b1a5d030000011c148fd2150e1b031a1f34111452150518c000506227150018011f562715011f06191b159037161519060e031a013b1b1a5d030000011c148fd2150e1b031a1f34111452150518c000506327150018011f4b2715011f06191b159037161519060e031a013b1b1a5d030000011c148fd2150e1b031a1f34111452150518c000506427150018011f552715011f06191b159037161519060e031a013b1b1a5d030000011c148fd2150e1b031a1f34111443074242424242424242424242424242424242424242424242424242424242424242424242424242424207e21003003e463e5a766a8e9e3601118407e250030056aa3601116c07e2680300563601116407e2700300563eae1a01114c07e2880300561a01114407e2900300561a01113c07e2980300561a01113407e2a00300561a01112c07e2a803003e3e3e06109806a001c000505ca00182f90982f50a82f50e82f91e82f51f82f52382f92c83b92d82f93982f53a82f96182f56282f980a382f580a4"),
+            },
+            {
+                # content closure @16090: pages 0-4 call @6919, 5-9 = old pages 3-7 (16090_page.spec)
+                "hint_offset": 8536175,
+                "vanilla": _Orig("exe", 8536175, 2201, "7b710fd9d127bc84ac392ff363276c28fa3db254163418eb13f2584ee8e6f923", 1788975687656953547),
+                "patched": bytes.fromhex("c0002ebec0003eda802d8212c0002ebf06488168903e030600816003630380eb06814d0681680e0d80b709810483b183ad0d8cc70681688a5281dc8b998154815407068159815d811b0303815e815e0603815e5d040000004704260304164703260203173f05023c0105020613090101063e05015d04000000470426080418470827081405240a1d26090a06010b01310b0903240a1d26090a063a03180c8443470c1909842d0c3c0609020d0d0906060d3e09065d040000004704260804184708270815095d0e000001470e5d040000004704260804184708260b08143c0d0b5d040000004704260804184708260b08153c0f0b1b0786270e0d0f5d0400000047042603041747035d0400000047042610041747105d040000004704260804184708260b08143b020b1a02853210021a02853503025d040000004704260304175d040000004704190d824904010b003c0f0b090d0d0f47033e0b0d1a0b8521030b5d0400000047042610041752120511c000506727120011010b612712010b241781852616171b47162615160447151a1481ca15124119144719261319042f130752180511c0002dff27180011010b808e2718010b1a1814181244185d040000004704190f8249043f1a13090f0f1a47103e0b0f1a0b8538100b5d040000004704261b0417471b1e0708011b5d040000004704260b041c012755300b2703170b170b3a01010b01460b080105090d1115191d213a205d04000000470419079b07043a1c5d04000000470419079b07043a185d04000000470419079b07043a145d04000000470419079b0a043a105d04000000470419079b0b043a0c5d04000000470419079b0c043a085d04000000470419079b0d043a045d04000000470419079b0e043a005d040000004704261f04195d040000004704260804184708260b08153c1a0b471f032101271f1121271f041a5d040000004704261f04195d040000004704260804184708260b08145d040000004704262004194720262120202c21502623201a2e234e2618201b2e184c2624201e262520234725472426262401262724021b0784ed25262726252023472526262403262724041b0784ee2526272628201f4728262128002c2119262128012c21172629201f4729261a2902262624053c2226071a1a223e261a262520234725142726272505272629201f472926222903262724063c2a270722222a3e2722262520234725142b272725062b3a222629201f4729262129002c211e262129012d211c262624073c1a26262c201f472c26222c04091a1a22262624053c2226071a1a223e261a26252023472514272627250527262724083c2227262c201f472c262a2c050922222a262724063c2a270722222a3e2722262520234725142b272725062b3a372628201f4728262128002c2113262128012c21112629201f4729261a29023e261a262520234725142726272505272629201f4729262229033e2722262520234725142b272725062b3a202629201f4729262129002c211c262129012d211a262520234725262625093c1a26262c201f472c26222c04091a1a223e261a262520234725142726272505272625202347252627250a3c2227262c201f472c262a2c050922222a3e2722262520234725142b272725062b471f032101271f11213c1a0b2625202347252626250a3c22260a1a1a22271f061a5d040000004704261f04195d040000004704191a824904022210091a1a22471f032101271f1121271f051a5d040000004704261f041a5d040000004704191a824904022210091a1a22471f032101271f1121271f051a5d040000004704261f041a5d040000004704260804184708260b08145d040000004704262004194720262120202c21502623201a2e234e2618201b2e184c2624201e262520234725472426262401262724021b0784ed25262726252023472526262403262724041b0784ee2526272628201f4728262128002c2119262128012c21172629201f4729261a2902262624053c2226071a1a223e261a262520234725142726272505272629201f472926222903262724063c2a270722222a3e2722262520234725142b272725062b3a222629201f4729262129002c211e262129012d211c262624073c1a26262c201f472c26222c04091a1a22262624053c2226071a1a223e261a26252023472514272627250527262724083c2227262c201f472c262a2c050922222a262724063c2a270722222a3e2722262520234725142b272725062b3a372628201f4728262128002c2113262128012c21112629201f4729261a29023e261a262520234725142726272505272629201f4729262229033e2722262520234725142b272725062b3a202629201f4729262129002c211c262129012d211a262520234725262625093c1a26262c201f472c26222c04091a1a223e261a262520234725142726272505272625202347252627250a3c2227262c201f472c262a2c050922222a3e2722262520234725142b272725062b471f032101271f11213c1a0b2625202347252626250a3c22260a1a1a22271f061a5d040000004704261f041a5d040000004704260804184708260b08143c1a0b471f032101271f1121271f031a430742424207e26004007a3e527e3e46723e3e4e966e52525252525252d2763e3e3e3e3e3e3e3e3e3e66b2723e3e3e3e3e3e3e3e3e3e663e0a409806a001c0005066a00182f90982f50a82f91c82f51d82f94a89345583b95e82f96b980580a183b980a7980580ae980580b69df380be980580ca82f980d583b980d682f980e083b980e1980580e782f980f583b980f682f9810383b981049805810a82f9811283b9811382f9811a83b9811b9805812182f9812e83b9812f82f9813b83b9813c9805814d83b981529805815983b9815e980581659805816d9df381759805818182f9818c83b9818d82f9819783b981989805819e82f981ac83b981ad82f981ba83b981bb980581c182f981c983b981ca82f981d183b981d2980581d882f981e583b981e682f981f283b981f39805820483b9820a"),
+            },
+            {
+                # showMetaUpgrade@6919 = pages Upgrades / Weapons / Skills / Mutations / Locked Blueprints, showWeapons@6920 = row drawer (id in this.name, null = line),
+                # showSkills@6921 = hint(id)->String, null = owned or hidden. Source tools/dc-patcher/patches/scribe_missing/.
+                # Hints are ENGLISH ONLY in every game language (see AGENT_NOTES 'Scribe missing items')
+                "hint_offset": 8540705,
+                "vanilla": _Orig("exe", 8540705, 11244, "b51f7b15c9675922ba1896c10c5bd67078bad5dc4da94b271bf5f85bacbf5626", 429257886938741007),
+                "patched": bytes.fromhex("c0002ebb9b07803586fc903e000d0d0d0d0303030303030307072525250b08090681688168258f5b486581ca835381ae81af81b881b9030e0381dc1a030783ad83b15e839b839c060d81048cc780b72525241d815d261e1d05261f1e1026201f0726211f0828020828061c281617030d0054130d010a011a1280ca130a191080cb12010a5238060a81cc010a0139060a80e1190f8f42200107014226220f003107220826120f014d141207160740031429080319019b0800030d013aa00b2d0d04060329080319019b0800030d0052030523c000218b270300230124632703012419049b09032e04011a0934100352030523c000218c2703002301245f2703012419049b09032e04011a0934100352030523c000218d270300230124622703012419049b09032e04011a0934100352030523c000218e2703002301245f2703012419049b09032e04011a0934100352030523c000218a270300230124602703012419049b09032e04011a0934100352030523c0002925270300230124562703012419049b09032e04011a0934100319088f4820010a01310a080b52030523c000293327030023012455270301243b1408190590e1141a0314030529080319019b0800030d01160852030523c000293327030023012455270301243b1408190590e1141a0314030519049b09032e04011a0934100319088f4720010a01310a080b52030523c0004b2927030023012455270301243b1408190590e1141a0314030529080319019b0800030d01160852030523c0004b2927030023012455270301243b1408190590e1141a0314030519049b09032e04011a0934100319088f4920010a01310a080b52030523c0002d4127030023012463270301243b1408190590e1141a0314030529080319019b0800030d01160852030523c0002d4127030023012463270301243b1408190590e1141a0314030519049b09032e04011a093410032d0d04060329080319019b0800030d0052030523c000416c2703002301244b270301241a0e8f3c20032d0e0429080319019b0800030d013a0319049b09032e04011a0934100352030523c000416a27030023012463270301241a0e8f3c20032d0e0429080319019b0800030d013a0319049b09032e04011a0934100352030523c000416b2703002301245d270301241a0e8f3c20032d0e0429080319019b0800030d013a0319049b09032e04011a093410032d0d04060329080319019b0800030d0052030523c00041352703002301245f270301241a0e8f3c20032d0e0429080319019b0800030d013a0319049b09032e04011a0934100352030523c0002de627030023012444270301241a0e8f3c20032d0e0429080319019b0800030d013a0319049b09032e04011a093410033a80d4010a0039060a1e010a011a1280ca130a190f80cb12010c0124298185262a290826252a002626250040112601070142262211003107223b261211014d1412071607412b1426272b05010a5d39270aa00a160c26032b071a0e8f3c20032c0e0419049b09032e04011a093410033aa0121a09340f033aa014010a6939060a03032801190f8f3e203a02032800190f8f3f20260c0f0024298185262a290826252a0026262500401126010701422622110031072219261211014d1412071607412b1426272b05010a5230270a04010a5e31270aa00c2d28a00d3a012c28a00f010a0126272b02310a27a012260e2b032d0ea01426032b071a0e8f3c20032c0ea017160c19049b09032e04011a093410033aa01c01080142010a0039060a08010869520405239f5d2704002301246327040124260b0f003a1d010a0139080a0e52040523c00050712704002301243627040124260b210e2c281452040523c00050762704002301245027040124260b210f3a0d52040523c00050752704002301246127040124190b8f1b212c280652040523c00050772704002301245727040124190b8f1c21242c8180262d2c0806141b0490372d041452171a0185d617162618160026091800010a69310a0913522f0523c0005073272f0023012462272f012424298185262a291b26302a041a1481ca302f413114263231023f1532192e8249000915152e3e0915010a0108090a091a198519161727190209061a030e013b1b0e1c1c8fd2041a1b17261a16173f091a3c1509022e0d0915152e3e09153b1a091a198519171c27190a1a3c1509271c3615190184d91c52040523c000388f27040023012469270401243b140b190590e1141a04140405010a0138080a0a310b0c09520505239bc427050023012469270501241a041404053b140c190590e1141a0414040552050523c000507427050023012452270501241a04140405242c8180262d2c081a0490362d04061a1c1c8fd2041a1b171608010a5130080aa077030d012d0d04060329080319019b0800030d000107014226220f003107220826120f014d141207160740031429080319019b0800030d013aa00b26091000010a01310a0981ff2d0d04060329080319019b0800030d00010701422622100031072208261210014d141207160740031429080319019b0800030d013aa00b3a81ed010a011a1280ca130a190f80cb12010a011a1280ca130a193380cb12010a011a1280ca130a193480cb1252030523c000218b270300230124632703012419049b09032e04011a0934100352030523c000218c2703002301245f2703012419049b09032e04011a0934100352030523c000218d270300230124622703012419049b09032e04011a0934100352030523c000218e2703002301245f2703012419049b09032e04011a0934100352030523c000218a270300230124602703012419049b09032e04011a0934100352030523c0002925270300230124562703012419049b09032e04011a0934100319088f4820160852030523c000293327030023012455270301243b1408190590e1141a0314030519049b09032e04011a0934100319088f4720160852030523c0004b2927030023012455270301243b1408190590e1141a0314030519049b09032e04011a0934100319088f4920160852030523c0002d4127030023012463270301243b1408190590e1141a0314030519049b09032e04011a0934100352030523c000416c2703002301244b2703012419049b09032e04011a0934100352030523c000416a270300230124632703012419049b09032e04011a0934100352030523c000416b2703002301245d2703012419049b09032e04011a0934100352030523c00041352703002301245f2703012419049b09032e04011a0934100352030523c0002de6270300230124442703012419049b09032e04011a0934100324298185262a290826252a0026262500401126010701422622110031072222261211014d1412071607412b1426272b05010a5d39270a0726032b071a0e8f3c20032c0ea00d19049b09032e04011a093434033aa011010a5e31270aa013010a0126092b02310a09a016260e2b032d0ea01826032b071a0e8f3c20032c0ea01b010a5230270a0419049b09032e04011a09340f033aa02119049b09032e04011a093433033aa025260c100026090f00070c0c0926093300070c0c0926093400070c0c0952040523c000331c270400230124612704012452171a0185d61716061a030e013b1b0e1c1c8fd2041a1b17261a16173f091a3c1509022e0d0915152e3e09153b1a091a198519171c27190a1a3c1509271c3615190184d91c52040523c000388f27040023012469270401243b140c190590e1141a0414040552050523c000507427050023012452270501241a04140405242c8180262d2c081a0490362d04061a1c1c8fd2041a1b17030d01260b1000010a01310a0b3f2d0d04060329080319019b0800030d0052040523c000505d2704002301244f27040124242c8180262d2c0806141b0490372d041452171a0185d61716061a030e013b1b0e1c1c8fd2041a1b17261a16173f091a3c1509022e0d0915152e3e09153b1a091a198519171c27190a1a3c1509271c3615190184d91c52040523c000388f27040023012469270401243b140b190590e1141a0414040552050523c000507427050023012452270501241a04140405242c8180262d2c081a0490362d04061a1c1c8fd2041a1b17010701422622100031072208261210014d141207160740031429080319019b0800030d013aa00b260b0f00010a01310a0b3f2d0d04060329080319019b0800030d0052040523c000505e2704002301245527040124242c8180262d2c0806141b0490372d041452171a0185d61716061a030e013b1b0e1c1c8fd2041a1b17261a16173f091a3c1509022e0d0915152e3e09153b1a091a198519171c27190a1a3c1509271c3615190184d91c52040523c000388f27040023012469270401243b140b190590e1141a0414040552050523c000507427050023012452270501241a04140405242c8180262d2c081a0490362d04061a1c1c8fd2041a1b170107014226220f003107220826120f014d141207160740031429080319019b0800030d013aa00b260b3300010a01310a0b3f2d0d04060329080319019b0800030d0052040523c000505f2704002301245f27040124242c8180262d2c0806141b0490372d041452171a0185d61716061a030e013b1b0e1c1c8fd2041a1b17261a16173f091a3c1509022e0d0915152e3e09153b1a091a198519171c27190a1a3c1509271c3615190184d91c52040523c000388f27040023012469270401243b140b190590e1141a0414040552050523c000507427050023012452270501241a04140405242c8180262d2c081a0490362d04061a1c1c8fd2041a1b17010701422622330031072208261233014d141207160740031429080319019b0800030d013aa00b260b3400010a01310a0b3f2d0d04060329080319019b0800030d00520405239f5d2704002301246327040124242c8180262d2c0806141b0490372d041452171a0185d61716061a030e013b1b0e1c1c8fd2041a1b17261a16173f091a3c1509022e0d0915152e3e09153b1a091a198519171c27190a1a3c1509271c3615190184d91c52040523c000388f27040023012469270401243b140b190590e1141a0414040552050523c000507427050023012452270501241a04140405242c8180262d2c081a0490362d04061a1c1c8fd2041a1b17010701422622340031072208261234014d141207160740031429080319019b0800030d013aa00b2908024301424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424207e2f80500040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400c0002ebb9b08803a85cb903e0d0d0d0081680303030307070748658168816806060681ca484881f009810481268154837c81596b815e0e030d83ad83b18cc780b75e4907835381ae81af81b881b98169811b823d8190814d836a836b834f80f5839b839c2801082805172f012d521b241c8177261d1c1252030520c0002e042703002001215f270301210108013b1508061e1d04861f051b1d03151e1e040102051b261f1b1f021104271f0411271f0511030a01271f010a271b110a030a00271f000a261505173f08152607051e08080807080808073c1108271b05111911824900271b061152220520c0002e052722002001215d27220121242381852624231b261924041a1881ca1922412518262625023f1126271b091143042423818526242308261924041a1881ca190141271806151a2881c4011519029b090128061c03290001070039060702032901010601010752390607062608270501075e310807020106693a01010601030b01030c002e0216242a815d262b2a05262c2b10262d2c07262e2c08010701260827023808070c1a0b8f402d012c0b0c52030520c0002de6270300200121442703012138010304030b010107632608270538080702030b00030c01520f1a0485d60f050108003c13081912824900091212133e08121a0885370f08242f828e1a2f851c0f2f0107013906071019308fd50152171b04851817300f1911824900030a012717110a2717051127170611260830093c1208091111123e09112e0229021100271709113a1e0108513c13081912824900091212133e08121a0885260f0852310615030a0057320a1c048f0431150f32030a012731280a1a048ef13128243681592609360d263331162e3302010751070909072434816d26353405261135123c1209091111123e09112617311b2e020a021100273109112d0c072e1706263717142e370402110427370011273701112737021152101a0485d6100f0108003c13081912824900091212133e0812010701080807081a08852810080108513c13081912824900091212133e08121a0885381008030a011a0a851a100a261505193f08152607051e080808072607051f080808070808080926070f22080908073c1109060d241a808226191a0552030520c0004de727030020012151270301211a1881ca19034016182e02020108865b3b0d08520305209f3927030020012100270301212d0b052603270b243881802639380806181b039037390318030a013b0e0a1c148fd2030d0e1027143611190484d9142e0207000302030a003b0e0a1c148fd203160e1027143611190484d91443040107012608270239080708390607072c290626032704243881802639380806181b0390373903183a0206151a0381ad2815010701060d39060701000d16030a003b0e0a1c148fd2030d0e1027143611190484d9143806070b260327002e0309243881802639380806181b039037390318030a003b0e0a1c148fd203160e1027143611190484d91443044242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424207e2c008003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e320083a49b09802682680d0d0d0d07030303030325250d0303835381ae81af81b881b983ad83b18104095e0e030d8a5e81dc1a0b8a6e8ed681a98932839b839c2e00825d240f815d26100f052611101026121107261311082414818526151408261615041a1781ca16004118172e1882522608180526051802010601010e01300605771a048f4312002c04824b010e6952020519c000218b27020019011a632702011a3900020652030519c000219e27030019011a4a2703011a3a81e152020519c000218c27020019011a5f2702011a3900020d52020519c000218b27020019011a632702011a1a048f4312022d04823152030519c00021a227030019011a602703011a3a81ce52020519c000218d27020019011a622702011a3900021452030519c000219d27030019011a5e2703011a52020519c000218c27020019011a5f2702011a1a048f4312022c0481bc52020519c000218e27020019011a5f2702011a1a048f4312022c0481b53a821152020519c000218e27020019011a5f2702011a3900021752030519c000219527030019011a4f2703011a190d80d911010600310d0681a652020519c000218b27020019011a632702011a1a048f4312022d0481fc52020519c000218d27020019011a622702011a1a048f4312022c0481983a81f4521b0519996d271b0019011a4b271b011a52020519c000218a27020019011a602702011a390002013a0b521b0519c0002978271b0019011a63271b011a52020519c000292527020019011a562702011a39000281dd2414818526151409261615041a1781ca161b411c17010e013a814c1a048f3c12002c0481d40106633908061d1a048f4012002c041352020519c0004b2527020019011a562702011a38000281ca52020519c0002de627020019011a442702011a3900020752030519c000219a27030019011a4b2703011a010e513a81601a048f4a12002d0481bb520105199ffd27010019011a542701011a43011a048f4012002c04a00852030519c00021a027030019011a602703011a010e5152020519c00028ba27020019011a4a2702011a380002814a52020519c0004b1427020019011a602702011a380002814452030519c000219e27030019011a4a2703011a010e5152020519c0004bf527020019011a5f2702011a380002813852020519c0004c0327020019011a612702011a380002813252020519c0002ab527020019011a5f2702011a380002812c520305199ff427030019011a5f2703011a010e5152020519c0004c0427020019011a5e2702011a380002812052020519c000284f27020019011a5f2702011a380002811a52030519c0003fca27030019011a5d2703011a010e51520205199abc27020019011a5d2702011a380002810e52030519c000219527030019011a4f2703011a010e51520205199ae627020019011a5e2702011a380002810252030519c000219a27030019011a4b2703011a010e5152020519c0002aa527020019011a5f2702011a38000280f652030519c000219d27030019011a5e2703011a010e51520205199b0727020019011a552702011a38000280ea52030519c00021a127030019011a5f2703011a010e5152020519c0004bf327020019011a5f2702011a38000280de52030519c00021a327030019011a5d2703011a010e5152020519c0004c1327020019011a5f2702011a38000280d252030519c000219c27030019011a552703011a010e5152020519c0004c1127020019011a442702011a38000280c652030519c000219b27030019011a602703011a010e5152020519c0004bf427020019011a602702011a38000280ba52030519c000219927030019011a562703011a010e5152020519c0004bf927020019011a632702011a38000280ae52020519c000285e27020019011a4f2702011a38000280a852030519c000219e27030019011a4a2703011a010e0052020519c0004bff27020019011a602702011a380002809c52030519c000219d27030019011a5e2703011a010e0052020519c0004c0f27020019011a5e2702011a380002809052030519c0003fb827030019011a4f2703011a010e00520205199d5927020019011a4b2702011a3800028084520305199ff427030019011a5f2703011a010e6952020519c0002f7b27020019011a602702011a3800027852020519c0004c1b27020019011a602702011a3800021e52020519c00028d727020019011a602702011a3800021852020519c0004c0027020019011a632702011a38000212010e01521b0519c0002978271b0019011a63271b011a52020519c000328427020019011a602702011a390002132414818526151409261615041a1781ca161b411c173a2752020519c000218a27020019011a602702011a1a048f4312022d0480aa52010519c000491827010019011a542701011a43012414818526151409261d1500261e1d00400a1e0106014226090a00310609809b261f0a014d171f061606411c17260b1c002e0ba0090107014226090b00310709a00d261f0b014d171f07160741201726022000390200a009261b1c0852030519c000219827030019011a562703011a52020519996d27020019011a4b2702011a381b022252030519c000219627030019011a5f2703011a52020519996e27020019011a4b2702011a381b021752030519c00021a527030019011a4f2703011a520205198f0327020019011a5e2702011a381b020c52030519c00021a427030019011a562703011a52020519c000297827020019011a632702011a381b02010603260a1315190d80d9110106014226090a0031060957261f0a014d171f061606402117260221002e0302380203183aa00b241481852615140d261615041a1781ca16024122172e22a0112608220a010901390809a014260b22102e0ba0160107014226090b00310709a01a261f0b014d171f0716074123172602230439021ba00926082303300d08a00b010601390e060752010519c000331427010019011a5f2701011a26021c0f3a23241481852615140d261615041a1781ca16034122172e22292602221152010519c00047ed27010019011a4f2701011a010651390e060e52010519c000331527010019011a442701011a520c0519c0002199270c0019011a56270c011a39030c0a010d602701010d3a07010600390e060552010519c000331627010019011a81162701011a242481802625240806171b0c90372502171a0114010c520205199cd727020019011a692702011a1a01140102430106014301424242424242424207e21809003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e00"),
+            },
+            {
+                # StringPool 13084: "Locked Blueprints" (overwrites GIF decoder crash message)
+                "hint_offset": 581701,
+                "vanilla": _Orig("exe", 581701, 34, "ae7585a3dc97f8bb79b1bdf12314f52924f91361e42a4e06a2d0252f964ea848", 1728051970674694375),
+                "patched": bytes.fromhex("4c6f636b656420426c75657072696e74732020202020202020202020202020202020"),
+            },
+            {
+                # hint text 'Dropped by ' in a GIF crash-message string
+                "hint_offset": 581499,
+                "vanilla": _Orig("exe", 581499, 56, "121e8008c2df098602dca73628916dcfc0c42dd7144d608005d8d59295ecac5f", 800811296405813443),
+                "patched": bytes.fromhex("44726f7070656420627920202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020"),
+            },
+            {
+                # hint text 'Hidden in the '
+                "hint_offset": 581556,
+                "vanilla": _Orig("exe", 581556, 47, "eb02ebf247e511640b0210915e627ac07470d7d6e887b471177b07a32046e531", 446979988961283282),
+                "patched": bytes.fromhex("48696464656e20696e2074686520202020202020202020202020202020202020202020202020202020202020202020"),
+            },
+            {
+                # hint text 'Behind the timed door in the '
+                "hint_offset": 581604,
+                "vanilla": _Orig("exe", 581604, 57, "b3fa8f1edea1333f42e4a8cc37958a3df66e0908702fd2412e2570ce0a562652", 2010703433972448024),
+                "patched": bytes.fromhex("426568696e64207468652074696d656420646f6f7220696e207468652020202020202020202020202020202020202020202020202020202020"),
+            },
+            {
+                # hint text 'Found in the '
+                "hint_offset": 649742,
+                "vanilla": _Orig("exe", 649742, 55, "2c8ecfe7f9fe2318b9228df4ed6e9413264eed1cc6a947e82bc4d8b17d44ef0b", 1591182268296730020),
+                "patched": bytes.fromhex("466f756e6420696e2074686520202020202020202020202020202020202020202020202020202020202020202020202020202020202020"),
+            },
+            {
+                # hint text 'Earned in Daily Challenges.'
+                "hint_offset": 655196,
+                "vanilla": _Orig("exe", 655196, 71, "1913607425bc6026c56a4cbe23df8bccc94b5c85c0cd5440043609af5ff22113", 590412995869703824),
+                "patched": bytes.fromhex("4561726e656420696e204461696c79204368616c6c656e6765732e2020202020202020202020202020202020202020202020202020202020202020202020202020202020202020"),
+            },
+            {
+                # hint text 'Unlock it at the Collector.'
+                "hint_offset": 509203,
+                "vanilla": _Orig("exe", 509203, 79, "ac2221652595d5a72a83143738ca3eb9737c04cb971cf75ef6eb649e0f051b3c", 841194075587109079),
+                "patched": bytes.fromhex("556e6c6f636b2069742061742074686520436f6c6c6563746f722e20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020"),
+            },
+            # --- ex-Mod #162 scribe_fast_scroll ---
+            {
+                # StatsPanel.moveRightPanel@6928: speed 5 -> 12 (ops Int IntPool:93), section jump when this.paused is set
+                "hint_offset": 8571516,
+                "vanilla": _Orig("exe", 8571516, 2086, "777dac80d8d83556f1658d8dedb93749c8dab6e3c1813f183c3ac9679686b30c", 802732841096300282),
+                "patched": bytes.fromhex("c0002ec19b108026835e903e07000381680381600706816881ff81ff82000d0d0606820280b706060682031b829e0e032106068154256b090b070325282303030700290307280417470419038523042806184706260506153103050143022d2326280417260804041408083c0f030105693c14052c01020105013c0f05261f04000124014226051f003124051326221f014d21222416244020212625200026052500011a0139051aa00b261020042d010507130814301310013aa010000f103a0408130814311013a014000f103aa016140f0f030701270411072704040f3a81012d018081280417470426080404280a11470a26070a022c0716260c0a00470c26070c082c0712260c0a00470c260d0c022e0d05260c0a00470c260d0c02260e0a01390d0e09180f919f260c0a00470c26100c06300f1004260c0a00470c26110c052f1103021004000f103a49260c0a00470c26110c0526120a042f12030213160010133a0c26120a043f1312021504361315020214043a05021514361513020214143a010014130010144711261611002e1630241880d22617180747170103809a26051700340305020103013a04261917010105510e0503054c031905011a6c311a0313261611004716261b1605471b261a1b0031031a0d261611004716261b1605471b261a1b0034031a020213043a0426191b01011a000e1a031a4c13191a3a020105013c130502150436101502261411023a01001410141c14361c1303361314020215043a01001513000f153a02021304000f130103013c1303380f130700100f14141001035d3c1503091414150013143a0301035d3c10030013101910824900091010133e03103c1503281c070915151c0814081503070127041107270404143a7f280417470426080404280a11470a26070a022c0716260c0a00470c26070c082c0712260c0a00470c260d0c022e0d05260c0a00470c260d0c02260e0a01390d0e09180f919f260c0a00470c26100c06300f1004260c0a00470c26110c052f1103021004000f103a49260c0a00470c26110c0526120a042f12030213160010133a0c26120a043f1312021504361315020214043a05021514361513020214143a010014130010144711261611002e1630241880d22617180747170103809a26051700340305020103013a04261917010105510e0503054c031905011a6c311a0313261611004716261b1605471b261a1b0031031a0d261611004716261b1605471b261a1b0034031a020213043a0426191b01011a000e1a031a4c13191a3a020105013c130502150436101502261411023a01001410141c14361c1303361314020215043a01001513000f153a02021304000f130103013c1303380f130600100f01035d3c1503091410150013143a0301035d3c10030013101910824900091010133e03103c1503281c070915151c0714081503070127041107270404142804174704260804040103013c0f03360f08072804174704030701270411070103013c080327040408280417470426080404280417470419038523043c0f030708080f2806184706260306153c0f0336080f0d28041728061847062603061528091747091905852309080303053c080347040307012704110727040408281e1a471e2804174704260804040103013c0f0336080f030103693c08033a020103013c0803271e0908280417470426080404280417470419038523043c0f030708080f2806184706260306153c0f03360f08030103693c08033a020103013c0803281e19471e271e0908430242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424207e2a00f0066863e3e6a3e3e3e3e3e3e3e3ea63e3e3e3e3e3e3e3e9e5a5e76b67a3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e1e39c00039de00980537816452980556c000279b5a8c045dc000279b6787b17683b9808dc000279c8092816480998164809c9805809f8164809f9805809fc000279b809f8c04809fc000279b809f87b1809f83b9809fc000279c809f8164809f816480a0816480a5816480a982f980ab83b980b0980580b8816480d3980580d7c000279b80db8c0480dec000279b80e887b180f783b9810ec000279c81138164811a8164811d980581208164812098058120c000279b81208c048120c000279b812087b1812083b98120c000279c81208164812081648121816481258164812982f9812b83b981309805813a9805814e83b9815682f5817a"),
+            },
+            {
+                # StatsPanel.update@6931: CANCEL check loops over LEFT / RIGHT / CANCEL. Source tools/dc-patcher/patches/scribe_scroll/
+                "hint_offset": 8574815,
+                "vanilla": _Orig("exe", 8574815, 6893, "a8d79ddf5cf55f8c39bcfc8aa3b02834e73cc8603d42215948ff24ed3096d347", 1220975098041799370),
+                "patched": bytes.fromhex(
+                    "c0002ebb9b13803c86d1903e000303250381ff0781ff82000d0d06061b0e0382a00703074f69836283618375820f8208828a820a80b76969068ccd8ccd280907"
+                    "0781ff0307250b0781ff820206068203829e2106070307070307190181e30028021c28041b47042603040001056908030305310203808b28061101025d470626"
+                    "0706022c0777260906004709260709082c0773260906004709260a09022e0a05260906004709260a0902260b0601390a0b6a180c919f260906004709260d0906"
+                    "300c0d65260906004709260e0909470e26050e00340205020103013a04260f0e010105510e0502054c030f051a0788c909032c0754260e090a470e26050e0034"
+                    "0205020103013a04260f0e010105510e0502054c030f051a0788c909032c0748260e090b470e26050e00340205020103013a04260f0e010105510e0502054c03"
+                    "0f0526050900241180d4261011061105051001100138051002011001310310020307003a01190791ae032c0716260e090c470e26100e00340210020105013a04"
+                    "260f0e010110510e1002104c050f1026100900241180d4261311061110101301130138101302011301310513020312003a01191291ae053a010312012c121726"
+                    "0e090d470e26100e00340210020105013a04260f0e010110510e1002104c050f1026100900241180d42613110611101013011301381013020113013105130203"
+                    "14003a01191491ae050012143a020314010012143a020307010012073a020307000012072d120928160b471626151601471501037a1a14813b15032c14050314"
+                    "013a010314000007143a7628061101025d4706261206022c126f260906004709261209082c126b260a09022e0a03260a0902260b0601390a0b66180c919f260d"
+                    "0906300c0d63260e0909470e26050e00340205020103013a04260f0e010105510e0502054c030f051a1288ca09032c1254260e090a470e26050e003402050201"
+                    "03013a04260f0e010105510e0502054c030f051a1288ca09032c1248260e090b470e26050e00340205020103013a04260f0e010105510e0502054c030f052605"
+                    "0900241180d4261011061105051001100138051002011001310310020312003a01191291ad032c1216260e090c470e26100e00340210020105013a04260f0e01"
+                    "0110510e1002104c050f1026100900241180d4261311061110101301130138101302011301310513020314003a01191491ad053a010314012c1417260e090d47"
+                    "0e26100e00340210020105013a04260f0e010110510e1002104c050f1026100900241180d4261311061110101301130138101302011301310513020314003a01"
+                    "191491ad050007143a020314010007143a020312010007123a020312000007122d07808d2418816b261718051819901847174719520a050fc00049d0270a000f"
+                    "010247270a0102241c80c61b1b8fdc190a1c401d1b020c003b1e0c1b1a8fa5171d1e28021c010369070202031a019b0f000228160b281f0b28200b4720261520"
+                    "01471501027c1a12813b15022d1202020c353a01020c0e471f260d1f02090c0c0d0102723c2102090d0c21190d913b0d0102723c21020a0d0d21471601027a1a"
+                    "228c7b16022e2205472226212201360d21020312002c12220102013c210237210d0f2e220d2604160047041a123d042247220102013c0d022722010d06242722"
+                    "0324261516014715260222001a12813c15023a1026151601471501027a0312013b25121b0181391502252e220347222722010d3a06260416004704522301027a"
+                    "1b018c7d23020d1a0234042328160b020c29281f0b471f260d1f02090c0c0d0102723c2102090d0c21190d913b0d0102723c21020a0d0d21471601027c1a228c"
+                    "7b16022e2205472226212201360d21020312002c12220102013c210237210d0f2e220d2604160047041a123d042247220102013c0d022722010d062427220324"
+                    "261516014715260222001a12813c15023a1026151601471501027c0312013b25121b0181391502252e220347222722010d3a06260416004704522301027c1b01"
+                    "8c7d23020d1a0234042328021c010301310302808b2806110102604706261206022c1277260906004709261209082c1273260906004709260a09022e0a052609"
+                    "06004709260a0902260b0601390a0b6a180c919f260906004709260d0906300c0d65260906004709260e0909470e26050e00340205020103013a04260f0e0101"
+                    "05510e0502054c030f051a1288c909032c1254260e090a470e26050e00340205020103013a04260f0e010105510e0502054c030f051a1288c909032c1248260e"
+                    "090b470e26050e00340205020103013a04260f0e010105510e0502054c030f0526050900241180d4261011061105051001100138051002011001310310020312"
+                    "003a01191291ae032c1216260e090c470e26100e00340210020105013a04260f0e010110510e1002104c050f1026100900241180d42613110611101013011301"
+                    "38101302011301310513020314003a01191491ae053a010314012c1417260e090d470e26100e00340210020105013a04260f0e010110510e1002104c050f1026"
+                    "100900241180d4261311061110101301130138101302011301310513020326003a01192691ae050014263a020326010014263a020312010014123a0203120000"
+                    "14122d140928160b471626151601471501037a1a26813b15032c26050326013a010326000012263a7e2806110102604706261406022c14772609060047092614"
+                    "09082c1473260906004709260a09022e0a05260906004709260a0902260b0601390a0b6a180c919f260906004709260d0906300c0d65260906004709260e0909"
+                    "470e26050e00340205020103013a04260f0e010105510e0502054c030f051a1488ca09032c1454260e090a470e26050e00340205020103013a04260f0e010105"
+                    "510e0502054c030f051a1488ca09032c1448260e090b470e26050e00340205020103013a04260f0e010105510e0502054c030f0526050900241180d426101106"
+                    "1105051001100138051002011001310310020314003a01191491ad032c1416260e090c470e26100e00340210020105013a04260f0e010110510e1002104c050f"
+                    "1026100900241180d4261311061110101301130138101302011301310513020326003a01192691ad053a010326012c2617260e090d470e26100e003402100201"
+                    "05013a04260f0e010110510e1002104c050f1026100900241180d4261311061110101301130138101302011301310513020326003a01192691ad050012263a02"
+                    "0326010012263a020314010012143a020314000012142d12808d2418816b261718051819901847174719520a050fc00049d0270a000f010247270a0102241c80"
+                    "c61b1b8fdc190a1c401d1b020c003b1e0c1b1a8fa5171d1e28021c010369080202031a019b0f000228160b281f0b28200b472026152001471501027c1a14813b"
+                    "15022d1402020c353a01020c0e471f260d1f02090c0c0d0102723c2102090d0c21190d913b0d0102723c21020a0d0d21471601027a1a228c7b16022e22054722"
+                    "26212201360d21020314002c14220102013c210237210d0f2e220d2604160047041a143d042247220102013c0d022722010d0624272203242615160147152602"
+                    "22001a14813c15023a1026151601471501027a0314013b25141b0181391502252e220347222722010d3a06260416004704522301027a1b018c7d23020d1a0234"
+                    "042328160b020c29281f0b471f260d1f02090c0c0d0102723c2102090d0c21190d913b0d0102723c21020a0d0d21471601027c1a228c7b16022e220547222621"
+                    "2201360d21020314002c14220102013c210237210d0f2e220d2604160047041a143d042247220102013c0d022722010d06242722032426151601471526022200"
+                    "1a14813c15023a1026151601471501027c0314013b25141b0181391502252e220347222722010d3a06260416004704522301027c1b018c7d23020d1a02340423"
+                    "28061101025d4706261406022c1477260906004709261409082c1473260906004709260a09022e0a05260906004709260a0902260b0601390a0b6a180c919f26"
+                    "0906004709260d0906300c0d65260906004709260e0909470e26050e00340205020103013a04260f0e010105510e0502054c030f051a1488c909032c1454260e"
+                    "090a470e26050e00340205020103013a04260f0e010105510e0502054c030f051a1488c909032c1448260e090b470e26050e00340205020103013a04260f0e01"
+                    "0105510e0502054c030f0526050900241180d4261011061105051001100138051002011001310310020314003a01191491ae032c1416260e090c470e26100e00"
+                    "340210020105013a04260f0e010110510e1002104c050f1026100900241180d4261311061110101301130138101302011301310513020326003a01192691ae05"
+                    "3a010326012c2617260e090d470e26100e00340210020105013a04260f0e010110510e1002104c050f1026100900241180d42613110611101013011301381013"
+                    "02011301310513020327003a01192791ae050026273a020327010026273a020314010026143a020314000026142c2680812808110103604708261408022c1477"
+                    "260908004709261409082c1473260908004709260a09022e0a05260908004709260a0902260b0801390a0b6a180c919f260908004709260d0906300c0d652609"
+                    "08004709260e0909470e26100e00340310020105013a04260f0e010110510e1003104c050f101a1488c909052c1454260e090a470e26100e0034031002010501"
+                    "3a04260f0e010110510e1003104c050f101a1488c909052c1448260e090b470e26100e00340310020105013a04260f0e010110510e1003104c050f1026100900"
+                    "241180d4261311061110101301130138101302011301310513020314003a01191491ae052c1416260e090c470e26130e00340313020110013a04260f0e010113"
+                    "510e1303134c100f1326130900241180d4262911061113132901290138132902012901311029020327003a01192791ae103a010327012c2717260e090d470e26"
+                    "130e00340313020110013a04260f0e010113510e1303134c100f1326130900241180d426291106111313290129013813290201290131102902032a003a01192a"
+                    "91ae1000272a3a02032a0100272a3a020314010027143a02031400002714152a2700142a3a020327000014272d142328160b0103014716260416004247042610"
+                    "04003103101b261004003403100206223a03262c04014d252c03402225160347222605220001107c3905100e4716262b1600472b1a273d2b220105013c0c0527"
+                    "22010c062427220324261516014715260522001a27813c15053a013aa01f2808110103544708262708022c2777260908004709262709082c2773260908004709"
+                    "260a09022e0a05260908004709260a0902260b0801390a0b6a180c919f260908004709260d0906300c0d65260908004709260e0909470e26100e003403100201"
+                    "05013a04260f0e010110510e1003104c050f101a2788c909052c2754260e090a470e26100e00340310020105013a04260f0e010110510e1003104c050f101a27"
+                    "88c909052c2748260e090b470e26100e00340310020105013a04260f0e010110510e1003104c050f1026100900241180d4261311061110101301130138101302"
+                    "011301310513020327003a01192791ae052c2716260e090c470e26130e00340313020110013a04260f0e010113510e1303134c100f1326130900241180d42629"
+                    "1106111313290129013813290201290131102902032a003a01192a91ae103a01032a012c2a17260e090d470e26130e00340313020110013a04260f0e01011351"
+                    "0e1303134c100f1326130900241180d426291106111313290129013813290201290131102902032d003a01192d91ae10002a2d3a02032d01002a2d3a02032701"
+                    "002a273a02032700002a272c2a6d2828114728262728022c2716260928004709262709082c2712260928004709260a09022e0a05260928004709260a0902260b"
+                    "2801390a0b09180c919f260928004709260d0906300c0d04260928004709262f09052f2f03020d04000c0d3a49260928004709262f0905261e28042f1e030221"
+                    "16000d213a0c261e28043f211e023104362131020230043a05023114363121020230143a01003021000d30472f26322f002e3230243380d2260e3307470e0105"
+                    "809a26100e00340510020105013a04260f0e010110510e1005104c050f1001136c3113051326322f004732263432054734261334003105130d26322f00473226"
+                    "343205473426133400340513020221043a04260f34010113000e1305134c210f133a020110013c2110023104360d310226302f023a0100300d14353036352103"
+                    "362130020231043a01003121000c313a02022104000c210105013c2105300c2102032d003a01032d013a01032d012d2d02032d011a019b10002d282811010546"
+                    "4728262d28022c2d77260928004709262d09082c2d73260928004709260a09022e0a05260928004709260a0902260b2801390a0b6a180c919f26092800470926"
+                    "0d0906300c0d65260928004709260e0909470e26130e00340513020110013a04260f0e010113510e1305134c100f131a2d88c909102c2d54260e090a470e2613"
+                    "0e00340513020110013a04260f0e010113510e1305134c100f131a2d88c909102c2d48260e090b470e26130e00340513020110013a04260f0e010113510e1305"
+                    "134c100f1326130900241180d426291106111313290129013813290201290131102902032d003a01192d91ae102c2d16260e090c470e26290e00340529020113"
+                    "013a04260f0e010129510e2905294c130f2926290900241180d4263711061129293701370138293702013701311337020336003a01193691ae133a010336012c"
+                    "3617260e090d470e26290e00340529020113013a04260f0e010129510e2905294c130f2926290900241180d42637110611292937013701382937020137013113"
+                    "37020338003a01193891ae130036383a020338010036383a02032d0100362d3a02032d0000362d2c366d282e11472e262d2e022c2d1626092e004709262d0908"
+                    "2c2d1226092e004709260a09022e0a0526092e004709260a0902260b2e01390a0b09180c919f26092e004709260d0906300c0d0426092e004709262f09052f2f"
+                    "03020d04000c0d3a4926092e004709262f0905261e2e042f1e03022116000d213a0c261e2e043f211e023104362131020230043a05023114363121020230143a"
+                    "01003021000d30472f26322f002e3230243380d2260e3307470e0110809a26130e00341013020110013a04260f0e010113510e1310134c100f1301296c312910"
+                    "1326322f004732263432054734262934003110290d26322f00473226343205473426293400341029020221043a04260f34010129000e2910294c210f293a0201"
+                    "13013c2113023104360d310226302f023a0100300d14353036352103362130020231043a01003121000c313a02022104000c210110013c2110320c2102033800"
+                    "3a010338013a010338012d38020338001a019b100038282e1101105f42472e26382e022c386f26092e004709263809082c386b260a09022e0a03260a0902260b"
+                    "2e01390a0b66180c919f260d0906300c0d63260e0909470e26290e00341029020113013a04260f0e010129510e2910294c130f291a3888ca09132c3854260e09"
+                    "0a470e26290e00341029020113013a04260f0e010129510e2910294c130f291a3888ca09132c3848260e090b470e26290e00341029020113013a04260f0e0101"
+                    "29510e2910294c130f2926290900241180d4263711061129293701370138293702013701311337020338003a01193891ad132c3816260e090c470e26370e0034"
+                    "1037020129013a04260f0e010137510e3710374c290f3726370900241180d4263a11061137373a013a0138373a02013a0131293a020339003a01193991ad293a"
+                    "010339012c3917260e090d470e26370e00341037020129013a04260f0e010137510e3710374c290f3726370900241180d4263a11061137373a013a0138373a02"
+                    "013a0131293a02033b003a01193b91ad2900393b3a02033b0100393b3a020338010039383a0203380000393801134e3810130c01135f3910130301104f033800"
+                    "3a0201104e0338012d39a07f033b0129033b1a019b1000383aa0832d39132418816b261718051819901847174719520a050fc00049d1270a000f011361270a01"
+                    "13241c80c61b1b8fdc190a1c401d1b0113693c0c133b1e0c1b1a8fa5171d1e033801290438430107e2381100143e3e3e3e3e3e3e3e3e0a0114880400341a07e2"
+                    "4811003e3e3e3e3e3e3e763e46521a011488040034060104b805000608040001141006002a8804001006003e2e880400100600268804001006000607e2681100"
+                    "010408040007e26811000e01141006001e8804001006003e2e880400100600268804001006000607e27811003e3e3e3e3e3e3e3e360114880400341a07e27811"
+                    "003e3e3e3e3e3e3e3e5a3e46521a011488040034060104b805000608040001141006002a8804001006003e2e880400100600268804001006000607e298110001"
+                    "0408040007e29811000e01141006001e8804001006003e2e880400100600268804001006000607e2a811003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e4e060114"
+                    "1005003e06880400068c3a07e2c011003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e728a3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e76ca3e3e3e3e3e3e3e3e7a3e4a0e808a"
+                    "980509933e0a98052081594381595981597182f57d82f5808082f5808382f5808682f5809298058094933e8095980580a4815980c6815980dc815980f482f581"
+                    "0082f5810382f5810682f5810982f5810c9806810d9805811f980581208889812d9507813798058160888981659507816f9805819b933e819c980581b2815981"
+                    "d5815981eb8159820382f5820f82f5821282f5821582f5821882f5822498058226933e82279805823d81598260815982768159828e82f5829a82f5829d82f582"
+                    "a082f582a382f582a6980682a7980582b9980582ba888982c7950782d1980582fa888982ff9507830998058332933e8333980583498159836c81598382815983"
+                    "9a82f583a682f583a982f583ac82f583af980583b1933e83b2980583c8815983eb815984018159841982f5842582f5842882f5842b82f5842e82f5843082f584"
+                    "33980584358226844398058458933e84599805846f81598492815984a8815984c082f584cc82f584cf82f584d282f584d5980584d782f584f2980584f6c00027"
+                    "9b84fa8c0484fdc000279b850787b1851683b9852dc000279c853282f5853982f5853c98058548933e85499805855f8159858281598598815985b082f585bc82"
+                    "f585bf82f585c282f585c5980585c782f585e2980585e6c000279b85ea8c0485edc000279b85f787b1860683b9861dc000279c862282f5862982f5862c980586"
+                    "38933e8639980586498159866b815986818159869982f586a582f586a882f586ab82f586ae82f586bf980686c0"
+                ),
+            },
+            # --- ex-Mod #177 pause_scribe_menu ---
+            {
+                # Game.update@535 op 335: Call1 ui.Pause.__constructor__@14628 -> helper_pauseInit@10274
+                "hint_offset": 6921765,
+                "vanilla": _Orig("exe", 6921765, 7, "4343d2d7094f48c1896521ab1187a660ba1192ca0bddf8f88b7f78db9840f692", 7205378940875359),
+                "patched": bytes.fromhex("1901c000282228"),
+            },
+            {
+                # StringPool:17848 (LabTipyx -> Progress)
+                "hint_offset": 642862,
+                "vanilla": _Orig("exe", 642862, 8, "76fff3d391cf9ea37f62de1d53f0f22e53efb56c4d0c0b8a145519f117f0844b", 1044261617714080559),
+                "patched": bytes.fromhex("50726f6772657373"),
+            },
+            {
+                # helper @10252 (TwitchChest.canBeHitBy, 77 B): showPause(ui.Pause) -> void
+                "hint_offset": 4103555,
+                "vanilla": _Orig("exe", 4103555, 77, "a610064e99a47a8d772860153582882955dfce8da780f67dacf8c596872a9f5d", 1285365869616745945),
+                "patched": bytes.fromhex("c0002e49c000280c8004801589da076d0047002602000d47020301011a0184980201430342424242424242424242424242424201f5f00200040404040404040404040404040404040404040400"),
+            },
+            {
+                # helper @10251 (TwitchChest.minimapTracking, 129 B): openStats(ui.Pause) -> void
+                "hint_offset": 4103426,
+                "vanilla": _Orig("exe", 4103426, 129, "4139c8bef1d6499e9a453ed91d6b2b71e50d4ac62629bf067bdedddadaf8d2d8", 2264525375739728575),
+                "patched": bytes.fromhex("c0002e49c000280b80062789da076d903e002847002602000d47020301001a0184980201520319049b15032205c000280c0027030f054304424242424242424242424242424242424242424242424242424242424201f5c00200040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+            },
+            {
+                # helper @10274 (tool.vote.OpenChest.isSuspended, 281 B): pauseInit(ui.Pause) -> void
+                "hint_offset": 7498722,
+                "vanilla": _Orig("exe", 7498722, 281, "5879c4a800650a7b456cf1581eb40b21ccba0efaa7b7357fe20fd5ad004ffcd5", 1233743103835318444),
+                "patched": bytes.fromhex("c0002e49c000282280153189da000d0e034807656b81ca81c58168816a0606288ce3c0002e4c258183c0002e4b1901c00039240052020503c00045b82702000301044b2702010406050306013b070606081c098fd202050708240a81ec1a0a84b8090a260b00130104001b01852f0b0904520c190484c4093c0d04190484c3093c0e041c0185d50c0d0e09220fc000280b0052102b108206092b109fe10c2b1092650f411110261200160104511b013c1204112213c0003e480f270c28135a14000200112213c0003e4914270c24131901c000391d0043014242424242424242424242077690010004040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+            },
+            {
+                # ui.StatsPanel.onDispose@6930 (109 B): skip hud.show+resume when onDisposeCb != null
+                "hint_offset": 8574706,
+                "vanilla": _Orig("exe", 8574706, 109, "6d725df8aaeb913401a53573f918b91e1e49e0a57740fd56ebd5daf1de7b8dbe", 398696163334159848),
+                "patched": bytes.fromhex("c0002ebb9b1280098012903e0081ff819081ae8353823a6528190181e600280211470206031a0188bf0203060229110228080f2f08082405815d260405052e040526060420470606071a0186b206071901820f04430107e2d81000040404040404040404040404040404040400"),
+            },
+        ],
+    },
+    {
+        "id": "clearance_tag",
+        "num": 128,
+        "name": "Clearance Tag (Replaces Merchandise Categories)",
+        "before": "The Graveyard's Merchandise Categories upgrade lets you pick an item category in shops.",
+        "after":  "Replaces it with Clearance Tag, which makes one random item in every non-food shop 50% off, marked with a hanging sale sign. Restocking picks a new discounted item.",
+        "file": "exe",
+        "regions": [
+            {
+                # helper @967 (dead h3d Pass.loadBits): hangs the unused saleBillboard/saleChain sprites above a booth under 75% of its normal price and swings them
+                "file": "exe",
+                "hint_offset": 5486553,
+                "vanilla": _Orig("exe", 5486553, 532, "ac0292259d98a029d0319dbb39f124a141ba07f10697b5c4e131274464aef9c2", 2248262993746839847),
+                "patched": bytes.fromhex(
+                    "824e83c78021806481bf848a490303030d0e0081f081f081ca81ef8159837c811b811b80c281678167060681a681a7656b822883ff07815481ae835303280b01"
+                    "2e0b10281d0026141d03270b0314281458270b0414241f815d261e1f0526141e0202152609141415191490e41409141415270b0714031c01270b111c4308280c"
+                    "542f0c4d400100260201682e024a2603016901050133030547190481b20201050009040405070303030703030331030441240e8177260d0e0f06110612061352"
+                    "060507c00045b627060007010563270601051d0f8615050d0611121301055f140505270f050552060507c00041f52706000701054f270601051d108615050d06"
+                    "11121301053114050527100505061952091b088518090f192816102617161028031128041206181c0389f61703041801054d09030305090404053c1405281514"
+                    "091414153e0514070404050105140804040501200101054342080404050720200533040305520a1b0885180a0f093c1420270a04143aa009520a1b0885180a10"
+                    "093c1420270a04143c1404295814400b0929010b261a1638241b81d626051b121b0889121a09054308424203a960040004040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "0404040404040404040404040404040404040400"
+                ),
+            },
+            {
+                # ShopBooth.initGfx@5363: call @967(booth) before the price tip is made
+                "file": "exe",
+                "hint_offset": 3991675,
+                "vanilla": _Orig("exe", 3991675, 538, "8efecae35f840d5a9bcfcedc6c52a3a6e6f37e86d5a10ca131e18036dd500855", 2299825312532261743),
+                "patched": bytes.fromhex(
+                    "952e94f3801f8078848a008159837c0e0d030680b780b783ff486580b780ac4a49811b811b0d81f06b0606822881a681ef839c839b80c281f3190186e9002403"
+                    "81772602030f52050504c000295e27050004010655270501060207003b08070106693c07063b0907240a81d626060a193b0b06060c060d060e1d0186f2090002"
+                    "0508090b0c0d0e2810684710260f1000470f5c060f4606090104070a0d101316191c3a1b5d050f000019118fd5053a185d050f010019118fd5053a155d050f02"
+                    "0019118fd5053a125d050f030019118fd5053a0f06120011123a0c5d050f050019118fd5053a095d050f060019118fd5053a065d050f070019118fd5053a035d"
+                    "050f080019118fd5053a00521406151b018518141115296a1428146a4714261214190207004712260612093c1606090707163e06071406062712050602160026"
+                    "06120a3c1706091616173e061614060627120606281910471926181938471828146a240a81d626060a191b018912181406241c8180261b1c08471b280669571d"
+                    "061a049143061d1a0510040652130504c0002dc227130004010644271301061a05140513190183c7001a0590361b05060b061e1c1a875600050b1e4301424242"
+                    "424242424242424242424242424201ebfc143ece3e3e623e4ea23e3e1a1489341c82f51d89341f82f52089342282f52389342582f52682f52989342b82f52c89"
+                    "342e82f52f89343182f53289343482f53598053d82f94282f949"
+                ),
+            },
+            {
+                # LootGen.generate@13605 ops 13859-14169 (debug-log loop) -> halve 1 random item per group of 3, after the Forge quality pass
+                "file": "exe",
+                "hint_offset": 6173653,
+                "vanilla": _Orig("exe", 6173653, 1170, "220997bebfe4621dd032489421add08db1e7e4ff49071951e11071fe028bb0bb", 1551370860113791971),
+                "patched": bytes.fromhex(
+                    "266d00002e6d34267f6d072e7f3252070504c0002de627070004013544270701351a198f3c7f072d192b261000062e10292680a700182e80a72701350142263e"
+                    "80a70031353e23261b80a7014d0e1b3516352e0ea0074180a20e2680a380a2002e80a3a00a26809980a3002480a083c238809980a0a00d2680b180a3012e80b1"
+                    "a00f01390142264680b100313946a013081a4639012d00331a2d01011a001a1a89b5101a071a1a39261b80b1014d0e1b1a2e0e074180a40e264680a4023c6a46"
+                    "026e00096a6a6e194691c76a2780a40246012d000739392d3aa01643020080008000008000800000800080000080008000008000800000800080000080008000"
+                    "00800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080"
+                    "00008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000"
+                    "80000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080"
+                    "00800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000"
+                    "80008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000"
+                    "00800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080"
+                    "00008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000"
+                    "80000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080"
+                    "00800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000"
+                    "80008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000"
+                    "00800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080"
+                    "00008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000"
+                    "80000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000080008000008000800000800080000604"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "424242424242424242424242424242424242"
+                ),
+            },
+            {
+                # Level.attachMerchants@2206 op 200: never the category pedestals
+                "file": "exe",
+                "hint_offset": 6981550,
+                "vanilla": _Orig("exe", 6981550, 4, "c73b2d6af09ab4810512987ba23a3a5d459964809d7cba9f3c597d93adcbdb38", 951447505),
+                "patched": bytes.fromhex("380d0d5f"),
+            },
+            {
+                # 2206 ops 384-386: merchant position only looks at ShopRerolls
+                "file": "exe",
+                "hint_offset": 6982193,
+                "vanilla": _Orig("exe", 6982193, 13, "7d0a5f3ead2be87fb1751ec1f82d8ddb0211f47a1bdac1f6a9a02651b431c510", 657312852658450874),
+                "patched": bytes.fromhex("0519c00041352712001901235f"),
+            },
+            {
+                # ShopReroll ctor@10189 op 95: restock pedestal stays visible
+                "file": "exe",
+                "hint_offset": 4009212,
+                "vanilla": _Orig("exe", 4009212, 3, "0a988fdcdd1905e6e768c1ffc7415927d15409d52be70d5aef12c3932febcbbb", 200460),
+                "patched": bytes.fromhex("030901"),
+            },
+            {
+                # LootGen.generate@13605 op 6548: no category stock
+                "file": "exe",
+                "hint_offset": 6146011,
+                "vanilla": _Orig("exe", 6146011, 3, "3c67c988653f3865ec4986ac2b8b9ba7963c3aa50e44130be6f86bf25234bfd3", 204573),
+                "patched": bytes.fromhex("031900"),
+            },
+            {
+                # string 16885 -> saleBillboard, was only used by the removed debug log
+                "file": "exe",
+                "hint_offset": 629936,
+                "vanilla": _Orig("exe", 629936, 13, "12a371a08e2da2c92bf4cb41d2f32db13cea1ac81f96f18ae0d14be9b2b3759c", 792510897075125515),
+                "patched": bytes.fromhex("73616c6542696c6c626f617264"),
+            },
+            {
+                # English .mo msgstr length
+                "file": "pak",
+                "hint_offset": 220001121,
+                "vanilla": _Orig("pak", 220001121, 4, "f59d756696b2089fca5969fdfde2674e333765e1dad0a51c8ebbc63f351c4ca5", 373441046),
+                "patched": bytes.fromhex("0d000000"),
+            },
+            {
+                # English .mo msgstr
+                "file": "pak",
+                "hint_offset": 220142456,
+                "vanilla": _Orig("pak", 220142456, 22, "bc24ccb54800a304648d330d7d1f89fbc824179b32f2b996099b83e3d3b9f257", 1032919299477508794),
+                "patched": bytes.fromhex("436c656172616e636520546167000000000000000000"),
+            },
+            {
+                # English .mo msgstr
+                "file": "pak",
+                "hint_offset": 220142479,
+                "vanilla": _Orig("pak", 220142479, 53, "8626c57126399909d91f0f5e7068516916a8c3550e04660b455fc8a4f62c834d", 504247509846879368),
+                "patched": bytes.fromhex("4f6e652072616e646f6d206974656d20696e20656163682073686f7020697320353025206f66662c2065786365707420666f6f642e"),
+            },
+            {
+                # ShopBooth.postUpdate@5368 ops 47-48: call @967(booth) every frame
+                "file": "exe",
+                "hint_offset": 3996836,
+                "vanilla": _Orig("exe", 3996836, 7, "6e8c255c6a03d07f766d7d7d2af13d2d10a211c426fdb856f80ce8fcb5d0ca75", 875626996952159),
+                "patched": bytes.fromhex("190183c700470f"),
+            },
+            {
+                # string 17846 -> saleChain, was only used by a developer test level
+                "file": "exe",
+                "hint_offset": 642842,
+                "vanilla": _Orig("exe", 642842, 9, "1a3387bddd109ae75299fa50455968d286047fb24a20c97d0f1e8202b7b32288", 897442164260334809),
+                "patched": bytes.fromhex("73616c65436861696e"),
+            },
+            {
+                # atlas/gameElements.png: -50% lettering on the saleBillboard sprite
+                "file": "pak",
+                "hint_offset": 50920745,
+                "vanilla": _Orig("pak", 50920745, 57602, "d51fb14c4465ee4f0d9924c8bf82a2b564e87912d2498df74ab787d2d688d77f", 1703821944829576049),
+                "patched": bytes.fromhex(
+                    "fb0a0039aafbffefccacefdeeef9e5eee21ee2688213a0b843b062c1a1a53fac50a148cbbf85d2d252dcdd2db8054b0221ee9e5c2e39d7bd7519f9bfef9b99bd"
+                    "d959b93dbf4bf67b99cceccc9b37fedefb7cbe06c148140ca48e4894a784001ebb2518cac64119a0d221f88f299ab45623c98ba3d27ac4485903b2a7324a5b8a"
+                    "683442e30e7c7de909b4dd1839225e2b6fb39a6118064226fdc59eddd1d4e712e768ccd0cc05438718e2dba1efbe0000200049444154c6af552af84f13e430e1"
+                    "d4c5344d61aa6d9d5ddf937575740ca9ebcdb3594925a7bd753f852506b36def0d2e00a21465c4a8247cf5d5b7fdde8769b5ff37b9a3d49ec64aa68f09c03f93"
+                    "401d01e24deab115fe906cc3a110b2fab8cf23ba2c02aaa65e4de7d791a402ff28f85b5ddf9115009ee743c589a09cce99242e004cfc17a9d5aae3924a08240d"
+                    "0e28c55b17c4cdb55908307ec80136902a4209e7a5cafb2d2ab096b7a10fbf3692bfa49c837ec0a9662d888508ed64ef865affaf36d5491d6afff50d9f3edd42"
+                    "d2b47e8cee62934639d0302203733827f1037b9859b77b37bd896fdd76a3040f3d06a71e30328e0440f0ff7b02fe5399fd23f8bfefa02170cbd76d7044394fcd"
+                    "ff495db17ab304402f817ffa72150f0106fdf515937d04fc5ab0ae9200a8c93ff4baf33206ff5856d5feebc1bf9654c0008192eedcf6061240fdf1dd7c13dcfc"
+                    "f83f3adce9e8d36f0181cf2c8a2d67c8899595a4f6fd70bd3c2634f5dac521a827d3f70444af21d3e164e210f83b1c0e23027204efa8c927bf69547f04fd08e6"
+                    "11c4632ac0e6e666ea0680e5d0e41f09038fc783d9002402ba302900faf6538b01dc172d04d0fd80ac5b4736ad22a0de4bea3391e516743920c7f0927a6aad56"
+                    "ebee5028d442d6071a1b1bfd3e9faff5fefbef8f1b45df73cf3d2c3996cbeff757b02cdbe4743abb6b4f3598d3fdf50af0bfe78d5707c5b7cb8b1208119e6afd"
+                    "fda10884085837110018ac6b060b01f06805602493c1c082998036939123db393ae2524d8ff1dd0c87796afacf0b22756f0823f027eb715884399223a2482d02"
+                    "a4bde00dd99bb5ff692505f8978154721280d504f21b36c22c9300f8cef032a41c3fce1e2beb27eda35d213fed2e0badd46c4cac14ad0df4560114fc0f33b633"
+                    "9264b05855dddeec59cce6f66081bc66a4a220dbb0d655205d0c80547ef89d5cdf937575740cf32419c48737556606fa49792ceb3c720e841b770caa57f4befb"
+                    "ee633100ef1d77dc91b64fbbf2861b18211c84baaa4aa9764fed80bb0e7c938bc89b5caebccfdf82158e25303faa19682f20eb262a9d6e35991a9374bffa747e"
+                    "59d90b44d07101ac0ef06bd7d1652949f924810fd88179b96628908a0f3a046e9766b73348e45ff18156a85ffe8b141e8056003b96544268471bd4d506c0f9fe"
+                    "1d70ecc422f2bdcaa9fe3c673f00feb5bbe2ca3b5c2e78eadc83613559aef87e150864485ed5d03ae85ecd014d0068cdfc9345e9a7df410a2b002d09a0173df8"
+                    "4f4606a4d3fce3319924e7832480d6326110ba07c480e1a62d15f0f3d3cfa62d3cfb9aabe068c90b7f397818704c7275cded5f2f8573a61c4597dfdff03ddc75"
+                    "d4a190632400593250b35375f9ef2bf6f4da45dd76db6d0c01fc76220543870e7d80007017f93d95cc31623fd5d82341306bd62c9a12104df731330001fe18f9"
+                    "5f22609dd9bd7b374dfd376edc38093303545656e20587c97e0cf9cd610600240c6c369b44ea0d180c862a02da7d353535af1a8dc6978a8a8a0e2380ffe31123"
+                    "469c48eafb8980f9d06f7ffbdb58ab4e0640cc7efbed6751ac05e204830d92f538c6f00f1b362cfaf0c30f4b3dfdbcf755e0bf6f89a48c1de21fb7d56c8a99ff"
+                    "fb4361ea0e60d4a4161207f9dbb1d7ba00285a7204d25473ae07ff3818339b527e02513e92963cb092b651e70e09c14824ee10dadf38560df389fd8059970e70"
+                    "d48844a2b7a23242e312a85a2fd1688088db9f110125a5d3a80b62e7f611c4ce1fa7078f116ed80ea6c251e05df87d87809f122f1326022f05c13c71383d9ea9"
+                    "60a44ccee8f6c14080680930905edf33cf3cd3b273e7cee1a4cfb45f7df5d53b9e79e6194fb272279e761a532355c01071087cf1e5b703ae35c29b8a9a7f04ff"
+                    "97fd8ea5dfc51bff95e063b2f624aaeb07ba3c9994bcf077b246fca5ff8ae0ebe3ce299d15c096230ccc695dac774bba8d973a3236a9d7ca6999d69f443a3ade"
+                    "a64b1d3d723f33d3fe13519bc854814fd4c653bbac464ac5974950821c7052fc7a3ebead1f48e30ce438712ad96f1c5d53bf719bd2960fbcc1046aecb7bf7487"
+                    "c4594d701601fe80e07fb31c900235ff79297cfe6ff95a7e332fbd782ad5fe2f7ffc0f834afb3f60090015f8d36f46a7698f6b7809d8d66ed35b01a8a2d7fea7"
+                    "132c6b735813d6eb89047aec2424806a99206ddf1cbb8ec11a2760a82df9698f2b9047856af6e813c718327a95d0dd1d01fff1a3e5f0d05fef0cc5967deeddbd"
+                    "761d98ea8f006e32e3718051e9f3f9be26f359dbb76fa726d3aa961f974b4a4ae0c71f7f84baba3a86941350ab2f4912a60ea43101b66ddbc6a3165f100437cb"
+                    "b218b0cf4eea36a1903a788c2b3072e4c836f2730701ed9b1a1a1a7e1832640806f55b1a0e877f4fce21ea76bb278ba2b8064056103cfdf4d3985ed0e272b946"
+                    "917389dc70c30d7b1e7ffcf15834adc71e7b4c38f5d4535bc8f14402fe45c84a16fc67659f168b5d518f9359530b19b3ecd71e700ce343555484e30664e8e611"
+                    "03ee49be0ad4f40f1b614c00fb43ca206605208b31e99835b62e94087a838a0aac5cd1f8b7794271dbabf724731b480c26c868b207184d260dd0ee7c1680ceae"
+                    "efc9bad21dc3583842deae613e4cfb8d8088925bde367e0219f787c0366e7cac2edca7a37abb23b7dc720b66b6911e78e0811e1bbd5f76c9654c6b5b6b517373"
+                    "f399b5b5b5638b8a8a1e9b376fdedae79f7f3ee1185f7cfcb174de556733cb162f1e90df22fafa9f4be6eb09c8472c36711e7966ff8dc765b86c52b66d7e5eee"
+                    "98ce25cf71893b04c53d700e5a737f553a1303605f96d9c5b9d2cf0dee4e8f15ca868e946aaa7675bc9fc86807c110d71053537f4d0ac0d8a845f99605267e59"
+                    "b51010d482124074e0dd53499460e7fa9fe834984405fe2af84f15f04f4dfd87a6ff8359061c0180a01935fe314992be4f2b18e44f1bb02f190980803ee00bc6"
+                    "ad43ad7f32c904fcab81059934e7c668ae01af696f4a23b8ad596e7186655036276f18bcb7fe87d8ef1139e6a4cbbd29fff9cf7fb0850dde73cf3d756412ce3f"
+                    "fffc6f0888bf6acb962da3cc663343003b8dd84c0036a6f2a38401120204f4a3a97ec462b1381825943a01f1642c64ac37180ccdf82a90df568ee30432ed2275"
+                    "d445a35182e5a5b6e2e2e28dbb77eff660703f52ae68f4e8d1075aad56aebebe5ef0f97c6eb21c1bad85422124005081702539be3d180cbe78eeb9e7ae78f7dd"
+                    "77634dfb279f7cd25b2dcddeacfd977a8a0438bfe0f8d87d7aabf96b66a05c1ea3b93c4cff86a0cd62b7d30080080499b820ca8c02eca2204445ea02c0720cdd"
+                    "8fa5410205eae26264982c7332c0258491fd352dc2e68d611836ca088c12eea1b8b4fd79e3f3afea24bfca18589a5a90b6f323343101148904926bb711e4eb01"
+                    "bd0afc934972f09fe26d97523458692d003ae9872f742106402f1cc371687bc0e248eb6eb08d19dbbe2f2701cf05c11031251cc77dcddd493fddd3661d043ffd"
+                    "b0b4d3efd949279d64227d928bf481e19b6ebac9ffc8238f08dd7d772fbae822d662b3e4b15e7614e9475b497fba9eccbdd168ea7761e3b7ab61c3ce9d03b2af"
+                    "3a24370796bbbd702004e18dffdac042c0ff1ef296fa356f2a2ea38de3dfa7cb8a132ceb53f6eda9b08c2a09a02eebc17ff1cc29d0513ac0acf482a4b2f811a5"
+                    "b8ac7fb1964deb0e0052bccb80d6f45f5d1e602a214969ac0f3afbd2b8f5cbde7b79c03ea2cdcd7e060a409aa064d22938fe2cc8b1fa807795262daf027f35ed"
+                    "df60f3fdef770240ebcf8fa2f59f4713fa38124027da68feaa763f19704f2768f2af9afea7220392091209784c8c15a04aba54837a178574d73dd0a42a90bebf"
+                    "550980ad8da9cb2d9a351c1a82ed2dd4947c435c797579661f5c0f827f9c13c0df4200fb5202ba875656569a305d1f827f8ce05f5757871601c19c9c1c04fa51"
+                    "4ce187fefee8d78ffefd9825a0bcbcbc78f3e6cdbbc8feb964d0c290690f29379900f9fd48995bf6ecd9e3adadad1d1a0e87af27f52e26fb9ac97294ccbf22c7"
+                    "dd5d5454e47ffcf1c76303a9d6d656742f6821657e6c696999e6743a057449c84affca79f9c7c55ed47ba78c829c827cf99bfe5e8622efb47cd3cfdf6e7c74e5"
+                    "3001ff9c81a366fc1c01f656b3390e3d2121e00b84e5b4808c9cfb9d61096264051a53002496c60b10144d22ab6406c8ca0094247420750320cf78d870631cf8"
+                    "a76df5f076108ede1d7b2a93e1b8769da594a47ebd85802a261b173fa8b088e072f21ab222b9ab415d4d22e0c36c15a0f8c88ba0cb4b0eb14d20694e3f9d0b40"
+                    "aa947ba9f6499706b0b3fbf4d831a4f87db8b051592d7578fddd1587c36125fd52b9c7e341ab3634cbe8f6c148ff69acaeae2e20fd2e1f0804569acde61ad207"
+                    "b6cc9f3f3fe58d19a8e01f052d001890dd2ec643807e45c8e64735efefd904f6cb392ee4f75a8de28bfb96e8403a7cb6469e6720fa58015a12a0bf65729e53c2"
+                    "ef99e35830b0189b86011bc78195f43166b2ce867323f6394630710cbd6f56522e443a9db0204108e330f13c994b101178f047c972340a215e8428e9a3048c87"
+                    "43defd0d6e6f97fbe1d925b9520919f7cd265de9cff5995b01a0f67ffde60a98327154c75600da2f8649f21aab26ffb1b65d6a7717c0f5a236d23f292cb0ed75"
+                    "e9f7ed673141bea4b6d375ebb640f17ee369ebddb0710b257025dacb58c8e681175458250170f950b52f736f4b5af66705d621f0a77dd92004fffd4200e80130"
+                    "7d8f1bea12b4e42ac84f06ae9399f4233057498054ae005d11adf65f6b45a03d074759694a92426b9d80d7a8771d18c85904d0054035f7d70a5a00e07ad59073"
+                    "7c1103ae2203b435b60ffaf0b75e70bbb69c7e9fbe9271e3c6b5a1963d1289fc545c5c7c8fc160c8470280ac03321811c9602b3476ec586b6e6eae01d7fdf2cb"
+                    "2f34202019b8c0a851a360e2c4892602d2db162e5cf88ad7eb6d23a0fe65b2cf8d79797918d57065535393c5ed768f23eb2b49b9ca6834dabc7bf7eee6c2c2c2"
+                    "c8fffef7bf04dbd6bbefbe5bbafffefb5bc931be2083ac0504a085c9b106b76dd12096b3f38fa5dfe423371f0ad1e561f0b434c37bbbab01c8b4a22d04bf1962"
+                    "53faf563a5f75b160c88ef96a1c04ece1240d302624a404c07a82458a2b602649bc36e81365f80ee60b398152b000e0c9c40071a345da072450241597c960118"
+                    "3c3db9a20ddab39b8f03fcf838f9b0dc9c70b49c8980797910196fdedf89819e0ef46b05c1bf332f35211f090a54f36f34a60ffacaea40707c1d1a52216deabe"
+                    "4efae10b9d8f27d0dbc730e69482d850dff9f3ea0121fd6380b42b9544226d6d6ddd32369e7bd1454c4961b9b9a1a9c162301a7d2cc334b2acc1ffda6baf4406"
+                    "eb67a76602a8ff693d05fced9d36472daab4af6f94ac8b2aebd4d7b9e4d02971e9ff540d7da69a7a6d1ac0b4cfb18fb5ffa39d0ec9693681c36480a13916f010"
+                    "103f2637070e1d5304bb9b7cf0ab89e560237d11294006d964321a688a50c8b503f8c8eb1024c3a4084fe7914014166ea88291f956f8666b0d6c6d0c408e5184"
+                    "2a5f18bca41d18edb0493b7d9d4f553b29cf21b9c931dc91b6d8ef4dadbe0eeb41f0ffc5a27574f9de879e81bb6fbb5a1a59b5ab1d1b24445cd57c9f68c6afd5"
+                    "f0738cbc1dcdfa45564310a8010225c5f71f9474816c3bf0a7f101a4d4295dfa01fc6fbee74438fcbd664a588ae4dc96bd2f6bfd878d3b84ae2b9c7a102c3a27"
+                    "1f26def3a514819681490210712ff8468205dfc0f90f3d96b4dc6007fefd42002403fff4554740ec71c3a499474adae8fd28686e9f0ef8672a5a0b81fd8f9b0b"
+                    "36b0c6d66b7f7745d434835aab002df0c76bc26b8b5d6b8a7b33104900d5dc3fd9fa613a700f697e275bdf93e0ffd7bffe75deabafbe9a360ce7edb7df6e21c0"
+                    "fa20b2388180fecd76bbfd7b321d575757b7d266b3d10c0056abb5892c33a8f1c7c8ff04b8d3b800b88c3ef8adadad64c6e64f9d3af5bb6ddbb6a1d69f371a8d"
+                    "e564ddbfa74d9b66c53803ebd6ad63fc7eff56326d22e05f406b0297cb65cacdcd0dfdfdef7f67fef0873f247c077ffad39f705d189239bf66a54f45201dd5e3"
+                    "bf9d0dd7fd7b11cc74c95af4556df263b9bec406a3464f802ddb37d372fd25bc32e8172519e21b549f68d953059c368b02fb41a5dddbdb42ab1904834403b631"
+                    "6cd6dc7fafeab55919f1efd923fbf447033c1d1f1aac066069d0c0f88851a9b4fadd9174e01fa5be410483592610f8706a308c654a8adbcf57eb2e1097962c6d"
+                    "54fd14daf99411fad368e73bb94f5f1ca3a3eb8fddbb86c62e3dcbc71e7b0c6f7ab7c35b9f7efae98ccb6e2f1385c094a686da1d1e4fb026e00f8456ac5c31e8"
+                    "63daa824007db77f5aaf00fb4910ff7b4ad2df5af0dfa5632b2903910418289a7fb91f6269df84dafb1a6c8338235478a2e0dfd60436d6043fec6c86a10e0bb8"
+                    "2c16b0b31c987271206d80b0b509aada3ce02665bdc083d72f42b3274470b300df55344320ca4394b46795fe28047985d16453f352f77cb584a9fae819eed947"
+                    "9f4b186ce69a0c70f89821f0e9a62a3865d25058b4a3aecb97bbf869b9cddb353f0c177f2ab3e62a112045156b2ca56f66b1ef9614073e02fe25254a3e9da95f"
+                    "83260f235a3b5183001a9e17897c02ae4599dc974883cf30fd4fd223f8df74d7afc8b98af0faa8005cb4d306bbb7fc0243c71d4cf98a3d5b7fa1d7f3c6980029"
+                    "930f5876d25fbf1a90248016d8d3148169b6efcd43895e07feb10e8c0ca6b5a28dde8f405aefbfdf19d15a02e87df911f8a72adb1549e68ea0af13af15031ba6"
+                    "bb4f038508e80917804ca5bb2e0004bc9f4740f4b3f7df7f7fca0185c562c14c000791c1543101f84102d6971340ff378fc74353ffa1d93d01ff418ee38c08fc"
+                    "313d1101f6f5641044599bf3ce3bef2502e82f9d32650a6e6b993973e63b04e49f47ca1c1608046c353535bebababa487373738894ab621826271c0e1f46c0ff"
+                    "7a02fe7d3939392c061c7ce18517b8603028de70c30d0937eec1071f44f2c0ded2d2c2188dc6e0983163841b6fbc31e31b3c6fde3c3a627efef9e7331958ed0b"
+                    "eadd4ec7014060bffcadd5f0bf6b0f811b9e5cd23e989838128a8f1e02ab3e580bcfd4076086930069e918e913f7777dfabda2893ecbc41f3244c07c91cd0166"
+                    "4c05a8388233daacc9ba27ed0f86204a3a6bce985a93cb8b7b47bcc9bd2103c0cbb326d027e86b688e5b6f733963cb013270c6df9cd948e33a546c8c026731c8"
+                    "e9f6c89854a47a5681be19682d32e52fffcee8d8174e3f1efe74d6d418c1906a3f5aee9ca971ebb465cf9f721cdc71da640aea55307fdaab8fd3f92963e6c05f"
+                    "e7b6ef6bb2caef65241081aa5d89c05fd26abd85d444b294523bcf77ae7c57f6e98b6368f6f1fceec17e79cfafb9e61ab6b4b4d43576ecd871c3870ff793be70"
+                    "f749279d14971b3822440c5bb66e39d06eb3ff89a0b67b493fbc6be1c2851d3630679c710683d9785e7df5d501dd18a9405eb50648277aad7fb78fad9000a902"
+                    "fef5b5f67fbffc5c095dcbfc129af133d040be61a34102735482aab0005653041ac9f7ebb084c169f282dd6002733d4b117018cdfaa9f9bf0861324508e00f90"
+                    "79302a808facc7e540448030cfd072822482d56024c774491b5bdae8fb3fa5c019ebeddebde0783abfe8bbefd8d78f3926ae17f4907a7635f8e1b4c9c360679d"
+                    "8ffeeeaa1c764db09d08f8341eaf2058d7366002c3258ec018f527139bb3924c0e50c02f3031524025016265fbd0054035f18f7dd75a00af71cfc22080e5630e"
+                    "862a04fe4470b97ac72f72b8121ae494c9bcdeac0c6e022055c47c35889ea401e8c94078b2207eda6d49c19eaeae64e900577ef3761c09d0d13eda6375e57c12"
+                    "ae3bcd3d190832585c006eb9e5160301f06f565656969e7beeb93c01f75e511443f3e7cf17750480df60302c25f37164be2a128934fb7cbe8564d94800fd3402"
+                    "d80b10c013e03d02c13f9a4c13f01d7b4804c85f5a5858f8766d6deddce2e2e20fcf3cf34c0601fbeeddbb0f25f5b8c839ec21839f0a9ee731ae4029990ba42e"
+                    "1b994e26cbc790e33ccc71dc4fe4f8e822e87efae9a7dd64f014d7f005834163341a9d488e1f25c7dfd3dcdcdc0619fa5d9e7df6d9982e500d5beadbc7807e57"
+                    "888ea49d0c027a018e96ae786f0dfc699c1c61fbbe6dbbe0aecd15009be5a02f7f1937123eacab250fa66f6f2d9f04fca7be6829e12ef80221ea3fa96e0985a3"
+                    "90acbaa8b0f778a0ec4d6900ed7979685d1cf7e21a4c04f09316c2e2b0901f89840e82ed61238d722bc231caa094348dc1ed7240804e0805f4a11d902c3fdf1b"
+                    "6bbe860ba61d077f3c5bd66e4ebbe73ff41852547e97de5aff4d8c04c0c080fbfffdbf207936031f8d0226351035d6002165b9a6269ac0e0f19128ccfd6a496c"
+                    "9524a58901902a127f8a7dd26601e8e43e7d718c8eaebfb7e5e28b2f661a1b1b7348df36fbfaebaf7f8400fbc665cb963d41fab5f749ff46fba069074e6382e8"
+                    "a269b5d5994ca625a45f6b20e53b3ce90b2eb880257db98bbcaba5a79d765af5c71f7fdc3618be5155bbaf5f4ef6bbb7a5afc1ff189753725acc04e4735064b7"
+                    "819b9760a8d30ab9645cdc1c1461fad05c2821cb478e2d0526d7018081a073ecc0588d8a493bc8ed452802806d4098f457fe0804bc7e6869f5c2c24dd550ea30"
+                    "c2cf3b1b61775b085c26091afd410890b2e87660371b213fd606ca6d544b3802ebce395dd4f7f71b5abdc8914b1b5bdcedbfbb28af9dc2c2c833ccd40220819f"
+                    "93b814a31191c6dda1605e6c07f854a34f6e81c071f2fd50da6c86dc4b5c66040944b5ddeec35e0d417ad9f423e2d6d5ac5918d3e24b827c6117eeb0d00ba9da"
+                    "f60b948f3e88aec36575dba2a9f143b28eeaed4fd95b34fdfd46001c70f6d5522a608b7ef27a1f7f15846bad003205da5a50aedd8ef52403ec1800300e26e17e"
+                    "3a1220559dea723aeb04b59e64d791ecdab5f76cc5fbcf0c88176fa0bb00608a2202ba7309309f4880f55002e00532c8d84e80f4361d0846337be42c16bdfdf6"
+                    "db8bafb8e20afa5e3efcf0c3ff8a44228fd6d4d48c2420bd920c384e26ab5ff6783c56cc1070df7df7317ff9cb5f68d9679f7d963e93e79f7f7e2e01fcf0de7b"
+                    "ef3d7ece39e7dc306fdebc2632f039382f2f6f0401ece823b0fdb1c71efb8e6c3b8ad46721f58e20c0ff54b2fda5fcfc7c311c0efbc8fa101908614b19f702dd"
+                    "7df7dd911b6fbc71435b5b9b890c9278d47e647a2f468c18818331b38600c83a7067460c24dc63511261499087885817fb7d49a10df61f3101cc934df0d8076b"
+                    "608337045fb6fdd867dfa928c9901ee73861a47f1a13888e12001adbbce0b05868d0251c1e600c00240b180dc2c7204a92e2d78fffa3ab0baf44e7c1804b41b2"
+                    "5da09a87eccb33203b6c934cc8325ce7f6dbb39bb4d7e53a321789a0507aebba0b8eb899ce2364804d017bebbad48543ebe0cdb5ed205f2d8b75bcb9f061fa1b"
+                    "81ac0af4230d2be9fcd747df9650558d2640a0fe030bb4b6ea3f8c341f4d9a08dc9d29df957dfae2181d5dbf22e5c545009b2a7afc7d44abb6969616b4747391"
+                    "feb038140a8d20fde9c9a4cdf95eed7f278e9e089b376fe60bf20b369287f9706b6b6bc377df7dd7e1498f1a35ca60b3d986ad59b36616e90f171e7df4d19eef"
+                    "bfff7e40374b3da9d9cf5452c501e897a8ff04b40a8c014204f4d64711cd1aa03ac44275240a66931936b7f260b71b6169b50f0a9a2250946f0297dd4f703001"
+                    "c29c1124f4c90ff3d0148c40732000beb630b40851f078c250dfea27fd13e9976b5b29418898b9cacf439427fd1c2bc9d96c380394e739352943c87a8f979200"
+                    "47971648dfd736c735274e23d723978de05fb50248f579ca397b94783c8ad9bfbca15d934fb72329c04af26f56d311ab6903b53eff7df835202047605e3af570"
+                    "1a87a076ed62ba0e01fc86db8fa30440e5da6a68d9bc11f2261c0865a30e84aa1dcbe8be65a30e829a8a65d0ba6539ec5a3919464c2f03dc67f23fbf91daeb3d"
+                    "8cde93dab58b48bdad0302ff4c2cb027bdc36aac802c01904212d2f9e9c02f0a02e0e5ef3f0d079e7d4d42b47c1540abe0b9a328ff1d01711a1fc9ec4c5b071b"
+                    "f69086c593f618faf348755ea9dc09d47b82d79e2ed0219200784ffa337de0607001d8bd7b3747c0f7900913260c73b95c76250ddf58026c1a2081de9165eedc"
+                    "b9b113bef9e69b71198901d50fe5bdcb2ebb2c228ae2d51e8fe7b09d3b771e47d67daddd9f1ce3e88d1b377e1f08041a154260fbdffef6b77287c3319d0c840e"
+                    "34994c58e7463220fae1f4d34f9f4acabb789eff0701f4d5679c71064fd637731c47c6c26252f5db638f3d16bcf8e28bc3c160d05659595978f5d557bb9f79e6"
+                    "9990bedcdd77dfcddc7befbdb16b79f8e187c59b6ebaa915b2d26d41602f484748bc43cec6806e014b83022c259d1bbe291b7d21f8c6b3b0cfbecd966088c9b3"
+                    "5a2415115165812807ec43404f330a911f6dc1200d040871a9fc641daaea472c29048288e696ca322f08d4c3b07ddcd4fe4db785c283bab3db5bb4ff31409c6c"
+                    "cccaa567b9f006d0b800233581f78478eb8f0b8ebc39f158a4853aaabc000c6652d0bd2e69f9377f7c581ee822b9d4b8b2fdb8bc266da08e6838f0df8f42b8b6"
+                    "3d2ddd1125f971c09f452d1e2fdbd720f4e54372f3876e0e89d8388d0b408a08f9a9f6491751bfb3fbf4c5313abafede16afd78bee777c434343e8871f7e0812"
+                    "f0cf14151535812696cdecd9b3e1d4534f6549b9e0e6cd9b2bfff8c73f7668ce7fdd75d771a42fcd25f5e5e71714fc52585858fbe4934f0e784e528d05a08d0b"
+                    "a02507b4db7bf33cfa2be55f083b249603c66826e882051fcf4158e2600c01e56683198617d981b158813191ed163319939b80319be4168a3592ff31782299a3"
+                    "8f3b01948c85cc491d0c697f18b3481b24d628d04601896d4642d701f46d22732e422d9af63be630e0b76e90bf194926065a1a9ba1dc9943d065bb0bd5b4c25c"
+                    "c98c31044899964814a61538a5b5cd9e947d45be43ee7f43ee7865a6fc9b89c501d013013c28c42b232a56582007fcc37b95aadd56cbe1f53162fb5cbf5d5dee"
+                    "3391e4b1811cd10c4c90276db8e558ca72ec5a53132b85407f78533594ee7fba0c34977d08adcdb54a5b46caaeaa86914802dc7a2c4cfed73712a8638facd6a1"
+                    "4f85eded036853f6a9bf11f03e7ff9a514fca3a8f3ae088272bd961e2715806f5ad5aea14b472268b7a9fb601d6a7da98ed71551af17ef8196084875cffa4bd0"
+                    "0520d974cc30139d544117009c8e3dd2927252b7ab65f55357858068c662b118589635e23201df0c198c18c9c084bbf4d24bbb54f14b2fbdf43119709c376edc"
+                    "b8d3edf64406f0da6baffda1b5b5f5a56ddbb69da9aefbf39ffffc03a6f8331a8d45757575632ebbec32ea3af0d1471fad23752c218d28fd1dc1000020004944"
+                    "4154e666bfdf7fc4e79f7f7eec39e79c23a205c295575e99b2e926c797c68e1d9b47ae6dcaa851a35ce86aa0ddfecf7ffed3d6d2d2523a77eedcb897fa91471e"
+                    "1171ca366ddd1704f8ebbc41c00981b2ba8c535f827f55aebcf137d01a0c31ad8110d342a6667f80b9ecbaeba1deeb676a3d5ea6caed6176b7b89973aeb8122a"
+                    "9a5a98b32f9f073bc97c67532b83f38ae6563aed226576b7b631175c7d0de07ef55e1fd31c0832a3274d86abc831dce41808fa71bae50f7f1cf4cf115d00f69a"
+                    "979253c6484c922949cfae359fa76e002cb44f3c19302378542752f0a8a10509d361b34b950c037cd2f2ea6f165379a1892a874107e5e56838484dff0d8c4427"
+                    "55c2558b290171c9b177d2df234a0ae2b4fe222fc4a50134da2d74b2a10b446227d0ad490cb4d2a9bbf5f4fbd40ff2da6baf09a45f6b2b2828d8e4f1785e696a"
+                    "6a7aa4bebefed568344a89e8d5ebd75b274f9e3c86f4a5270d1d3af4acfcfcfc99fff8c73f72d2d579dadcb96c5b5b5bced6ad5b5d8d8d8d6d1cc3ed20e0df3d"
+                    "583ed1511b2be396f5bf7b9470d069ff11f8f717f897919e11588c9d643281d164855ca7038c04f01bad56b0d8edc0e538c864873a021d512d578501eeac3660"
+                    "6c64c2d4c7641f83c54c66646eb382c96187da280326b21dcc16609489540e12661131188021c7c40928e960048793859c3227389569fc5027302c0b330f2883"
+                    "e92505d2f4924269c690228921e0ff98fdcae19849e530ad289fb693d30b9c92764a7acf6f3d06262dbc01723eb814266dfa375c78c07028b845a2c03fa91580"
+                    "284fa220a76a1105565e251ae4947ef81bb745e539dd2ecae52481a1739a5e42292746dbeb91784e261344b64f1eafa4280724c51a71fdff1d4b017dc5ca1aea"
+                    "fb7ff2371ba9f61eb7b9cc2e30acf8884eb88ceb701b96c1b2f23e925c87aede8124cf9d3a0936fdfe28b86166399c31ae68af1ae3f69a0500d5de831cc44f1b"
+                    "c95fabed46cd7ffb7825376605902a16403ae09d2cf09e0ae4b52440a682fb68b312e84dfe939d4b3282416bfe8fda7fd5e2412b7a1240cd20d053a90c7b5ad0"
+                    "fc1fd9d7a1baf57b36a50f60dfd1f6ae88d96c166c365b0b69381ac954989797279241430d9ad9bff2ca2b5d6e4bfefbdfffe2c92e26c03b69cbdadadafa1b9f"
+                    "cff7ddbc79f38e7dfef9e71728e7f2455151d14c3278c92353315945a9e2975f7e79cd6db7dd368a00f6d9e41c47befdf6db0102dc7feee0f8d2a38f3edaea72"
+                    "b9d032c1fbfbdfff3e762d7ffffbdf59728de5e418471b0c86ef6ebef9e61d0f3ffc70963bed05f9cebb28d6761c35e71ce9876fdf1b30da64f24e490f3df450"
+                    "c2f97cf7dd77749b5a0603bee909a4db6fbf5dfae73fff195b77c00107482b56ac60c814572f6af806bbec4d160052c282228c62f5aa28831932362e2b6d37f9"
+                    "a78a2ea41bd14fd3a8e6798cd71cbfb9e69bb8df174c3f0efe788ec66739495c88c36695c6d6f311399b1b1e870f4a70fe91b7c36b5fde0b7cf562eae77fe9c9"
+                    "f7c9fdfebf1f85d0aeefe9b29f943b283f37fd356bb4649c2931264d3aedb89424451e93670231e84e5a8f9426a55eaae3a4daa7b3e57b7a1fad74350b402612"
+                    "894442c160702701f7ff441737d237b6bdf8e28b91471e79a470d3ba752710f03f77f8f0e1c791feca48fae5b5e5e5e5ffb9e0820be6bff9e69b098dcbe537dc"
+                    "c030a190ada9b1c1ce4723d8afd778bc6d81c1f48d2e717b13964b34bf4b7a08f86b41bf2afd06fcd56f8b807296807003ce09a0670c667022f877d8c06ab290"
+                    "31b01d981c2bb0c81f9a8dc0d958a8084b30da6951b4fa1270040d586d06d8d5ec8710691f2c561bd47bc3c022f8c786ce24022bca51f519514e8dc7883c39b6"
+                    "40ea34c3daca2808155e90a248700a30736a11301b0da40d3442a1c3016505f9d44a617d6333ec6815418a8461ff9965b0eeeb163867da08f87eb3acc96e8e44"
+                    "617aa14c02ac69f2302d3e3977fde9ff92dd570e1c9e07cb77cb0697b8eda714f74410e4364b6248fb221965ac2e8aedd1fc258cefcf52970606013f2b077961"
+                    "14df014634008ffb0a72f03f863488029653785c89e99beecd0879d2c463ae89c52940e07fce9a31d05ab7816c4d24664505d0abcb5a9957972777627521c81b"
+                    "b21f944c0a416ef164ba2af798fd60f377cf48d101e206f0e0821df07b325fb0b9118e9d9825003a2dda94787ab7806480b8abd2d3e6f27ae200dd1a7ab27eed"
+                    "756befd14091daa004428a2be64803a012005fef0c75fb585d750178e38d37843beeb803c1ff46bbdd5e4040b85850505067b1587c3d710f08f04e3af222e0c9"
+                    "47b65d41063e18bd841200d75c734d88807dcc2c904f8e1f372a2380eac3bbefbebbb8bebefe2802aae612d05e49407b4dba6363d042411002bffbddefc4f80e"
+                    "45c06081d121438604fc7e3f6f3299b248bd9765d6a16748e1d0c0098c87201d81be0adc9301f954801ff7c5652cab6ed7d681e03f15b990957e165e8a017ebd"
+                    "94979181a6494935456633fefedf8432174c3d0efe70e66479401ad1b5dbd50b130881b9fbcd81df9fb81ffd1dd4b9e9895111226e3e61bdeae77f78512e5c74"
+                    "fc5d64ac2d73a8383fb22c1f24721cb39183f38fbf9baedf7f5c71fa4b0e46c920586e4e551700352bc2a54bb630813b9fa0176dfd7fd726f6568a669cc9376b"
+                    "4e3045dabe9027ad265d1f882fd72243b956b131a3f2fa73eae97df0fa837f7c2ae937db5b310050bef9e61b59b90710d35810806f5eb56ad5a123468cb891f4"
+                    "cd07ae59b3c63863c60c38e8a083a691b6e6629fcfb7e657bffad5faafbefa2aee6134ecaa36709c68e48382afa1a5c9f7c5975f0983e9f38c99f97fbe26a9c9"
+                    "7f4f6500e86fa09f9200309820c01ac146c0bad16ca30480852c5b1d76b01b2dc03973c0e03043899194c300b4560e46e72b062118859f450280011b41c33687"
+                    "0d58214a80310791080b0134a5670860c61822a224c7b6a141f4d02c4aa4e019dd0b268e2f019e6b03291c248d070fab37b6d2f35ab3d50bad1607b84513309c"
+                    "19b87c034c18e702c9ef83d5eb1b697defafadd472aab0ba29d12500c13eba038c2bcaa104804a0ca4122106d0cda44e5ef1f5472b0025b81f9abf9332926824"
+                    "6b250af4d19581c6ea6115f37f6441592c29501f3006c1352382405983ded7fe1b21579a70e4553122123fdadca2fda0a5763de415ef07ad0d1b65326ae2a1d0"
+                    "b0793135e947d0bf3bb794ae9f1cf4d3bdb01e2ca3120379c593481d1b681d5a92138fb5e5472401dcfd360619327cb834e19493e0fadffc0690c6dbb3fbb7f0"
+                    "22b9fd13e61e03ee4f3f97f6860081bd4200a839ef9305f2432d3f9200087eb52e00f81bd76b6301a85a780a86142dbcaa79c7e5bef68fd71f0f0901edf9a8d7"
+                    "ac3f773df1a175794817ff40bd975db160e8a6dc7bc3ef9feab0d08ba44c26e53291bfe6773d112069b84304fc5791c53ad476969494f01e8fa7d76d221f7cf0"
+                    "c1f5975d76d998bffef5af73eebaebae6fe980f4d24ba3da819056c8b9bd4d1a3e576b6beb61e42786479d9faefeabaeba2aa957d49ffffc67f18c33cea8351a"
+                    "8d5f92ebf63ef6d86359ed7f2fca34c70c29b0b672c09c8f1e9ca702f23ac28a51ad02d47d5395cdcac09568381c87fd311874a9a2e98f88645b585ec6c0d191"
+                    "1d5f91f16f3b69850fffcd7518a46f0edc71da7ea4ae0e88db9d5fc3db1bbf8d95578251c7d549eb4d913162f6cc21a4d38c5f77c3976f4360ebe7b1df278e2c"
+                    "80b232a312ed3f7933663419e4a10ad96c55d21e8ac962d36a35e151b95f66f2cced179f81a48bb68f2484cb5aaae111e44a73474c82d68a0d49cb77e5183db5"
+                    "4f1cb7d38b16007ab9f8fcf30dde607084c56219ddd6d616deba75ab81f49340fa2b6869693110f08fae6df90e8783d13e99934e3e99b3d94cac18e1c381b640"
+                    "78e5ca95c260fc46b5005f0ff6fb2348609f0a01f6e8dfcf20f83759a8593e35db2773b40830984dd43d80e30c30da6a05678e02e0291a6130cd0dc1b30c01fd"
+                    "0cec5798032b035e19f4630c1202829bfd1168930c1026932009603661a03c03c8616fc8b16d16f8a92200055e0ea430a937cc434d4800969c4f4d5882951b36"
+                    "c49acf434e395ffab1b6059a6a9b41f27a28285fd594b9d6b93910c9ac60cc3c1f5b384e4edfa789b22b4a2c05fe749989add4edabae632196df4762e3cbf6b2"
+                    "b8264d8a2d577cf72ee4154d46de8536bb92ae79728d9a09dab094ebad36baaead62552c0831521feabe6835d6dab811461d734efb4e3ff6ffeb5c5fb91b9e3e"
+                    "e92810c83963cc338ebc9b3556eb5ef3b9f628018080586fb69e2c12be9e045035e1be9ada0433fa7e00bf5d2604d2095e9ba3ac34c1da410ffe9399fd230980"
+                    "f7af3f03020e64f9c73ffe41039a431f874341110461b1d7eb3df799679e5975f5d557c702f0dd79e79d1c392fe1ecb3cfb6bcfffefb74a47df7dd77bbefb8e3"
+                    "8e97398e5b515c5c5cd59de3ce9f3f3f7cd65967455e7ae9a574ad3f039d1afeee7392f47b9a547251dcfdd2628d49f6fde2b66daa7fbd4fbf4915c46b255320"
+                    "df198dbe6a05907d45069e940e9141be29b75dab1d1b26e298d4ccd0df979cf10f78e50339c23ec7c983ece8f6cf69502ccec0d1a128056c673c18abe7b5f9bf"
+                    "8f6fdf767e95509e53d26ca146df68e7c0ac4b3da8ae4739f2f072f9b87e1e0efcf763e0dff8115c71ee7f342441096d9ecacae28722ac09a06a4f14d4f8768c"
+                    "12e7c06096af594cf40480e09f9f65ac7fb9a85bef2c9b6f01b139d1e23c6ff494f44da99408d053a6e793ba90d24fea5e1ac0953b7775fbbd3befbcf39877de"
+                    "7927edfdbde0c20bcd66ab7518796ca39a1a1bf74892b462fbf6ed8710e06f9944004463636394b4572d7ebfbff99b6fbea11775fffdf7b3cb57ffc8386d395c"
+                    "34ccf2d10844172c5b908d6333183b540cee47c0be8700578bd94a23fb83c9425d03d03f1f7d9118d21655877808f2124c76d9a03db2a8a2cd666570cbb01c4c"
+                    "2aca013723408bd108dfed70d37a18234f5d995063ef8f84c18c810469ec1191e08a1ce06c39d0120a402139fe9eba0668e59084e0a0d560893bd75f3e7d8b39"
+                    "f884b324c6e20089945f555d9771ff885affaf36d5491d69ff695b0549d200aa01799580bdd45c5ea949d6eeb757cb68ca6ab7b52ff7cd1044d2120d229af78b"
+                    "32f9a0ce356d239e3213b7a0d91cab47ad43a4599668561a518284bcaffd28252386c335ff7c1056ac5f0fef3d292b3b879175bbd66fd87b07c09d1535d59f1e"
+                    "d42603b37a9f782d408ead5722f10f64f09f89a81600daec034802682d00f63f6e6e87f74aef3631505204664596071f7cf0d4d2d2d2ca4b2eb964dd203bf57d"
+                    "05e075f8bdfc6ab29c4da1b5ad3db6479e4b2623875b47c234c35858cb6f87ddc15df4f79aba4d09e5beda7077af7e977a0d7e5f110e83d1150003fff596efbf"
+                    "3ea8a07a9cde3ca66af2ceb2467014e5c63201940d332692008c4c002c5a5e070b6b5b40b33a5612dd00fefe61fb20064df3517eac698157df8fcf06f0ebb31f"
+                    "a6e5275ffaab8cd7df76fc84b87508fef96d9fa2eb125c71c1e37078493efcdf77efc6b69fbbdf1cb8ed4459c364500800512134b401afabaa653a2ee293e3c9"
+                    "9cffedb2b8fb6db9ebc26eb76952a35ffeaec74eedd47eaddbe39b7f66485ef2faeb52276ae9a97d42f7bc14775f0e3533d24f61a94befe6d9679fcd0e1f3edc"
+                    "5e5b5b6b6f6e6e7613e09ed47464ce51c7b22565c5f9a1506888d96c8e9a5893d7e2b08caca9a9b9d1e7f39d5154546474b95c6bdd6ef77fdadadae68ba2e877"
+                    "381cc5e543cb87d554576d73da73bc2fbff65a16f80f5229fcca6db1df737eb0c0eea0d61e668b1972c99443007a691e9913f09e5b6a83280185792c0bb91c07"
+                    "562b03b96479748e45068682087e02eea3e4556d8d4420e0e7a18d93a0c51d86ef2a3c10e079f004c2108ef0042f4621128dd234b6788c467f10725c2eb0d89d"
+                    "20454320057cc0fbdb40f27b40e223b06cd99284f77fce59174bc78e94e08b4f7e8185db7674eafb4037804c0880fab2f14a9b84ad583c59a782fa78d1964bbf"
+                    "8f76b9a4666b16177453d0ec5ffb7be494c950b6fe176a01409f065a004c39244600e4fae5ac1283352d60b72d00f4e05f0b5855be4d0b6eb56e01aa258016fc"
+                    "530b807e30efef0d4102438d1ba0ba0ae0b5eacdfef5e03f15f0d7def32c093070c462b12c9724a9659002e3bd9d04c8e83bd182f7b105729ac856850bd8091b"
+                    "e07b4d59fcadcaf6e6b719a8ea9b0b419fffbe36dbc76366255e10e4ab24405f0518445f779cbf7ae814c9646fd7fc372a96dd0ce9c9478d50c8005e06cfc71e"
+                    "311ccc4b0c493f060b197c1f5ed8debfcc9a2c073712232284fcf1e153d037532003f14cd6a3468727ebf54e01de556fd0f915173f43e708fed57528ef6efcb6"
+                    "9d04d0807f0c79505b1b4d34654a357291badf9ce58e99a254d5b9ba24bd963e85d9be94469bdf93fb68a5abe01fc5e974da799e1f595656e634180cdb414e9b"
+                    "1b27a79e730ed3d2d46422e54403c7354642614f381a0e0d1d39b4f9c8238fbc6bcd9a35afb32c6bf1783c15d16874ebd75f7fed3be69863307bcf01cd4dcde7"
+                    "e4e717de1f89089e6ceb32a8c5c01697039f5f04bcab0842ae42083a0ba0d9910fa2c30945161b341bcc90c3192040a67a46f6833711108b2f95a8b44fd87684"
+                    "95090d9ab075c1e815be830082a4058890f73d120d53702f34d782545701d1c63dc09071f4b2779e60a6dffab00425c3412a282778220fe0c99b60e977299489"
+                    "18708f95530576563201fff4f354d20032e41b96d04d4112a8653f4bd39ca8765502657025b47ca0df3aa7007cfc2dcfe53a68c400101991a64064507bceb0d9"
+                    "37af87c0ff21a79c94b05e1831bc7d19e4809e259a75f0f1db0005200d4612a0db04800ae2937e5b8a4fbf3eaabf96044800ff007b95a93b5e0b9200daf8055a"
+                    "5787ce827ff59e6765e00819f434363535a189bfe5de7bef0d65efc8e0163447731847802bc7467f979947d2794d78175dc6799b3700be6865f666edc32440bf"
+                    "1c18dd5a3dc1a4719f36bb83ed6c9752a0c4e9a43ef6b13e5999fb3d61f88da2813f9f00ef4395d8e487ce2c21c03e9a1c8466b81e87aedab0a4fbfffb31f02c"
+                    "7b25f61bb5ffeaef7997bd00cfbf7445dc76cc4ed8501da6b856d22ac2941158140300f4663cceae9208fa48fd829059b9deda4727938c8cb429da392260cef1"
+                    "c733e170d8ca308cc3eff787388e4b707c3ef6e4d3187f6bb3a1d0e96443ee163ff23f82c1201e74d04170ca29a73053a74e6d292929592c8a62e884134e88f5"
+                    "8f13264c10bd5e6f03e93b179063b47cf8e1875997a3412c4dbfcaf535919667f811a7486032036b50fcfd59169a380e8c647292df483e5a39062c2c031c69a7"
+                    "0cac1ccb8486c6c3e8f2d4475ef1e924df6298bcdf11f25205a3384520c20b108d84017d450481a79f6bc86084ad5fbc45dfed35ffba39e3779c0612a456f49d"
+                    "6fcecb868e946aaa7675bca3e2c72f51848fff0cc0082a99c9cad4071211825c95c42a558af27da0bf45659bcc0ad03809f222977df17a10fc6f5bb93a91e8a9"
+                    "ad4d58975fda1e0be63acc0cb0b9715092003d12030053d869d3fb69d7fff4e43b32b857806d47a9edf6463f77950448574605fe2a4970e8af4f4d794f0762c6"
+                    "807d596eb9e516a17d789a95c12e02411e9869a1c5ed05a7c306ebddeb607cfe64286487c36eff0ef0f802b17259c94a9f0b8e1953f4927c284cb7d3cd1c4b01"
+                    "f4ee5d61ea778b525a6ea4b1b650bc4b5fa4f3b7367e1b5787ba3ef1c38847ddea7e29cb6beac3435e71f9cbf4f72c0dc910088ad05057135baead91d70be43a"
+                    "388b995e0bbd264dcb6a24e02265daeb1eb000e86a1d79e3a641cbd6359a817f623d2c2b527f5fb1ad5dd96d9c3014a25b643322aec895e294d29c532f060143"
+                    "0d636363a34880bf3f2f2f8fe03b48c8ae63660586351ba49c5028f2dad70be84b72e38d37b2071e7860617979f94cb7db3d76f6ecd9c1ad5bb7ae7ee18517b6"
+                    "5e71c515b48e279f7c52bcf6da6bd70783c1ed46a3b1d7f38d5e75d555ccb3cf3e9b25197a5956ce7f050af3f3fb741cbfa1a2429a3ceaad6ebce8bd776eaaf6"
+                    "5e05f1222b52ad3e4e228bee5a6cbcdfbbd45e16ad13546240a9444ef12269ebcbbe73dd05ffe73ff41834b50ab0e1f1273bbdffff1477b70956d3a02301ba4d"
+                    "0020a047907fe875e7256c53c1bf0a6cb501fe926508d89b83dce1b54d9875aaa4bf775a51c1bf7aef52dd5335464256b292959e17910ca83d914ab01b8641ab"
+                    "c70739361b540576c8602620837f3fbf277ba306908c2bcc9168b03a56f67f3f7fcee130ad344fd28fed64850f0326028e59f2c3613650034d35485eb199a59a"
+                    "9a9028505cd51ce6c14726046da8859268e022cde02ef6ce00cc9d73184c2ac995042540d2b6266f8ff76762340ade86660224db353f961cbb722e2218096866"
+                    "b4834953fbe8501b2f00e5ca2b5e86179eff35f87f793e815f5065de15afb6032802e09f79f6c2d86fcf4fcf249cdfd557c966fd11c5647dd6c34f807bd19331"
+                    "607d38faaba3292c1f8186c646f8ace27bd8fac15fdbefa6b21f05ffea2005a38a2b2795ce12def2c7b9524f10006d6d3bc1e91cd5c50724242ce3a38aad26cf"
+                    "852bc901b1ad4d47384889fba7aab733db1441ed7f572ea7b8b8d0d8d6e6650af20b6ac9b9bb5f79e59538738f11878d602a366d948e701e2a348d6a377ecbcf"
+                    "cfb79acde6a342a1d0d52693696648964ff7ecd9f3ccadb7debaf65ffffa17ade7a9a79ec29d7ad56aeed7bffe353b61c2040cc464bde38e3b5a1f78e081ac95"
+                    "5e2f4abddb3d784e36bf8cfc57dd694748d4feafdf5c0153268eead00a4052a3f533ea6f2e86f7196ae9c0c88400a3b83e2965692c4455f3aff201680a25c9e5"
+                    "58a53c9ba5b47a4cd0bce91732556a5ab9cfdef83ef9ab535a0a131e3c1d166c96fdf00a8e3f0be0a3b706d5f5f6880500027b2dd84f277a7780bdd1ec3f956c"
+                    "59f249524b003d11928c40d1deaf509600c84acfc9de1c07a04b6dca1ecf074cb9e30cc91b914dfc0571586c5b4003fcab7df3b37138068094e658245f44eeb1"
+                    "e554750c35edd42bcacd2623183168921c86196c4625651e01ff8c929909035061ae655fa41d54215110e279e00539fd1206b10a47a271240075e754809c20b5"
+                    "9f57ad37d423ef883608a0add0a9b92e310eb64bfa20cad4749c6d1fdd68e488d27cb862deabf0fc33e7273de6bcabdfa2156139d1047078593e5c75f51b1995"
+                    "57a5f587476562e0baf764426086dcd75d45ca3ef3e439747b517e1e5c7c79eaf183c426122e71fde71fe64a29377655ba6a05307e06b46c5e15cf56900b10b6"
+                    "cb1a7e7cab8ce387c69dabaafd979faff2d87426ff523a2dbf949925d29821c5b0694f7da7ae272c460d2ea72b1a8946fc6fbdf556820fc848ce063fecd8246d"
+                    "825d71291f1b1b1b739b9b9b4f983c79f22104f83bb76ddb06e4f7c9ebd6ad5b6ab158b6417c72955e15a3c188ee0bb3c2e1f0e49696968f4e3df5d4ed9f7cf2"
+                    "491636f55aafdb0fdd625789bf1c6cab3a17c407c1ff178be4809ff73ef40cdc7ddbd5d2c8aa5dede376ddb84390b466fa224df927aa3955a4f6818a20c5b7e9"
+                    "82a65dc76f1c2d0504cd76299656306b78da155103fea9daffe7af398382ff237032cadde5dba4959a32eb6058bf64a93c5630b693e808fe0f28775202a0ec8f"
+                    "cf808733c009279d05eedb6ea4f5d6edde3de0c7873d960650ebe39ea9a844c0608ff6df1941a243cd0ed0957b9c95ac64a5f705c17da9ed74fa9dfa22bb13b6"
+                    "d7063eca82ff01220eb33116c4c9a8f846527f52369101d25a0060ac070bc38191ccc398639ed41124c05f92bd34c1278a6023f5f9c87613b510902d00388901"
+                    "8bd51c4f0088b1eccc1055c01a0ddce6ed61656382db099b723cdc3e0e17a1bccc9c5066f681048c2f57807b0a41304fcb1139606a11440930bdecca3753963f"
+                    "6c481e2da79ee5550af057b7a9eb0f25cbda6d560b0bfbd99cc931bc98f232d3d0029a71c6df65e582e50fe775a2dfed3a3e3494e5025fd502e28eead8e923e8"
+                    "8f6e958146746b72eb214a0ce0703e2264f0dcb50823330260475d43a7ae63f6a1b30c524462720a7342513e9a34eac20f3f6e92aeb9e61af301071c90535858"
+                    "286edab429f8e73fff391889440c2b56acb013b06fc8c9c981502804cb962db30683410bc7717dd676de78e38d5c4343435ea02230363f3f7f26cbb28b737373"
+                    "b7675bcdbe230056ae5c493fa6fdf7dfbfd79ebbd455022097b46d6ddd3fadc54fcb63f35df3c370f1a77207a01201da947e20722060c784dfb3662ea8bfa13d"
+                    "0020b5f68f3581643f502207620e5432573f7b212ee24a56ba2a2b40d6fc1f61d4bfce5c1cf04739f8f97914fc3fb8600705ffecd82900159b07dd35778a00d0"
+                    "46fc475ff4172ebf8c51813c6ab1539100a980ebbe04fc935db79e0850ef53ba7ba8b59eb8e2c597246d9c80ee640678fa63b9053d6c26c0e4a14cbf3d970d55"
+                    "92b458d1245c731a93055959c94a56d20a9ada97ba2c920afc39a5d9d0624687c904be48bb0a5ccd9edc1820e5c91f75ab244d200eaa54931849198109bc0492"
+                    "0e12eaeb53211806ad927adba0264a8e66cc64502c5f4b7929292cf190103930d24e02a4048107c65ba7510dfeead4e5550dbf16f427db96ac1e5c5757134d0e"
+                    "70f598586bf69ee9e0bf1320c1d356013939233bfd685a562c2640be1c0ce57904e807da1fd996245a465d6a03b50c33a2a4730047ec790b80fdf79fc98c1b3b"
+                    "9e6d6e6a1609f88fbcf0c20b494fe0ca2baf349796964e311a8dd377edda15f1783c35f3e6cdfb859c6f5b341a5dbe68d1a2290e8763b4dfef8fd6d6d6aeb4db"
+                    "eddb6d365bb8afda06721ee69c9c1c534343431d39f6ff5896ddfaeaabaf66b5ff7d242af857977b9304e83a01d0fd6a0ebb260813c6023cff7b324eff54377e"
+                    "d73be92359cc1881a16d18ab741e9a795c5156d3bb68ea120df1ebb3d27d12a7828721430d314339d4feb3491032827f1404ffb6fbdf0756090878c31527c3db"
+                    "1f7ed9a3e764e4f293b65551a1a547bea38c09007dba3f049e084097fcf739d092001d017f1a0b8094db174cfe332102d025401f1f211511900efcabcfa82b24"
+                    "40c9ccf3a49baf1c439797aedcd1eff7453d173caffa55d9f7a4b7c748fbc0b575e91dca6af9078fd4b6c9a6f60796e5618ce418d665e240bb251e7f918d4686"
+                    "031346a33630605076dadde6a75851543431c624601bad076cc6f8eed3417e23f86f094660676b2f050222a768ca4d4ea8b349ce73d808a37c0f78b9b70f3606"
+                    "1388003dc8ef48f420bfab65936d1ba2642c48460468afbb65477d5a5c1f7ee0ddd8fd37df71aed449fc9f71d3e8f15402bf2d1edca3a6df306e68c7fba7da9c"
+                    "4ca3d1ce9e680000200049444154df0316009d91b2b23276cf9e3d4c49c1902801ff290f60369bad3ccf0f27654b9a9a9ab8fafafa3c9fcfb72e2f2faf856198"
+                    "4fdadada304bce0104f4fbc9f495d7eb5d45caf4090170c4514759dabc6e47635d635b4161e1d73b76ecf0fdf0c30f597be9bdb2a7efe230c655d863a780e01f"
+                    "2d00123e4f25523f9b647dea58a6e8c6a65e13077a572f991c50ebcd1201dd911d4b2a21109260a8e13bd8465a8785eaf880dc6a778b007e8f87603139f6e999"
+                    "eb1f8869fe3d673f00feb5bba06d4b1ddd76d7875f83cd32b8868cdd760198f5bb2b69547a04a738d90a4ab26f540f893e68220a922c337e7d6a8fd46f2f192b"
+                    "9b3857af0047f90174be7855ff5eb37a7cf57cd473f4d76fcf82b12cf0ef1722e0f29cc2d8bd7ad1db947d0f07a04c1b9227b9cc0608447828c9b100cbb219b9"
+                    "a25a8c2c4d4be5b0180880970754189449247fbcd4f98195c71f8572a70d1c6693b4b6aeb557de9530a6fbcb20fb1346fcf735f0718487dd65211508b0a75e8c"
+                    "fb348695741c4ada62893f6848197447c2f1f7c969497e729e501aec1511c151241334b6fc1c281e05b079698bbccdd87edd52979ab2cc9b3abeb2b19d648006"
+                    "c89f7260d2722d2b7e6a1f448d2f077e6b757c3d5b3be7572c7cb024ee5de17e7b9ad47eee4c5a022013f367d4fe77466a6a9a411243fc77df7d971630d7d5d5"
+                    "b1a16028585058e00d06836183c1504f807ee0b5d75e134e3ffd748ceeffbc2008ef4589906fd21d0a85029f7efa69aff73dd3674c272f216fd8b6791bdfd6e6"
+                    "f17ef5f5d7d16c2bd937a27d9151e3df172e005d159fd545da95508f640198f76030a90500a344f01309a0673000a002ec19496b2b96d8fe8a205b0848926caf"
+                    "c6281d1ad6273142ac5e291373b0aca46e1b678da03100ee9b773c5cfef2f73075f6ecd8366b551534d5d5412ec49bfda3e63fcf26a789b6bbe4cc2dee8acd50"
+                    "98c7c1f2773b77fc545afeaeeed319eb808c088064da667401881b1ce882fb2593cec608d897446f05907400a6235792a55fc467a5ba66642a9cd911230150fb"
+                    "7efac76efa72bd729c0b5c56b9d5690b4a0790e515ea3efadf1d49bafdc9b274c937b21d161e5f05ff785e4224907d39b2e0bf27af3b0be0f742b193f15328ca"
+                    "4391c342074da294fe417bc21170994dd0ec0d434888828533c2887c7b6ce8452d00048c05c082cd6c843652de696ef7b50c8693e3895c8b89d66defa5d44c46"
+                    "8739e622da11f84f007555e49cc9a4f7049044017cceae0f22f597ea0b46d396abad8edf6e34e37de7a0be41ce042746ddba1db984671917134fd79a851f7c2f"
+                    "ae78f881f718f3efcfe9b0cde303c1044da21e5b7bbda8f1d783fdeaaea1232939f8a7ebfef731c3fde66429e589a8e5de5a185f2e8514e6baa0c99db9ad736e"
+                    "9e4d0a057d69ebbdf1861b0c35b5b58555d57b4ca1706883dd6eaf0c06832d1cc7d14efba38f3e4204d3aa4c7d26679c7916e3f536c390e232a1b272b777cbd6"
+                    "2d59f0df8fd217c0bfcb3100ccd68c4744f90ed9cd2ce4ae8b5b8fbfb5310012813cdb7e0c490dda278702545b466d8e0e89c1348172361ada1761e05a8c842a"
+                    "b2741bd06dfbee20aeb7440527eb7efe39adcf3f827fb302feb572dae163e1e70d15191fafb8689cd4dad24c97f3f20b405da6afa5c502e15062fc20fd7a753f"
+                    "edfe480ee0ef2165edc1abd7aef996e93201801afe645a676d947a04afa9a2d9eb817fd6fc3ffe5ea8e901d5fb948c0850ef2d9651ef3ba609d41331f8ac3a3d"
+                    "80e3c8c0564302fcf8bb13e8faaa1f97688b2dd70d5f9677124ca5dcbf8abcb7ea31b5e01fcf4b80014700486986741d0952856d03ecfcb324400a41cdff1f4e"
+                    "8c6ff76e58b9467abc614fd6126000c864978dbecb393613e9f41815ba93c1a0409f723a0b009b91832801be763307c34d66d8d116a091d6190cfa17e2c16230"
+                    "8040aa3110b01d20601fcbf31abf73a3914d0a146900419ea13a9959a5b9d2925a77cfbe27a8d06784e441f1382df81764a02dc46f93017f7bc3856525e8db44"
+                    "d2784c2d0910f1f9e5f351c65cac26e51fbdad1da5b9cb64f09fa20cef0da66116e427daba52a3ed1f5bdebd2654b7abf0c12f29df8ff2e2e1fb55d7546e4c7e"
+                    "5eda8be8d926fde0830f66725c39d2b70bbe4d59f14dbffd2ddbdae6b1b5b6b61a5d2ed7ae68345a1789445a3ff8e0835e05db73e7ce3584c36193cfe70b2f58"
+                    "b020e98bd1166e8468a055dabd470c2dfee9a72c4eda277af52e3e66a3a9d3a3b88f6e3d06262dbc812e4fdade04171e301c0a6ed90d137dd9ec928359fef7f2"
+                    "f772579904fc63a47f9c5281ff812608fecb878ea0cbd55595306dfa1c29190990b10b8016582219a04f51a7d5606bcdd5f5e01f53e1655f3548b8272a09a0bd"
+                    "97dafb988c48c16780244057403f1d78796573c79c118740a8610b84435e08b7ed86c2191741d3ead7e10fab64ac8a1afa83e73d05972c6a955e393c8fd1ff8e"
+                    "9d7738227db251e6d1e6ce9c1d5b8fe5b03cee871605fadfea71d4e3f2e43c8cb67cb0144f00fffa4ffafbf1f4e400c24da61795e987ec9b3f7005c1ffcd5ffe"
+                    "15e0e15fe2199cfda7c31f603a25020edeb12adb96f523f82fb498c16801709acdd01a950d21a9e65f51a720904797805482ae021870bd91942bb499a0a245f6"
+                    "f3f310c0df1c8a420e01f966ce44e303d47a525bafd94ceddda89d2cdb0c46aadb29b332709c294ffaa6b2e75c013a724ad0836b3df8d7376c7d898e44cdf858"
+                    "ea2e4ce485944db4f9f6b3a4f03f3f60b4bff565f814cf53d5241a471503bfad065a35a6fe74bf6dd53d763f840f7f49fb5e701c57a3029b741a4ee1c9cf693d"
+                    "dcb527a62cd419edbfb7d2034b972e4dfb6a3092c1ecb0db5ca5a543da9023315b2cc1175f7cb1533e334f3ffd345b5050606f6868b06cdbb6cd4b24fccc33cf"
+                    "a43cee89279ec8984c266b341a75391c0ef40f49aa1df8fef345d2fe93f787951b1665c1ff0090de7201e891a082ac01aaddc18c1ac2169f1c67e6f47f7d474b"
+                    "1f383c0f96ef6e8d6dfb29c57e631a1666c709035c4e3e6c0c7cb2a229b12dfcfd6970c0b1635282ff9211c3c1e7ee399ddea42933e27eefdcde716601d4f6eb"
+                    "eb40f0bf62e9a23842201909901101a0a6ae53812802ce6411ff55e0aaba03e08464febe1aedbfb32440ec01927b1d0a7bd2827f3af024f75a0bfef17e77e65e"
+                    "470372fe136fe52f12920096c231106ad905b993a7c2ec5bbe806f6eff1d750740b07ef08de7c3d2c7de82bb7745e37e2398c7f9aa17e7c1ac5f9d00f5bb2aa0"
+                    "64e428f8cf379f494f3cb73b560ee7b81feeffe61f9e8bfdc6fa97fdbfdfc1692f7f019bbe5c054dab3197f21cda3093f38a9de300954ccf4ddbbd5cae4ce44a"
+                    "e13f64fa10fad62a80817ddb0a20a367869affbf9f7017fc7bfbe7d0f89bc79296f9c7ad674877fe6b7eb66deb07f03fb5b810ea435eb01a8d04c00b724625f2"
+                    "56b38a7d3bfeefd79ae913001540b4cfb483f63a02028b732ce4636040e219985624bb00ac6e443f3a014282447dedeb14b018231324dc9f8b9918e071ec6659"
+                    "6be057ca6060c1460278734d463866589ef4dd9e9e21015825c740b2f00478809addf1c85a1253bff0434a8d20a600e26c37dd4a551202eb2f1d9258d910b2ae"
+                    "b64e2e2344959348722eaaf29fe5e27fc78d5c92b466e6dbce92f4dba3157520bef773bcaffd35bf8adb9be1f99475f6b5d4b85bbcc2535f30f41c338847112b"
+                    "9b44300560a6710036d56f4e7bf5279e7812b776c31a1301ff11a7d1e479eae5973beddb79ebadb7b20cc38c20607e868d4828145a290842652a507fd1451731"
+                    "8d8d8dc6e6e6e6a8c9646acdcdcd8da405871b5666c17f3f899404fcf71860d7485c5d5db500e842a22904fbe80e30ae288712002a31d023d7749c2dee42567e"
+                    "13c88e2f7a49ea76efa6f7f6addb6e94e0a1c7e0d40346c6910008fe7f4fc07f2ab37f04fff71d34046ef9ba0d8e28e7a9f93fa92b566f47929b1b6ff6af0277"
+                    "d4d8d7d5eca1a07df4d889b069fdeaf67ecd6249a8475b47b26d7a52a1d3048016606acdfc539100749b420264c17fe705ef994ab8a48a9ba07713e828fe42da"
+                    "81036afe09f02f3ee812806ddfc1f6d7fe40d6fe1d8efbe77f60fd87bf50b08e32e1fc5360d1b7dbe91c05d7ef595f056d649f4f364ea7e0bfbe7257ac5e5cbf"
+                    "67fd6169f7c7faf13808fef1b896fc91e01a770c342c7b859ed720e8ebbafa7ee357f922647dd2071e1977dee5b413befddeebe083c9e7c2811fdd098625d560"
+                    "f8b93db0175a029c74ce2170e7bfe6676f581f83ffd3670e838aea2098398e807289007f828f10db93c19c2488d01cd0f961928dbcc88280509f92040c088a49"
+                    "b520c81e9902d950e593314594ac8b8a122d43b76bccaf452570539897c0c0e2416564ea09cafb3aadb2496984ecc34a481a003dcf9e941860eea64483520223"
+                    "66709aa08e80f7648d921a57400cb6835104f12ac067ad6cd273adda239f6f7149fc70a3201fa0a19e074e214fd4c08692a0253ce2593bf57738104ccf006099"
+                    "873eecb06d159efe2a56863be360ad272e18c696522b80fe92f03fdf10656c23c6011cf17d3966007bf6ac840b97d21005180700f6d477eb9c4e3be92436cc32"
+                    "069665a2adcdcd91d7bffcb24b819d4a4a4a5c66b3f948b7db3ddce7f3457372722a388ef312a01f79fdf5d7e3cc762eb9f42c46e001ad05c496961661fefcf9"
+                    "595bebacc4110add627b48fbeceb426e88e64024fb10f612c14c00a11d6d50571b00e7fb77c0b1138b6001405cb47fad385c2e78eadc83a916afe2fb55203845"
+                    "a86ae87aa813d5645fabb54712402506b42480ba4ebb2fc58d9a324822e8cb759a00c014757a70a9374bcf4aff8a1ef86b2d35328db5106aaba75a6104dd2a09"
+                    "d0b2e627d884207eeb32f8faff9ea7e5869e74ad0cec2b00967efe546c5dddf2b7e0ab058750cd3feddcc97cfdeacd743d6efffad9bfa5dcdf563695807f233d"
+                    "9e16fc071bb7abe735d8259310d57d7d9de9ac00980ccf7ba00993c13dcff83ef3b387d2f954573e0c1b7320d42ea9a6ebb42400aecf4ad765ca092748da2f60"
+                    "fd975f3299807f55dc1119eca0d21f35ff4d0119176c6ef2c6d5332217b52a0230ca0be00df374aa0f841902e831bc12588d18684e06ef019ea726d7985dadce"
+                    "1b844da4be129b999eabddc4d1d30da12a9a6caf747be28e35b1308796cbb39941245bfc8aa9fa89230ba52f76753f6e4418096172c2b63c67e2cb9d84679084"
+                    "e4eb8724091288c01fbcd1941f9016f86b452501e876830cd1554dbd0aeee980d9ad21134ae5f54347caf7bca6369af1c7196cf6a46d61c3fffab04bf75998bf"
+                    "94518980de06feeab1321224a0140240d4c60c48a6f54c112b605354620ee9669b7ef0ecc3197734c2951715434bb83e144576ac8b52595959d2dcdc3caca4a4"
+                    "84359bcd505454c4a02b80cd66c317228e0030189cc03744a437bf78339bc26f508c78a44171cce3be724bbe17ff0c95e6a1903b2d070e0fb6498baa331b73a2"
+                    "d6ffab4d75524f6bff85098e765e628b8faecb5a01f4aea0c67efb4b77489cd5046711e00f08fe37cbeed1da68ff7ab9e5eb2d747ee9c553a9f67ff9e37fc858"
+                    "fb4fc72fee78cdbd0adab58101f5821601149b1f302bb66ed58a2571bf910840e0af0d02a8270832220058672e881e77d208ffaa3540322b0055703bfab667fd"
+                    "fe3b2778cf2c693202e8632de8efb9faec3a4524e84800d4de076ad65197005a2f01e7550a68d70aae1b72e0f9f0ec6db7c0550ffd3bb61e7fe37aed3efafdb1"
+                    "6e9cf038287b21f81fe880594a038e0793ab0093018991d1fbb4e6a72724bddfff9e1dcb131acaa2476f845bc69e04cf158e90ae6caaccbeab5d90ed2be5ef7e"
+                    "cccca9f4494dfe954c086cf82a9108d0827fd4fe5310a568f4b17023e98370beadd5cfa8c10137b4c90327d4dac7c07f44c6108dc108dd2610945f966325805e"
+                    "84082f81c9c0804840142f4932ee5272ac235950643549481ca82440b28f03c987717976a9d11b8422522f430031cf0b0430f53076c930f7bb7c91493644dbf7"
+                    "afabcdcca2a0ae51a46e03ea3e5a4dbd6ace1f33f7efe0fc6aabe2ad34cac87e758dca7974fa56490af0ef19771c2d11d06fa03f0ed48bf1c03f2d01d07b39c1"
+                    "ade4bdcf335bc53d6bd7098b37aceff281fef6b7bf5adada3c23cacaca58abd50a4d4d4db066cd1aceed7673b9b9b971d779c6bc3318817c976f7cf14636d979"
+                    "56e2017337dc0910fcc36b77c1cc12070ce56a60e7b6cd8070eef021f9d2a2ba963eefcf55f0bfe1d106b9bffb4d71dcb62c09d037a2027f15fca70af8a7a6fe"
+                    "43d3ff6ec8c771fdaba2f1570501bc769daacd47b08fa05f2bea6f95085049002df88f0a2da7778a00f0d5d482a3ac5406801ae09f8c04404917c53e2b5d132d"
+                    "c1a2bdaf7af0af07fef8ec3a2b08ba0d56a754fdddbf2067d4a172a75f22334ece91b33bdc1f417fece525e01f017ddac1e9ae9fe31930725c0d19d11b22e9c0"
+                    "21d383757635d77c7f36ec4c07f7613090004c37ae2f1ef8e377a403ffe657ae81874fb88bba03c4be939b0fa1e0ff86e261b0aead25db4875e7cb21c2eb9ece"
+                    "04c532608bce224005fe28bb7c1e1afc1cf5cd8cc050306492da83033685c274d92f89c02b3901050533358522b17ab7b6faa91540bed54cb0130f26831122bc"
+                    "08619e871001b175fe70ac2c920685169324c402b3018c745aa45d9e782d1092106373db7d39f1f846a67b9ff9a54bb6d00a5e3a7882049d80427a0b0015c077"
+                    "16fc672a5a9780ceeec764e0291170fb64f2854f7c8f7a5af4809d3be3a07e690bc517be4bfaf2240b0c98ee049bba19acea871f7e90ce3be24c9180ff2edf87"
+                    "9b6ebac9c030ec7002f4cb5b5b5b858a8a0a435d5d1dd86c36b6b9b959f27abd712fe4fce7e7677df9075bb3de471600713105ba70cc3cb31186e431b07b3b0b"
+                    "a58566d8b2bb73fbf7a4f65f2b08fe51fb9f95be93cdcd7e060a409aa0b8f0151c7f16e4587dc0bb4a93965781bf9af6af33beffd3a6cff9480bf2f59a793585"
+                    "5f3af0af270bd4ba542240ef36900cfca72500d4a8f452f110601aeae2ac01b400541b17400ffc535906642583818e26ab423a7f7fad2b865eebdf15eb0b5fdd"
+                    "36c631649ce4ad888f691a6adcde71833af6b0d872d85d45b5f9e924ea6b487afcbe811d3d5a56eafde168bf00e8814e02303d5426ad20d04729bdf80cd8336b"
+                    "392c3ffd1f344860dbca357b7d3b74cc31c7c08a152b7ae743549eccae95eb60c4fe5313b68f3fe10469eb975f322aa8aff578a1d49923b78f18a08f806ac549"
+                    "1a6a8bca63fb157a9a402501220275fa8fbdc15af04fdbd6e12324bead81fafc630a400ab8241158b26c61127dda71ff32a325f63d445258416f77079822a74c"
+                    "0220ff10ea21cd2ca301c2b65c4702d8a76574bef45a4dbd6a5cad6aece3eace00802361606383e06fd554aabbb45ac629fb65d0836776dd2a4be76ff6a56d48"
+                    "b368b0ebd2133100de59f861971fc145175dc4399dce5c021087d4d4d488bb76edf2711c672828280885c3615f341a6dceb1e644f7c67b3f67ce9ca4f7eddb6f"
+                    "bfddfb34bb923478ce938f02935b00d0b613f2cc26680d64fefa950d1d29d554edead2f3d307fbd3827fada05540960ce85b1200970f5501b27b5bd2b23fbb21"
+                    "06fc69bfd809f0af4dcf87405e05eb385781bd3a570902dc960efcabfb68cdfe5381fe8c080055fcab57817dc6cc381240059ec94880acf4ae7404fea79d7e78"
+                    "428ac6aca41d4f66e23bde9f007620016d69009e53af08fafaa3cf3f827d0c0288b809b5fe4798ed70f831f1962d983210e72f7a9bb2667a5d7c8295abd6c1b0"
+                    "9953128a8c3de1571235165fbd2cb66e5d4313304603e622a355b48522001a97f86566279c2ebbec430be698573068901763a05f7b8c0657313883ade419cb27"
+                    "c413b04eb5fc29de76cc266035b01d7e12d5ad3e28cf7380208a09c58e38efccd89a85ef64eeb37ee9d22dcccb6805a09000f47a5210017400198d00a7e4ba46"
+                    "cdfc8eadaddd7e6c413d2fa2fb1d68f324ec637539121ade609b2ff17560e37f4b495e195c77c5aa2db17b16fe77df64e210e62f1b50dfb794e47ca414d602fd"
+                    "2973e7ce65860f1f6ef07abc39757575e54ea7d3484eb28eacab24a0bf2e1289f85b5b5b9bc9bad0071f7fb057713c7ff9cb5f12aee7d5575fa5f39123475262"
+                    "60af2301060101f0cdaf72197403f8f1e53f12a414864dd52110c211e86df37f15f86b7dfd5110e4eb81beea1230ed781b64a50f490022ee05df48b0e01b38ff"
+                    "a1e419a03a0bfc15f0ff6702fe976a03fda9c05d4b02682553f09f8c04c0e3ad5df3eddf3a4d006873d2a34c9f3516d67e5417039aa948002d2855b5ff59ffff"
+                    "ce0bde337c065a2b805426ff5af09fea5976c50a2071edb6bd09f8272301b2caa5eeddc7fe389f1e6b5bd0cc1f459bf60f490004fb8b1412400bfef705edff6d"
+                    "b7ddd6abcf3cdc50439f9fa9a44cd694a7295b73b0ec824443b34dd40c9c162fa426f652383e22f34761064e77e6c066af3ff6eac6c6a5a89d5634d3c59326d0"
+                    "b9472940c3ef8c9571a8e7c71f60e409ed69d51a366f8340650583f5884906b97a62816f96fbccf0acc3e5151f7f16dbb6726b05ec3f7e548c0ce82c0980733d"
+                    "1190fa9395fded77b833a89cedf834128c19c48e5f9360abb7637cc0a8d7b735e1245e3a687c6cafcb976dcd8e290691f87c3ea6b9a525c76830e437373571c1"
+                    "60b0d56434d6e7389dcd9224859f7bee39e9dc73cf653efffcf3bd1efca3fcfad7bf8e11014802a8e5eebbefbeec7bddc724c0b1e75e2639dbeaa1d9eb864c03"
+                    "00a2a0f67ffde60a98327154c65600fa207f7ab0af2500d67e1d80c9bf7150f09ff5ffef7b894b1198667b67451fe84fabf5c7147fc902f5f5a66494061035ca"
+                    "875e771eacfd68511ce0548900adc480aad9997d8b7a40d2a5f7d303ffacf67fd081dbfec800909524a29af9a3961f4900140cfe8791fe0fdc71087cfede1730"
+                    "c7951fb7cfdeeaffaf02ff871e7a88e96d1240057ee80eb067ed7a289fd66e05c01adbd5c1428229b9fce908871e06d2826f93568b24805dd92dac805404e99c"
+                    "d1087963464202e9807efa9ae3388e3c326e3beea71e39c84b6056c0b21ef8c7ce901cb37eda814a9d128c3af564a9e293cf18fbf4e9929604c039aef3af59d3"
+                    "a9b640250206babc7cf0f884fb73592741fc6559d0df6de96e0c80aec8dcb3ce65dc419fada5b539d7c899048fc75be7f7077ce543cb7d8f3cf248ecf37af7dd"
+                    "77f709f0af2702546b80c30f3f9ceeb3379000527f58007435c6ca35ff05f8e7059dda05c1ff178be400b6f73ef40cdc7ddbd5d2c8aa5ded7829c9984e0bfe93"
+                    "05fa4331d670102d93cdb764adbf2fb6afb65c961018b4b22d9d063f1cea7c76532412b42442af10005a80a992002a00b5a401a959ed7fd745b50248b60db5ff"
+                    "c9c07f56f67a8282e9e7e30fc4fbd2a3f704898037a69f0fcbfc1eb8f9cbbf5242a07db070189cb5bbffb4ffbde98faf05ff08fcfbf2ba2c390ef0fbe4c10e92"
+                    "00c30f98d1a997ce72ec71b41faa5bb9161843bc237b7bc03e056b98cc34186035394ed9b4294906925adff5f6db5043ca9bed0eb08d1d2f49953b94bad9e42f"
+                    "252fc090fda7e1102fee1a865b0d30fcbc336844c2e55be5e0412b957956b2d2dbb2a3aea14f8f77d12597b0768bc1d4b2abd5ce8826d166b77a83164bdba79f"
+                    "7dcaefcdf73913f09f6edfc14e0230cce03afda9239cf0fdeeeed5f1e1354638f3e9a83a975211012af84f254802a0201190cc4d404b08648980de97ae6afa3b"
+                    "12d5d45f0bdcd102201519a08ffaafada7abe03f6302003301a8c01f8302d28fbca12e2d099005ff3d43024c9a79a4940efcabc05f7d3ef8acba9201202b0312"
+                    "dc278b51c0f4d3f975d8eff72051d09998033d724f1e6fd81323008e3be248380edb343261b03f5516bdf41d7c70d90c98b3b27dbf85617f9f3e8cde04e87d0d"
+                    "feede364cdb03eeb5bfde6ed503e730644839e4ed557b2ff146858bb29fee520478810302f61cac0f193400c47e340fd8823e4f6930fc8da515e4d8fc7c88103"
+                    "2dae5ca85c28b7adaaba92193f11a4ad9b4014453025091488e7912c54bfa43ab833063860c23839943d595eb1651bb02d1ec819362af6be7bf754ec35fd6732"
+                    "93feacf4bd8c19520c9bba19043053b9e6869b1841f4b17c54e03896f33b725c5e86e3227b3bf8ef48ce39e79cd8f27befbd97600580dbefbbefbeeccb9a8168"
+                    "d300769974201dc4ba4a4fb7471045071228f57434368f9da3467bdf11f847d08f0440e898e459d4f46e02d9f480bd2f972d698d1b835e34c20aaf5706e1a559"
+                    "799dbeefda407f5ad0aecf04a02502544996fa4f4f20744512462f338f3b4fd283ffb8913901fe38a94440c245aefa91c129fbeaf48ca4bb9faa4586d62a23d9"
+                    "33d33fd37d4c18181c66f6523701787fdf63edbdeeec3d4fb55f9f3d370ce0a706f1430d3f4e1817e083e1ed41d3a6baf261f3d38be1db338753f37f15fc6bf7"
+                    "ed6de92db3fcfed0fcd3387bca84da758991e884d079cfaad5c0da9c2052289dd954b7613b885c7c0a3a91fc191819bd63294b8e13a2fef64154cdcad5746ad8"
+                    "5c41273301fc92f2d1a15b026e8b0dd0c87eb83f3d43f20feb1575401f8f4fcf23c9f9c9f5923f02fce944ef010f823f315b8e960cc84a567a42fad202201cac"
+                    "04569218336be15d8edc40301808bef4d20b7b3df8ef8cf6ffde7befa573240176edda058b16c9e3b8356bd60cee6fbf8f2c00300d60b78f493a9fa9235cdd1e"
+                    "65352ee761f1d3a9d39febb5f97af37f15d8abe01fc9827484815a5faa6c0259197812155ade2240bf8600feb809d711d08fe18d924eb89d807fba8ce55395d3"
+                    "6fc7fd3a3aa7a416006ae0b97469fc540b0024029045b039732150b125fb947b516ca326a405fea99e6356626072a037965206e73a98e2066472cf07ecb5a035"
+                    "c0b7106ff28feb1e7f7a317507009cf783a824405f03f69e16914dfef287035e30db7228f82edd7f3af081444b0083ad3dc64ccdf255b137c96cb303af894d83"
+                    "fea8d284a9204a113059ec097a7904f5869cf6c159cdea3550367d06f08af581962c50cfd940ea894c9c0022630266cbbab8ed26bb9d9cbf1fea37ca6e026507"
+                    "ced49011ba4f418cc292c5cbc0684f1e186ac470395640e5ee3559423d2bdd964d51a9cfdea3e6c606869144e1e34f3f8eee4bf75835df4f4504a0d61fb5fcd3"
+                    "a64deb9048c80605ec03d241e46577af6ede6934ff47cd7f3a1200417f3250af827fd4fe0b133ab614d0ee9395de1155f3ffe1f6dc4f91b327af1723b1c09e34"
+                    "04f67bbfdabc53ddde594b80a8d0b29000f3c9da7579f90510206386649a7fada856006831904cf3af4d01a81c6b43a7098055dfbcc3a81ae34c0024a6094441"
+                    "ad3302d499052512d6917d857a4ed92a0f220000200049444154f079a866ff68de8f81fef45afe74e07fa03e8faa69d3a4a16bd766df95d444000c021280e983"
+                    "fafb8cb83978c72a06d3fa51f07fe670aaf19f53dcdeb0a2e61fb3012c24eb275e7318dcf9aff9d9f7b78b923f7eb40c16b6ca60d9e47040d8e703ce6c8670d8"
+                    "0746ab03aa57cbe40b8272943dab962756a4100946b25f84007dc8694f9b14c9990026b3114c60ccf863ab5eb31a0431bdb212c9045afff80971ebf1f88cd508"
+                    "d1b01c797ff7caf6980d43f6df5f39a03ce85cba78798c64301acc09c768913cd997242b834a2ebaf818c6ef73c1fcf91f8afbf27d40f09e8e04d01300aa2bc0"
+                    "cd37df0c0f3ffcf020c7e27dd325f6880b001f89b97b75d85f392cb454c85d17b71e7f6f765860a2afe3206ea934ffaaef7f26e03fe13e646302f438f0bf67b2"
+                    "337cc0abecfb078ff4cfd4f8a332377c65ffe5c5e360ff793fe57e2699c1dc15224005e6d3a6cf8911013bb76f4ebb8f3e3b801eec77543e6302400b18a9ff79"
+                    "737d5cca393ade4a92762e594680acf49ca4bbbffa6d6a3c869e74c540b05e3eda07cc873bb38dccbe25e9fcf1993e3c873e3b3e9af313702f21f847b0af8df6"
+                    "aff5f9ef4ff0df9356007d12e93f2b59c9ca5e2fafbff65dac2d79ecb1c7981b6fbc31dbb6745106ad15401fba00c44880ae1e331ce8f448e2a35b8f81490b6f"
+                    "a0cb93b637c185070c873756c851040fbb26b5d574aae8ffb1713b35fff7764816a0a8f100f47101b2d275f9b236245df8a1f98d0347f8a76fac6505831b5ad7"
+                    "acb47f8d9e891243de100e388e03839187c8c105fe3112c77077ed97eb99b900562111d0191200c17ff9d011741953038e1e3b31a6d54f650da0c610e848b0dc"
+                    "a8d1e361ebb625190fee938a36009d9e0448787915a220abfdef1d412b8050123226d97388bd083d4c00e0bc2749803eb400d81b0721fdf19d495d38879e7201"
+                    "90fae3fad11a201941d017c7ceb7cbccbeaadd4835c65157b3acac0a3770ac124c41de6232708abfb9ec871e1504e0055941272a49dd53fa9b48ea5c5e68f167"
+                    "b50c59c94a4fc9bc79f398d9b367731b376e141f7ef8e1bd426b7ed145171942a1503e192dbb860c1952fbbffffd6f9f4328ddc904a095c148006ca8a890268f"
+                    "1ac5a8205dbb4dabb5efd163eedc294d1e3dbad3751ffbe272e9b0450fc2f70b57c38f5b320b56aa5a021c383c0f96ef966304b5f84269f7452dfddaaf0309c0"
+                    "1ec1bbaafdd7faff272b974cb40440d602a07b8220fe7f335dfcb80798ffadbc092ebae6077fe5eac5f6cf7170840f7ce6e1fe932406d88f4fb5ef5fe3851681"
+                    "111d57fd14dcbdacc9beedccb1ee533a49000c4702e09b2fe65317806466fd4804e845cd0e908c0850b5fe0af8cf28af852115d8d4fe5635fec9b4d05ac0d91b"
+                    "e07fdce443e2ce65db865f06ec4bde9be78af7160919f57e272302f039612c06f539a9cfb1279e0b027504ecd53b1d209d395aea09126091dfdf5324c060f28b"
+                    "cf920e83efd87d2e4eab45e215701e8bb098e40e702cd70ede49794e210128f857ec26d454782ae857eb14487951d36209a2909a00d09c972718ca7e6bdd0148"
+                    "e476be9e6daff67939f5d45319b7db5dbc7bf7ee0344516c3af3cc33377ef8e187831a2c5f7ffdf55c535373aecfe71b130e872792553f809ad03c2b49458d09"
+                    "70f7dd77c7ad435781ac643a3ae86273ea6d0273aea553bb20d84712605c510e25003a02ffaaa4d3e877a55c567a16fc07436ce384fb98e756df0e97850d42c9"
+                    "dacfed0f72020834722f0bccbacfed6f2dfd07dc7ac512b7f0f5a7b9cf8a56d63663261c7b70a17f1cc60ae8ac15c08aa58b28f8572537b7206ebbfe7732b0af"
+                    "1504fe289982ffa4048016fc336327c60dfe184de47f49f1594020aa4f01d817207b2011017ae0dfdba205ffea334af69cd46784cf74a09200dd14ec31efd15f"
+                    "7e1272200bc2b3d225e92b6d7f42c3ccb29ab14de61600f8b2a3fe1fcb22b867c9822888ca7a009e207a8eace395f2a0b10030705c6a0240ca5af266252baa3c"
+                    "f0c003cc1d77dcd1ad8f82e338c6e1704cacababfb8bdbed5eea72b9fe3d98c1f20d37dc6808850285a1706828cff3d898fce4f3f91ab36f4be70509012400b2"
+                    "c1007b59dc5dcf8cd11c88645c16b5f3fb936e549b0d40abf9b77c27bb0e74e4269035f9ef1df0dfd0685cc58a10e5bcd076ed77bead7f9ee4d8686883560609"
+                    "004cf5c3002b194893cd80f0fd0bb9b71f7591e7f73f7ce97c7ef54afbd733f6f71f4f49808adc2f322501f4e6fcf83b2ab4eceece756462f2df2101400792ce"
+                    "dc9469fef4c013b301a8fc196aa87bd2ecbcaf81756f10033d4554e0bd55817f26cf477d46f87c7a233ec30021012e4fb22e8b54061e612165c98cce099adaa3"
+                    "b65dbd49a9b4ff715a7b415e8ef03cb09a5b2bc5017a8956980cd027d4a72101b21f55cf086aff5f536eabde0a603058065c7bedb5ccc89123cd3367ce347ef6"
+                    "d967fe471e79649f0af676f6d9671b66cd9ae5b25aade69b6ebaa9855c7fa8ab75cd9f3f5fbce69a6b3647a3d17bfd7e7f634e4ecea005cb975d75151b08fa5c"
+                    "068329271a89d4462211bf288abecf3fff9cdfd7bef174e6ff98ea0f53fea160e03f1404fa7a6dbfd61a60d0c960228bdb1aba341241adff579beaa44cb5ff5a"
+                    "1240fd1d2d93490004ff5a12209da8e01fdd099024c0df59d3ffee8bd32194fef49ef361ce0fbe756f3a5e34fd15cee3dac0cd0ac06ff9023e8a7b065e68fbf9"
+                    "15e7fd9c0d1c0c799aab57d9174cdfdf7f1c1b8460a6c743b04f40ff70edeffeb8eeb8444ca829d6027b35d55fd291bb66bbea22d0917f7a4f81ff81e60690ee"
+                    "7c7a8ac4d082ffae3c1fbd5b474f92005dd9f7cd3163ba7b3e679069e43e06a4b30dfd3e24686a8f93d96800932171e25826619d994c169c937d2c260358cd46"
+                    "b09189513c02d02200c9018e611326a0d601f1eb4c4a5d6835a09e4ff6c9741bfcc31ce5b77edb45039c6b6118c6dcdada3a93009953c8b2735f7b868220e436"
+                    "3636cea9aaaaba281c0e0f3dfef8e3bbf53d3cfdf4d3f592247d49ea5df1fcf3cffb07e33db9f6ba6b59898f58fd3ebfb1b1aabe351a8dd693f7c3fdd34f3ff1"
+                    "d9af3e7341b3ff64cb830fff0f2202c0d79a7116801e6b4326386253b44c26dc55f08fa0be23df7f04ffd38eb7653f981e94401bbb830d808ff3d1c933f73a78"
+                    "74dba7f03e827f06da403bed7c035ed8f51c3cc691f204f4fb99200456adb3ffc086a1536430827e75eaafeb66f52b30ad9f56bbac0249fd94505192cc00a900"
+                    "b13a655fbbcedd8f64f73893e783a9037b4af4fefadd2101ba2997ef63afca60fe5e98145356d248618e5d2a75e5d0c87d2ab847309e6e32e1643212f04f80bf"
+                    "c502395679b29a4c60311bc16c32746ac28082787c0ba917cf27fb547a4074dabd74c4c04013a3d18801de4620094026ebbef6e808e837eddcb97384dbed9e14"
+                    "0c069d168ba5dbedd88b2fbe287ef9e59783f2db3aff82f3b96024620291678450d41de0832d0b162cc802ff24a2d5fe27136d6a407d9ac0c12adaa07fbd1500"
+                    "b05b120ad094ac5d91ce68ffe9f51f67a32e0068e69f2cdddf8a0ddeb4c1fe544182407505c86affbb2e68ae8f53739de16746029ef34380007a1f5a016c5900"
+                    "9fa980dfd9188c4d85955e7035d6d1f54802b02108723811f0cf44203c7f53ee076abd83e11e2475014012e0d0ebce93d9a68f16c5a39014a6e7b88f36f77c2a"
+                    "b09b29284eb56da00601c4f34a75de99ba0274544e05f2f86cf0b94c3bfdf0d836fd7352b7fdf4e43b3d7ead6a2c807ebcdd983fe3cc6c139695be9259279f74"
+                    "4fc988e177d757eebe77c9679fdf73ff5b6f487f3affc25e6d8b50eb8e01fc4c46ae9d014af3d5098240fdf8a3511ec2643fd4f65bcd26655fd98e1fb53334a3"
+                    "0dcb024fca731abf7f3523404227c191b2186090c98e35ba2a5a900f1ab01ff7449118b8f7de017d1dd5d5d5febcbcbc2f5896fd211289ec73fedd393939cd5e"
+                    "aff743f21d2d282d2dddf9f2cb2f678c1ebefaea2b636b6b6bbecfe77334353579c93d6cb9fdf6db7b152c8f3732d2d6a8c4a4fadd1d39f5f4535903c770a648"
+                    "846f69688dbeffd5e742f64b9723f777250b806af68f4481d60560b0c5019074fdc88004feb14e330a5dd6452c5e18ff8c0f3b22e38a54f37d14b40250e30168"
+                    "7dfc715de818f9b79af28f8e0bb251ff7b54562f70cce73ce0368421c806e814b3c442c0cff122b082049eaa3d311b7fe7d4b100452e60431012cd60d97f86ff"
+                    "088103f3d26afba68b46c838f8a5c14a006881a34a04ac59b29dcef5da65049a1d81cc64c0580f74f73b708eb471f9b77bfd0badbf4e3d71d09920875ad0af25"
+                    "037a0bf8a71c14f67d3c80ca6cb39595be1404fff39f788a39e3fa6b2502feef5efafdf7bd82d40a6c56fafd1b0c9c1cc04f49dda7e2c4741f18c7b114e8e3dc"
+                    "42807d301c91013f12098228070994648b47cc0080e5b4f89365e36bd736da8c28bb0f94381d52bdc7971d78745592f8f6a6220606623c80f7df7f1f5f0bb732"
+                    "ed73f2ce3bef842fbef8e21da15008f3dc670cf2e6ce9d6bb4582c074c9f3efdc2aaaaaa913e9f6f17cff3af5f79e5952b9e7beeb941a731bff2ea4b1996b418"
+                    "a146b7f0ec871f66817f17e4d5575f8dc50118ec52f895dbdcfeab91fe6efa556eb8af8e2d492dba7300c8e8f8412ff4b5c1953ec09f0cec7dbadf48000415d7"
+                    "002ef65be9e9b31f4f0f0a1b85281b81084326320f6ffc0516a1863fb69d80ff9af12300c854b86829842211652cd606d24bae27875f0fb7aefac9fec5f4c3fd"
+                    "a7d1a08183480ce9366aad00ba3a12c914fcabf36830b51bdc404e01980cccebef83d16acf880450cb77e67af564003ebbde2401f45600032833c0de2cd97487"
+                    "fd24f595b29b16920064ea956320f847537f74c737b05cbbd65df3d4a304c80b626aa523ba0120ca8ff002180d3209a0ee4776a4710310c833641e8aa6c61d9c"
+                    "260b016624507f9b390eca7273a41ab737fb1e6620aa39ff6b5af07fcf3d899afec11cf46b2f94871f7ed860341a0b09482f9a346952241a8dd612e0eebbeeba"
+                    "ebc4d75e7badd388213f3fbfa8b6b6f6fa2143869c1a08041ca2287afd7ebf2b1289fc816caeed8d6b406dbf76b9a734ff275e7634b3b5613370bbc2c2f76bd6"
+                    "64dd8292482a2b80912347c6b901a42201d00ae0f0c30f1f34d76b7deca690d36a03c664848b8c1670b1a690ebff1e04872b1f4c39b9c0da5d60b0e40067b183"
+                    "c96401ce60068633927e880307e95b18d2e99969f61a069a55204cfa31eca1029208a228903e8c07498882140901840300211f48010fc0f2cfe0a21fdaa034e0"
+                    "0989613f08a1302947fabdafdcb6a65fe56610982df967611b39529222519927a8a98e2fb478a164bee9a4b85561b408e8c00a406fe2afba04a04fbfdef75f0d"
+                    "12a8170c1848ebd998fdcebad5372b9afaef08689f31d777fe86271c8f313c44e39e172fcae05f25950e3f18cab656426dd51e802239ed1e827e9c56adb5ff08"
+                    "2ec84b4bfe145bfba5bddcd010643a240002be60a72bd6024fdc5f05f3e9807c32f0af0a82e44cf71d4ca2827fed757764f1a09202b8aff6d9e8cdfd3391ae3c"
+                    "db012e8c061467252bbd2207153ae8fb252c5d48971b95ee61575bcf6ac111fce758ad10e6a354531fc588fe8c86f251de723df847cd7eacb3e2580813506f22"
+                    "c05f4e03c850ff7f146f3044ad0944250b405801fffafd63f522f9a0807e5e39261a0844a9db000b189ba0b62d4b02642c5af04fe40832dd9b8618d0ba07bc9e"
+                    "25fdfa546eb8e106e3b061c3661714145cbd7dfbf6c904a407ac56eb3793264d7ae5d65b6fadf8d7bffed529a7e18b2eba88319bcd45c160704e7575753e11a8"
+                    "ababcb0f87c3c7381c8ea2de220028e02c2e046868925412007f6fadeebae7c6a5979ec16cd85e059c370a4bd7aecdf6bd9d1004f408ec9104d0aed30b1204da"
+                    "32035d468f1826b11b7e063701f18cd9028cc90ab92e17002e9349349909d2308168340043fa26d168a49d0992db6875e6537829d1c8c80d9d20d1fe8b236f17"
+                    "8fcb5111a20488f14a3a5b745d23df2401f9a48f8c46408c8608e80f8244708314f281100c80140e00f7e51b01c8b4ed6412c17fcab21ad3ffd0722f8c0e7c05"
+                    "7ba69dddbe2d050940b3001c678bed2b47f27750f0af2eeb05dd0354b780646440567a4024901c45c26c32347a942cc7da76f4f9170c0961f2a82b00ba007834"
+                    "fb33d4bd12a4c18646d25a00a00659b502e88c0c662d7e7f493aeb01bc9f6c4ee7a27ef6850b4057ad007a200340aaa67b5f1d9074da3260ee88027aafdeae6c"
+                    "a6fbfd7a54a164209df18b3b1a07d5f7b9df414749c54347c3f71fbcc0a8bf4f9a3a02fef5fccb3d761da74e1c03e5c3f2e1eb9fd742291988acf5467bf41a10"
+                    "fc17e73921188a520dbda00c744052b0bf286bf4933d72ec719461132da76e42d37fec954251f95c45650fb5de58d9f63e4c59d7fe2af14a4a407447a07528e7"
+                    "2328960459e9589ad4f658d5f82bf34fd21003aa7c9bbd7dfd0368468f1e2a8ae25f08c838bab8b898c36fc96432cdd8b2650bc1f1e607a093ee0f8c1c3b23b2"
+                    "64c912ef2fbffc024ea713c68c19037ebfdf6b301822bd792dbb1ae43770ffb1a361e5f69db1df5d91534e19c5d46ea96356fcb242ccbe255d2701f636a17626"
+                    "92000ecc1693e302b6b04c06ff8e7c905c852092497216522b00b03981b73880359a4120938d354088e5c0ceb01062640b008c5a83e1d44d928caa02a46e23f6"
+                    "457c14a46818b8901fcc410f48de1682c69a406cad07d14de62d35203654514b01e0c3201a984c3fd0b891a30afe55edbf1ef86b35ffa303d52086e5b6db70e9"
+                    "8972bf79cb1fe4dafefd77261d092047f2f751f0af4a7b2a402e4600a856031824309bfaafe7e4f54ae55e3366c6d7c0fd8caf1f308981f11ddf2e02df1cf9bb"
+                    "1db27e9b4c021459b5088451382cdad4c7ead5096affe75fb61f94ce962d3dcce3870337feb2c4c1bc7f597bd5f683e8efe88a44a5ef9e2f77d2f9b01346c796"
+                    "b5f2c51735b1e52748b5c9ac000cddbd89fa08f39dd1dea316dc68cb89df3fe01dd4c4413a20afbfd6aec63dc07bee282b1d90d7dfcfae00cc3e420274fb1a9b"
+                    "c23c3834ec664d300ae39d964179331aaae21bbfcfd7f56c88884f36ef00c00907264cfa26b3b4b434eed9d4d6d6329980ff58fba7d1c8636fa202ff667f7c87"
+                    "9f6bb348dad740d5d27b4361a6c02e0f302848574e57b51cc031156affb1be1c8b598e37a068fa05251ab23b10df51a8f5211140c77a684920483034cf2955b5"
+                    "7ab2039134f295c6524935f22fd490032989010d79d0db72e79d771a264f9e6cc9cbcbe37efef9e7e0fdf7df1fd9579fd7d1471fcdae5ab56af2c489138f6c69"
+                    "69e19a9a9a30f23fd88978bdde8bc8ba973a4b00a0cbc045175d54eb72b95ea9acac9c47e6a5555555d5a4de570a0b0beb7af37a54e0affdbd75d38e2ed5f5e9"
+                    "a715e4f3afc86afd3b21e5e5e5f0d65b6f75695fb41618c852f8951bdb36ce7fd55460b15f24df898117097425e0d5ef072648607c733d0697211347b5fd2c99"
+                    "531f37c50d4d05e08c4263e3cbc53172df8784b30022ed6b2435168e420ad8485fe48f84a95b1b29205bb7f9bcc0b73482180951a2a0bea6aec3be09abc3be11"
+                    "ebb68d1d2b015a15e0b15299fe2b226bfeabc9d206082ff5c2b0b5ef5322a0faa0b51dde372d784732a03d20a06cf64fb1824edbafa6fe132664bfa91e1f4c93"
+                    "1776f5db8eb70c06308806304e9901074aab5dcb99223908a063c4706af68f9a7f3aaec20080f45d75c1e80b619e940b795807fd633b0ed050fb7303ccff0cc1"
+                    "f96a38f5f8e51d947eb97d1cfa754df2229fb5afdf138c27adc6da8d696b37f4d64d554ddeb5848016c4aba6ff62541e6bb04653a70984c124785d2a01a05eb3"
+                    "9e04d09307c9eee14093641901929100a8f5bf60c70ea687b5fffb647b95c1fa8c40998f74d6c3f30aeededdda4cd1c7a849a301b6d60faa9b3164cf6a3a57dd"
+                    "e146d6ac815d65d3e3aeababa29affab1600d57b5ada090197434ae606e06d930dc31c4ef95b1f326408ada3ae2e7130a205ffa8fd8f3d4445091f21401d776a"
+                    "21805c0d0ed8ac807335981f05ff824c1278c311659b44630150b04e465138d09224652768cfd38c64418ed924f18a593fb4178913240bf2c9f1f17c30cd201e"
+                    "58a2710606a62270ce9c3949bf916fbf1d1841669de8f3fbeaab7000c86e007a620065453c79d06b72f2c9271b6a6a6a864e9932e51051149d44569d7ffef9eb"
+                    "0868491b40ebd65b6fe50858b68642216eeddab5c1bffef5af7b056940703e10706e23a09dc5546ce4fb85c99327c39e3d7be0a79f7eb2098260ea52ff1f8d7a"
+                    "88bc61b3d92ac97c08cbb2b564dd6272bf3d7d715d4802a0f97f8bc70359e91bc138004f3df554a7c73b3b77ee64c814d78ea9cb03a50d5304c14ece9431fb01"
+                    "e3cc871dd5956450d14a06b2cd0459188121637ad6642573335d664c648e316e0ce80260409f331a03005b3916dd0710f8b32c943acc948ca616fe3871829ca9"
+                    "0fad0090c8c65800c10858701c4dc03e027e3a0f05413431b0665b65c6f7086f6ab025a4f4898a255da4630b3f34fb47c08fe09ff6df0b6fedda77891601683f"
+                    "a149f327fbffcb990170c26539f51f64b5ff3d282fcdcaa3f71153f6fdf078ee75b3fed8f6e22f7f715d205a20a6096b1a218fe3d01d80cb1b9bf8fe98c02419"
+                    "c14890b451e2c070ea4cf7856abdc9e4f657b7c7937c6f6defd56bac0c46bb470074d6df5cefeb9e0cc4aae09f339a33aa73b0b90da4b302886b3dd10c2a1a4e"
+                    "b00448760f3b135ab22b3102fa42b2e0bfd7a55bdfc901c35c3d029cfb43b4e73dc7ec868fba591f82ffd1642072f9dca3da89ad3d2d940838150987aa2adafe"
+                    "a78a05a07fd14b1422a05e4704a8c09f2e4795a8fdb40226f640d5e080119ea7cb029aeb4bf1605d05ffa0100679a49c9193630170580b292cd0604a127808f0"
+                    "d7ee872480b62eb42e7007e2731cab75c6ae4f6a773d1828922ce81606d9a2c4d0c8917410dd5f036805cc532b008f724e2b5210033d257ffef39f59abd56a27"
+                    "608260cd68f8e5975f4eb83f64bb9500d259cb962dbb63d4a851f97575756f92dff872a7d44c5f77dd7586b2b2b2f2993367cef2f97cce4d9b36ad3ae18413d6"
+                    "7df9e597e1c1de807efae9a7e215575cb1d5eff7576dd9b2650499a8054051519140c0fb4f647d4357ea7de79d77c433ce386337790e4dc5c5c526729fc3e4de"
+                    "059f7ffef95e63d1a8ff3fc85a7f04fe68feafaecb4aef4b32f0fff0c30fc7966fbef9e6a4fb613ba50d14a8ca82050b5477927e97c2afdcc8181b0fbafbb496"
+                    "a38e99050c67006b6e016cd8b80a444f33f5cdc7260ffb2d4e62c144cedb8ce09fc6019064077f5602d62013d44840d33fb23c3e9f033fcf40202442980c7c69"
+                    "1c5bd4cad340b6181b87273d208e88c91c7b43d2af21d12d90ba1afd3c1c3c6194e40d8460d39eda0e6f9628616c015e8e8da303ffa9b4ff2835479e03825ba2"
+                    "9a7f04ff4d375674e93ea205801a0810451b0850f5ff5749019530c87e593d2bf74ec98123cd6059f4a8eb779c15ac8c08c27eb3e07069896b913c066b8b33f9"
+                    "47cd3fca980be00ad1052ed10c664a049009eb4a95fe0f4df0a385f2d0f0ce31f1ed7071a935a3736da80dc6cae27247f28f1db21de1d6a60c8200eaa5233373"
+                    "d1e3069b433e196d903955d3ad37e7ef0814a732ffdf5b04af4fef06d0d1bd51cb0b11990250ef37de7bd6999bf6d9e9dd337a4af41aff64a2b702e823edffbe"
+                    "4e30483d41040c6611c81d386642217cb4a1aa5bf5cc29f7c13f5e471f3dd2078c3f99b4a09fc1899701ec79640d348d02388d4c7f5e88c100f50f407e043e32"
+                    "e076389d09f522118024800aeac3d128988d46e5dcb509ff24e00dedcd33aa1d55120041bc7620a805ff28390e3b191309f2b92844820ad8d9c49836747f97d5"
+                    "12fb764431f967d41a083225ae9c9891c2408a78932aefb61a611b89002401d472fd9957bb290362a027b4ffd5d5d54e83c17092d7ebad20e07515599500d023"
+                    "91084bb6e7040281fc86860607cff33832496b37d8d8d8681d3a74e8accf3efbecce8282827cf26ebd69b158d292068349f6ecd9b3352f2fefef959595b7e6e4"
+                    "e494711cc793e56576bbfd5f46a3b1cb9e19f3e7cf47b0efebabebc827ed0f02ff7ca51dca82ffbe956bafbd36ee1b5ea3cb98a02523b5dafe64e01f8983b56b"
+                    "d7f6dab96a83de0576edcaa8ed9971fd8cc0b4193380a7a96659d86f8803bcbeb150b1be095c0696007b0938310a2c79eb9928c6a121e548ff059c41b6102073"
+                    "91e380e518bacc722c0479115a8c0254b78520c40b60261d96d5c8803718060726b811d45800114a32c8f3308861d2b491baf34d0cb47a436083f4bc5afef577"
+                    "48684d20d4d782408e23a21b40544c0ffe95e07e61c5c7df30ff91b8cdfc1937c90b497cff339176578076c902ffbe1111813f0f5102fee94b8026fd138f8063"
+                    "719df4b3ebc738ac762a9c23dac1219049b48075c691fe53976db22f174d60dee21d5c195dbbe40280e033a10151816924b348957aedffde0efeb5d7a9bd76d5"
+                    "0aa0c306da614df91cd21101bd2168f69f0911904d0d38b884e3e21fd3a4fd0f96468c2c812fdeff38a3e78701f8cebafaf770ff35a774f97977b70e742b1c5d"
+                    "64efd67db8633a48e74f537e28e05f2f9b6a002e1e2363ebcf7625076b4802d8939000c58a350004daada2bcc1a07cf22a9181da0e633b5af791014a81596e37"
+                    "a29148cc8c5ff5ed47d01f4784b01c18a89b80bc9a7a39a6f95aa91b4032764027e14814cc262348497c05860f1f165bb97bf79e3efbe653817f3d11a05a0360"
+                    "202edca7af49002dd84f06f27bdae77fe7ce9d360c5e3764c810916198f5c908009bcd168c46a3ab1c0ec75b04c417f87cbe2fcc66736bdac1737e3ebb71e346"
+                    "6775757541381cb6937d0a43a190716f6907bff9e69bc029a79cf28a20084b5b5a5a46b12ceb1f3a74e8a6dcdcdcdac71f7f3c36c27be28927d8934f3e992340"
+                    "4eb8e28a2b066c603c55fb8f82d600d08d2c007b83308576496af2f7fb9884b4a112a330b9c92c933ef8e083b8766dfaf4e93d7ece8ec9fbc9aeb8fe40021990"
+                    "8e08987ac538e1d483c6c16ebf1f2c62187c510e2c64fcb02b2c428ed9042201e9d46e9f026b1e1851a229fc802c7bf00b22809f331a21c76aa27101580347fa"
+                    "38a011d844b344c6c94118956382d670842c0b601178e0c302a983a7401f7804ff510afe711d2e4bbc9c26d040fa3c8c5633b3345f5a55db12770dae732e91d8"
+                    "bc42f5018040fab3882142330c24f57f4b2608f015122016fd5fbbad8be03faeff5622ff67817fefcb48878141378005afe6de31e374dfb96bdf74bc8c66fdac"
+                    "19c88b01fc845fc1694bdf87ff1e743edc4640be49748053b4819237861600002000494441540d4980a3cf6ffbf3d7dfbb9ec3752b2f112e1ce9b0a47d5eaa26"
+                    "7e5ed39e81d1166a7f4c9875aaa4079c5a70990cf82780d24884fab8a34fbf16d4ab2e00aa79bb1604ab003899afbb6afedfd580797d2ddaf34ca6d5cfe4fab5"
+                    "2e00680180f7d36077740c7e923c2bad65c696259ff4cafdeb8808281fed039504d05b011c6eb7c708859eea57f7e5b14dac832e93c15891e881228b011ca483"
+                    "b50e2985605d2df878011a43f23876e6c431b07d7b0535a8bbeaa403e08daf57d1f5b8bdb66c02200150bd64354c320620d724937b33664c80b25c0bd4b843f2"
+                    "3b4a7aed8ac6f66f97b9e0aff0d13dd7c1d1a30b607c89fcde06a20298512b40feb0bc40d7c963e6b6906cddb27ec35698327e545c1d78dc59fb4f84b56bb742"
+                    "4b9887d1a34740edeee48d674d20020e23077f38ef50b8e7cdc5506836403e99424a60bd002fc2120fdcd3918b83eafbef2275dd7ac9b130eeb0d1f0f07fbfa6"
+                    "dbdc15d5501b8c424b840781338297cc93b901d86d72e0bc640440ec3ea588a4cfb7b5d1747b9221919f4512a0d9df7eaf5173e18f44991c872386f0ad0e47ca"
+                    "cf21d0ea065b5e7baadaa0cf0f5e9f8fb19b8c12ab2100bc8a9b809e58400d8e950cf040698fea6bdacd2c9db9b952aeb3ddc2a9af48804c080014d50a401b89"
+                    "bb3f2c012e220f459fdaef570a31702ff49cefff79e79d6730994c4504d8e3e8def3dc73cf25bd4fd75f7fbd99e3387c294cad44f6ecd9e3fbf1c71f53ded36b"
+                    "afbdd6c4f3fc74f2be9cebf7fb0b49fd5f8442a1cf5f7ffd75dfbed2d05e7df5d5ecd0a143c9eb34f2f02fbef86231c17115e4fa071409a0a6fd43f0bf352a9b"
+                    "025d30698cf4e6a61dfb34a8e84f0240b502c0f812f45cd2d8f463592c879affde00ffb47f1a378e9e0f6392f93b2d1110eb337444c0912579d2b9c7ed47fdf9"
+                    "434116aa0c65c01696c0fbcbd681dd6a05a3c306ee4d641c81635cecc3789ee6aba1c1ff5896faf9532b0002fc51f39f67b3805f9068305abc1bb96623b82c2c"
+                    "f5ff17483f284802347943d4f79ffaff23012020e08fd2baadac0856545ee03ad2d78b519eba05380d0cf84221585cd5cad827ee2731647ccc1591732d2060db"
+                    "6c25e724c0d8eddb20c75d07ad0db5b08935d2fad399fec7891aedbf1be05f9b16500bfed1250083fe650980be134a02bc9efb87a3e7b6fd69e1d3aedbd80844"
+                    "d01de0ddbfc285e7de056fa0558064049368060b5a0c4c9fe33f6bf93afb4f821d72965f235c8944c260bbe68411a65ed39c09e80f35cb81c32c05257101ee3a"
+                    "03fe3b02d5838104e8cc79e275abf741b502c0fb83f78a060cb4dad3dee7a4e44b1acb0c2d11d0d3922c10a0ba9e4290d1a3fb0a94675d0094310e027fad20e8"
+                    "f75555c580bf2aab36ef8006c6012ede0395cdc1d876240d8a5a76001a1d8e9835033621090001da41ffb04c0eb917d40481b36a320a98b6c9db2b7755424355"
+                    "bc5619f7d196557fabf31d3b2be3eac0e37df2f3fa58f9b55b137dedf05c51c2a204a308e06ff4ca6d0a663aa0df80723cfc3dcb69b887c068e888043874e450"
+                    "983a4e7681dab678279c7ae01858fad30e301414d2606d1575f5501b8a82b7838721bb0268dc7e34e33d2985c681733a21da925c09db8ca68eca7eaadf228274"
+                    "2413cc367b928f203e3186352f373e5aa4868440328155ce4f0ffcb51725e17194631797964a0db5b50c827f4a9078bc802400ce719dc7edeeb7f6fa9c73ce89"
+                    "2dbff7de7b095600b8fdbefbeeebf3f37a3d09c047d04fde2ba92703ffbdf3ce3bf80174e807f6c4134fe00793b1f9fe534f3d15b9fefaebd70683c13d46a3d1"
+                    "44304c2b19a8772952edc9279f6c1e376edc48bfdfef217534bcf0c20bc2606868c9b57395959587efdebdfba540207099d96cc6866b40a7c74342201b04302b"
+                    "499b75c5f79db5db128800ad7bc04c7f2b1c3fa90cda6adac052ec00c664829268233cf9dd36b0f89aa1c0c4013f7a0678c64c852104f0b3b905b06bd7663236"
+                    "6d8150304cad02722c26d2ca452809e0b45a800f0a04ac736040ab356061bc8d854a4f8866004002a0c91ba4fd4d3014a681009100b0324ab47e3e0a7eb2ce4c"
+                    "c60092122450a0e96b2568098ae0341a6076599eb4869463c24110db5a680bcb3872e8be82bb1186e790b235e4fa0d5c9fdf776d5a403abef93a00937fe3c882"
+                    "ff7e123e075cdf7ee0fae70167fb7e7de7448788d193c2f89ab99448ff4630a2cfbf6006ebb20df625a20372441b38ee5e3f382dd80de9c07f47803fe1e6f97d"
+                    "31709b0ad8a70afc974efbaf3593d76bd8fb3340a0f6f82af8d75e63b26080a9c07d2a57809815853ff5fd4f450874e5d9f686247301c0980038cf249e4056ba"
+                    "275ad06fe618e031600ea68313448860fa1c2340b9cd049bd66fa75af35dfe30f87cca383c1f817c3d6d28703d3eac90290ff28578e7f7b6a8002d9c1c1ca560"
+                    "fbc6d83a9c50d46db4ca601bfdadd611db57c31d621dd6482b54a4892d1e34c99aecdaa0121f430cd1eb7a60fe2fd4e2214602683e2b9914e8d8f3695b6d1d34"
+                    "3537012c01688dc8f7cf4bced3ab901ea8fd0f8b6cca313f478ecf2b29fc7c040c3b5cae4e3d334b7ebe4cdc9101bb5e4794e07b4f065a88c7fde4387667b218"
+                    "23c99b482ccf711ce4e4e44862381457b77e0facdf96c49ac162e460f8f0a1a8dea1a05f2501fa4a32d5fe23d84712402fa865eb2deddade2c9d250d520919e0"
+                    "0fadafaf7fd4e3f17c6332999e824ea6d8eb2ff17abd82c3e1586cb3d92e33180c8bfc7e3f6d08aebffe7a66ce9c39e69696164b6b6bab40a6d0030f3c10edaf"
+                    "f354fdffa1a149cac60050b4ff571f08cc33cbfbc50a00db1a6c7350ab8fdafd8eda1fb55c7f1001c9ac01b07fdd5ee38361253608d7b481b9d00e4f7eb30a6c"
+                    "16338ccbcf05c66c06774b0d14bb8ae18051451030dac9373e0eb6eedc0252a891a6e71322228d19802480c8901e07d300628a5996a5216b6a24d2b746454a48"
+                    "236120a07b1c752588cae6fe820018f5861531b08044cb3486c9d88494c9b31a6940402c4323fc47253051eb00f23b1404c648b6bb495dfe36ba8e7737419431"
+                    "92be1a090073e6da7f942e9afba7230110f86398902cf8ef7bc1e8fd5fd686a409390698fd0fc703a38e86cb0ebc1f9e5afe27b876daa9fe0b720bf9a90b3e77"
+                    "3d8a6e0092052c48029c7a88fb7275df414f00acfae61d66d2cc23253da84c06f8536dd783d86466edfab2e9d2dc21b0467702d5a5209d797d7f9200785e78ae"
+                    "6ad0be7456002a09a0b5025025951580f6beeaef7d3a4240ddb669d58fbdfa82a6b20248262af857f7eb4e7fb5af8e633a04fdac3cf0434b00d480c7e9e1d104"
+                    "9ff4e4664cfd2688316e094de5116c1698e5666157c9f8f6e7cb105067569b0b2f268f4f2499c8fa2d1367c3d0a51f90f21057c6a6d59593f5365d1d369d2ebd"
+                    "b26a278c30c703751f01e098ba90b7c8e01809021404fbf568c56032809dd4e948c3e46f0f1b3a7401c0008037ce026852c63f534e0658ff1940b3a2946f20e3"
+                    "91b54da4b32e94e70fac69df37c7d91e242f8eacf0f9c0ee728128744ec189a03be84dd4da8972143ee06c56e5473ba8772ae48128f04ad97892c2603081a7a5"
+                    "256e1d6bb5821008d2f34ee699604be9cac0c4e6b9b48c9c4ec9edf1504d8dec9aa0bc353e5fbf75923888d65b01682d040682bc3e808277ce9f3f9fd9b66d1b"
+                    "dc76db6dbddac60e1b366c4f2814ba9165598fcbe51a34ea690ce877c92597ec44cdbfc96412c9bb2562d0b7830e3aa8a8b4b474e661871d36b6aeae2e545959"
+                    "b9fa9ffffce796db6fbfbdcfdd23d0ec7f7fa529ca827f8d9c3a14e099e5fd76782d09d0df24a47fdb367a5c6b59b9a46aff5522404f02ece769811c93116a3c"
+                    "3ee009d82e2bb4c2f39faf051b5937d26c84fd863a615d930482d10a134b8b2062b0d0be644c8183f4056360a3cd4235f06e41e1c318320e08f928192011901e"
+                    "6559309201885132405b3002a1084fade4aa2d3960773752c06ee5e4fe2ca490032db65c3a97682c1c09449fdc49a31b01ba0104c93887dabed28038a4443040"
+                    "ae2d4cdd0f04b707787f1b6cf563d53c04abab62cf60fc91474ad09e1910b6fe98387e964e6cefe6777d01306a1f0ebebcb7c809a596586ac0882107f85c2e7f"
+                    "c663f0f68a1bed171ef024bc24e5421eba019c32c8817f4a20a112002a90d49b9d270b38a7353d0fbb9b53827f3dd8edc8f71f41b4ba8f5a1641b51efcf78715"
+                    "40b273d0a737c4734e76be9db9276a39736e41fb603dcd33d03e2f2d31d05902e09809bf8a9df3775bbe6292add76f43d19300978487c495c318005a02200bfc"
+                    "7b87005005d3e3a51c7c1b22f7b41a9c941c383c8787cf1af97bf465eca3c6dce3afd8714f26c7728c9d42cb6110bf57eeb8f49eae5c5857eab09bccb4dc50d6"
+                    "0f0632e2d810e052ee97698ac3934782f4e409edbf55320083ffad55a2b5ad6b03d00700446d7adcf7ac007ed4b4d373a52440e69162d1475f7ee3db413cc659"
+                    "a1ab14028023839948b89d20548f1503efe498bcc6352b4280bea021224c6633359b440240b536604d9a74e78c4cd4581d8924aec5983cf65b6bab3b6950a5de"
+                    "2001d2590120c857356877df2d7f0a6a2c0035251712037d1d0be092246dd82b036000f9bbdffd8e3de9a4936c56abd565b3d938f23e7b7ffcf147ef35d75cc3"
+                    "4356d2caf9e79f6f3ff2c8234f9e3163c6d53ccfcf743a9d21229f2d59b2e4e9e5cb97af7dedb5d7fadc12007dfe55b37fb40658b97d672c1ec03ed769a2f67f"
+                    "32198ffcbf59007f5c02cc863a1808c1000782200190f2be29f10126b43543ae4926e50bed36585cdd40c0bf018691e5c9230a60635304f63f783c448cb9d0c0"
+                    "158033cf898a7b0884a234e6cfae3dd5b0a16e3748015fccfdcde9690587d944d3ff71680940e6187b0783f299c972ad2f08b53617ed4bac389e2515da0c8c1c"
+                    "b59ffcb91df9b2e9bf7af6647d89bf956ea3d6008244ad0ab65bf3a8bb826cffcf80e095f9b8917e37d8487f19e0a3b0d9136026dff12789dfb016c436d93a71"
+                    "f7862d32ae69a9cf1200fba0201180734cef87a246f9578982c12e3115dbcce3ce4bda00d8464de8b0122d20b592e5e0ee1d69c1bf3640a016fcab6571dd4006"
+                    "ffea71b5e782cbaa1580aad9c7097f6bb5f9eaf56aad00d4407fea7dd2c703704e9896f133b029732404b49600eaf3452b8f4cc0ffe3fbff096e58793fd03969"
+                    "eb10c0ebd7a3dca01bc83e577e2c5c59fd5aecb7b6dcb5fc8eeedef6acbb4027251de01d5694730f42bb62c90721c194501eb3004c3f6012bcb9726946a0793f"
+                    "807b362efb81291e3a5aca1468f7441d534a87de13c288c0e46276f1a8c50843578faf0a02fb23df94b5d7a3ad32a0f6f2028418030dfc473bfdb6ccc12c026e"
+                    "04e67e32b040404ea324ebbf61433b98f6b7b93580de40cab71300387632daed54138281fbf42e01782c564302e031ed9a630a3a2b04dc9f0600b4598125603f"
+                    "ea8f2764b12ed490047c3e85c4c84dfb893635b5249010aa14b8f2e8c936b7b5f658bb8de03d150980e05e6f42ab5a01601e6e6d5eee7d5de6ce9dcb92817551"
+                    "5555d52c97cb753001b1669fcfb7b5a8a8e887dffce6373b1e7df4d12c099046c2e170eeaa55ab4e20f7ed90830e3ac8497e6324f7935a5b5b7f21f7741b76fb"
+                    "fd7d8efb2af88f09827f757ec687d9975611347db7940c89b5a18ca6fd466b002401b6b80a606c6b23f5aba7e09f00751be937722c16585dd902d3a60c05bf2f"
+                    "0090ef000717213d4104024109f8481842220b852543605c5b336c0d070142b2cb9948c6ba1e3e0266d2c79938965a0c444423cd6ed3188a40839df435d8b793"
+                    "da82ae7cb034d6814055f9124d579bef6e80e69c02b9539464b3b87ab24fb1af855a3922d180ab27045a60abb10404350686c27423f12d150c01e98c33605c4d"
+                    "b5145cb248ae87493fe2a4e0ff73dc48708ce48491a4da8a5c903a2201c6cd7024d4b86db5afc7f7c94a563a4500a0a881e230877cb7d8c4e16320baa53d67a9"
+                    "16e022f857454b12687de0b5daf4b80f618098fda7fc50539c9ff67a2cce7c7a9d7a337fbc2fea3dc2fba512249980ff8e48195f8d1c072a551c00bd56ffe8d1"
+                    "c7c6817c9504d0af57b7d59eb5842e2f7c415e875aff57ccf1eea1586ecdd279ddbdc54c9608e8394117006bb40d0aede69465de7ce625e682ab2f9370de517d"
+                    "08dc318ddff71fbcd0e5cea92b75d8a26e88300ed8113683b9079391b5037c6d07cca705fe66c58c32a4984e2278468d3f463ec6c106a63cf22bda05bb1217c0"
+                    "a701fb09df31d98f9af06b0664d4ec1f7d201936e36bc1634a1d7c366a16005abf46f0f878fea29272507bbea6584601b9eee6a69676c223495ac188101d90df"
+                    "425fa60544edffcb29c695fd6c0560331a8d878c1f3ffe668bc5327bfdfaf5cc71c71d5759575757585a5afa1cd95e9f6d35538bc96432b4b5b5d9198631d4d4"
+                    "d44051511198cd666b3018b40c1f3e9ced8f73d206fddb570300a2e69f7e5c571f08871d70382c5eb108d4df180b802e672d013ab8891c05c6dbf38a20b7b69a"
+                    "82ff10f5c31761075a7b917ecdd3e40163010322d302a25d8488c70f0d4101225e2fe94123d0963f028c4346c1185e801d421348e110ed1bad068efaf38bc84d"
+                    "917f222bc9718a703c2c0831608ff3505e0118dd4db1df51414e35183b4dc55aa131af186cbe7637b720d6a78d4d43f665c8989b197f00048e9e057c450588cd"
+                    "cd71566bd5ebb7246d8d63e07f75fcc6911b01febd1f48b7642d01fa55463aacd22e5fb0479e816ae2ff521f9eff7ef90766846f36b62ceff6351af4e05f0b18"
+                    "3b2203b4e51206933945c0f10185e58b07ff086eb5e0576f069f4cfb9f2e48607f49ba207f7a2b006d19edf5c6481002fa55122076bfc83d4c778f3bfb6cf499"
+                    "0054e08fc07e6eaecc8c2398bffbce1a4065e4db6e19d87fb3a506eefdc7b109eb63dbce2a8b81ffef772ea0f53da7162065d5baa71ffc3c251000ba6c099005"
+                    "fe3dd8b97c5bd7c61c56249bac7fdb22a6f48d5fb362d380be214b9b7ccc5832c84333427f247c4f77b5ff59195cd2512040d5f45f2b680580922c30605f80ff"
+                    "4b936cc3f555686dd50f03c8f3ce3b8f7111292f2f3fb8baba7af6d4a9538dfe40805fb9726539593dc7eff77f71ca29a7347cfae9a7d93638850882d04600ff"
+                    "f2152b564cf9f9e79f47e7e4e4442391c84a499276b8dd4aced47e1034fd47f08fe900f7693975282c325f473eae45009f54f57b2c80812c18440fad00f6bffe"
+                    "1a602c669a6e0f41fe8ac79e04a3d9000104de1286ab930023bf94d9ac100e462150d7069c5300be2d003c67023f79ed8550087c013f70d57b40281e065cf150"
+                    "18198d420501ee01570198db9a40646417000cbbced3d04412343bf268d47f1aed3f06cc250846a260c1f84192a4718d9362c05e95b6601872301640b29123c3"
+                    "c2b0cb2e05a1a11ef8552bc941e389e9da0d5b135ae198c9bf0afea79365e4d49057c0d003af02dc4cba13e91cb9dcadba1a5093ffe4079312eef569d377a46d"
+                    "539ffc604cdcefebceda043667be14f0b46489865e165114e3d320937714df4596657be5de23f8bfd86c86d7c261c0f9ff8d6e27b142bb9ac032b23d96cb419b"
+                    "64a2a03b444087e1b0d301d00e3b44830d2c268e025a2df84f0586d3ad1b68e03f1d0990ec7af4c111f5ebf0be684900bc77bdf96cb482201e26c8a0fe08fdfa"
+                    "54e593ac3b6e4259d2f22a61a012013d007ef7e541a8043d0c105245c6dfb47229836e0038cfa8f13ae8280935f87f7afa53e9fe6b4ee9d23976a78e51c6106c"
+                    "110c3d7ec33b63eadf54579f71599f7780a48e0904babcabdf3bb852bfab3101b4a440aa0c01bd09feb59a7e351ec01c327d2bcffb9c0430994c38b8e16c369b"
+                    "353f3f9ff5f97c4c381492bef9e61b89e33823ba0358ad5606b2246c3a02c04b40ff2704f4a30bcc011e8fc71f0a85be22f76da5d1680cf7f7f9edf3e6ffd871"
+                    "7e76219d1f76f705314b80ac2800a3be2ece0d60ca8cc9105db99c0673ddb07d97bc922c877901b892e1d4a2cce16e062112828820404d8b1f721c6610431190"
+                    "08f0c6d72d12e2211a0a43987c13e8d38f91f85904e965a3a06047009a9908042d4ec89b370f446f1b30668b1c9498bca94334231ec66683da57df00291c0049"
+                    "1069f680f82191b2146907f202b5fd3f10d8b34f06b1b505866b819dc74303f246b76c4e3ec852be946853b2fe5ce9b711fc6356e27564b2777c7fab77ca1888"
+                    "6b7b9bcefff7c10ab8e1f207e0a49b9f86cf1fbe06f2cbc7c190b107d26d75db97c34b9fc9e4c6e32fdea123041ea0759c7ce4017d4a020cb19a245601c11cb0"
+                    "8031a48de4991a18964ca40f61599a4991c3df643d9e9891ac436b0ef4608c624607324545f9d960162a74f5a0bf41a4c01aafb82e18e9f2358dccb14a39a42f"
+                    "1b495eb55ddee0a06aefb4e07fd9243ffc67a7390efce73e7c0584fefb716c1d96e92e1160d0fbfef774be786d3029addfbfdef45d05c35af09f4afb3f50c07f"
+                    "2a122059947f15f0abebf0bab5befe74ae900006bb03223dfc1c54f3ff54b1005450fffd5d9ba8969f8f4e22f34db1f95f93aca72f90b20d6012ad03cbe80902"
+                    "95184022e0cdf77f47967e17bb5725934fc9b2985d23417a4468268014a282ff4c5d005459fcf9bbdd3eafced661e438b0726cf6edc84aa745cd10d09b6e005a"
+                    "f0af98ff53737fba3e4040bf0d00413f827f2401a691f9ba3e2401cc64e051505010a9aaae0e6cddb6cd63e0b85cf29b2720b6cd62b16c2283b3fa77df7d57cc"
+                    "be2da9e5c30f3f14e6cd9bb79d65d9e709e07fafadad2d4aee9fdbebf506162c5890254efa4954f37ee68c0f2569fe9972ff42c03ff99d35fd4f356ecfcf830d"
+                    "157b60f2a861744ed7159600e414016377c1e8630e05d6e502c6e1803dfffd1fb4064360351820e8e6c16635d280b202017fac20813f14060bd93f82a9fd08b8"
+                    "612b3641c0eba7b83dd76005d385674078e35a90d0b58ca60764e3813df5c927805288d268ff3415312f11c0a97dc8f19f17120986fd66013f7b26083fff0422"
+                    "755b63e24903dc47c944a48db153b7792b8d27c4a4fa622567fbe92144410ee1800ec6dfce7ce9b31f5710a03b176ebbeba1d8fa3b561e0c0f3cf2007cfe3040"
+                    "4bf5363aa17cbc660c5a06c8c0f0a8efe2ea7a2e580d5b373da412077d420214988c9285e5684ac55c8b81deff42ab190aed26084504287098e5b83f9872115d"
+                    "ff58d99d830ccc08689064370d519ee3bd6ef591f7c564809640186a7de4fd3000b8433c84c9fb82c76a8e443b7d4d253693141404080683b1dff581ae9109aa"
+                    "e63f12897c8acb0c11d2aeb3a45ddf8f2cee54b7f794254022f8cf4f00ffc7fff667f2ab105e8fac8b6dcbbfe208587d08c19cbf6ca744406749008336523c06"
+                    "8dd3fa8977870cd0d6a3d7faeb45af1ddfdb05af571b0b412b78afcca682d8fdeba967405f245dba403532ff3113404ab50e017e7c1680f6f56a797d0c8164e0"
+                    "ffba87a6d079f1d8e13067daad74f9d7d71f0df51b3e95b22440e7c633bd4506a4924c5d00fa2b06007d1f49e763c9120059d1c8a245ed1abec30f3f3c06f6fb"
+                    "5254edbe4ef3afc6008803ffb43d257304ff6b151200d7f50511108d46cd35b5b5c3cd26938d80d6354e2264f01320eb37e4e4e4bc2d08424df68dea589e7ffe"
+                    "798cb0d9aa4cfd2efbbcd9bf8e084012404f0c64a55d38d61837c850c13fca8ca366134414a65b23ebd7537f256ed87028fbdd6fa1eac9e780f7348199f4c3ad"
+                    "7e81603e896a7923a21c792642e3f6e132039ed65660c251b2ef78309d7c2c44366d00c9ef5580bf9874c4d34040b9c94ac6b34639bd1f0569aa9a5e0ffe1d2e"
+                    "1872da892079bde43cd7c9ee0b0943a7f8e113a3a40eae59df3ed6b1d86d106d4c8510f1e6801c1505c1ff49645aa1cc53086afc3f7f780701f71003f7746c7c"
+                    "5684ac8b770d4033fff133e473daf8c31b71dbc64fb2d07523f63fa64fdf0d519235f96d04a863fca1e66004c26485892c5b381e1886a79a7f8edc57fa1af10c"
+                    "881c9235e47d888ae427d99fb48e412482c8b3f07b42e4fd10698ca196900851a1638ef4c4ebff8f71afff995bb2f0978480b456f2ee8d2ecc810df56e985c92"
+                    "0b3b9b3a6f61a931f90f373434bcef72b966caaf18069d1499e6e6e65f727373f727fde1676622dd2502547f7f04ff7a51cdff8f0a8e84250f7d88940605ff8e"
+                    "71c5b13291455bc07a9b4c6a221130e3c5ce9100063d40d4468e4f1534aeb38229ecd4f480fafcf67a72404f060c74edbff6bc525901a402faaa68ad00b4e9fe"
+                    "7af219e8c17f3222a0a375e9ca22318056015a0b8174e01fe5d527bea7f32e9000aa292a930148de17c8805efb263ae302a002f8ee1c4f750138fbda3f4aef3f"
+                    "f5ff32aeab48f440061e4d59d9c764d7ae5d710440b27800c9d6f5a6c44800f4bc500c5d8ee927df7f946bafbdd668b55a8bc8e0666828145a44963f22039ea8"
+                    "d7eb950a0a0aea038140cd4b2fbd14cabe4d83f83bc8120159e940eca5c3dab300b87d20e53a60cae89118108006018cac5a2d2fcb88992ef37bf680180842f9"
+                    "959782140e43ed33cf021f0a5265af1cba4f210210501390ede3e5fdcd338f06c3615320b4e84732e8e79516513e3ca768e50d56079d572f5b1ec3dcf4d0a346"
+                    "83b4733b4404068c8caec9e40c5046ce25b2ec17105b5a32be7683c541c6a11b1330be6de4287a52815d150cf385dc3e4b27938b423c769fa63082ff3f03fcdb"
+                    "96e8fbaf4ae5ca764dbe6af63f7e06de0f8e02feb867e16c0ffa2b9701d8ba9aa3fb5d79f903f0e1933be2eaeb4d29b198646d3801eaf8f87c51494edb08a8b5"
+                    "67a91b802f12019381010bc78089e52811802f0055fed3b948c903991412a95b404810e9fa0801fe381725992cc2faf098f521597b5f6a33c7decb352f3d41e7"
+                    "fbdf7823bbf2b1c7e2c6f9585f8b37025386e441b3274c7f776a308d666ef5f56f389dcee904e00b0d0d0dad7575755fe37ab40030180c1c990c369b2d4200ff"
+                    "189ee739221eb2691512019d250110fc171a2cd0c4cb5d6b32edff219b1cb0646c1b9c5e9908fe55093ef421250184259b60f5e5a59d2201b223e6acf4882423"
+                    "01bedfb94931f907f8e4eb35306facec85f5ede62f61cec413e2f6ef220990957622a0c7ef871a03a0b32e003d212d0d9d8f6f6133a4d02064252b3ad1fafdf7"
+                    "550c005554b37f2ae792f6f05cd90aa0afe588238e60c68c19c30583417b3010309231cfcabcbcbc56f2db178d46451cf43cf1c413d90f6a100bfafd8fccc66d"
+                    "68ef28b35aff0ec1bf2a422044409102f8d5b93ad4a0bfe565a1b90944af070457010dde174a4833abf4e9e128018672f03e3e5a0bfc0f4aa6288dc9bf39c709"
+                    "0deb935b1cf2013fd88b8a211a09d24ad1e04fd4bddad858ed79f4092818372273f06fcd81da38ed91910000200049444154f532f89714bb7fb3c5ae372c681f"
+                    "787e018c742639f0d59a9527a507ff280f3cb294fc3f86faf4b783ff44c09f4ab03cee77c3e563faecbd283019240b79664602ec1d460e0204c5a30b00ba7bf8"
+                    "233c0c715868fac67cbb4536f7c731180d04a0b1c68c99ff4b18dd114402f8455e8028995afd617092fa2a5bfdd01ae2c16260c04fd64778891edb4ceab21ae2"
+                    "ef4d906caf7be159513fe6ad0b84298d5417086a7f77860080e2e2e2f356ae5cf9bfa953a75e346cd8b0037ff9e597cfd50094b366cd3a093d016c36db4402fe"
+                    "5b08e077907e7237d9ee33994c9dbaaf5af0aff7f757e5b4ed18f0af9d774f06febb4b021836adfa31db20f6900c54eb84be2601d4df2af8cf4a9fc85164faa1"
+                    "333bcc19e2a2cfaad06c80220bdc439a7bd046d057b5ff234696f4d900b22b2e00ea75a0cc76255ec74096abaeba8a79f6d96793dedf73cf3acf188abac54f3e"
+                    "f95ac8bede9d1334ff57b5ffc944f5fbd72ff7955c4a068b2fbf2c1300fd01fe5172727258a3c16823c32853381cae6b6e6a0ebffefaeb4292b17b5606b16016"
+                    "80afaa1bfb746c3267ce9ca4efceb7df7edbaf63a41bc69849ff0068f273efe33bc2f7ecebef4679d924fa9cdc52f260ae2b97af8119074c036093e80ad1149f"
+                    "9ae34bb07a9592f63b2f170a83fe984622aabc0511c5b21ad3f685860d8322ea021bff8ac4b4f09a3744f0c707a8c52c019cd90ad1d1a3c9b211989d5be2b61b"
+                    "ad36888402d0b4bd92fe2e993ab99d4008fa92807f724c05fc4742edd6c66207de8494042017f0ef2fdad7ddda8112e6b927aae1c32711d0c583ffce88763f74"
+                    "01d0bb07f40a69469f1bc63c14e80ff4d577030f06602809c011f0ebf685c1c4928ec4c48241b1e0a0c40e79ee51514ed718c1a07fbc085140570089807c11bc"
+                    "514cab1c005e49e5d81616a99580c639035c164bfcbd0f85281131d66993b67b0271f7bcab6ea0a8c127a0bef1e79f7f7e8e00fdcb8c4663c9c71f7ffc602442"
+                    "ce9a6c33180c0cf9fdd6dcb9736f25bf859f7efae959a7d3691b376edcb164db383556402656002af84f272f936b2c37c90303d4fe2713dbbfae82c0adcfc6ad"
+                    "e3664da22440c6e457b67bec3f99912fe7a7751a6586ebc77acfa02710541701d4e8a71c1ce8b4ff681d70eaf1d3b3f100ba2eab3b0bfef5e2a02c6bf24ea972"
+                    "d7e048ff8d9d023388de9ed34e3b0d7dca5cd75c73b5e5d8638f6b39fffcf369fecf7f3df46f435d7d6dce962d5bcc46a3ad25e583c94a974535fb47a2a03f5c"
+                    "00686c000df8efebc07f279f7c2a2b8abc391c0987ed767be099679ee1b36f4556ba2bc95272befaeaab743e72e4484a0cf437099095764905fc65c02c83efd5"
+                    "2bd6c2f403a62a01fa146daca83417ac01d6acdf10dbc7e5977dc555e0c8292480fa52044a8a106943c3b66d34ada0565896cbf8bc8d66d935363a6a743c9093"
+                    "a2c0988dc047e454da3518ab4027a593a7d279fd26c5e49f5c161f0ad080e5029ab2db6c2029679c374ab624a8afa8e8b17bde55f01f231a2edb4aea0030076f"
+                    "eaf5f7231a9f050fc28240c03a0b8516138df66f3118e2880249cf1c64201d35064539e684f2015f4026063ced045199cd22199401208e05f1774d20d4615b83"
+                    "c0ddebf5a2197fb4b1b1b18dc856b27ae39e3d7b5aa3d1a8c0f3e48a8998cd663a487ee185176efff5af7ffd7b3276789eecf3f58409138e47124010842f3ae3"
+                    "0a501f0d5290bfff461ad692a6c14c261f8da84f4a0268c13f92018c2b07c4cd159404404090891540366a56567a5c9efbcfff8bfbf45550fffc131fc3b76bff"
+                    "155b8f410011f8ab24400fcabe36c0f84f772bc82d2f4f58a7ba008c1859d26717a28d01d0d97d319de18891c307cd43cbcdcd655d2e57414141e189a49339fa"
+                    "a38f3e1abb60c18261a4ff18bb6b57c5f89c9c1cd2bbb25913ec1e101584f4b520d8c7498dfe8fc05f1ff95f89fe0fa8439bda1e009006ffeb0d42800c5e98bc"
+                    "3c175b54541421831afe89279ed827c13ff9de7af4dede77df7da6850b17bac8bb96336fde3c6e5fbb9fc9c0bff2bed149b5c8c172a9caf681dc7ddf3f2838bc"
+                    "1bb29295ee0c32bf0006b5feead497c7c678005b379d05675e6781f2d15609a7de3c1e425a6cd030d01e8b41fed0d21f5762ba3f56b6f0088b2235cfa75a1886"
+                    "89dd11f927139b2389c02619aca7ba00b3d3143715bb6442a0bc3c87827c75c275e34a5c742a73d862a480be4c32b1582ca55f7df5d57b7575759ea79e7aea45"
+                    "4992c25555556e24016a6a6adc64b9157fdf75d75db793326d2fbcf0c2fdcdcdcd5e32f9b66ddbb680007fdeeff77718b15dd5fe23f8d78b2075ed1122f8a732"
+                    "e90260278ea28b48026422590b807e96d9450ed8e98bd0c017479638a5bdc10a20e900fc89ef29e0d792000ddb77c30567ff975a0da8a441d60aa0d3e226d387"
+                    "dda90081f39824c3d5be06ff5ae94a0c80c126b9b9b912e9789acbcacadc0d0d0d738a8b8b7fedf3fa5a488fb833372fff5b60a486d75e7b2dab99ed187831c9"
+                    "00056a1cb56e0048022010d10b5a01a841027b93080025fa3f827d6de47f145df4ff5e8dfc4fee03deab7dfabdbaf7de7b1d369bade88f7ffc63c3fffb7fffcf"
+                    "dfddface39e71c3319dc4e25efd2cc828202afc3e1f8f9acb3ceaafae0830ffadd7aa7c5e3e937f0af270254220ebfb7de4cbba9951bc698e3ceade0682961fd"
+                    "e33bc2fbe498c35fbb27a3eb5ef9796656801d86ddab95eb49f65164f2a1f81aba6f8d5855b93be97af5f811cdbafa8a5de92b9b3c527e8736eceaf3f707cdff"
+                    "312340af131d3a106f37b0c0615c00fc8da9ffe8958bd44204c9804094079bc9a0a46f94372157108cf0341c001208114d80be8e1a8e9a9af840f14309f00799"
+                    "7ba0e7e2545c046afd0168f4c841d7870ecd819a2d01985e960fdbebddf2bb4e8e59669749801a7fbc6580d7ebddd1d2d2e223e3301fce6fb9e5964783c16098"
+                    "4c5102ee4583c1c09a4c262369d7cdb80ead0228d0e638968ce10c1515153f90763fd7e97476eade7ef3ee6930e9f4b7dac1fc1337019c10afac50b5ffbe6d0d"
+                    "69e300c4480078935a0264120ba03f0880ae462e4f9dc36390caea161a9046baf6e061f0e1ba7a70928f666f210154b37e15cc53d78027e467a846ff8fadd7ed"
+                    "d383edd6dee2c39a8e2445f0dfd6dd0334ecae4e00ffeaf217ef7fdc67ef637753093657550f8a074a3a18a6b2b29231188d186db62e12890cada9a939a1adad"
+                    "2d2449d2eb647293a71dcdc2fbae09020c04f6480268d7e90509026d99de2601aac837fcad42021ca3f99e31467b5f80ff6472d5555799c92066a4870879271b"
+                    "7ef8e187bddae5e48a2baee0c8806d3f32a0bb847c6f2f5f7bedb52b9e7aeaa96e59da58add6bc68343a977cb7172c5dbab4b9aeaeee1fe4f7a7386eebefebc5"
+                    "180050ddd8afe03fddbe7d4102a0a0e65f05ff8f2d0943f3f70cfce54e136465ef158b2171cc14e2dbdbd7b1e652697bb876508eb7f73bea42f2ff07bd7e1c8c"
+                    "da6f67b998d61e7dff8d1c12001c3046391b84c5600401b5ff0495dbcc4665b42a3b05308c44cddb3944eca24c0a480c40a60aef62573cc9515deda50f10e701"
+                    "02ea034a9c084653562db3b6a6256e105dad01fe6a0abfd6d6d69f51834fc66101b2ec6b6a6af291b99f4888b4e15199c200d64824140a59d02d80de078301dd"
+                    "028ca4ef3491f6df6cb7dbc33e9fef83cea4063ceedc8f536eab8e04c83d66e35c00929100e80a40ad0036bd490980ce485f120052378800a98375831a30e716"
+                    "d9e0f239a3e0a39ff680957c587bab25c02be63ab8243c246e3e54d976e5fffd91d1bb0ef4f0fb36d8c17f3222007f8fe88983a8e979b482daffbe04fffb825c"
+                    "75edd54cd817e422a188dd6eb3e712d03fc26ab31e403a0b7eebd6ad41024a5a483fb3cee572b99f78e2896c10b66e9200034d14737f4a02e8a53fc03f6d4418"
+                    "66687575f5a31cc77d535a5afa14c856457bad90811d0ede0a56ac587120f9ee3ecbcfcfef769d6460682283c642f2fddadd6eb714894472d0c567205c6f5f58"
+                    "00a412ccb0a10a06dad45b01e0f6fbeebbaf57cf21a6ddbfd32c5d75b90033afe361d5930678f6456e9fd5fc67a50764f24869f17a3945e161530e943ab202b8"
+                    "f2fa729abeafa7a46efb72183fa97f2e5db50a80280f8c516ee6ac2603188c4cd29137aeb29b0de0e1a3a0d5cdf9235108f1980e50a271170c4c629359d1e483"
+                    "1ca331f6bb2d18a675e05c0be8cbed56697b5d1bd5f4ab6759ed0f76f87d2f58b0607e5d5d9d9b80f7604b4b4b10c13f69c3d12a2c48c07c84f48f940020c0df"
+                    "44b6635040ec3f3802fa8d04f49b1d0e8765dcb87147907566d20f6c623a11884a6f01a0caa5160b0d048842c17d1aa280dedfda261a03004900d4fe0f240240"
+                    "eaa1f74deae01883ba21773706e0a2a346c2eb3fec8212ab69af240186ae5dcba09e4b06fd6b63e07f00be6f0311fca75a5fd9958ad5c8f9dbc3867b30623efe"
+                    "3eb1d07ccf172922e89f78f669525f9001a8fd57e7680dd051f959850e29c00b502398e975cc1d51209d3375f83def112435103301f0eea8d19c63b7f3026fe2"
+                    "0c9c64329b1a0441584c00c306d2992c269d88c766b3fd423a92e0407d292b6a7cf4198d2a730ca8f6a9bcbc1cde7aebad2eed8bd6027d4d02e0b2363bfbba7e"
+                    "eac3c8bbb7c762b1dc180e87dbc8e0c5037bb9bcfdf6dbc299679eb9927c637792ef6d13f9dded381be4beb592c1e1e7393939184dba89cc57e7e7e70f886f78"
+                    "574353afd5dd19ed7faa749b6bd6ac91a64f9fde27efbe0afe710e2fee73611af62941edff8ebf8e81820bff06777df70afcb958808f9f580d577d512fa11500"
+                    "6affcf630478a72b560004fc1fba6117dcce14cabfdf7d10e0eec713488071331cf4fb78f2833170c74d0793a59e23008e3c6d0fcd2a10f0047bfddb090a02e4"
+                    "b0a9e162382ad0cc090e0d504f260e93017872b61152be259468e01816850412002fce178dd2badd0414ab00df2fc437db08f69104d0fecee4da483f10f57abd"
+                    "119fcf1709040261d4fc4b92846db79fb4ebc836500280aca3c107c8768e8cd1cc4af908eebf7cf9f22f0e3ef8e0d348db9f91f55c89d19a100700ad2402d73f"
+                    "4296f2e3480039d85f095c649a0aaf47d625580160fa3f94ce00ffbe2400fa02d46559dc01245a6dbe145e2731e6a9cc00794fb29246eca5e50491b4fbc761f4"
+                    "7f04feea725f807f2de8cf8404c028b521731e80101cf0f7f7f24b2e67ea1a1bf9024381d7e6b08a04f0b3c3870f17d10c9d741c46abd56a219d8b408058f0fd"
+                    "f7df1ff066d848040c141200cd88f5a9c71e7ef8e1d832020cfdf6746902f72579e9a597d0ed75ebbe74cde43b6be038aef1934f3ee991209bb9b9b93ef2fd7e"
+                    "2108c22f46a33142068bad4f3ef964d68547236aba4dad1580d642a02fe4c6594a44f12cf8dfab813fce55f06f1e710101ff2f826fed7638e63007209c421200"
+                    "c1ffffbba101e0f1e2ce910004fcdbd6bf4f50c7feb05892e03055e33b6da23c064d6109801afbc12c415e04ab814d02fe7930024b6f7a20c20346e2a73100ba"
+                    "3822c7608216b6fd38be7034361795f8822855be44806f66199830b210b6ecea98f45435f598eaefeaabaf3effce3bef7c8c8cbda28ad93ff689618508c07839"
+                    "06a5bc11b7937da2a42c4f2601f747b7808a8a8a1f0b0b0bf332bd4e04fcc13b5f20405f06fc5f0a0c1cb40960d9a416f8cfce7612205cbd1bbefedf9910faef"
+                    "c7603ce488f6fdd304facb3415e04020007a427b3fe82d006220e15763e1a3efe581e960b6024012205d2ac08407185e47cb6260c0acf4cfbb6cd134ee6a0600"
+                    "15f8e3ef8178a37c062769ede2b1b2200e4c1ee8c5575e5433e5a8a0430b3ec2ca34e00541bf6a0530904800144c31a602fd9b6fbe39b63e595ef2bef2fd4f26"
+                    "df6549eb7e95afbffe5a821e248c9f79e619accbab4c034ab646a55e7bd754fffd54960008f811e423f84f277d190b202bfb86fc67c804f8dfd80ba17ebe0cfe"
+                    "bf5bec43e00f478d9423c49fc7105cf737327f828777a40c082125e0df9fd77f01ff0625fd9c8a41ef7e5c26001ebd13e037ff880506dcb6da470b9c367d8784"
+                    "11fb3f7cb2fbd7d558158133afcb831f3f1e467e6debf5fb88d1e90572455110202a89c0913901c6e0e0580884c30474b3102513a3d869731c07bc498c35af98"
+                    "16922763329efc46a53d02fce66008c2e4072a70d0fc9f27f5e2b04d4d2189bf51308d5fb1d5146b5b4c1c9712fc7755d0673f2f2f6f36b9a647c924e28466ff"
+                    "38c75359b66c59e8a0830eb228e3353a61104049a2278b3102e9a2f23bad60403e3513004e7ac08f72d0263b5cacc97cf8a4381efeefbfb20b40f497ed603c64"
+                    "6c1cc8d71301eafa192fd642476900fb8200c824189bd403c718948281001ff8740b0d0448d9a8f0de139c19030022b0ef8c154037320064b5ff9d143397fe56"
+                    "f736e8470d7ff150398fefd0d19360c484c9b0ff91a7483857057fd3067fe72668a8da09beedebefd19af63b452f60cc9520c8c15f68460353df69771e78e001"
+                    "d6e9749aec76bb857422c2d2a54bc37ffdeb5f237bfbbb33104980f3cf3f3fae1dc8d402404b046027ce74c6892f2b59196072688abef0a75e1c27a5cac4a192"
+                    "007a0240b50240924efb9df6a664fdfdf72df9bfba2df0921160dcb95fc2b6774f80abeefa129ce477e5b05cd2f8076042b11c0012e7e7d577ce152030e56c79"
+                    "4109e682ee003fe1c251a98358a3b9fec76bc6c075676d02bbb36b63949a9d2138eea2025a575f807f0f2fc4e137f486c7157e9aca8fa14a230c548759cc0c18"
+                    "991fff58522610245b191a005002392e8028f7afc08b22cdb810152488480205fea8b4a1048072289e6c6b89f0f459340423bdf2ddaa781d83f5b5b4b4fcccc8"
+                    "c2e244b6a1360c278302fe0dca6f3a61f47f5a581675c8c068ebed8804c0e58bcd6638699b3276e543f4f76be130b506d0ae9349019915786d536dac1c5df7c6"
+                    "62baacd647cb90df1d817f502e665f93e903f1a41887ec3b5356ea8213670f8562ab31160b6030df6c15f8ab1afea41fa2b2ad0f5d0506f42deb8b8320f6e707"
+                    "80a61c413d4e08f0177ffe6e6cae4ef85b05ffa9c4a80bb66ae4fae635faddef7e6738eaa8a3c6cd9e3dfb82430e39e43602247f3775ead4e3df7efbede25b6f"
+                    "bd75af6f5b11f40f24edffb5d75ecba005004ec94005ae4f07fe719fb56bd7665ba0ac64a51fa43bd9043a056afe9d0daeba370bfaf7e334e6ae1df0ef634b60"
+                    "d55fc640d9995fc26f9f39196696db60cfa21af8c9286b5c039386d039b506c850fe36e5448045cfcb3f3e0158fc89b2012d00a65e9872bf936e7ebadbd75636"
+                    "da023fbcdb0ae367083d525f2672eb5d7fa144004e6d5181b9ea7737c3a8a9d3a1291265aa0261a6c21f644ebff606d8e80930eb3d3e66addbc7ac69f531ab5b"
+                    "bdccaa16326ff132c75d792dac25bf4fb8ea3ad844ca6d2513ee571d883017df78133484a30cd687a01fa77937fd5f9fbd2f2693897be69967de329bcd068bc5"
+                    "82c1fe8d04d0233b84a95dad64b2e35cf96dc2ed18fd1fcb633040dc9face270192593632238c709813a827c9cd4df384fb60ee7da65fd3afdef4ccea32b1600"
+                    "08a0bf27536e27004b6fa664cb7400aa1edf4da6a3c9b46620345633f2edd21da74ca04100c129334153f72b852f7eaeda7b106d07c0be87807f26ef58ba747a"
+                    "0345ba9a2673d0899af20fad0010e0abd600c9480214bdf63f9578c3bdef3e7fc61967b093264d9a60b55aff8f741a27151717176cdab4491833664c456d6ded"
+                    "73e5e5e5afe3a9ef0b03ae81160c30e947a568f6b52400cace9d3b6910b2be3c9709a5206da9cdba0064a577e5e1d9004b7f06f88d62ad7c980da4deb202e808"
+                    "bcdf7df7dd09ebd00a00255960c0ac64a5278800f4f5df7198039e3aa1048ea9db02637605e06643314c2896f979dba63a4a0268ad00707d524b804639a5dc9f"
+                    "eb97c2dfdc35f2378526fd5ab3feb927013cf65ad2f3b9e1f207d0158080f7ee5928160d35c1d6d558c79564ea7d6b47afb7ddabe9b6db6e931e7ae8217a6f0e"
+                    "38e00069c58a157419d7dd7efbedd23ffff9cfb8fbf6fbdfff5ec2a8f9eabedf7df75d42fdb8afb6debe12354d1f9af0fff7bfffbdee91471e79f1f2cb2fbf20"
+                    "2727c782d1fe51ab4f860da899a54100912b209315ad3d95e8ff68f96942d20009016403c838f0c24cd2ff0d14e92c01a007ff2a6061d28099decec7ae3d06d3"
+                    "01a802e5dcbf1f08240082ff79478e92c1bf46d66daccdb6debd47020c2622a0d71a1233c7c25a3f1b03d4dfd6b53145965dfd723f54f0af2501d269fcb5e232"
+                    "72b03564d05dc7ee5ebf0e1b1102fecf696a6a3a6ff7eedd2ed2e8c3ac59b3c068344e36994c5746a3d16dd75e7bed974f3df554aff8f4fce73fffb19c7ffef9"
+                    "b9d8013dfdf4d3ad0b172ef4cd9f3f3fabd9523baae9d31915d877e47fac96c572bd6d0180e07ff3d68760e2f8dba4d62600ad51725b244b0a64a5fba282fc9b"
+                    "7f0669f12d008fda64126071a07749804c458d09a02505526508e86909bcfb86145a5605bfc069d221904d71bb2fc80d0d2e58bfb03dfabeaced97cdff550b00"
+                    "757d46b10068437e26fc54ec8c5fb7807c59e7fc7ff6ae04bca92a6d7f69f67449d3bd052a8b2c16180404011d0577474745799801b116c741517f061cd47179"
+                    "c6e0339be88883fe2ae302838a8f0ac2a0e0a83f421da0200ac8d2b294420b2d746f9a2669d6fb9fefdc9cf4264dd2b4cd567adfe7393df79ebbe4dedbbb9cf7"
+                    "fd96735d979b2279470b7e4f8021006dad89747ad88c77a160ca22285ecf67beafae88ec6800be241dc93f8a006c1ec9bf701d1404962f5fdee99884c2019b47"
+                    "61201622000392fe175f7cf1773a9d4eed74f249a58c46a31413feb9730224a0e51fc97f5a5a5aa256ab55272525a949ad22b552a552a110a0e8eeeffa5aead9"
+                    "bcb03dd4367ff35d8a20bd24ff108448715124595c08c7017e448098850320f93fb0fa575073d640e78f541abc965f4c61003110017ce72501c8b404e2dbd21e"
+                    "91fffb8db95a2ed0835f74c5107dbe2efdf9689d20cbf2cf083f0b09f0853febff0de43ca47ec2b5ebdb1d80430146f23c0c0683f6c2850bd7b4b7b727b5b4b4"
+                    "009986d2d252b4284bc84761485959d978f2ed5005da7ed1a24592ad5bb76a76ecd891f6ecb3cfaabbf3dbf7df7fbff2e8d1a363c9ef3d7ef2e4c9e7c9c7eb16"
+                    "8d4693283efaf10b24fe58e84cd2eff94639805206b08c741b5ae60f04ad02382ce2d512112e21e0aa5708f9778b000814013047c0b43813bf994817c93000eb"
+                    "b67f73b2a1e99e791401c4bbe4e2067a017cf5da7ea836d1ccff747eb64b09e32e483a156c0f057fca9ecc4fd4b54a3a9547fee4b52e0e0388051300beb1e629"
+                    "da86aefbbc05bf33b9ef8afc63fcbfd0f5bf748f09ec36172db100127956709e59f3b1f87a03f80a07acb0edd9b6b1388fd4d45435299a8c8c8c247749c9caca"
+                    "d2925aabd3e9b484f46b333333b1a4a4a7a727913a89d49a949414f5b469d36e27fd2fc2ff55cabe963e28540f8060e45f4856e2c1b21aea713011603a44d913"
+                    "8091ffa75ff8c6d376b8c904b7e0437e9e17022eb63080188900e207dedf431fc0430989f35067f42f595743fd212ed1a99fc7226cbb001a50b6b7927fb61584"
+                    "cb9a6c0e485646d6354ea1502410e2afdabb77af847c20203b3b9b0e2b3362c408cc302eadabab530a5de77c515e5e9e585959f9f3b163c7160c1f3ebc74debc"
+                    "79c51f7cf0813994df4e4c4c5493fd8fdfbc79f3af0c0643527b7b3ba8d5eabda8938877b7e0a3e5b6eca3551f094657e38db3f52205b4fc33f27fac863c676d"
+                    "7f27f7cd5278de06f0fcea735404a01fa6d5e738d11b40446f81249f7a00a0088071cadf025c757bf893010623ed3b77eef44c5f7df5d55e643f5a6031ffa6af"
+                    "f9912e93e78c874f5ffc0f9d5e0ad7d3652fc336f179131176b05100aa2b14dc5d0f2f023a12c08a0594c47f496af40440622f5724d0f87eccf08f40377fafbe"
+                    "1969c7e556f54a38b5fd3764bb8e65b86da4d11deb7c28eb093d00fcfd5634ff47e8b28f61009f7efae953b367cf9eb56ad5aab5a43f256f6b6bb3e1507fb88c"
+                    "b4fd63f1e2c54bd1ed1f493fe9f3695004983973e673870f1f7e373535150583397d2d8170a802c04f5d907f8833c215ea71a4428cc2005e5bfd3dad4f355a60"
+                    "f7399ef4bfb4e5388c4d4ba4d67f310c20ac42403c1e17d78d7b39ace7210ff28e6a77b8e2ee6221b9dfbcf8067d7575350c18300090f0921731beb8f90e5e6b"
+                    "abbeb1b1914ea7a7a7d3654fbfb9032299e39490769346a339a6502826a2fa8bc7623299a0a4a404c97d83c56229c7f1c0fd6d3b7dfa7409d92e87acb7343f3f"
+                    "ff4abbddbe877c6cb0777a2a94df361a8d0ea9546a20bfd9e47038508c6820d356f1710f2e02d00f59172240a480eefea3462c25c4fff794f8a31080e4bfcedc"
+                    "f16c23f1c71a8500510410d11be28f35e600f0907f880cf90f052ce1261300fce503f0d7162ea43cbe909e33b3f833f23f9c747f1f82afc4672c0cf037cc2ac2"
+                    "37e74a2c80567fe17ca899fe3ba12e8421b983acf3e18bd590a84df7880008f404b8ebe1746ac9e7a7f961e4f92cff42a82173a0938a062cee1fddff0ba62442"
+                    "f1fac80f3a142dd7fc5879013011e0b3cf3e7bfa0f7ff8c36bafbffefa52d29fb391fe9573e1c28573fefad7bf2e1b3870602ae9eb29305c003d0666cc9831f3"
+                    "e0c1836f93e964d28f2bea4bb1ffdd1500444b6a98c0e2fe99ebffb074355c9799011f1da881276e1be9b52e0a01cc0b00c300beab6d153f567d5b8c1092f950"
+                    "bd14a2fa3fafa9aa8a3bf25f78f528fdfa1fdcde30e799574c83ff0dce37d065e3c60f86833b23732e45454552a552a9b0982de55567cf9eb698cd431b1a1a30"
+                    "590c979393d3a656abbfb45aad25ebd6adf3fb651e356a14860ca8c9c723f7f8f1e3983b26879490c3009a9a9a2ce483b3c76eb7ff8d1c474a7b7bfb81b6b6b6"
+                    "16f1110b2c0284639db0c06df5afadedbc08093f8609a4babd019820200a01227a8225257cfdd1ed7cbd3bce047161dc7f34720060cc3f1301a68212ee81ad51"
+                    "b91ef14c8e7b83409e1f38bc23024758c173ef4be739fcb24901fb6327cbf6f5ea3c26ddf118980c8d304bbf01d01b00493f1278b4ea9f38b800d2060c871365"
+                    "57d075ef7a78a34708602eff68f917baff9fd8bf1d4a8b3f02736b6463fffd25ee8bb40820cc2dd01d581d4e70987a6e0b41b7ffafbffefaa5fbeebb6f1ec6fe"
+                    "039f3f9823e45f87d9fe31e11fc6fc63fcffd9b367f7e874bae424b438f551842a00443a915f2c49596c094e261fba8b967f5f886100510117e16740d28bfbad"
+                    "df77fc2b9b2dcbd6ee3cd6f14c24aaf456a70b4eb4dbf41393d57a6cfbd168f19ad64912f4f91a74a18b8c0700667c25047efa6801200000200049444154b88b"
+                    "730d713a9c15b5b5b567cd66730af90eb4190c86628d46f359626262c02c866fbdf516b760c182f33939396bc847645a4343c32e97cb5513eaef6fd9b2c5f9d0"
+                    "430f9d93c9645bc807492a91482c1f7ef8a14d7c94e3172cd91f927f612d84204120fce343f1bd2fa26f03ddff99f5df1f301480917ee174a4458017e1462e1a"
+                    "e4df1f41eecbe43814f28f60a33be0b9e2790ad77de18517fa659fc6dcda2421649d9b74073fef309840a69d47083fa5d8b4ada9fa242d88d262700b012a00cb"
+                    "22b2de4cbe3fb4bf838cf3e4bf491487c304b4e0733c60d7ae5d2f4e9e3cf97ef27cae22cfe94377df7df7afb55aedd8ddbb77bfae56ab15e8f58979a0d1f2cf"
+                    "b6bd9805808b5104888b7f58a38483744e02634767d0f9bc5cad270f8018061077f789a41702425c3d57811cfd9364e85ed6bd0cb5bf1b95c37dd3daf12a29ad"
+                    "39d7e93a15e40de4fcb5872a02608dde00d2a11380e6b33abc9b2e730e1e4fa769ed6e4f53c860d8d0c170f070f83d000a0b0ba55959599ababa3a9dd5622db7"
+                    "5bed2d4ea7732f21fc871c0e87a9b5b5d5b071e3c62e63f9097947f7fd77c8476403d95f734b4b4b73778e63d5aa55f84f1263fefb10161a019e7774b6e87b92"
+                    "03d2071073042c85bfb8f8048114fd50da199b99eaf54e3c5cdf2276744344b42dfd48ea7a92bc8fb9fda350200c01c07df575a218e87a0422c77de57cbbf37f"
+                    "c6736582070bff88e7f345ebff945bf541d6d073bdf1026022003f87fdac8fbc96f9db66dd72004d4a1a871e01a57b78d2dfd536227ad11977c7f0633800d6b9"
+                    "b9b9696565659f141414cc21f5bfb2b3b3d11340d1d7897f4f04808b490488e93f8db9ffd3d87f52d63e311d0a5fdae1a911180e207a00441c5c1cdd8f5c34ee"
+                    "cd3b06eae8ef08870064c021f4665f92ce154eccd7affd110097174cba969b70cd6d70c9c8d15079fc28ecff6e4ba78cfc75ed76b8310580890048f68542009b"
+                    "0f2602b075186e4c71c0c65a7ba7631c2239c33f4352a9de5ffb41f779005470778c1eacdf7c943f8f705cbb3befbc534248bbea54c5a9a132a9cca952aa8e92"
+                    "ffda05abd57a222929c9b479f3e690efa737de78033598267711719103493fa1385ca0f8fe4009024588e82d122452cec53963de514532c808702cf1147c13d1"
+                    "6b110a49f625c71783e881c0500e06f4e8109e273b575c879c6b9f21ff55557cf2c8dcb1b3689fb1b722404fb6c1a1fe30d3bfb9d52a92feaebeb5edbd57cc19"
+                    "b1674200eda316143cc272fc4532d95fde2f2784d48facf97c7faf8fa1273eb27dfd068cf9f1e70dd27acd33d2cf6a11fde75e88b7e369b03a80f379fd9cab28"
+                    "a3e43f18500418a7b050e22e24f5bec45ed82e2c8cf463c1fde0fe0261e3a11a7daadc3bcbffabc5a73a5d3b8d3cbc21000683016a6a6a94cd4d4da6faeaeada"
+                    "8a8ad37b08f93fb86bd7aeb6ee907f112284c3fd1d3f0f1274fba7c00481009e0481c22481fd0568fd3fb44301acfceb96964e1e01fd115308f998e2235afb6b"
+                    "8b05029157b472fb8a00fe201c2d20d2d858792462d7ab37c318467208c4589c9b500cf00526638d57f2bff6955ff89d662240b03c012244f496fcbb2ecfa7d3"
+                    "581b96ccf2949adf5ee7358feb862a16845300e8eb889b8777da40addf76960c500c01880ad6c409218fca6f8592e3ff426575a7361401d0fa9f357068a7651f"
+                    "9d69946061428090c8335160c5bcfb68ed4f101092fe40c41fddff67fe2ccff3956e77baa8dbbff4cc01aff5701d3624a0c315de477dc78e1d9c4ea76b4d9229"
+                    "cf9b1d8e637979b9cd9f7cf2894b7c84448402b4fab3047f5850046085917f6af5778b00fd91f833f20f05b5b036f5204c5f341b96d43c268a007d10cced1b45"
+                    "0056fc790004cb1370310109312b08bc1678ee4cfc084698fb22d8708fec3c85e71acfe4bff0f1adb446cbffb5f72c871deb17f31d3497829658a0bac222a93b"
+                    "275aff430526030c07d0134058182249fe130e5651822f84a9ad097e9635d6bb3f1106214026de2ad1c3a2e4646e864401cbbe3b0d6c240014013011a024490e"
+                    "0352541d9da1825c78e9dd7d5067b1436ea3157249dbe564fb9546a3f812082fe693b2d85d8ab0bf12e6fd877d18bf5ebdd04258a7cde7e55977ae82127f2c38"
+                    "ed0f48ec7f727b5e8d030b64a9e4b43042bf75f36a7e99825fc6c402beeebcbf5d06a0eeffd367cee787463b73044e73297499224da26f4c1b009984fcb31c00"
+                    "88d31cfbd7f1f9f40cd53564dd2cfdbc079ea25f78df30066ceb6e78c0c68d1bd1c5a1e5da6baf95bcfffefbdd7ee9ce9f3f5ff2c0030fa8a552a9ca68345a6e"
+                    "bef9668bf808f63b11c033dc1f0213febd09c11304f6070c4a6c714f65c1da9af3f0def28f01c60c033872aa5fdf33ccc25fb201e0a7e5000fefed3062bc7525"
+                    "79a73e0930f51ebe6d8fcfb706ddff1335e9603237c6240c808900f18292b307b8230e198cdc53c71d9f9215d6ebd11d0b79a0510f62354c6928605e1ec1ce13"
+                    "cf09cf8d91ffaeae573c853da8528751f21f0b54fcf22a0e48bf6b48a21aa80b6643bbfba97781e4bbefc53e7f08189aace190f83718ada09449e97c85d11c96"
+                    "6b3767462177e66c0d9494ff5f54c87ff2f6ef3b91ffd6d7df824c327fe6eec91ddb6590efe313456070b4411eb963ba1b16d01301e06250e1a34aca28f15728"
+                    "204fcabb2daf8244a8f92fe9e0706ee6739a0f03be4c47d39bc1ec1617bcf2e9319a2624d7cfbe441120fcfd725296b9cb9da4fcbb1bdbf6b9bc18dd315997ee"
+                    "2b96601e0046fc59fcbf3f4bbea71363530b1297c9e834127f8fa0e026fe28040893070ac307926c32fdf4e9f3f5f8bbf6a66a786cac1cb42a0b18da9d705d1a"
+                    "4e37c2418d0e86e86a60e6cdc3f4a45d8fc45fab9292e583f5abbfab824cd2d1c38708bd1710ac767b31500100f615f7283f407171718ffee7e9e9e98984f8ff"
+                    "3c3737b7c06c3697de75d75dc59b366d328b8f60ff1201b066420045a3f7b2fe8ef70affc293ffba265a971d11af0962dc6a4262d968c19bdcefdbe55d082b83"
+                    "a6c2b1e35f44e5f8060c18001f7ffc718fb68db475f868f58f9c4ee68223eecf4c24448050c1463d10c6c8f7150f80ae923ee279f90a00c2e4874b962c81152b"
+                    "56c4fc3cd0fa9f377aae87fc2398cb3f5afeb15757bce149983eeb55f1c5d307c83f7dffa424417a562234d699a0c16c09ab081029e24ffbe46eb77f218c3378"
+                    "a29ff7f6b770728916b2dde45f9d9ae159a7d96180e11af7b64f14755b04e8ae007031b9e04545047870b19ec3de7ddeba37e8fc87160bdcab565331e079a7ca"
+                    "7be5960e6a8682c1761bcfa2ccbff9bdf73ec9b1bff3aa5eec284606ff0ef3fee2e6ff74bb2001e00895433f2257ab4f53c8a636d91c25589f4cc92ea1a9e8eb"
+                    "ab61aa56a6bfebd7b3f5befbd854cef7c4af7888b7e8ffb06a7ea7dfd15d3917865d7ea3d7321405b03dffc0bb5e2201eee7d4c16f68db377bd779eda3eedc5e"
+                    "4afe6f1bc8c1e9e6ce895d86e8147edb11d3c7e6c0f7a5753031b10e0ebbc50b7fe10bd1c482050b242d2d2d39c78e1d5baa542aaffce28b2ff6c8e572cc3074"
+                    "4a7cecfaaf1020c21b07fe56c74fa0e59f90fff1578d21d3e275f1e038b257528e055f0dadff5229efb24c6ba72da25e00480c038d791f0c15151592c1830747"
+                    "ac6fc962fe77db7831fa4e751b3cf6f47eba4c39631d5d66dd3e57128ef3c73a10390ed53a7eb124040c05f170ae48fa17bc701cfef9c79130e926defb4a0359"
+                    "b4be7eeeff8214e4b06ddda31111022a665cc9818b83f595e70821e1205da9a03598ec808ee61232c95d339903ad12249fff57fc5e04815a26036da28c927fac"
+                    "1be2dcac82e45f962c0787913788f9b3fe6b57ac87e6253321fbbdad9dc83fc349731515011a6c866e8b00fd3904202ae4ffb74585fc8c5b0040f2cf840021d9"
+                    "4730c22f842ff93ffad35ea8ae3c055367dcca956cff527c21880819e8feef6bfd47f26f75babeae6db7ff2bdd560d8d1903f8178f5c0a2d2dad909a9a426b5f"
+                    "30d2cec87a3321ef580b9723b9471140d8ce84001d99c66d84fb11ee8b4e0fbc126020c0d7647e6882893f5e6b879740959a0f25a86cb39eca4f520e133ed4d8"
+                    "0353493b021e58f8422c4500954a05168b457de8d0a1dc23478ec808f9cf216d6af1ce14210260eb998ec777c5cf5f87b21a80cb9a00ca5691efa52891f508c3"
+                    "2fbd099a9bab681d2d2f002184965eb4fcfa02e3c2870e1dea4598b76ddb06e10cb39d79c918ba33b4f863cdc87fc69d3950bdf8bab0f7a18259c80359c7e3c9"
+                    "321e0a69ef6a1de1b08ebee7caae433cc36ce445c814e5108f10b063dde2b0890015736650e2fff1e193e02457d395a2019d5a092627460070205110c24f96a3"
+                    "17f05bc64650b491f65ffe9c5e775108085d10b0381c714ffe7d493f43e67b9f7b8d00ec8ffcf75604082600c455ec7204e0effcb8700b046faf594b493b8c9e"
+                    "48e79f3cf43db5fe3321a0c6e9ec240408b11cb71500c9bfb016d13fc4a4702090ebbf529a7013d68cfc230c7627640bc8bfea87fdd07ec504989202fab90f14"
+                    "ea15f2067ec59137418be10cc09dd3b03be72d161c3b0463e416c8c939e369d2ccb98efcbd40a71523f1671b404a88bad3e9a2fb924a9bc0496a9bfd0298cd7c"
+                    "88cc5999195c8327d0e91ba65d427eaf0d341a159cf8f40b9a034059f6fdb0e4ab26d363accde513a5b497ffe8758e8cfc07ca61100dac5cb9927bf4d147cf5b"
+                    "2c963566b3795a7676f6aea4a4a4da2953a6c81212129cbb77ef16939c891085803382b02af767eeac29958e08f0b3e9a9dce1fa16b1031c0468f9c71a63ffaf"
+                    "9dba08366de5ad9a2c1700fd1644c813e0db6fbff5ecb7ab4cef2cf99f70a40024c0870e1d8ac87541777f2602e42d1c0da7678f8bdbfbe862f202107a3d0885"
+                    "8165cb96d1f97838d71387be24e4fe4bd8b7fe65eafecf0480d686d390923124acbf5531673ab7befc0cd8c99d689348c0a9568056970c669d1ae4e9a9c091be"
+                    "507b4d33489a4c20230456ae5400d2d87f9eab0159bb1d2aae18cb0dfde1b0f80e145e53a35982eefea7ea8d749e59ffc3e5fe8ff1ffe126ff4189f9fe2a009d"
+                    "924ea3f5df1fc6245e0a474ce55e6d190a2d2f0284085910022c9cef7371cedd1401b8480820e8a69f3f740497d6520d439294d47af92ab9e2e3cca18f5339e9"
+                    "878eb8b8b33a3958daacd0943a407ce2a384458b16a95252522037371708796b0fb4de238f3ca2d2e974f0e73fffb93d6e3b86103cfe3fbda1da4b28f025ffb4"
+                    "46d1aaa6ceeff6edbbf7816ada24aff99c5f5cef250af8f326e80a66870b2e93f09dc5339572cf7ed828008d1a0d5c8aeb4d1c0f43cef32fc4323ffb11927f96"
+                    "043010c8ff5afee0830fa6c9e5f22487c3613c7cf870f37df7dd67efedffa0aaaa0a137ebca356ab37b4b7b7b768341a4b565696a2bebe1e5f0a0ef189eb5f18"
+                    "990b1c0e0318cb63f0e7b62d24723114010468a1e41f4703b8ff3ffc6800a210101c18fbffc67bd7c1a61cd277385b12d55c00fee0b6ec77fa9f555454446d58"
+                    "381401b29fdfc84592fc776521f7671def2b96f1aece4d98c78125800c2521602c81567dccf48f35860214fff1494f2840d809c7c2dbb8e53f94825da5049b54"
+                    "069a2c2938b3b460e22420cb4c83e6ea7a7092fe0e7d4ce412908314144e27285d38aa11805221874f9a1a4411208808c02cffe14e0088987ae90d5cb81201ba"
+                    "0c76501092affbfb7a7e3e4086eeda077ee1570410927f1403e4093268739a791120442f805043002e66cb548fceedf2b4c4d0b66be91852ed96897930262719"
+                    "5ede72bc7b04c8e9a2bd2146fbd3dcfb4c0bf518dc38d864125f18fd1816721f29a5a18ffc89049ed6f8874c9f3059e97cbebb3dd8360c17b66eebf5711bed4e"
+                    "fffbbfe4727e1480ca2370e29b9d909fa804189cead94615e05c5922c340bf77efbdf7ca274c98309110f3b90a8522bfb9b9b9d262b1ac7bf2c9277f5cbe7c79"
+                    "af48fae79f7f8efa4a93bb406161a1243d3d5d95919121292929116f521131edcca32b325a64511488b508e00b24fc48fed9680187eba32b8ac44a186199fd31"
+                    "d37f49a9f7b29f36d351013a65ff67c8c91ac313ccd91f4171c9caa81e3766b367c4be2b12c8d6c5f522e501108f60d671a12810688480be02e6d9c1048040e1"
+                    "0081da630d1401f6fdf1e5b08b00dc03b772efee3b0a296a159891e04b5d60199009ed84fc4b7333a1f66c0338a432e05c4e709a4d2025edca84045092753528"
+                    "008015c704009b42c68b0033267243b7ff28f6e9230824ffbe6dbd110198f51fc9bf2f127a38a034927fc470729f9c946a3a448010b695f513921f5620f93ff0"
+                    "cc0c787c73298c2684de1f8e5e30921721df5139dd66f55ab6e3896be08bd25aa86bb341569282d68854b50c769e6e0293cd09c74fb774da27ee073d09ae1e97"
+                    "13f2b1eefc8977b76eb63ae8718b224070bcf9e69baa850b177aacf8c9c9c9f6c4c444b9421178fc57f22153918f9edde170c867cd9a95bc7efd7aa37825fb2e"
+                    "12121232ed76fb4293c974bb56ab4d2a2b2b338e1e3d3ae5c48913cf90c5e7c3f95b6bd7aee5e617cd6f7f6ff57be2fbb79f01adffc74ebc0ca3462c8dba1740"
+                    "204b1e8b47461180add35f129205134510b1164690e44f2d708b009b481945c8ffb39dc93f73ef3f76fc0b6ed4c8db691b927fb4fec76228c07843edb299717d"
+                    "0dd8080117633240a1b8d1d7858eeedf7816701052df9e2005b394034b6a2258c8a32bcdcf85baaa7a70c8656093c8c06a22dd477902243809f97739410d4e70"
+                    "2470e04c560367b440b25201622f3e08c9d6a9818502f496fc33cb3f23fcac2d5c9e0099ffb308cebff092677e5cf270a800ef7c00ccfa6f6969089a07c05704"
+                    "082517804cbc5d82c22b0c8059fd91fcbffbfd5978e58e02cf8a38ff9bc98368cdc8ff6d5306c1fbc5a743feb113f526cf749a52463a1ca9b0ff7803a8122460"
+                    "74b860c6986c98333e8f2e9f3428d5ef6ffb028fe103720c68f9cd26859d832804f80792ff356bd624161515d17f86d168c4a42c768542d1296867c58a152a8b"
+                    "c5622f2f2fb7b7b6b682cd66b36fd9b2256e4300be396ff0fccfabf8210f7bd6116d688bfab1ef2ef6f342afdcd6f9b82a1b3baf77a638e4df2104482297cb33"
+                    "5d2ed70cf27f4f43f75483c19076eedcb9eb4d265366b80500c4ea35ab45f2dfcf88bf67260993bc2e852c0ddf56678ebc10d0951baf706832b4e2c51311412f"
+                    "804859fe8389224c0888b530c24400e17ca07591eca308e02b0c4413ccb28f567d24b65d8d73cfd68be83d647c891b9bfc8424dacf565f748fef0ef0fc98f5bf"
+                    "2b71c3773adac02100a7dcaae7fb425527bc9609470360c05100ae9dbd1c242e45cf88c4bc1bb8774acbc1a65280c5e5028b2e114ce471940eca81baea46b0c9"
+                    "1560238f75abd54e7302702e8004850b94e0009b23011ca4c1e5246d894a90536f000e3eaead13bd00fca0a6d912d6fd0989fe47dbd74a84c2406f51ff5a60af"
+                    "2c47b395c6ed0a4300fc8900180a805e0027398e0a00dd812800f4008ce4a30780106c9e59feb7ec39eb777bb4fef71487ce1bbd6ae13189e819e6ce9dab5ab7"
+                    "6e1d25eeafbdf69a44a9545eb176eddaf2c2c2c2ea952b573a8b8a8aa484fc796da3d7eba54b962cf122fb37df7cb3947cd855e443187311202523a35347a4b5"
+                    "a141d2d7d663d04266d848b201ea03fe8ec56201a7d3693b78f0601b4e937b81766a2a2b2b8d64da263e2de1c1bd433204c4849fccd37474ae064db991ef9cd5"
+                    "f0824e7e5e7adc1cfb893317e042f90f741a3db210172c1d2e7d1f9e0e7c1f67c979f286967f9efc93e91ad2d4f677c8ce5e0a5ad2f78be4f080a164f00eb45d"
+                    "ac44806be00eaf63fe0e364b62715de259188967084500445722c0c58c50dce3e3d5351e116c848350c0ce0dc502e17946f35912927ffa6dc91f01858f6f05d3"
+                    "91737060e7db84fc77acbbefeb97e908005830430f976083bcd1745423ee64d9bed08fd7c9819d7ce7a8855fc281959079736612982b1bdce43f019ac86bdfaa"
+                    "c14e480270e453e89290d65607243b5ce0703840aa54805c26033999c6af0d8e100046bbf882f141b83c00a2015f0f000ff99f90cf270204dec5bf2bcddbcad9"
+                    "404ee83c8a00d4fa1f2212c4dba5a72ff2166a9df75730d91f2b1877ed8bdb0bb2bbf55b98040d81fb468f0203e96c865a028910fd198f3df6583223f15833f2"
+                    "4fdfd34ea72a2121416bb3d93ce3c5ad59b3c6d9d4d464f711003c81e9cf3df79c6cc99225295f7df5953318f99f3f7fbe54bcfaf18d0d1b3670757575e74959"
+                    "5b5555555e5a5a6aaaafaf2fe7380ee7cf8b5748444f81e4ff1925407303a0db3fdf48883f02c9ff33e46bdc327f20150162717ce8927bcfff030000ffff0200"
+                    "0000ffff02000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ff"
+                    "ff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000"
+                    "ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff0000"
+                    "00ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff00"
+                    "0000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff"
+                    "000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ff"
+                    "ff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000"
+                    "ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff0000"
+                    "00ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff00"
+                    "0000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff000000ffff"
+                    "ec5d777c1465fe7ede99d9d99eddec86344220a15b02e2e9e16145ec7a60b9f31054b0c0299c22a2e85940eef40411d00315f0142922a778821e67014444e5a7"
+                    "82802082845092407ab6ef4e7b7f7fccce6677b3699806ecf3f924b333f34e6feff37cdbcd3747c8eea1438722564b6d7a12ad23a8fc1a6c0588f6d7545b85ca"
+                    "44fbeb681120faafb136a4356b00c6e1887b09f5911a3ce1eddaa9bcaea29faf53e559d3c4b2ce88c3c5bbeb4dfbeed3d9f5c6c7cdd8879efd869df0760e5e75"
+                    "3e3d78d5f974d69e03a8d4f190cc3c24ab11218b0182a82020290808322a148a80c2c04f39f8088187e510a41c0284819ba1f052c0c7b2f00308320cac463d52"
+                    "6d166cf4d7825efc5b4a2ffe6dd28bf0240263ab5f054061809d9e5f62440046a94bf6d7e37d353420501b1bdddfdb94ab7625647f8bc83f90f400680a311f22"
+                    "cd6d7efefa03f4b2b3328043b58d2e5ce2172028f59fcb13f5007089326c3a166bbf2d8643dffc4b97aae7501392502bca49d77f00f3e7cff74c9a3489d548fc"
+                    "d34f3fcdcd9831430280499326055e7bedb5caae5dbb3ab4f62fbdf492f9c1071ff45d7bedb5ecba75ebe4e875dd76db6d19870f1fee290842a3998bc68f1fcf"
+                    "b22cdbe5ce3bef14df7aebadaa471f7d7410a5342849d2beb973e7caad797c29696974e9fa4fb16ef74e1cdaaabe344a76efc1d1dd3fd1682b7b676fa7c1862e"
+                    "b4f250398415eaf80f4f5447e65d877ec8c3405c825100802fb00297601496e011fc173fc7ace79c67d54b9afd443a6dcc0b80e338b7dbed7ea7bcbcfc88c562"
+                    "c974bbddc75896fd3a3b3b3b99dba19551e21770aed38c226f2826574ae0d0f19876fbe3c63b0bb47dae0e49e86ae21b25ff6577e520e38d62948b20a900d5ac"
+                    "fe65e1cfc1340198f666316ac7e6c0fe6671ab7b023497ac36149bdb1196db8bf17bbab9784decb49ce114681b4f80c688d9ead5abeb7901dc7cf3cd98316346"
+                    "87dc7baf4f9c443930d0eb58180d2618753ae8180251a108882202413f4459c1db1b37265cfee3dd3f9c567d818adaf7a851b6a094515dbe9ff076a5cf5a4ada"
+                    "e51c34e51edf595ce39b83c6bc007af4e811739ccb972f8f84d0243a279a2744bb77ec151e878b77a37b8e9a2473e99c6b63dcfe35f21fdb2f3043165a687157"
+                    "54e31da50a248582912904060829404000029c820a45820c06412e044966202b1494ca20ac023ed5027fb5173ccf22c8b008814200039165202b92aa14b7b119"
+                    "f7b2cb2ec3b66ddb929d955686c2003ff98a601da41278bef0186c73df83eba15b60fdfcdb880810f0ba9032f1cf28f497209bb344964fe36d0daebbb9a500b9"
+                    "0648efe9ae2635fa51d851ed23d85dd6e839aa8d2ab8666fa527b4160a6a4575bd87453166fdb5509adc4e92fcd761debc7932003cf7dc7367d6d6d6e68d1933"
+                    "66c792254b8a01a0b8b8d865b7dbf35f7df555d37df7dde77ff0c1077d77dd7517ffc61b6fc4b8808f1a35cac171dc90502824cbb21c6a6c7b0b172e949f78e2"
+                    "095696e5d0f0e1c3b34a4a4af2f2f2f276bdf0c20bad46fe35b7faa5eb3fc51dc3aeac373f2d3707d1cf765a6e4ea76de7aeac249adb7fe9b3e598d2e3ad8649"
+                    "1876a0083b62c601e05d7c18d3eedd27d4e17ff133ae433f0a240e07f8e4934f94e1c3871f9124a9521004de60308442a150e09d77de51924f4edb91e8c20b26"
+                    "a3e73773eacd978eee68fc23d66d6083f3a4a33bc0751bd8e03ab86e03b1ef770fa0efd72f37b99d68f82405668ea92766b40419195362861ae1b7bf594c3511"
+                    "207a7a7b412320d164b73dad92f12eff61d2df66db3b198591249a8f1f3d2f50002824db010067852ec5930bde05000c9bd19b02c0faa77f6995eb77a22ef29d"
+                    "c135fed74223f3cd21f5870e1d428f1e3d3ab693aff0583ae75a5c7acb3c00d746f5a3f2d4efd1cfeb23d6ff9efd86a1f0e7f527c0f21016000085b090154052"
+                    "14046bfc08e818d4f8254819a910280341a490154091655049011402c91b8491a508010804fc082a0495a120240e08510213a1805d9f7cc84f12947eb89d6895"
+                    "0038abae1ee10700dbdcf7a00ccc8d8c677e77008597a9c62b97e4852d2c0268243f5e088890ff1796a02565004982dfa79b10d0ec176d4bc8f4c01696eb0247"
+                    "834a"
+                ),
+            },
+            {
+                # atlas/gameElements.png: checksums
+                "file": "pak",
+                "hint_offset": 51250348,
+                "vanilla": _Orig("pak", 51250348, 8, "92cd1c85346bab8442761d06c53fdcc146d1ebf622b33ce483cde238a2679460", 1663893525925006334),
+                "patched": bytes.fromhex("3736133115d41328"),
+            },
+        ]
+    },
+    {
+        "id": "cluster_grenade_nerf",
+        "num": 129,
+        "name": "Cluster Grenade Nerf",
+        "before": "Cluster Grenade drops 6 bombs of 42 damage each (252 total) on a 16s cooldown.",
+        "after":  "Lowers each bomb to 30 damage (180 total) on the same 16s cooldown.\n\nOther grenades' base damage for comparison.\n\n- Infantry 55 (5.8s CD), Powerful 70 (15s), Magnetic 66 over 5.5s (16s), Fire 12 + 25/s burn (16s), Oil 40 (8s), Ice 35 (18s), Stun 20 (18s).",
+        "file": "pak",
+        "regions": [
+            {
+                # data.cdb item ClusterBomb props.power 42 -> 30 (per small bomb; the main bomb deals none)
+                "file": "pak",
+                "hint_offset": 123606937,
+                "anchor": b'"id": "ClusterBomb"',
+                "search_window": 500,
+                "vanilla": _Orig("pak", 123606937, 21, "4d1dc7a5c72ac9e561b3210c67700ff7e9b5b1e98d506e47ae85e58eb76825ba", 74361787160757503),
+                "patched": b'"power": [\n\t\t\t\t\t\t\t30\n',
+            },
+        ]
+    },
+    {
+        "id": "corrupted_power_level",
+        "num": 130,
+        "name": "Corrupted Power Scales With Item Level",
+        "before": "Corrupted Power has 50 base DPS and gets passive DR instead of damage scaling from item levels, causing it to fall off late-game.",
+        "after":  "Raises base DPS to 100, removes its passive DR, and gives it standard item-level damage scaling (its on-use arrows, fire, and poison scale too). For example, a VII-L at 13 Brutality jumps from ~268 DPS to ~1600 DPS.",
+        "file": "both",
+        "regions": [
+            {
+                # InventItem.hasDamageBonus@411 (whole function): true for Active "DamageBuff" although it is tagged NoDamage. Source tools/dc-patcher/patches/corrupted_power_level/
+                "file": "exe",
+                "hint_offset": 7210952,
+                "vanilla": _Orig("exe", 7210952, 875, "1b47056a27bfdcf4bebec6bbc64b6d5901885646bd95ad6c74cb41c86b1d9c9d", 1382969460186041180),
+                "patched": bytes.fromhex("c0002441819b8012810749070e0d034a4a0d0d5e09810483b183ad5e030703520305029a562703000201044b270301041a0181a300032c014652030502c0004af72703000201044e270301041a0181a300032c01809628050047055c04054604090105090d1114181c20243a235d030500000008030007033a1f5d030501000008030007033a1b5d030502000008030007033a175d030503000008030007033a1306030007033a105d030505000008030007033a0c5d030506000008030007033a085d030507000008030007033a045d030508000008030007033a002e0708240d8185260c0d08470c260b0c04470b1a0a81ca0b0741090a3a0106092e090a470926040905010f5238040f2626040905010f5538040f2326040905010f5638040f20000e093a0d28050047055c0405010f6939040f525d0705010052030502928227030002010460270301043907034b3a482e0e0e470e26040e05011101380411080111693804110601115138041104011100380411020310003a010310013a010310003a010310012c103528060047065c04064604090104070a0d101316191c3a1b5d030600000008033a185d030601000008033a155d030602000008033a125d030603000008033a0f06030008033a0c5d030605000008033a095d030606000008033a065d030607000008033a035d030608000008033a002e0808240d8185260c0d08470c260b0c04470b1a0a81ca0b08410e0a3a01060e2e0e08470e26040e05010f5e38040f020310003a01031001431003100043100310014310030100430142424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242051f4006003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e1e3789341489341689341889341a89341c89341e89342089342289342589342789342989342b89342d89342f89343189343389343597ec4089344b89344b89344b89344b89344b89344b89344b89344b89344b89344b89344b89344b89344b89344b89344b89344b89344b97ec5a835d5d89347389347489347689347789347989347a89347c89347d893480808934808289348083893480858934808689348088893480898934808b8934808c97ec8097"),
+            },
+            {
+                # data.cdb item DamageBuff props.dps 50 -> 100 (a tab is dropped to keep the length)
+                "file": "pak",
+                "hint_offset": 123616305,
+                "anchor": b'"id": "DamageBuff"',
+                "search_window": 500,
+                "vanilla": _Orig("pak", 123616305, 11, "c43bdca8c910210a5f2430a67ec45fa0283b7c0db72e635c0082490926cacb8b", 1240960118117889562),
+                "patched": b'"dps": 100\n',
+            },
+        ],
+    },
+    {
+        "id": "dps_counts_affix",
+        "num": 131,
+        "name": "Item Card Counts +100% Damage",
+        "before": "'+100% damage inflicted' is left out of the DPS / damage number on skills and shields. Weapons count it only once, even with two copies.",
+        "after":  "The number on the card includes every '+X% damage inflicted' line on the item. Damage dealt doesn't change.\n\nNot on because the mod currently crashes the game.",
+        "file": "exe",
+        "regions": [
+            # Card only. Sources tools/dc-patcher/patches/dps_counts_affix/
+            {
+                # helper Viewport.serialize@2388 (InventItem)->f64: 1 + 1 x DoubleDamage copies + 3 x QuadDamage(Free) copies, as hit@3676 adds them
+                "hint_offset": 2548378,
+                "vanilla": _Orig("exe", 2548378, 1186, "75ef1822514b94484f414c3020ee6663cbc4c86c5ead604394ae971f5d6ed72b", 592911018644076335),
+                "patched": bytes.fromhex("c0002a3e8954800e83eb4906062503030b090d0d0d0d0e03020114260300032e03205209050c9ad72709000c010d5d2709010d520a050c9ad8270a000c010d60270a010d520b050c9ada270b000c010d44270b010d01040142260503003104050d260603014d070604400807160439080903020214070101023aa00b38080a0139080ba00d020280a3070101023aa010430142424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242013e5800003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3200"),
+            },
+            {
+                # helper MetaProgress.serialize@348: getBaseWeaponDPS@440 with its one-copy x2 / x4 replaced by @2388
+                "hint_offset": 2500978,
+                "vanilla": _Orig("exe", 2500978, 1570, "1bdf3981a9054c0947b7bc5a297a4e6ee7d0cfbb27a4064d73c535baaa3e2ced", 549153863484452339),
+                "patched": bytes.fromhex("c0002a41815c800a85504965030606060d0e03071a0281b800013c03021904895400090303040205809e520605079ad72706000701085d270601081a0981a600062d09010a03030502051a520605079ad827060007010860270601081a0981a600062d09010a030305520605079ada27060007010844270601081a0981a600062d09010a030305020500070303053e02034302424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242013cf00e003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e2600"),
+            },
+            {
+                # helper Viewport.getSerializeSchema@2389: getBaseActiveDPS@445 x @2388, except FireTurret / RootTrap / RootBomb
+                "hint_offset": 2549564,
+                "vanilla": _Orig("exe", 2549564, 699, "2aad64dbcb9fdd79baa0922c68609f298b9e8d8b5c4db6aa747e5e7440e3c4e7", 469634857585410013),
+                "patched": bytes.fromhex("c0002a3e89558009823349064a03030d0d0e06190181bd00260200005c0302010469390304135d0502010052060507c00026d927060007010460270601043805060e520605079b022706000701044b2706010438050608520605079d592706000701044b270601043805060219088954000901010843014242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242011cb815003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e1e00"),
+            },
+            {
+                # helper Viewport.unserialize@2391: getBaseShieldDamage@441 x @2388
+                "hint_offset": 2550363,
+                "vanilla": _Orig("exe", 2550363, 561, "9884ed5b6b1f3ba9440ac8f73dc82b3bd45c6ef7a7c32aed11f33695317d1491", 1135048714745925204),
+                "patched": bytes.fromhex("c0002a538957800481ef496506061a0281b9000119038954000902020343024242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242013e5800003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3a00"),
+            },
+            {
+                # helper MetaProgress.unserialize@351: getBaseActiveDamage@443 x @2388, except Hook / BackBlink / SlowOrb
+                "hint_offset": 2503029,
+                "vanilla": _Orig("exe", 2503029, 648, "b8ef739e4e770b468b63a2ca37a58b9a5429a993700c2121cd850b72a8339697", 350979385168718003),
+                "patched": bytes.fromhex("c0002a3e815f09820049064a03030d0d0e06190181bb00260200005c0302010469390304135d0502010052060507c00028d927060007010452270601043805060e52060507c00028a427060007010463270601043805060852060507c00028dc2706000701045e270601043805060219088954000901010843014242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242013cf00e003e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e0600"),
+            },
+            {
+                # setWeaponMainInfo@3718 op 84: @440 -> @348
+                "hint_offset": 7954704,
+                "vanilla": _Orig("exe", 7954704, 6, "f63a899885f686642b3cc2763f301e9e977873037cbefc0ee35182bc4fd1327f", 29204578742402),
+                "patched": bytes.fromhex("1a0c815c0a19"),
+            },
+            {
+                # op 173 (crit): @440 -> @348
+                "hint_offset": 7954998,
+                "vanilla": _Orig("exe", 7954998, 6, "9fe0d0cb466a1aaded84e9d73529f407dbbbc83c6133ef13c54e6fa8b6b19518", 29252565916813),
+                "patched": bytes.fromhex("1a17815c0a19"),
+            },
+            {
+                # op 269: @441 -> @2391
+                "hint_offset": 7955318,
+                "vanilla": _Orig("exe", 7955318, 6, "cf155178edda2fbdbfca50b5dca40f63cfeeb21fd103f8177689336240179435", 29256928459174),
+                "patched": bytes.fromhex("1a1889572119"),
+            },
+            {
+                # op 291 (crit): @441 -> @2391
+                "hint_offset": 7955391,
+                "vanilla": _Orig("exe", 7955391, 6, "bea23eed7f7c812aacfe40a4288bd8ab394b67f494237aa1fbc029e9ab3a067f", 29265653399976),
+                "patched": bytes.fromhex("1a1a89572119"),
+            },
+            {
+                # op 566: @443 -> @351
+                "hint_offset": 7956356,
+                "vanilla": _Orig("exe", 7956356, 5, "484957109c14899d4b12b7e709b7b2854193167680fec5c0a5dc9472341d5be6", 109477718670),
+                "patched": bytes.fromhex("1918815f21"),
+            },
+            {
+                # op 626: @445 -> @2389
+                "hint_offset": 7956559,
+                "vanilla": _Orig("exe", 7956559, 5, "a5a340c67dc84ad1a1ce34b9c2df8118c710d238bb2c04b9614a2acf18ce11aa", 109477719184),
+                "patched": bytes.fromhex("1918895521"),
+            },
+        ],
+    },
+    {
+        "id": "graveyard_sepulcher_scrolls",
+        "num": 132,
+        "name": "Fewer Scrolls in Graveyard & Forgotten Sepulcher",
+        "before": "Graveyard has 8-10 scrolls and Forgotten Sepulcher has 7-9 (versus 4-6 in other biomes at the same depth), both have the only 2-scroll timed doors, and Graveyard has up to 3 cursed chests, making other routes feel weak and pushing builds over the scroll cap.",
+        "after":  "Reduces both to 6-8 scrolls (still the richest routes on average). Both timed doors now give 1 scroll like every other timed door, and Graveyard drops from 5 regular scrolls to 4 while keeping its cursed chests.",
+        "file": "pak",
+        "regions": [
+            {
+                # data.cdb level Cemetery: one placed scroll less. Shared with Mod #93, see SHARED_SPANS["graveyard_scrolls"].
+                "shared": "graveyard_scrolls",
+                "hint_offset": 124093719,
+                "vanilla": SHARED_SPANS["graveyard_scrolls"]["states"][frozenset()],
+                "patched": SHARED_SPANS["graveyard_scrolls"]["states"][frozenset({132})],
+            },
+            {
+                # data.cdb level Cemetery props.timedScrolls 2 -> 1
+                "hint_offset": 124093851,
+                "vanilla": _Orig("pak", 124093851, 37, "4d19c08f943a28e8f891ac01475a11f22776ef7d417d19f8b63381449fa7e5fe", 1888564336066972532),
+                "patched": b'"timedScrolls": 1,\n\t\t\t\t\t\t"viewerY": 3',
+            },
+            {
+                # data.cdb level Crypt props.timedScrolls 2 -> 1
+                "hint_offset": 124097154,
+                "vanilla": _Orig("pak", 124097154, 37, "ef99053675a83ecf41b2edb8b518f50ded3f79a4527a6a5fbed22b9f6c5ad7ec", 1888564336066972530),
+                "patched": b'"timedScrolls": 1,\n\t\t\t\t\t\t"viewerY": 1',
+            },
+        ],
+    },
+    {
+        "id": "shop_restock_uncapped",
+        "num": 133,
+        "name": "Unlimited Shop Restocks (Cap Raised to 60)",
+        "before": "Shops can only be restocked twice.",
+        "after":  "Raises the restock limit to 60 at the same gold cost per restock.",
+        "file": "exe",
+        "regions": [
+            {
+                # LootGen.generate@13605 op 6530: stock for 60 restocks (was 2)
+                "hint_offset": 6145952,
+                "vanilla": _Orig("exe", 6145952, 3, "49da8a4a2ce9e25f3c9bfd3b496825215d5f80e60eb8e23d8cf581527c46e6ac", 72812),
+                "patched": bytes.fromhex("011a3a"),
+            },
+            {
+                # ShopReroll ctor@10189 op 72: 60 uses (was 2)
+                "hint_offset": 4009139,
+                "vanilla": _Orig("exe", 4009139, 3, "a662a6a6b1ca504a69bb8f9e225a0e94397ec4a9caa3351b613eff2647576c43", 67929),
+                "patched": bytes.fromhex("01073a"),
+            },
+        ]
+    },
+    {
+        "id": "hotk_no_shield_freeze",
+        "num": 134,
+        "name": "Hand of the King Immune to Shield Freeze",
+        "before": "Parrying Hand of the King with a freezing shield freezes him.",
+        "after":  "Freezing shields no longer freeze Hand of the King. Parry stun still applies, and other enemies still freeze.",
+        "file": "exe",
+        "regions": [
+            {
+                # AttackData.hit@3676 op 3802 (FrostShield affix): setAffectS -> helper @1648
+                "hint_offset": 1254576,
+                "vanilla": _Orig("exe", 1254576, 7, "29651ae1427be8640f056da2f9c415ec40217a7fb6e5879b1db63eef55d06ce7", 8647664052646292),
+                "patched": bytes.fromhex("1b038670062518"),
+            },
+            {
+                # helper tool.TwitchIrc._error@1648 (type t:3366 = setAffectS sig): setAffectS unless the target is KingsHand
+                "hint_offset": 7376023,
+                "vanilla": _Orig("exe", 7376023, 115, "b1e659f470691b95d20d41a26c75d8927382151f3378ff4384f1d973263f6fe9", 63895785288726748),
+                "patched": bytes.fromhex(
+                    "8d2686708006802681bf83dc060084e3072404829e1a0590e500042c05011e032d03000102430342424242424242424242424242424242424242424242424242"
+                    "42424242424242420765b80b000404040404040404040404040404040404040404040404040404040404040404040404040400"
+                ),
+            },
+        ]
+    },
+    {
+        "id": "modern_kill_combo",
+        "num": 135,
+        "name": "Modern Kill Combo Speed",
+        "before": "Kill combo: run speed +13.5% at 4 kills and +27% at 8. The timer is 7s, or 21s with Velocity.",
+        "after":  "Same speeds as the modern version. You run +20% at 4 kills and +40% at 8, climbing +25% / +50%. The timer is 10s, or 30s with Velocity. Roll speed is unchanged.",
+        "file": "exe",
+        # Sits inside Mods #17 and #34 (REQUIRES); _modern_combo_variants below lets both still read as ON.
+        "regions": [
+            {  # run +27% -> +40% (8 kills)
+                "hint_offset": 3176330,
+                "vanilla": _Orig("exe", 3176330, 10, "13469b5afe7dca529df044e94b19c940e08cf3f2d6bf2b29569deb74333408f0", 2169184458603125020),
+                "patched": bytes.fromhex("020814020b802a280580"),
+            },
+            {  # run +13.5% -> +20% (4 kills)
+                "hint_offset": 3176385,
+                "vanilla": bytes.fromhex("37484a03024a80f0094a4a0b"),
+                "patched": bytes.fromhex("37484a03024a802a094a4a0b"),
+            },
+            {  # climb animation: combo part back, 0.5
+                "hint_offset": 3170844,
+                "vanilla": bytes.fromhex("0208143a15020b04020b04020b04020b04020b04"),
+                "patched": bytes.fromhex("020b82241a08c0002e09000b3a14067206724242"),
+            },
+            {  # ladder step: combo part from the helper
+                "hint_offset": 3178912,
+                "vanilla": bytes.fromhex("020b82241a08c0002e09000b0207140707"),
+                "patched": bytes.fromhex("020b82241a08c0002e09000b0207040707"),
+            },
+            {  # climb-rate helper @11785 v2, before the runScale byte
+                "hint_offset": 5052047,
+                "vanilla": bytes.fromhex("8cfec0002e09800780b181bf0681f803030606400200260302808001044b31040306080303043c05030206"),
+                "patched": bytes.fromhex("8cfec0002e09800780a081bf0681f803030606400200260302808001044b31040306080303043c05030206"),
+            },
+            {  # helper, after the runScale byte
+                "hint_offset": 5052091,
+                "vanilla": bytes.fromhex("090505060a05050143050205044305424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242035bd80000040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+                "patched": bytes.fromhex("090505060a0505013a01020504020682243001060a02068014070505062603028080010452300304050206190705050601044b3003040107050506430542424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242035bd8000004040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"),
+            },
+            {  # run animation 0.27 -> 0.4
+                "hint_offset": 3140811,
+                "vanilla": _Orig("exe", 3140811, 14, "38ffc7ead88bd563833a054d21df2c5e43448ca7d10ca532d2e6118735ba0316", 1995784875434712984),
+                "patched": bytes.fromhex("0212140213802a280680803c1406"),
+            },
+            {  # climb 0.35 -> 0.5
+                "hint_offset": 3178116,
+                "vanilla": _Orig("exe", 3178116, 19, "ce3f571808593f1e8cc3ada968780e0dda8c946bebd600857010ddfcc498c20a", 1555995307399822533),
+                "patched": bytes.fromhex("0207810609070706020814020b800028058080"),
+            },
+            {  # climb 0.35 -> 0.5
+                "hint_offset": 3178583,
+                "vanilla": _Orig("exe", 3178583, 18, "8b98e4e38cf4026e54fd3de83709dc65de2553593b3c41a3e3ebadf0a6d30d98", 394797494491082577),
+                "patched": bytes.fromhex("09070706020814020b8000280580803c4805"),
+            },
+            {  # kill timer 7/21 s -> 10/30 s
+                "hint_offset": 2893332,
+                "vanilla": bytes.fromhex("0102153c010228068096"),
+                "patched": bytes.fromhex("0201802e3a0028068096"),
+            },
+        ]
+    },
+    {
+        "id": "parry_shield_fx",
+        "num": 136,
+        "name": "Parry Shield Standard Blue Arc & Sound",
+        "before": "Parry Shield has no blue parry arc and plays a softer, different sound than other shields.",
+        "after":  "Gives Parry Shield the same blue arc and parry sound as other shields.",
+        "file": "both",
+        "regions": [
+            {
+                # BaseShield.onShieldStartParry@3646 ops 17-36 (debug area drawing) -> Fx.shieldParryStart for tap shields
+                "file": "exe",
+                "hint_offset": 7523885,
+                "vanilla": _Orig("exe", 7523885, 70, "226d88e8fc555ff5c4b462e875bc3e9f7e748b3a4aebee0233aea22ab95d262f", 769938328518669594),
+                "patched": bytes.fromhex("2808102c08122805004705260f0510470f260e0f2d470e010687a21b048aaf0e0506000000000000000000000000000000000000000000008000800000800080000080008000"),
+            },
+            {
+                # weapon ParryShield strikeChain sfxCharge (padded with spaces)
+                "file": "pak",
+                "hint_offset": 123942787,
+                "vanilla": _Orig("pak", 123942787, 49, "c7745832dfb9d10a6c35d7354dd9b3be44ef7d3f3e872210fd3baaae4fb0428f", 1380987426561756099),
+                "patched": b'"sfxCharge": "sfx/weapon_shield_charge.wav"      ',
+            },
+        ]
+    },
+    {
+        "id": "phaser_minions_last",
+        "num": 137,
+        "name": "Phaser Targets Minions Last",
+        "before": "Phaser can teleport you behind a minion (corpse flies, worms, elite helpers, spawnlings) instead of a real enemy.",
+        "after":  "Phaser only targets minions when no real enemy is in range.",
+        "file": "exe",
+        "regions": [
+            {
+                # BackBlink ctor@8320 ops 1048-1095 (distance score): -24 for isTrashMob targets
+                "hint_offset": 6807783,
+                "vanilla": _Orig("exe", 6807783, 175, "4edb4af2959520e9d0341020008f949cbce71b395ecd4e0c38b7863c1daaa5bd", 272683312679424135),
+                "patched": bytes.fromhex(
+                    "26060400260e06113c120e2614061307121214260e06123c140e26150614071414150215002616062209151516010e4d3c160e0a15151608141415260e11113c"
+                    "150e2616111307151516260e11123c160e26171114071616170217002618112209171718010e4d3c180e0a1717180816161726172901192687a3112d26010817"
+                    "1718424208181215091818180819141609191919071818191918916518141818021900091818190717171827290117"
+                ),
+            },
+        ]
+    },
+    {
+        "id": "hunter_grenade_icon",
+        "num": 138,
+        "name": "Hunter's Grenade Blueprint Target Icon",
+        "before": "Nothing marks which enemies can still drop a blueprint for Hunter's Grenade.",
+        "after":  "While carrying Hunter's Grenade, a blue orb floats above every enemy that still has an unowned blueprint.",
+        "file": "exe",
+        "regions": [
+            {
+                # Mob.fixedUpdate@2001 op 1: super call -> helper @1637
+                "hint_offset": 3411011,
+                "vanilla": _Orig("exe", 3411011, 5, "c6f533fa971c982e27a1c025e929f0de2bde0faaac34502b37fdd2ae6da66f1c", 109104653068),
+                "patched": bytes.fromhex(
+                    "1902866500"
+                ),
+            },
+            {
+                # helper: TwitchIrc.sync@1637 (whole function)
+                "hint_offset": 7371579,
+                "vanilla": _Orig("exe", 7371579, 415, "e8b23c842baddd7d120857f52f35f35566b2c840013ea23ab0e1ba7f4ee773a9", 114422986014912501),
+                "patched": bytes.fromhex(
+                    "921786658013806982530007070303060e81a6250d81ae81f881be81af480d250d1901876a002802472c023a2808102e0838260608023e040601054a11040405"
+                    "01050139040532260b08112e0b30260c0b132e0c2e2809382e092c520a05079d35270a0007010561270a010501054a3b0f050104011b0a090a040f1a033d090a"
+                    "2802792c021e2802782c021c260d0c80962e0d1a52100507c00028b82710000701054b271001051a02817e0d102c020852120507c0003eea2712000701055527"
+                    "1201051a101410121a02817e0d102d020b260e0b102e0e0926110c80972e11072810671b1080e50e10112e10041a0434090a2c03041901873a0043012d030119"
+                    "01873a004301424242424242424242424242424242424242424242424242424242424242424242424242424242424242420765e8030004040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040400"
+                ),
+            },
+        ]
+    },
+    {
+        "id": "2bc_two_flasks",
+        "num": 139,
+        "name": "2 BC Passage Gives 2 Flasks",
+        "before": "On 2 Boss Cells, the between-biome passage healing room spawns a single-use Flask Recharge.",
+        "after":  "On 2 Boss Cells, the between-biome passage Flask Recharge holds a double-use Flask Recharge. If you only have 1 missing use, you only take 1 and the recharge becomes half filled.",
+        "file": "both",
+        "regions": [
+            {
+                # en.inter.Fountain.__constructor__@6398 op 64: Call2 fromItem@452 -> spawnFlaskHelper@1644
+                "file": "exe",
+                "hint_offset": 3822263,
+                "vanilla": _Orig("exe", 3822263, 6, "4521db2831b3ea9975eef8d0fba1038ab462afe24dc7ad633ef88f1c4e12e767", 29230754359962),
+                "patched": bytes.fromhex("1a12866c1415"),
+            },
+            {
+                # en.inter.ItemDrop.initGfx@7954 ops 276..280: two-flask icon layout via helper@1157
+                "file": "exe",
+                "hint_offset": 3872935,
+                "vanilla": _Orig("exe", 3872935, 17, "cc95ba35204ba0bd72d8b50a0216d7a73e52c0eacd17d4f81906ff5221416453", 1802017125567491866),
+                "patched": bytes.fromhex("1901848500000000000000000000000000"),
+            },
+            {
+                # ui.NewItemDesc.onResize@3717 op 3681: Call2 getGameplayDesc@429 -> descHelper@1136
+                "file": "exe",
+                "hint_offset": 7946959,
+                "vanilla": _Orig("exe", 7946959, 6, "7fcfdfec73fab9f7bfe43158bf7273392825b9f119a38e082219ab9081fe21aa", 29383439320280),
+                "patched": bytes.fromhex("1a358470500b"),
+            },
+            {
+                # Hero.pickItem closure@7983 ops 24..26: destroy@1823 -> destroyDropHelper@1649
+                "file": "exe",
+                "hint_offset": 2919574,
+                "vanilla": _Orig("exe", 2919574, 12, "ac0e5217ecb4fd13a8df810d6f71e08bb9c892035be9f18861e094e6f9b1daaf", 497068997219770075),
+                "patched": bytes.fromhex("1a0286710506000000000000"),
+            },
+            {
+                # en.Hero.applyItemPickEffect@3430 ops 1528..1551 (opsplice -> Call3 pickHelper@1134)
+                "file": "exe",
+                "hint_offset": 2922615,
+                "vanilla": _Orig("exe", 2922615, 10874, "b419bd3b195db7b10d862155eb24a7c9c3ea6541d0528d69f37df87d91fcac8e", 1752381804086173142),
+                "patched": bytes.fromhex(
+                    "8060901681f881bf490007490e0d0381af81a681ae4a4a0d0d0781b881af825c839c839b4a0d4a0d839c4a0d5e09810483b183ad8fc9811b811b4880b781be81"
+                    "908190823a8350060665836283618375820f8208828a820a4a09030e8a5d5e80b781f806830d8270827180b7918b068c948c8d8a58060349918c918d918e0707"
+                    "8269918f284f2585a90b2a853885ac4a0d4a0d85af0d470252070506c000280d2707000601084a270701081a0481a602072d0436280a102f0a0206093a05280a"
+                    "10470a260b0a11470b26090b10260c0200470c5c080c4608090105090d1114181c20243a235d070c0000000f07000e073a1f5d070c0100000f07000e073a1b5d"
+                    "070c0200000f07000e073a175d070c0300000f07000e073a130607000e073a105d070c0500000f07000e073a0c5d070c0600000f07000e073a085d070c070000"
+                    "0f07000e073a045d070c0800000f07000e073a0047092611090747111a108f3d110e3a010310002d1080d6280a10470a260b0a11470b26130b21241581802614"
+                    "1508260c0200470c5c080c460809080808080108080808808d3a808c52070506002707000601080127070108000e073a8085260d0200470d5c080d4608090808"
+                    "080801080808086d3a6c52070506002707000601080127070108000f073a652616020047165c08164608090105090d1114181c20243a235d0716000000190700"
+                    "17073a1f5d071601000019070017073a1b5d071602000019070017073a175d071603000019070017073a1306070017073a105d071605000019070017073a0c5d"
+                    "071606000019070017073a085d071607000019070017073a045d071608000019070017073a002e173324158180261a15082618020047185c0818460809010407"
+                    "0a0d101316191c3a1b5d071800000019073a185d071801000019073a155d071802000019073a125d071803000019073a0f06070019073a0c5d07180500001907"
+                    "3a095d071806000019073a065d071807000019073a035d071808000019073a00471a2e190824218185262021084720261f2004471f1a1e81ca1f19411d1e3a01"
+                    "061d471d26071d0b061e1b0790371a071e000f073a08520705069d172707000601086927070108191981ab021a07140719000f073a001910819a022d10095207"
+                    "05069c852707000601086927070108191c81b0021a199d05071c0017193a06520705060027070006010801270701080017071a079d050f17000e073a00471452"
+                    "070506c000280e2707000601084d2707010852222722000e1b079037140722260d0200470d5c080d46080901060b1015181d22272c3a2b5d0f0d000000170f19"
+                    "248fd50f0023243a265d0f0d010000170f19248fd50f0023243a215d0f0d020000170f19248fd50f0023243a1c5d0f0d030000170f19248fd50f0023243a1706"
+                    "240023243a145d0f0d050000170f19248fd50f0023243a0f5d0f0d060000170f19248fd50f0023243a0a5d0f0d070000170f19248fd50f0023243a055d0f0d08"
+                    "0000170f19248fd50f0023243a004713000f07062506261d038699051307252326260c0200470c5c080c4608090101355482568257850885d687c287d93a87d8"
+                    "2827809647271a05816a2702062806291b038d60002829242b815a262a2b05472a4701192c86cd01192d86ce01062e1d0386c4052a022c2d2e260d0200470d5c"
+                    "080d4608020111213a202430816b262f300518319018472f473152070506c000280f2707000601084727070108243480c61b338fdc31073440353306261b328f"
+                    "a52f35263a102430816b262f300518319018472f473152070506c00028102707000601084727070108243480c61b338fdc31073440353306261b328fa52f3526"
+                    "3a003a87a42827809647271a05816a2702062806291b038d60002829242b815a262a2b05472a4701192c86cd01192d86ce010310013b2e101d0386c4052a022c"
+                    "2d2e2430816b262f300518319018472f473152070506c00028112707000601085b27070108243480c61b338fdc31073440353306261b328fa52f35263a878528"
+                    "27809647271a05816a270252070506c000281227070006010800270701081a1081a302072d1080c5280a10470a260b0a11470b26130b21260d0200470d5c080d"
+                    "460809080808080108080808808d3a808c52070506002707000601080127070108001e073a80852616020047165c08164608090808080801080808086d3a6c52"
+                    "070506002707000601080127070108000e073a652618020047185c08184608090105090d1114181c20243a235d07180000001707000f073a1f5d071801000017"
+                    "07000f073a1b5d07180200001707000f073a175d07180300001707000f073a130607000f073a105d07180500001707000f073a0c5d07180600001707000f073a"
+                    "085d07180700001707000f073a045d07180800001707000f073a002e0f332415818026141508261b0200471b5c081b4608090104070a0d101316191c3a1b5d07"
+                    "1b00000017073a185d071b01000017073a155d071b02000017073a125d071b03000017073a0f06070017073a0c5d071b05000017073a095d071b06000017073a"
+                    "065d071b07000017073a035d071b08000017073a0047142e170824218185262021084720261f2004471f1a3781ca1f17411d373a01061d471d26071d0b06371b"
+                    "079037140737000e073a08520705069d172707000601086927070108191781ab021a07140717000e073a001910819a022d1009520705069c8527070006010869"
+                    "27070108191981b0021a179d050719000f173a0652070506002707000601080127070108000f071a079d050e0f001e073a00190790e11e000e07261602004716"
+                    "5c08164608090105090d1114181c20243a235d0f16000019248fd50f0023243a1f5d0f16010019248fd50f0023243a1b5d0f16020019248fd50f0023243a175d"
+                    "0f16030019248fd50f0023243a1306240023243a105d0f16050019248fd50f0023243a0c5d0f16060019248fd50f0023243a085d0f16070019248fd50f002324"
+                    "3a045d0f16080019248fd50f0023243a004713010882c63b250806261d038699051307252326260d0200470d5c080d4608090104070a0d101316191c3a1b5d07"
+                    "0d0000000e073a185d070d0100000e073a155d070d0200000e073a125d070d0300000e073a0f0607000e073a0c5d070d0500000e073a095d070d0600000e073a"
+                    "065d070d0700000e073a035d070d0800000e073a002e0e81092e0e0826080e0101385f3908380526060e000539c00025af1b089035063908013801380838132e"
+                    "0e0826080e010138603908380526060e000539c00025b01b089035063908013801380838592e0e0826080e0101384b3908380526060e000539c00025b11b0890"
+                    "35063908013801380838809f3a80ed280a10470a260b0a11470b26130b212415818026141508471452070506c00028132707000601084627070108061e1b0790"
+                    "3714071e2616020047165c08164608090105090d1114181c20243a235d0f16000019248fd50f0023243a1f5d0f16010019248fd50f0023243a1b5d0f16020019"
+                    "248fd50f0023243a175d0f16030019248fd50f0023243a1306240023243a105d0f16050019248fd50f0023243a0c5d0f16060019248fd50f0023243a085d0f16"
+                    "070019248fd50f0023243a045d0f16080019248fd50f0023243a00471301085c3b250806261d038699051307252326062806291b038d600028292430816b262f"
+                    "300518319018472f4731520f0506c0002814270f0006010861270f0108243480c61b338fdc310f3440353306261b328fa52f35263a809e280a10470a260b0a11"
+                    "470b26130b212415818026141508471452070506c00028152707000601085727070108061e1b07903714071e2616020047165c08164608090105090d1114181c"
+                    "20243a235d0f16000019248fd50f0023243a1f5d0f16010019248fd50f0023243a1b5d0f16020019248fd50f0023243a175d0f16030019248fd50f0023243a13"
+                    "06240023243a105d0f16050019248fd50f0023243a0c5d0f16060019248fd50f0023243a085d0f16070019248fd50f0023243a045d0f16080019248fd50f0023"
+                    "243a00471301085c3b250806261d038699051307252326062806291b038d600028292430816b262f300518319018472f4731520f0506c0002814270f00060108"
+                    "61270f0108243480c61b338fdc310f3440353306261b328fa52f35263a4f280a10470a260b0a11470b26130b212415818026141508471452070506c000281627"
+                    "0700060108809a27070108061e1b07903714071e2616020047165c08164608090105090d1114181c20243a235d0f16000019248fd50f0023243a1f5d0f160100"
+                    "19248fd50f0023243a1b5d0f16020019248fd50f0023243a175d0f16030019248fd50f0023243a1306240023243a105d0f16050019248fd50f0023243a0c5d0f"
+                    "16060019248fd50f0023243a085d0f16070019248fd50f0023243a045d0f16080019248fd50f0023243a00471301085c3b250806261d03869905130725232606"
+                    "2806291b038d600028292430816b262f300518319018472f4731520f0506c0002814270f0006010861270f0108243480c61b338fdc310f3440353306261b328f"
+                    "a52f35263a00242b815a262a2b05472a4701192c86cd01192d86ce01062e1d0386c4052a022c2d2e3a85833a8582260d0200470d5c080d4608090105090d1114"
+                    "181c20243a235d070d0000000f07000e073a1f5d070d0100000f07000e073a1b5d070d0200000f07000e073a175d070d0300000f07000e073a130607000e073a"
+                    "105d070d0500000f07000e073a0c5d070d0600000f07000e073a085d070d0700000f07000e073a045d070d0800000f07000e073a002e0e082421818526202108"
+                    "4720261f2004471f1a1e81ca1f0e411d1e3a01061d191081a9022c1002191081aa022d10811d471d2a3a1d84bc473a26263a20282780964727520705069b0827"
+                    "070006010856270701081a10817e27072d105624218185262021084720261f2004471f520705069b0827070006010856270701081a1e81ca1f07413b1e3f2c26"
+                    "473b2a3a3b84bc473a263c3a203f2d3c092c2c2d3b3c2c00263c2a3a3b84bc473a261e3a0f3f2c1e2a3a3b84bc473a263c3a133f2d3c092c2c2d3b1e2c280a10"
+                    "470a260b0a11470b263d0b13473d26073b071a0886dc3d071a2c90dd1e080108013c3e08363e2c03023e00072d2c3e3a080108013c3e08362c3e03023e00082d"
+                    "2c3e3a020108013c2d083e082d280a10470a260b0a11470b263d0b13473d243f81c53c2d082a3a3b84bc473a263c3a113f3e3c1c038d8f3d3f2d3e280a10470a"
+                    "26400a36183190184740473152070506c0002818270700060138809a27070138243480c61b338fdc310734403533063c064206071d4189630540353c42072808"
+                    "253c2c083f2d26092c2c2d0108013c3e08363e2c03023e00072d2c3e3a080108013c3e08362c3e03023e00082d2c3e3a020108013c2d083e082d3f2d26013824"
+                    "3c3e38092d2d3e2415818026141508471452070506c00028192707000601384f2707013852430138013c443836442d03024400073e2d443a080138013c443836"
+                    "2d4403024400083e2d443a020138013c3e383e383e274300381b079037140743013882c71b0386fc00073852452a3a1d84bc473a263c3a1106421d0391420545"
+                    "00083c422430816b262f300518319018472f473152070506c000281b2707000601386127070138243480c61b338fdc310734403533063c1b328fa52f353c5207"
+                    "0506c000281c2707000601385d270701381a1081a602072d1029280a10470a260b0a11470b26130b2147132415818026141508471452070506c000281d270700"
+                    "0601386e27070138061e1b07903714071e013881223b25380623063c1d03869905130725233c242181852620210b4720261f2004471f52070506c000281c2707"
+                    "000601385d270701381a1e81ca1f0741471e47472a464784bc4746262546023f38250310003b2e101b038d4100382e243f81bd1a3e872e003f0138013c483836"
+                    "483e0302480007443e483a080138013c4838363e480302480008443e483a020138013c44383e38440149013149382f52070506c000281e2707000601384a2707"
+                    "01381a1081a602072d1028242181852620210b4720261f2004471f52070506c000281e2707000601384a270701381a1e81ca1f0741471e47472a464784bc4746"
+                    "262546023f3825062e1b038d4100382e280a10470a260b0a11470b26130b2147132415818026141508471452070506c000281f27070006013881162707013806"
+                    "1e1b07903714071e013882c83b25380623063c1d03869905130725233c2616020047165c08164608090104070a0d101316191c3a1b5d07160000000f073a185d"
+                    "07160100000f073a155d07160200000f073a125d07160300000f073a0f0607000f073a0c5d07160500000f073a095d07160600000f073a065d07160700000f07"
+                    "3a035d07160800000f073a002e0f813c2e0f0826080f010138553908380526060f000539c00027d91b0890350639080138013808385b2e0f0826080f01013855"
+                    "3908380526060f000539c00027da1b08903506390801380138083880d32e0f0826080f010138523908380526060f000539c00027db1b08903506390801380138"
+                    "083880ca2e0f0826080f010138523908380526060f000539c00027dc1b08903506390801380138083880c12e0f0826080f010138523908380526060f000539c0"
+                    "0027dd1b08903506390801380138083880b82e0f0826080f010138603908380526060f000539c00028201b08903506390801380138083880b22e0f0826080f01"
+                    "01385f3908380526060f000539c00028211b08903506390801380138083880d42e0f0826080f0101385f3908380526060f000539c00027de1b08903506390801"
+                    "380138083880dc2e0f0826080f010138603908380526060f000539c00027df1b08903506390801380138083880d92e0f0826080f010138603908380526060f00"
+                    "0539c00027e01b08903506390801380138083880d62e0f0826080f010138603908380526060f000539c00027e11b08903506390801380138083880d33a80d852"
+                    "070506c00025b0270700060108602707010806251a0581c407252827809647271a4a816a2705242b815a262a2b05472a4701192c86cd01192d86ce01062e1d03"
+                    "86c4052a052c2d2e52070506c00025af2707000601085f2707010806251a0581c407252827809647271a4a816a2705242b815a262a2b05472a192c86cd01192d"
+                    "86ce01062e1d0386c4052a052c2d2e52070506c00025b12707000601084b2707010806251a0581c407252827809647271a4a816a2705242b815a262a2b05472a"
+                    "192c86cd01192d86ce01062e1d0386c4052a052c2d2e19038d4a00280a10470a260b0a11470b26130b212415818026141508471452070506c000282227070006"
+                    "0108808e27070108061e1b07903714071e2618020047185c08184608090105090d1114181c20243a235d1718000019248fd5170023243a1f5d1718010019248f"
+                    "d5170023243a1b5d1718020019248fd5170023243a175d1718030019248fd5170023243a1306240023243a105d1718050019248fd5170023243a0c5d17180600"
+                    "19248fd5170023243a085d1718070019248fd5170023243a045d1718080019248fd5170023243a004713010881843b250806261d038699051307252326243081"
+                    "6b262f300518319018472f473152170506c00028142717000601086127170108243480c61b338fdc31173440353306261b328fa52f35263a57524b1c039f6c4b"
+                    "0001023a54280a102f0a0206093a05280a10470a260b0a11470b26090b104709190880cf092415818026141508471452070506c000282a270700060138811627"
+                    "070138524c274c00081b07903714074c013880e91b0386fc0007380310013b2e101b038d5000082e2430816b262f300518319018472f473152070506c000282c"
+                    "2707000601385b27070138243480c61b338fdc31073440353306261b328fa52f35263a291b03846e0001022430816b262f300518319018472f473152070506c0"
+                    "00282e2707000601086227070108243480c61b338fdc31073440353306261b328fa52f35263a18524d031001034e01034f011c039f714d104e4f3a12524d0310"
+                    "01034e00034f011c039f714d104e4f3a0c524d031001034e01034f001c039f714d104e4f3a06524d031000034e01034f011c039f714d104e4f3a003a82d1260d"
+                    "0200470d5c080d0138563908384c5d070d06002616020047165c08164608090104070a0d101316191c3a1b5d0e160000000f0e3a185d0e160100000f0e3a155d"
+                    "0e160200000f0e3a125d0e160300000f0e3a0f060e000f0e3a0c5d0e160500000f0e3a095d0e160600000f0e3a065d0e160700000f0e3a035d0e160800000f0e"
+                    "3a00000e0f2e0f0924218185262021084720261f2004471f000e0f1a1e81ca1f0f411d1e3a01061d471d2a3a1d84bc473a261e3a1e3f2c1e022d241908818802"
+                    "013869080808383c3e081a2d91732d3e092c2c2d0108013c3e08363e2c03023e00072d2c3e3a080108013c3e08362c3e03023e00082d2c3e3a020108013c2d08"
+                    "3e082d3c2d08194991c72d0038493a02010801003808280a10470a260b0a11470b191081fb0b2d1035280a10470a260b0a112616020047165c08164608090104"
+                    "070a0d101316191c3a1b5d07160000000e073a185d07160100000e073a155d07160200000e073a125d07160300000e073a0f0607000e073a0c5d07160500000e"
+                    "073a095d07160600000e073a065d07160700000e073a035d07160800000e073a00470b2e0e0824218185262021084720261f2004471f1a1e81ca1f0e411d1e3a"
+                    "01061d471d2a3a1d84bc473a261e3a1e3f081e1b0382140b01083a1847012415818026141508471452070506c00028312707000601085b27070108524c274c00"
+                    "381b07903714074c010880e91b0386fc010708062e1b038d5000382e242b815a262a2b05472a192c86cd01192d86ce010310003b2e101d0386c4052a022c2d2e"
+                    "280a10470a26500a2d47504701260801113c2c08262d0113072c2c2d01084d3c2d08092c2c2d260801123c2d08263e0114072d2d3e01084d3c3e08092d2d3e26"
+                    "3e0122024400093e3e44082d2d3e1b038b5a502c2d2430816b262f300518319018472f473152070506c000282c2707000601085b27070108243480c61b338fdc"
+                    "31073440353306261b328fa52f35263a8203280a102f0a0206093a05280a10470a260b0a11470b26090b10260d0200470d5c080d4608090105090d1114181c20"
+                    "243a235d070d0000000f07000e073a1f5d070d0100000f07000e073a1b5d070d0200000f07000e073a175d070d0300000f07000e073a130607000e073a105d07"
+                    "0d0500000f07000e073a0c5d070d0600000f07000e073a085d070d0700000f07000e073a045d070d0800000f07000e073a0047092611090747111a108f44110e"
+                    "2d1081a02827809647271a05816a2702280a10470a260b0a11470b06281a03820e0b2824218185262021082616020047165c08164608090105090d1114181c20"
+                    "243a235d07160000001707000f073a1f5d07160100001707000f073a1b5d07160200001707000f073a175d07160300001707000f073a130607000f073a105d07"
+                    "160500001707000f073a0c5d07160600001707000f073a085d07160700001707000f073a045d07160800001707000f073a0052514720261f2004471f1a1e81ca"
+                    "1f0f411d1e22529f76001b039f75511d522618020047185c08184608090104070a0d101316191c3a1b5d071800000017073a185d071801000017073a155d0718"
+                    "02000017073a125d071803000017073a0f06070017073a0c5d071805000017073a095d071806000017073a065d071807000017073a035d071808000017073a00"
+                    "52190506c000218b27190006010863271901083917191a010801280a10470a26530a1a4753013882ca1a1e813a53383f541e424754264954003108490b264954"
+                    "003408490206553a03265654014d1e560840551e1608475519039f79553aa00f24578238190319573a80e8261b0200471b5c081b4608090104070a0d10131619"
+                    "1c3a1b5d071b00000019073a185d071b01000019073a155d071b02000019073a125d071b03000019073a0f06070019073a0c5d071b05000019073a095d071b06"
+                    "000019073a065d071b07000019073a035d071b08000019073a00521c0506c000218c271c000601085f271c010839191c31010801280a10470a26530a1a475301"
+                    "3882731a1e813a53383f541e424754264954003108490b264954003408490206583a03265654014d1e560840581e1608475819039b80583aa00f010801280a10"
+                    "470a26530a1a4753013882cb1a1e813a53383f541e424754264954003108490b264954003408490206593a03265654014d1e560840591e1608475919039f9959"
+                    "3aa00f24578239190319573a80912636020047365c08364608090104070a0d101316191c3a1b5d07360000001c073a185d07360100001c073a155d0736020000"
+                    "1c073a125d07360300001c073a0f0607001c073a0c5d07360500001c073a095d07360600001c073a065d07360700001c073a035d07360800001c073a00525b05"
+                    "06c000218a275b0006010860275b0108391c5b032457823a190319573a68265a0200475a5c085a4608090104070a0d101316191c3a1b5d075a0000005b073a18"
+                    "5d075a0100005b073a155d075a0200005b073a125d075a0300005b073a0f0607005b073a0c5d075a0500005b073a095d075a0600005b073a065d075a0700005b"
+                    "073a035d075a0800005b073a00525d0506c000218d275d0006010862275d0108395b5d1a010801280a10470a26530a1a4753013882cc1a1e813a53383f541e42"
+                    "4754264954003108490b2649540034084902065e3a03265654014d1e5608405e1e1608475e19039fa65e3aa00f2457823b190319573a28265c0200475c5c085c"
+                    "4608090104070a0d101316191c3a1b5d075c0000005d073a185d075c0100005d073a155d075c0200005d073a125d075c0300005d073a0f0607005d073a0c5d07"
+                    "5c0500005d073a095d075c0600005d073a065d075c0700005d073a035d075c0800005d073a00525f0506c000218e275f000601085f275f0108395d5f02245782"
+                    "3c19031957280a102f0a0206123a05280a10470a260b0a11470b26120b104712190880d912013869300838022457823d19031957280a102f0a0206123a05280a"
+                    "10470a260b0a11470b26120b104712190880d912013851300838022457823e19031957280a102f0a0206123a05280a10470a260b0a11470b26120b1047121908"
+                    "80d912013800300838022457823f19031957280a102f0a0206123a05280a10470a260b0a11470b26120b104712190880d9120138523008380224578240190319"
+                    "573a15280a10470a260b0a11470b26130b2147132415818026141508471452070506c000284d2707000601084627070108061e1b07903714071e010882cd3b25"
+                    "08062306261d0386990513072523263a172827809647271a05816a270219038d5900062806291b038d600028292430816b262f300518319018472f4731520705"
+                    "06c00028112707000601085b27070108243480c61b338fdc31073440353306261b328fa52f35263a004303424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "4242424242424242424242424201839823003e3e3e3e4e3e3e3e3e3e3e3e3e3e3e2a0111d003000183a023003e3e3e0e0111d003000183a023008a964e4e6212"
+                    "011d0800000183e023007e3e0a8825004a4e663e06548a5e3e3e3e3e3e3e3e3e3e3e3e3e3e8a3e3e3e3e011d0800000183582600360111d0030001835826003e"
+                    "3eba4e3e06282600360111d0030001832826003e3eba4e3e064c360111d0030001838826003e3eba4e3e062c22d02900e826003e3e3e5252926672663e3e5276"
+                    "3e8e3e523e3a0111d003000183482700465afe5e3e0111d003000183782700523e963eae3e523e0111d003000183a8270012243e3e3e3e3e3e3e3e2e011d0800"
+                    "000183d82700524a4e22d82700524a4e1ed82700524a4e9e463a0111d0030001830828003e3e7a3e06bc0a5c6a2a0111d003000183282900464e3e06e0280024"
+                    "3e30280016541658280016541ac43e3e3e3e3e9e5a3e3e3ea27a4ae23e663e060824003e3e3e628e5a3e3e3ed63e3e62160107f800000a01834824000107f800"
+                    "000a01834824005e4e8e3e3e62160107f800000a01837024000107f800000a01837024005e4e160107f800000a01838024000107f800000a01838024005e4e8e"
+                    "3e3e628e3e3e62160107f800000a0183c024000107f800000a0183c024005e4e8e3e3e62ca768a768a768a760e243a0111d003000183702500164c4a468e3e3e"
+                    "3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e"
+                    "3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3600"
+                ),
+            },
+            {
+                # Helper slot f1644 (TwitchIrc.sendMessage): spawn FlaskRefill with ammo=2 at 2 BC
+                "file": "exe",
+                "hint_offset": 7375066,
+                "vanilla": _Orig("exe", 7375066, 173, "0954f6ede4451909aa1277716b7d5c002453328d5145de65aafb29a3b0bf205e", 936222460219749647),
+                "patched": bytes.fromhex(
+                    "c0000047866c800880390d4849835381ae81af03031a0281c400012e02092403815d260403052e0406260504102e0504190680db050107513906070127020507"
+                    "43024242424242424242424242424242424242424242424242424242424242424242424242424242424242424242420765380a00040404040404040404040404"
+                    "040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"
+                ),
+            },
+            {
+                # Helper slot f1649 (TwitchMessage.firstWordIs): keep FlaskRefill ItemDrop alive if ammo >= 1
+                "file": "exe",
+                "hint_offset": 7376847,
+                "vanilla": _Orig("exe", 7376847, 162, "f5737b63b972f5648c3a94a0e51955bfd474ffa1224b4249606c3e20e7b4a753", 606098844079851309),
+                "patched": bytes.fromhex(
+                    "c0000d23867180092681bf4903034a0d0e0e002e00142e0112260201050103013302030f260401002e040d5c02040103553902030a5d050405002e0508260205"
+                    "0101035f39020305260605000507c00028211b029035060702010301380203011908871f004308424242424242424242424242424242420766f0010004040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040400"
+                ),
+            },
+            {
+                # Helper slot f1134 (TwitchVote.renderVotes): handle 2-charge / partial-charge FlaskRefill pickup
+                "file": "exe",
+                "hint_offset": 7380572,
+                "vanilla": _Orig("exe", 7380572, 1674, "f3fa05a91ddede1e8f45e467a9ed0b6b116a269c8714e3c6aaa1adf4c7cd91c6", 1301122682613904440),
+                "patched": bytes.fromhex(
+                    "918a846e801b828681f881bf490303030303823a839b839c0d0e0d0d09859807859a81f0811b250b096b00835019038d3900260400808e080503042e02502606"
+                    "02050107513906074d310507070107693805072f241a815a26081a052e085f1b1986ba0804033a5d070404072700808e0401070127020507241a815a26081a05"
+                    "2e08011b1986ba08040324098180260a09082e0a52520b050cc000282d270b000c010761270b0107060f1b0b90370a0b0f520d050cc0002039270d000c010769"
+                    "270d0107520e050cc000203a270e000c270e01071b0b94870b0d0e520d050cc000275a270d000c010755270d0107520e050cc0003d6c270e000c010756270e01"
+                    "071b0b94870b0d0e010782c91b1986fc000b073a33070404072700808e0427020507241a815a26081a052e08011b1986ba08040324098180260a09082e0a0952"
+                    "0b050cc000282d270b000c010761270b0107060f1b0b90370a0b0f010782c91b1986fc000b072e011f2410831c1a1190e501102d111c3f12012e121a19198485"
+                    "123a1801070133050703010769070404072700808e042e020201070127020507241a815a26081a052e08011b1986ba08040324098180260a09082e0a09520b05"
+                    "0cc000282d270b000c010761270b0107060f1b0b90370a0b0f010782c91b1986fc000b0743194242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424207"
+                    "67d80700040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040400"
+                ),
+            },
+            {
+                # Helper slot f1136 (TwitchVote.onResize): rewrite FlaskRefill description for 2 charges
+                "file": "exe",
+                "hint_offset": 7382320,
+                "vanilla": _Orig("exe", 7382320, 465, "ed2330d2807e7839917a9a7b5b6aec22c7c5eeef9fd1fed805eda90cb386b886", 1811815093631718143),
+                "patched": bytes.fromhex(
+                    "c0002a4b84700c809b49480d03034a0d0e0e0d0d0d1a0281ad00012e00292e02282603000501045139030425260500002e05235c0305010455390304205d0605"
+                    "05002e061e2603060101045f3903041b260706000508c00028211b0390350708030104013903041652090508c00020392709000801046927090104520a0508c0"
+                    "00203a270a0008270a01041b02948702090a5209050894452709000801045627090104520b0508858f270b0008010469270b01041a0a14090b1b02948702090a"
+                    "43024242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242420767400b0004040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "0404040404040404040404040404040400"
+                ),
+            },
+            {
+                # Helper slot f1157 (TwitchVote.init): compose 2-flask (ammo=2) and 1/2-flask (ammo=1) ItemDrop sprite
+                "file": "exe",
+                "hint_offset": 7385786,
+                "vanilla": _Orig("exe", 7385786, 749, "6128c703f01a32d6c3b9a039abd25de4389c889476108216e908d18dfbc48e26", 714372731196736269),
+                "patched": bytes.fromhex(
+                    "94a3848513811a859a81f0811b0349034a0d0e0e0d811b8159837c0380c28167816700260100742e0131260201192e022f2603020a1403032702060326040068"
+                    "2e042a260304050105513803050201056939030525260604002e06235c0306010555390305205d070605002e071e2603070101055f3903051b260807000509c0"
+                    "0028211b03903508090301050139030516260e0405240d8177260c0d122e0c12520a0509c0004edc270a0009010556270a0105570f0e061006111d0b8615050c"
+                    "0a0f10112e0b0801058708010369390e03010105817e270b050501058590270b06052701190b4312424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242420767401100040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"
+                ),
+            },
+            {
+                # lang/main.en.mo msgstr 323 (2 BC screen text, 77 B exact): "single" -> "double"
+                "file": "pak",
+                "hint_offset": 220110988,
+                "vanilla": _Orig("pak", 220110988, 77, "5b9b0c87b19e3b7ac4668a112e71fa4e25a7f9f3e2caee2d9ab3909e90922dd3", 1987986726316845010),
+                "patched": b"Removes all health fountains (but leaves a couple of double flask recharges).",
+            },
+            {
+                "file": "exe",
+                "hint_offset": 3875926,
+                "vanilla": _Orig("exe", 3875926, 6, "68b80dd4090e86a125b0b5fe0eb9c0684c4151928fec959eb58d881c5078ff89", 29195853079409),
+                "patched": bytes.fromhex("1a0a84701b04"),
+            },
+        ]
+    },
+    {
+        "id": "hunter_grenade_recharge",
+        "num": 140,
+        "name": "Hunter's Grenade Recharges Each Biome",
+        "before": "Throwing Hunter's Grenade turns it into a Blueprint Extractor and permanently uses it up.",
+        "after":  "After extracting or killing the elite, you get a greyed-out used Hunter's Grenade back, which recharges when you enter the next biome.",
+        "regions": [
+            {
+                # en.gr.Pokebomb.onTrigger@8278 op 253: Call2 dropItem@8279 -> onTriggerHelper@10397
+                "file": "exe",
+                "hint_offset": 3635431,
+                "vanilla": _Orig("exe", 3635431, 8, "6565d93972978fe3197d7aa6c7ee4f68fe56edf15823facbbe397dc4adccaf3f", 1926409820530513753),
+                "patched": bytes.fromhex("1a03c000289d0005"),
+            },
+            {
+                # en.Mob.onDie@1956 op 2151: Call2 removeAll@366 -> replacePokeHelper@1148
+                "file": "exe",
+                "hint_offset": 3372305,
+                "vanilla": _Orig("exe", 3372305, 6, "7f8f7b411112161413a89e149680a3a78068696c320e5e23fddc4f95de96d499", 29160949155901),
+                "patched": bytes.fromhex("1a02847c1e14"),
+            },
+            {
+                # ui.hud.Skill.useItem@3825 op 617: Call2 setIcon@3829 -> skillGrayHelper@1161
+                "file": "exe",
+                "hint_offset": 8711479,
+                "vanilla": _Orig("exe", 8711479, 6, "306bec01fb78742fe6d8ba55009a4d271a43ed161c2fad5e388ea01418009690", 29161178734539),
+                "patched": bytes.fromhex("1a028489002c"),
+            },
+            {
+                # en.inter.ItemDrop.initGfx@7954 ops 285..287: addChildAt@2322 -> itemDropGrayHelper@10399
+                "file": "exe",
+                "hint_offset": 3872963,
+                "vanilla": _Orig("exe", 3872963, 13, "08663c11d6441e80aa51f3cd10471780bf114bd35bffd776e20b5a44f7bcdb31", 56289900987098484),
+                "patched": bytes.fromhex("1901c000289f00000000000000"),
+            },
+            {
+                # Helper slot f10397 (TwitchDoor.onActivate): equip Pokecharge directly if active slot free, else drop
+                "file": "exe",
+                "hint_offset": 4201690,
+                "vanilla": _Orig("exe", 4201690, 462, "6717fe291eab34fd1215e5eaf7628f842c7e57b3293568b597a8b3e5760b4e19", 2021366488114158627),
+                "patched": bytes.fromhex(
+                    "9386c000289d0b80b985dc490081a681ae81f881be0749823a83502e0112260300102e030f260403112e040d260504132e050b26060580962e06091907818006"
+                    "2d07071a08816a0601240a815a26090a052e09011a0286be090519028d4a053a011a02c000205700014302424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "424242424242424242424242424242420302f0000004040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "0404040404040404040404040400"
+                ),
+            },
+            {
+                # Helper slot f1148 (TwitchVote.onVote): remove Pokecharge from inventory if present and give PokebombEmpty
+                "file": "exe",
+                "hint_offset": 7384526,
+                "vanilla": _Orig("exe", 7384526, 366, "c43fcb53b785f33785086e4d922e069b61bc4801af44c02d99ed378ab044b9a9", 2101662997324797416),
+                "patched": bytes.fromhex(
+                    "c0002a5c847c8011806881be0d000d0e03070d484949835381ae81f881a6859a032e0027520305049d3427030004010560270301051a06817e00032d06201a02"
+                    "816e000352030504c00028b82703000401054b2703010552070504c0003eea27070004010555270701051a0314030706081a0981c403082e091119068180002d"
+                    "06021a0a816a00093a0d240b815d260c0b052e0c0a260d0c132e0d08260e0d102e0e0626050d1126100d12030600520f1d029f0f060f0e05100906190286e80f"
+                    "43024242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "420767e80e0004040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040400"
+                ),
+            },
+            {
+                # pow.Pokecharge.removeItem@8380: call replacePokeHelper@1148 then refresh HUD + computeTiers
+                "file": "exe",
+                "hint_offset": 6849908,
+                "vanilla": _Orig("exe", 6849908, 94, "faf0c21e8611c3cc2c1f3d19f83ca9b7e9cae6b5d474514c9d558a820d4ac117", 969195751123425328),
+                "patched": bytes.fromhex(
+                    "c000286bc00020bc80080e91bc0081be81bf81f80d823a83502803003f04032e040926020480962e020706051a01847c02052407815a260607052e06011a01"
+                    "86be060419018d4a04430142070f3002000404040404040404040404040400"
+                ),
+            },
+            {
+                # Helper slot f1161 (TwitchVote.update): grayscale HUD Skill icon when PokebombEmpty
+                "file": "exe",
+                "hint_offset": 7386982,
+                "vanilla": _Orig("exe", 7386982, 852, "93b004049feac8ddc746018568ab371d7acf7740b3c17600a8403e672499b1f2", 199313158897861897),
+                "patched": bytes.fromhex(
+                    "c0002f2b848980108160823d811b004981f04a03030d0e0d0d7606810d0e1a028ef50001260300292e03232604001b2e0421260503002e051f5c060501076939"
+                    "06071c5d080501002e081a2606080101074f39060717520a0509c00028b8270a000901074b270a0107520b0509c0003eea270b0009010755270b01071a0a140a"
+                    "0b26090800260f0a001b069035090f0601070139060707180c8278020d161a0282740c0d3f0e041a0c84b10e0c020d0d2704090d430242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242420767c81200040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "0404040404040404040404040404040404040400"
+                ),
+            },
+            {
+                # Helper slot f10399 (TwitchDoor.fixedUpdate): grayscale ItemDrop icon when PokebombEmpty
+                "file": "exe",
+                "hint_offset": 4202270,
+                "vanilla": _Orig("exe", 4202270, 484, "ea475aae1340ae3ca010e1173c4be84756b0625b329ccf2c3cbf72b366b452cc", 1702403767622703122),
+                "patched": bytes.fromhex(
+                    "94a3c000289f801180a0859a81a6822881f00300494a030d0e0e0d0d7606810d260100102e0129260201382e0227260300742e0325260400071b058912020304"
+                    "260600682e0621260706002e071f5c04070108693904081c5d090701002e091a2604090101084f39040817520c050ac00028b8270c000a01084b270c0108520d"
+                    "050ac0003eea270d000a010855270d01081a0c140c0d260a0900260b0c001b0490350a0b0401080139040807180e8278020f161a0582740e0f3f10031a0e84b1"
+                    "100e020f0d2703090f43054242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424203"
+                    "02600100040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "040404040404040404040404040404040404040404040404040404040404040404040400"
+                ),
+            },
+            {
+                # data.cdb item sheet: repurpose unused SanctuaryEmpty (589 B exact) -> PokebombEmpty
+                "file": "pak",
+                "hint_offset": 123604052,
+                "vanilla": _Orig("pak", 123604052, 589, "daaf06cf56ca2d9116ec8b2a71f18f4c43f4f843d980967908f0387328f07260", 1305627724114991374),
+                "patched": b'{\n\t\t\t\t\t"id": "PokebombEmpty",\n\t\t\t\t\t"name": "Hunter\'s Grenade (empty)",\n\t\t\t\t\t"moneyCost": 0,\n\t\t\t\t\t"cellCost": 0,\n\t\t\t\t\t"droppable": false,\n\t\t\t\t\t"hasLevels": false,\n\t\t\t\t\t"castCD": 0,\n\t\t\t\t\t"tags": [{"tag": "NoUse"},{"tag": "NoDamage"},{"tag": "NoQualityUpgrade"},{"tag": "Depleted"}],\n\t\t\t\t\t"props": {"item": "Pokebomb"},\n\t\t\t\t\t"group": 1,\n\t\t\t\t\t"icon": {"file": "cardIcons.png","size": 24,"x": 15,"y": 8},\n\t\t\t\t\t"gameplayDesc": "Se r\xc3\xa9g\xc3\xa9n\xc3\xa8re au prochain niveau.",\n\t\t\t\t\t"tier1": "Brutality"\n\t\t\t\t                                                                                                   }',
+            },
+        ]
+    },
+    {
+        "id": "golem_teleporter_escape",
+        "num": 141,
+        "name": "Golem Stops Pulling You After a Teleporter Escape",
+        "before": "After you teleport away, a Golem keeps targeting you for 10s and can yank you back from anywhere in the biome.",
+        "after":  "Using a teleporter interrupts any active Golem skill and drops its aggro on you.",
+        "regions": [
+            {
+                # cine.SubTeleportation move callback@7201 (Call1 clearGolemsOnTeleport@10250 after setPosCase)
+                "file": "exe",
+                "hint_offset": 2716758,
+                "vanilla": _Orig("exe", 2716758, 88, "0a3637021473b28264d4c8bc0d4a48f05209ca6377c25449df9a611e4ce5e4ab", 1897143091185626196),
+                "patched": bytes.fromhex(
+                    "800880138fb10081f80382330380b780b75d0200000047025d040000014704260304005d05000002070303055d04000001470426050401060606071d018d6705"
+                    "02030506071901c000280a024301424242420167f43e0e00"
+                ),
+            },
+            {
+                # cine.Teleportation.__constructor__@7215 + move@7216 (Call1 clearGolemsOnTeleport@10250)
+                "file": "exe",
+                "hint_offset": 2720778,
+                "vanilla": _Orig("exe", 2720778, 2930, "f5d3ffd690dac845691d3281a84eb14f8bf94d9554a1337403fb235fe572f831", 855309160833958071),
+                "patched": bytes.fromhex(
+                    "804882a3907781f8844084400007823a835007819003060306815481558156815f0e0d486583dc0681e50681e5094f8c928c9225826981a681ae835303827382"
+                    "416a5482428480821b80b7824380b7824128836283618375820f8208828a820a698ccd698ccd824180c2816703060606698ccd280d90761d048f150100291901"
+                    "291a032407815a2606070547060305000308005709081b0586c2060509010a483c0b0a010c3a3c0d0c0a0b0b0d4701260e0100470e260f0e192f0f10520f2f0e"
+                    "0206103a0426100e252f100241100e270e25101a04860a0f10270e190f26110e212e110426110e214711260f0e19200411010f260f0e19470f52130512c00025"
+                    "6d27130012010c4b2713010c061406151c0f85ec0f131415241682da02170f070d0b171b04872b01160d02174b070d0b170305013b15051b04874a010d15020d"
+                    "80861a048d86010d2618010c02174b070d0b17010c723c170c090d0d17010c723c170c261a010c471a26191a010a1717190a0d0d17010c723c190c09170d1919"
+                    "17913b17010c723c190c0a1717194718261c1803471c010c827a1a1b813a1c0c401d1b2e1d05471d26191d01361719020305002c051f010c013c190c3719170e"
+                    "2e1d0d2e1d0b261f1800471f1a053d1f1d471d010c013c170c271d0117261c1803471c260c1d001a05813c1c0c3a0e2e1d03471d271d01173a0a521e010c827a"
+                    "1b0486461e0c17261c1803471c010c827a1b0481391c0c1e261f1800471f1a0c341f1e19048708011904c000280a014702260c02113c0d0c26170213070d0d17"
+                    "010c4d3c170c090d0d17260c01113c170c2619011307171719010c4d3c190c09171719080d0d17021738090d0d172701150d2423815d26222305472226212214"
+                    "47212620212d4720010c827b0124827c1c048b2f20020c242423815d2622230547222621221447212625213747252627250c472722289c33252f280206293a01"
+                    "2229915128222a9c34252f2a02062b3a01222b91532a062c020d48062d010c723c190c09170b193b2e1706151d2686490827292b2c0d2d2e1547262230894c25"
+                    "1a2f865426302423815d2622230547222621221447212627210c472721289c352f280206293a012229915128212a9c362f2a02062b3a01222b91532a010c013c"
+                    "0d0c3b2c0d010c523c0d0c062d02192a07170b19010c723c190c091717193b2e1706151d2686490827292b2c0d2d2e152432816b263132051833901847314733"
+                    "52130512c00025a627130012010c472713010c243680c61b358fdc331336403735062c1b348fa531372c28380b3c0d0a010c723c190c09170d191917913b1701"
+                    "0c723c190c0a171719000d174738010c827d1a398c7b380c2e3905473926193901361719020305002c0580d7010c013c190c3719170f2e390d261f3800471f1a"
+                    "053d1f394739010c013c170c27390117063027390330261c3801471c260c39001a05813c1c0c3a10261c3801471c010c827d0305013b1b051b0481391c0c1b2e"
+                    "39034739273901173a06261f3800471f523b010c827d1b048c7d3b0c171a0c341f3b010c013c190c37190d808c030500270128052423815d2622230547222621"
+                    "221447212625213747252627250c472722289c37252f280206293a012229915128222a9c38252f2a02062b3a01222b91532a062c02178095062d02192f3b2e19"
+                    "06151d2f86490827292b2c172d2e15472f2230894c251a3c86542f302423815d2622230547222621221447212620212d4720260c02113c170c26190213071717"
+                    "19010c4d3c190c09171719010c0b573d0c02192a573e191c048b4d20173d3e2423815d2622230547222621221447212620212d47200124827e013f693c173f02"
+                    "400e02410e02420e0305003b15051d048aea07202417404142154700263a000b02170e2643000b4743264043020917174022309c30000124723c412409401741"
+                    "1940913b400124723c41240a404041001740473a0124827f1a3b8c7b3a242e3b05473b26413b01364041020305002c05300124013c41243741400f2e3b0d261f"
+                    "3a00471f1a053d1f3b473b0124013c4024273b01400645273b0345261c3a01471c26243b001a05813c1c243a10261c3a01471c0124827f0305013b1b051b0481"
+                    "391c241b2e3b03473b273b01403a06261f3a00471f52440124827f1b048c7d4424401a24341f442e300d0124013c4124374117034730200430003a070124827f"
+                    "1a448c7b3a242f4402521344134744274403303a265b47005e4700015e4701025e47020022309c39470124827d1a3b8c7b38242f3b1c52130512c000212c2713"
+                    "0012012457271301240124827d573d241a129143243d1a461012241a1314134652460512c000212d2746001201245d274601241a131413460124827d573d241a"
+                    "129143243d1a461012241a1314134652460512c000212e27460012012444274601241a131413464413473b273b03304304424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "424242424201684c0c0c149a46523e3e4652564a0e0108580600120168a8000012010858060026f004005806003e3af004005806000af004005806000e0168b0"
+                    "00000c3e526a3e3e863e1e010b180b000168d8000016010b180b00060168e00000ba0a0114780600228804007806003e2e880400780600268804007806001201"
+                    "68f80000463e7a3e523e46220114100600228804001006003e2e88040010060026880400100600228804001006001a0168f000001201148804007806001a8804"
+                    "001278060016880400127806003e3e3e3e3e3e3e3e3e3e3e3e3e3e2e0090799c308023810c90770081f8038440030380b780b7827381a681ae83530765690606"
+                    "6928068ccd8ccd25284f090d0e80c20d85490b81b981af280219470228041a47042603041128041a47042605041201066908050506060706081d018d67050203"
+                    "050708240c815d260b0c05470b260a0b14470a26090a374709280219030d013b0e0d1b01894609020e1901c000280a02280f0b0210808f28120b471226111202"
+                    "0910101122139c31000103723c1403091110141911913b110103723c14030a111114001011470f010382801a158c7b0f032e150547152614150136111402030d"
+                    "002c0d300103013c14033714110f2e150d26170f0047171a0d3d171547150103013c11032715011106182715031826190f014719260315001a0d813c19033a10"
+                    "26190f01471901038280030d013b1a0d1b01813919031a2e15034715271501113a0626170f0047175216010382801b018c7d1603111a033417162e130d010301"
+                    "3c1403371410034713200113003a07010382801a168c7b0f032f1602521b441b4716271603130103012802194702260a0210470a26190a1a4719010582811a1a"
+                    "813a19053f171a424717260617003103060b2606170034030602061f3a03262017014d1a2003401f1a1603471f1e0159011f3aa00f2802194702260a0210470a"
+                    "260b0a11470b26220b10472226212208472126032105160327210503430142424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "424242424242424242424242424242424242424242424242424242424242424242420168400100726e220114100600228804001006003e2e8804001006002688"
+                    "0400100600228804001006001601685801001a0107f800000a0168640107f800000a0168645e4e3e3e3e3e3e3e3e3e3e2e00"
+                ),
+            },
+            {
+                # Helper slot f10250 (TwitchChest.initGfx): clearGolemsOnTeleport(hero)
+                "file": "exe",
+                "hint_offset": 4102175,
+                "vanilla": _Orig("exe", 4102175, 1251, "48702c15dd63c5fdb5f04b66877cec46dda5882f8bcb12d70eb8a6d6b6a3def6", 353890629108418500),
+                "patched": bytes.fromhex(
+                    "8f2ac000280a8012821581f80081a64f0309250b86400781bf482503920c06863e032e003b260200102e02392603021a2e033724108375260410081a05813a03"
+                    "042e05333f06052e063101040142260d060031040d2d261106003404110206053a02260706014d05070416042e05a00b3f08052e08a00d260908472c09a00f19"
+                    "0187aa08060b270880840b060a2708770a260a0876390a0002060a1a018797080a260c08752e0c13260d0c00170d42011101300d110e26110c00340d11020605"
+                    "3a0826070c014d05070d2e05053f0e052e0e03260a0e00390a00011a093d0c05170d3aa011020f042708430f3aa0304301424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424201f5a001000404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "04040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404"
+                    "0404040404040404040404040404040404040404040404040404040404040404040400"
+                ),
+            },
+            {
+                # Helper slots f10395 (TwitchDoor.minimapTracking -> canGolemTeleportHero) + f10396 (TwitchDoor.initGfx -> setTargetHelper)
+                "file": "exe",
+                "hint_offset": 4201410,
+                "vanilla": _Orig("exe", 4201410, 279, "24b72b783c6bffd2685c64ffcceb19a98f359eb14f29a25f17f5f0c8364856fa", 2302396748720599379),
+                "patched": bytes.fromhex(
+                    "989dc000289b8006803386400781bf81e54f032e000b260200772e02092603020c2e0305260403032e04030105827a1a01813b04052c01020301014301030100"
+                    "43014242424242424242424242424242424242424242424242424242424242424242424242424203028800000404040404040404040404040404040404040404"
+                    "0404040404040404040404040404040404040404040404040404040404040098b0c000289c800a8016864081bf0081a681ae81f881e54f03071a02879700012e"
+                    "010e260300102e030c260403112e040a260504132e05082606050c2e0605260706032e07030108827a1a09813b07082c090127007705430242424242420302c0"
+                    "0000040404040404040404040404040404040404040404"
+                ),
+            },
+            {
+                # en.mob.Golem teleport closures @11426 + @11427 (interrupt/abort if canGolemTeleportHero is false)
+                "file": "exe",
+                "hint_offset": 4658286,
+                "vanilla": _Orig("exe", 4658286, 1688, "44bac2185c281bf626d63b0d5992c9328418276a0ae9becbc88d75e0b2afdb73", 386636101416485225),
+                "patched": bytes.fromhex(
+                    "8028812a98ab0681e58640000606030681e5074f0706098c928c922581bf81bf826981a606060603656581a707030321030e071b81e981e982565d0300000047"
+                    "032602030c0205150107723c06075d0300000047032609030c4709260809010a0606080a0505064702260b0203470b010785651a0a813b0b072d0a02030c013a"
+                    "320107723c0d070908050d1908913b080107723c0d070a08080d260b0203470b010785651a0e813a0b07400f0e2e0f05470f260d0f0136080d02030c002c0c1f"
+                    "0107013c0d07370d080e2e0f0d2e0f0b2611020047111a0c3d110f470f0107013c0807270f0108260b0203470b26070f001a0c813c0b073a0e2e0f03470f270f"
+                    "01083a0a5210010785651b048646100708260b0203470b010785651b0481390b07102611020047111a07341110030c005d03000000190cc000289b032d0c80b2"
+                    "4703261203775d030000004703261303775d0300000047032615031047152614152d47145d030000004703260703113c06075d03000000470326080313070606"
+                    "0801074d3c0807090606085d030000004703260703123c08075d030000004703260d03140708080d01074d3c0d070908080d5d030000004703260d0322021600"
+                    "090d0d160808080d4712260712113c0d0726161213070d0d1601074d3c1607090d0d164713260713123c1607261713140716161701074d3c1707091616172617"
+                    "1322021800091717180816161701078566011983b8030c013b1a0c061b1d048c2a0a1406080d160719011a1b5d0300000047032615031047152614152d47145d"
+                    "03000000470326120377010783b81c048bd0141201075d030000004703261203774712261512102e1528261512104715261c15102e1c24261512104715261c15"
+                    "10260712112619121226061214011f0130071f07471c261f1c0431071f04011f0130191f02261f1c0530191f03011e693c081e3a0d26201c02472026211c0409"
+                    "1f1921071e071f261f2000341e1f020208043a0426222001011f000e1f1e1f4c08221f31060802031d003a01031d013a01031d002d1d27261512104715261c15"
+                    "102607121126191212011e690719191e011f0130071f1c471c261f1c0431071f19011f0130191f17261f1c0531191f1526241c01472426211c04091f1921071e"
+                    "071f261f2400341e1f02011e013a0426222401011f510e1f1e1f4c1e221f011f69111e1e1f011f01391e1f020323003a010323013a010323013a010323002d23"
+                    "10260612160107013c08073906080c5d030000004703261303774713192586f6135d030000004703192686f603392526035d270000014727190487e227430442"
+                    "4242424242424242424242424242424242424242424242424242424242424242424242424242424242033ac006000a01083805000a033ac006001a0108380500"
+                    "0af004004c32f004004c3e3af004004c0af004004c1e033ac806003e3e3e3ed2ae3e3e3e3e3e3e723e3e3e060098aac0002ca38020809f98ab827381a6864000"
+                    "6906066903068ccd8ccd0725284f0981bf81bf826981bf06480380b780b78640825680f1819081675d03000000190dc000289b032d0d808a4703260203104702"
+                    "2601023747012605010b0206002608010b470826070802090606070109723c0a090907060a1907913b070109723c0a090a07070a4705010982161a0b8c7b0509"
+                    "2e0b05470b260a0b0136070a02030d002c0d220109013c0a09370a070f2e0b0d260e0500470e1a0d3d0e0b470b0109013c0709270b0107060f270b030f261005"
+                    "01471026090b001a0d813c10093a1026100501471001098216030d013b110d1b0481391009112e0b03470b270b01073a06260e0500470e520c010982161b048c"
+                    "7d0c09071a09340e0c5d03000000470302060d1a0487b803065d030000004703261203775d030000004703261303775d0300000047032602031047022614022d"
+                    "47144712260912113c0609260712130706060701094d3c0709090606074713260913123c0709260a13140707070a01094d3c0a090907070a260a132202160009"
+                    "0a0a160807070a5d03000000470326170380843f091701184d090909183c0a095d0300000047032609031201184d090909183c16090109855f1d048b4e061406"
+                    "070a16095d0300000047032615037747155d03000000470326170380843f09175d030000004703261803120619061a1e042905150918191a5d0300000047035d"
+                    "1b000000471b26151b771a04878503155d1c000001471c061d061e061f1c0487e71c1d1e1f5d0300000047030617270380841743044242424242424242424242"
+                    "4242033a1007003e3e3e3e0e2c8e3e3e3e4a7a5a9a3e0e00"
+                ),
+            },
+            {
+                # en.mob.Golem.setAttackTarget@8783 -> setTargetHelper@10396
+                "file": "exe",
+                "hint_offset": 4661428,
+                "vanilla": _Orig("exe", 4661428, 59, "b3837c7e58494744f3cb9bbc71c1bd97664b6a35b1fdcbc52e486599b5e0950c", 252010646114131463),
+                "patched": bytes.fromhex(
+                    "98b0c000224f80038010864081bf001a02c000289c000143024242424242424242424242424242033a100800040404040404040404040404040404"
+                ),
+            },
+            {
+                # en.mob.Golem.behaviourAi@8785 (skip starting teleport when canGolemTeleportHero is false)
+                "file": "exe",
+                "hint_offset": 4664282,
+                "vanilla": _Orig("exe", 4664282, 2060, "2a96207c9759a5583e2ed19fd9e9c80e8a0fda20c9ec46cfb051ec937f80c197", 128893013952553640),
+                "patched": bytes.fromhex(
+                    "8039827a86400081bf07060603060606060706825a0703825482070e0d81a681a707030381a72103071b0781e981e9034803034f81e5815481558156815f84f6"
+                    "098c922582416a5482428480821b80b7824380b765190187c3002802772e020628027747021e031f01022c03020602297702280380862c030419048706000205"
+                    "0d360405011901c000224a002802772e022e2802772806113c0406280513070404052806123c0506280714070505070207002808220907070801064d3c08060a"
+                    "070708080505074702260602113c07062608021307070708260602123c08062609021407080809020900260a02220909090a01064d3c0a060a09090a08080809"
+                    "08090407080a04070909090a080a0508080c0508090a0a0c0709090a0106633c0a0633090a02030b003a01030b013a01030b002d0b07280d73470d1e0b05010d"
+                    "2d0b03280d73470d1e0102010d2802772e021d2802772806212f0202280f213a13280f113c040f28051307040405010f4d3c050f090404054702260f02113c05"
+                    "0f2607021307050507010f4d3c070f0905050736050402010f6c3a01010f6939060f02030e003a01030e013a01030e002d0e1a28106c2f10182802772f020228"
+                    "06213a132806113c04062805130704040501064d3c0506090404054702260602113c0506260702130705050701064d3c0706090505073605040201066c3a0101"
+                    "06691a0e87840006190e8790002c0e6c52130512c000256d2713001201064b271301061a11878e00134711190e87e9112d0e63190ec000289b002d0e61280277"
+                    "2802774702261402102e1428261402104714261514102e15242614021047142615141026060211260f0212260402140118013006180747152618150431061804"
+                    "011801300f180226181505300f18030117693c05173a0d261a1502471a261b150409180f1b0717061826181a00341718020205043a0426121a010118000e1817"
+                    "184c051218310405020316003a010316013a010316002d16272614021047142615141026060211260f0212011769070f0f170118013006181c47152618150431"
+                    "061819011801300f181726181505310f1815261d1501471d261b150409180f1b0717061826181d00341718020117013a0426121d010118510e1817184c171218"
+                    "0118691117171801180139171802031c003a01031c013a01031c013a01031c002d1c06260402160106013c050639040502031e013a01031e00001c1e3a02030e"
+                    "00001c0e2d1c80c728027747021e0e1f01022d0e80c3191f86f6002e1f80c12802774702191f86f602192086f600381f2080bc28141047142615141028061128"
+                    "0f21011751090f0f170706060f280f120118013006181c47152618150431061819011801300f181726181505310f1815261d1501471d261b150409180f1b0717"
+                    "061826181d00341718020117013a0426121d010118510e1817184c1712180118691117171801180139171802030e003a01030e013a01030e012c0e2728172101"
+                    "186939171811281711281821011b510918181b07171718191f86f600471f261b1f0126211f04071b1b21012169081b1b2130171b020316003a010316013a0103"
+                    "16002c160e28172101186c39171809281711281821011b510918181b07171718191f86f600471f26181f0130181702031e003a01031e0100161e3a02030e0000"
+                    "160e2d1608281711281821011b510918181b071717183b2217298084223a56281410471426191410281711281821011b510918181b0817171828181201210130"
+                    "17211c47192621190431172119012101301821172621190531182115261d1901471d2623190409211823071b172126211d00341b2102011b013a0426121d0101"
+                    "21510e211b214c1b1221012169111b1b21012101391b2102030e003a01030e013a01030e012c0e24281b21012169391b2109281b112821210123510921212307"
+                    "1b1b21191f86f600471f26211f0130211b16281b2101216c391b2111281b1128212101235109212123071b1b21191f86f600471f26231f0126241f0407232324"
+                    "01246908232324301b2302031e003a01031e013a01031e003a01031e013a01031e002d1e07281b1128212101235109212123081b1b213b221b29808422282280"
+                    "842e220952130512c000256d2713001201174b271301171a11878e0013471106221e0e0a02112228260c47262625260347250106855e1a0e813b25062d0e4d19"
+                    "0e879f002c0e02190e87a0002d0e492827004727262827192f281052282f270206293a04262927252f2902412927272725291a01860a282927271928262a2721"
+                    "2e2a04262a2721472a2628271920012a0128262827194728190185f82852130512c00030bb27130012010663271301061a2b87860013472b26042b0d1a0187b8"
+                    "000428260c4726262526034725010685631a2c813a2506402d2c2e2d0b262e2600472e1a0e3d2e2d472d0106013c0406272d010426252603472526062d001a0e"
+                    "813c250628141047142630140c47302231c0002ca7002f310206323a0122329151312233c0002ca8002f330206343a01223491533306350106013c0406063602"
+                    "05153b370506381d2f86490830323435043637384301424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242"
+                    "033a90080014568a56c63e3e3e668e3e3e563ea66e3e3e3e3e3e3e260809004a6e3e3e3e3e3e62623e3e3e3e3e529e4ae6120108f004002c06033a6809004e3e"
+                    "3e3e3e3e3e3e3e3e3e3e3e00"
+                ),
+            },
+        ]
+    },
+    {
+        "id": "menu_mash_no_cooldown",
+        "num": 142,
+        "name": "Menus Follow Every Directional Press",
+        "before": "Pressing a direction again within 0.2s of the last move is ignored in menus.",
+        "after":  "Every press moves the cursor immediately so mashing works. Holding a direction still repeats like before.",
+        "file": "exe",
+        "regions": [
+            {
+                # pr.TitleScreen.update@5104 (Down): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 7062050,
+                "vanilla": _Orig("exe", 7062050, 12, "b530a055d3c886932ee5b59355a5d9e17394db59cdb9f75309407e62632718f1", 1043908974240558057),
+                "patched": bytes.fromhex("01037a1a14813b15032c1405"),
+            },
+            {
+                # pr.TitleScreen.update@5104 (Up): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 7063455,
+                "vanilla": _Orig("exe", 7063455, 12, "6208245fda28284a3e703e5102134e7ba9f2ba9b15da363aa4082f4a37f11884", 219089155657305106),
+                "patched": bytes.fromhex("01037a1a28813b15032c2805"),
+            },
+            {
+                # ui.CollectorPanel.update@6850 (next): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 7730620,
+                "vanilla": _Orig("exe", 7730620, 12, "e8f8c757f3000151f8c415f5fc8f88368ca7ea13154d02d5e6dfcdd0dae9fc68", 2202153790771024803),
+                "patched": bytes.fromhex("01107a1a21813b22102c2105"),
+            },
+            {
+                # ui.CollectorPanel.update@6850 (previous): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 7732137,
+                "vanilla": _Orig("exe", 7732137, 12, "9abd76c28a82ab2d9fcb0a3e2a6787ea41d486508a2b22bba0083e63ddb44ee1", 1303282812656249802),
+                "patched": bytes.fromhex("01107a1a34813b22102c3405"),
+            },
+            {
+                # ui.ForgeUnderground.update@6996 (next): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 7839966,
+                "vanilla": _Orig("exe", 7839966, 12, "97550d04e5cf24c18b0e4d31cdc2eb9197bacc517f99ac1b6d363d323006b861", 1429562118844362130),
+                "patched": bytes.fromhex("01077a1a16813b03072c1605"),
+            },
+            {
+                # ui.ForgeUnderground.update@6996 (previous): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 7841417,
+                "vanilla": _Orig("exe", 7841417, 12, "32d9eb7ff1d6ea45cab639bec3574c7a7c1d2b7f851d063e7eea9bbd0df7ead9", 456639981198065079),
+                "patched": bytes.fromhex("01077a1a28813b03072c2805"),
+            },
+            {
+                # ui.Options.update@14687 (next): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 8376928,
+                "vanilla": _Orig("exe", 8376928, 12, "df519d9a67921043781c6d2c4b7a48b070c63288d46f86920cc1435852898834", 1503613278375884180),
+                "patched": bytes.fromhex("01077a1a17813b03072c1705"),
+            },
+            {
+                # ui.Options.update@14687 (previous): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 8378325,
+                "vanilla": _Orig("exe", 7841417, 12, "32d9eb7ff1d6ea45cab639bec3574c7a7c1d2b7f851d063e7eea9bbd0df7ead9", 456639981198065079),
+                "patched": bytes.fromhex("01077a1a28813b03072c2805"),
+            },
+            {
+                # ui.Pause.update@14623 (Right): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 8399543,
+                "vanilla": _Orig("exe", 8399543, 12, "7f85038dc4ef68fc4c7189f3fad41f3c32030307863f8dc22afb6ee8a745c404", 1946635145131478820),
+                "patched": bytes.fromhex("01067a1a16813b03062c1605"),
+            },
+            {
+                # ui.Pause.update@14623 (Left): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 8401253,
+                "vanilla": _Orig("exe", 8401253, 12, "85311cfc57ef6db6556a824dd470ec983fe241cd780939b3298d4653b97daeee", 1566122283737358169),
+                "patched": bytes.fromhex("01067a1a30813b03062c3005"),
+            },
+            {
+                # ui.PerkSelect.update@10839 (next): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 8439737,
+                "vanilla": _Orig("exe", 7062050, 12, "b530a055d3c886932ee5b59355a5d9e17394db59cdb9f75309407e62632718f1", 1043908974240558057),
+                "patched": bytes.fromhex("01037a1a14813b15032c1405"),
+            },
+            {
+                # ui.PerkSelect.update@10839 (previous): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 8441140,
+                "vanilla": _Orig("exe", 8441140, 12, "8091ee6e3cc69f0dd89d2b6f9332fdcea15ef0220b8f4166dd8e8ffb3706f753", 145037996125783056),
+                "patched": bytes.fromhex("01037a1a27813b15032c2705"),
+            },
+            {
+                # ui.SaveChoice.update@14702 (next): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 8499274,
+                "vanilla": _Orig("exe", 7062050, 12, "b530a055d3c886932ee5b59355a5d9e17394db59cdb9f75309407e62632718f1", 1043908974240558057),
+                "patched": bytes.fromhex("01037a1a14813b15032c1405"),
+            },
+            {
+                # ui.SaveChoice.update@14702 (previous): cd-busy JTrue +2 -> +5, falls through to the isPressed check (modern 1.25.3 does isDown && !cd || isPressed)
+                "hint_offset": 8500677,
+                "vanilla": _Orig("exe", 8441140, 12, "8091ee6e3cc69f0dd89d2b6f9332fdcea15ef0220b8f4166dd8e8ffb3706f753", 145037996125783056),
+                "patched": bytes.fromhex("01037a1a27813b15032c2705"),
+            },
+        ],
     },
 ]
 
-# Mods #103 (starred affix weights) and #104 (affix bans) are written by affix_weights.py:
+# Mod #135 edits bytes inside regions of #17 and #34: accept those bytes as variants there.
+def _modern_combo_variants():
+    by = {p["num"]: p for p in PATCHES}
+    for num in (17, 34):
+        for r in by[num]["regions"]:
+            if r.get("file") == "pak" or r["hint_offset"] == 2893480:
+                continue
+            out = []
+            for b in [r["patched"]] + r.get("patched_variants", []):
+                nb = b
+                for m in by[135]["regions"]:
+                    k = m["hint_offset"] - r["hint_offset"]
+                    if num == 34:
+                        nb = nb.replace(m["vanilla"], m["patched"]) if m["hint_offset"] == 2893332 else nb
+                    elif 0 <= k and (m["vanilla"].matches(nb[k:k + len(m["vanilla"])]) if isinstance(m["vanilla"], _Orig)
+                                     else nb[k:k + len(m["vanilla"])] == m["vanilla"]):
+                        nb = nb[:k] + m["patched"] + nb[k + len(m["vanilla"]):]
+                if nb != b:
+                    out.append(nb)
+            if out:
+                r["patched_variants"] = r.get("patched_variants", []) + out
+_modern_combo_variants()
+
+# Mod #87 (affix weights, grenade/skill weights, affix bans) is written by affix_weights.py:
 # `affix_weights.py set/reset/forbid/unforbid` rewrites AFFIX_TOOL_DATA below (don't hand-edit it).
 # Each entry is one res.pak region (data.cdb `affix` sheet), widened until its bytes are unique.
 # --- BEGIN AFFIX_TOOL_DATA ---
 AFFIX_TOOL_DATA = {
     'weights': [
         {'affix': 'BleedOnHit', 'hint_offset': 124030250, 'vanilla': _Orig("pak", 124030250, 100, "c70361fcc1963ab2cf2933b236cf7418f388dce6989c6c341bb8d837da6ca336", 453088425279143066), 'patched': '31302c0a0909090922636f7374496d70616374223a20302e342c0a090909090922726571756972656454616773223a205b5d2c0a090909090922666f7262696464656e54616773223a205b0a0909090909097b0a0909090909090922746167223a202249', 'vanilla_value': 1, 'value': 10},
+        {'affix': 'BulletArmor', 'hint_offset': 124000194, 'vanilla': _Orig("pak", 124000194, 83, "c57517ac5903d36e496ae7353d84131bcf6355e5cd18afb5368ff375aaf3a97a", 183030855493444100), 'patched': '32352c0a09090909090922726571756972656454616773223a205b5d2c0a090909090922666f7262696464656e54616773223a205b5d2c0a090909090922666f7262696464656e41666669786573223a205b0a', 'vanilla_value': 100, 'value': 25},
         {'affix': 'DeathWorm', 'hint_offset': 124012296, 'vanilla': _Orig("pak", 124012296, 11, "f066367582c46dc31e85787cd5181052b96108e9119f18591e04ee450aae8918", 1227746350255567605), 'patched': '302c0a0909090909092273', 'vanilla_value': 30, 'value': 0},
         {'affix': 'FullLifeDamage', 'hint_offset': 124045715, 'vanilla': _Orig("pak", 124045715, 17, "3a3d6f174e8864ca315f1f38196c2318a81da6e160cce4652db51e72ebeb3c8c", 476165059906997125), 'patched': '32302c0a0909090909226964223a202246', 'vanilla_value': 60, 'value': 20},
+        {'affix': 'HealOnUse', 'hint_offset': 124024507, 'vanilla': _Orig("pak", 124024507, 74, "5c680f076cb5150b52e60836356f84f856cd2693cbf6463988657f42b4f13f8c", 2241037081678692353), 'patched': '302c0a090909090922636f7374496d70616374223a20302e342c0a090909090922726571756972656454616773223a205b0a0909090909097b0a0909090909090922746167223a202254', 'vanilla_value': 1, 'value': 0},
         {'affix': 'Leech', 'hint_offset': 124041271, 'vanilla': _Orig("pak", 124041271, 14, "2de8598d41a9845619e3cd841834e08b8f673f7d95acc945f504f7abe364fa2c", 292618036093113768), 'patched': '32302c0a09090909090922636f73', 'vanilla_value': 100, 'value': 20},
+        {'affix': 'PoisonHeal', 'hint_offset': 124043014, 'vanilla': _Orig("pak", 124043014, 26, "6087eda501798bc8cf2fe96a31901fa3c399de2bfcb369614be2e5a2d6b1271d", 401069272869662979), 'patched': '302c0a09090909090922636f7374496d70616374223a20302e37', 'vanilla_value': 10, 'value': 0},
+        {'affix': 'PoisonImmunity', 'hint_offset': 124042481, 'vanilla': _Orig("pak", 124042481, 82, "5e3038b9f3b3ba9dccb165a5e08d90dfab8edbbc24761220aef1da0f1dd4fe37", 658598866894181133), 'patched': '302c0a09090909090922726571756972656454616773223a205b5d2c0a090909090922666f7262696464656e54616773223a205b5d2c0a090909090922666f7262696464656e41666669786573223a205b5d', 'vanilla_value': 40, 'value': 0},
         {'affix': 'QuadDamage', 'hint_offset': 124038998, 'vanilla': _Orig("pak", 124038998, 23, "93f7540a8b71db5266852d3b3ee9deba05e3424e403cead5d705e49ac8223c5d", 1538703392847770077), 'patched': '352c0a090909090922636f7374496d70616374223a2032', 'vanilla_value': 1, 'value': 5},
+        {'affix': 'Retaliation', 'hint_offset': 124036642, 'vanilla': _Orig("pak", 124036642, 83, "e04ede3c78cc51359dc4fe1bf0427325f16f4f421b1dc0379602c4c08b494dd2", 183030855493444183), 'patched': '302c0a0909090909090922726571756972656454616773223a205b5d2c0a090909090922666f7262696464656e54616773223a205b5d2c0a090909090922666f7262696464656e41666669786573223a205b5d', 'vanilla_value': 100, 'value': 0},
         {'affix': 'RunSpeedOnCrit', 'hint_offset': 124026482, 'vanilla': _Orig("pak", 124026482, 95, "9d3bcecee3808a0e7cf5ac578618200b898f072b42b2b59f236f6aca87f2a181", 2246983694230341762), 'patched': '726974222c0a0909090909226368616e6365223a20352c0a090909090922636f7374496d70616374223a20302e342c0a090909090922726571756972656454616773223a205b5d2c0a090909090922666f7262696464656e54616773223a20', 'vanilla_value': 1, 'value': 5},
+        {'affix': 'SlowDamage', 'hint_offset': 123990058, 'vanilla': _Orig("pak", 123990058, 49, "b46e48a1b7d6c73051cd729f23cd79254f0541aa2446e76c5f934fd235b0fe98", 2124555227910438522), 'patched': '302c0a09090909090922636f7374496d70616374223a20302c0a090909090922726571756972656454616773223a205b5d', 'vanilla_value': 10, 'value': 0},
     ],
     'bans': [
         {'affix': 'FrontArrow', 'hint_offset': 124003691, 'vanilla': _Orig("pak", 124003691, 140, "95071f87f2e1e034e4f2e009ca8a1d43dc1b370ea050b8265e78e1c7d94f1b56", 876641111393006397), 'patched': '5b7b22746167223a22496365227d2c7b22746167223a22536869656c64227d5d2020202020202020202020202c0a090909090922666f7262696464656e41666669786573223a205b5d2c0a090909090922736f72745072696f72697479223a20302c0a09090909092270726f7073223a207b0a09090909090922706f776572223a205b0a0909090909090933', 'tags': ['Shield']},
@@ -9885,14 +13703,15 @@ AFFIX_TOOL_DATA = {
     ],
 }
 # --- END AFFIX_TOOL_DATA ---
-AFFIX_WEIGHTS_NUM, AFFIX_BANS_NUM, AFFIX_ACTIVE_NUM = 103, 104, 117
+AFFIX_NUM = 87   # weights + grenade/skill weights (ex-#117) + bans (ex-#104), one mod since 2026-12-17
 
-# Text edited in the GUI for the generated mods above (#103/#104/#117): {num: {"name"/"before"/"after": text}}.
+# Text edited in the GUI for the generated mod above (#87): {num: {"name"/"before"/"after": text}}.
 # An entry here replaces the auto-built text, so it no longer follows affix_weights.py changes.
 GENERATED_TEXT = {
-    104: {
-        "after": "Those affixes can no longer roll on shields or Spartan Sandals. Only new drops use this; items you already have keep their affixes.",
-        "before": "Shields can roll \"shoots an arrow in front of you\", \"launches a grenade\", and \"shoots an arrow upward\". Spartan Sandals (whose crits are kicks/wall slams) can roll \"faster movement after a critical hit\" and \"critical hits deal more damage\".",
+    87: {
+        "name": "Affix Pool Rebalance",
+        "before": "Several weak or gimmicky affixes roll frequently while useful ones like bleed and crit speed barely appear (weight 1).\n\nEvery affix shares one roll weight across all item types, so changing grenade weights also changes weapon weights.\n\nShields can roll \"shoots an arrow forward\", \"shoots an arrow upward\", and \"launches a grenade\". Spartan Sandals can roll \"faster movement after a critical hit\" and \"critical hits deal more damage\".",
+        "after": "Adjusts affix roll weights on new drops (existing gear is unchanged).\n\nREMOVED (WEIGHT SET TO 0)\n- \"Victims release worms\" (was 30)\n- \"Heals 35% HP when used\" (was 1)\n- \"Poison heals you instead of hurting you\" (was 10)\n- \"Immune to poison\" (was 40)\n- \"Damage you take is also dealt to the enemy\" (was 100)\n- \"+75% damage to a slowed target\" (was 10)\n\nLOWERED\n- \"Less damage taken from projectiles\" (100 to 25)\n- \"More damage while at full health\" (60 to 20)\n- \"Heal on melee hits, but take more damage\" (100 to 20)\n\nRAISED\n- \"Causes bleeding\" (1 to 10)\n- \"Much more damage dealt and taken\" (1 to 5)\n- \"Faster movement after a critical hit\" (1 to 5)\n\nLets grenades, turrets, and skills use their own affix roll weights separately from weapons and amulets. Currently sets \"+100% damage dealt and taken\" to weight 10 on weapons and 5 on grenades/skills (new drops only).\n\nBans those affixes from rolling on shields and Spartan Sandals on new drops (existing items keep their affixes).",
     },
 }
 
@@ -9910,6 +13729,13 @@ AFFIX_PLAIN = {
     "Leech": "heal on melee hits, but take more damage",
     "QuadDamage": "much more damage dealt and taken",
     "DoubleDamage": "+100% damage dealt and taken",
+    "HealOnUse": "Heals 35% HP when used",
+    "BulletArmor": "less damage taken from projectiles",
+    "DeathWorm": "victims release worms",
+    "PoisonHeal": "poison heals you instead of hurting you",
+    "PoisonImmunity": "immune to poison",
+    "Retaliation": "damage you take is also dealt to the enemy",
+    "SlowDamage": "+75% damage to a slowed target",
 }
 TAG_PLAIN = {"Shield": "shields", "NoCritKick": "the kick weapon (its crits are kicks/wall slams)"}
 
@@ -9940,18 +13766,18 @@ def _add_affix_tool_mods():
     mods = []
     if w:
         mods.append({
-            "id": "affix_weights", "num": AFFIX_WEIGHTS_NUM,
+            "id": "affix_weights", "num": AFFIX_NUM,
             "name": "Affix Roll Weights",
             "before": "How often these affixes roll (higher = more often): "
                      + "; ".join(f"\"{_affix_plain(e['affix'])}\" {e['vanilla_value']}" for e in w) + ".",
             "after": "How often these affixes roll (higher = more often): "
-                     + "; ".join(f"\"{_affix_plain(e['affix'])}\" {e['vanilla_value']} -> {e['value']}" for e in w)
+                     + "; ".join(f"\"{_affix_plain(e['affix'])}\" {e['vanilla_value']} -> {e['value']}" + ("" if e['value'] else " (never rolls)") for e in w)
                      + ". Only new drops use this; items you already have keep their affixes.",
             "file": "pak", "regions": regions(w),
         })
     if b:
         mods.append({
-            "id": "affix_bans", "num": AFFIX_BANS_NUM,
+            "id": "affix_bans", "num": AFFIX_NUM,
             "name": "Affix Bans by Item Tag",
             "before": "Can roll on " + "; on ".join(
                 f"{_tag_plain(t)}: {', '.join(chr(34) + _affix_plain(a) + chr(34) for a in affs)}" for t, affs in _bans_by_tag(b)) + ".",
@@ -9960,11 +13786,11 @@ def _add_affix_tool_mods():
                      + ". Only new drops use this; items you already have keep their affixes.",
             "file": "pak", "regions": regions(b),
         })
-    # Mod #117: exe helper (always) + the activeWeight data the tool writes (affix_weights.py set --active)
+    # ex-Mod #117: exe helper (always) + the activeWeight data the tool writes (affix_weights.py set --active)
     act_txt = ("; ".join(f"\"{_affix_plain(e['affix'])}\" {e['weapon_value']} on weapons, {e['value']} on grenades/skills"
                          for e in act) + ".") if act else "none set yet (affix_weights.py set --active AFFIX=N)."
     mods.append({
-        "id": "affix_active_pool", "num": AFFIX_ACTIVE_NUM,
+        "id": "affix_active_pool", "num": AFFIX_NUM,
         "name": "Separate Affix Weights for Grenades & Skills",
         "before": "Every affix has one roll weight shared by all items, so changing how often an affix rolls on "
                   "grenades also changes it on weapons.",
@@ -9988,6 +13814,15 @@ def _add_affix_tool_mods():
             },
         ] + regions(act),
     })
+    # one mod: weights, grenade/skill weights, bans
+    order = {"affix_weights": 0, "affix_active_pool": 1, "affix_bans": 2}
+    mods.sort(key=lambda m: order[m["id"]])
+    mods = [{
+        "id": "affix_weights", "num": AFFIX_NUM, "name": "Affix Pool Rebalance",
+        "aliases": ['affix_active_pool', 'affix_bans'],
+        "before": "\n\n".join(m["before"] for m in mods), "after": "\n\n".join(m["after"] for m in mods),
+        "file": "both", "regions": [r for m in mods for r in m["regions"]],
+    }]
     gear = next(g for g in GROUPS if g["id"] == "gear")
     for m in mods:
         m.update({k: v for k, v in GENERATED_TEXT.get(m["num"], {}).items() if k in ("name", "before", "after")})
@@ -9997,37 +13832,57 @@ def _add_affix_tool_mods():
             gear["mods"].append(m["num"])
 _add_affix_tool_mods()
 
-# Mod #79 edits bytes inside Mod #48 region 1 and Mod #64's proc blocks: with #79 ON those regions hold #79's bytes,
-# which must still read as ON for #48/#64 (REQUIRES keeps #79 off whenever either of them is off).
+# Mod #71 edits bytes inside Mod #46 region 1 and Mod #58's proc blocks: with #71 ON those regions hold #71's bytes,
+# which must still read as ON for #46/#58 (REQUIRES keeps #71 off whenever either of them is off).
 def _add_perk_rally_variants():
-    m79 = next(p for p in PATCHES if p["num"] == 79)
+    m79 = next(p for p in PATCHES if p["num"] == 71)
     by_off = {r["hint_offset"]: r["patched"] for r in m79["regions"]}
     for p in PATCHES:
-        if p["num"] in (48, 64):
+        if p["num"] in (46, 58):
             for r in p["regions"]:
                 v = by_off.get(r.get("hint_offset"))
                 if v is not None and len(v) == len(r["patched"]) and r.get("file", "exe") == "exe":
                     r.setdefault("patched_variants", []).append(v)
 _add_perk_rally_variants()
 
-# Mod #113 (ex-#89) rewrites ops 96-105 inside Mod #4 region 0; with #113 ON that region must still read as ON for #4.
+# Mod #76 (ex-#89) rewrites ops 96-105 inside Mod #4 region 0; with #76 ON that region must still read as ON for #4.
 def _add_malaise_flash_variant():
-    r89 = next(r for p in PATCHES if p["num"] == 113 for r in p["regions"] if r.get("hint_offset") == 7882511)
+    r89 = next(r for p in PATCHES if p["num"] == 76 for r in p["regions"] if r.get("hint_offset") == 7882511)
     r4 = next(p for p in PATCHES if p["num"] == 4)["regions"][0]
     assert r4["hint_offset"] == r89["hint_offset"] and r4["patched"] == r89["vanilla"]
     r4.setdefault("patched_variants", []).append(r89["patched"])
 _add_malaise_flash_variant()
 
-# Mod #123 rewrites setParameteredAffectS ops 9-15 inside Mod #31's region; with #123 ON that region must still read as ON.
+# Mod #98 rewrites setParameteredAffectS ops 9-15 inside Mod #30's region; with #98 ON that region must still read as ON.
 def _add_dot_bonus_variants():
-    r123 = next(p for p in PATCHES if p["num"] == 123)["regions"][1]
-    for r in next(p for p in PATCHES if p["num"] == 31)["regions"]:
+    r123 = next(p for p in PATCHES if p["num"] == 98)["regions"][1]
+    for r in next(p for p in PATCHES if p["num"] == 30)["regions"]:
         o = r123["hint_offset"] - r["hint_offset"]
         if r.get("file", "exe") == "exe" and 0 <= o and o + len(r123["patched"]) <= len(r["patched"]):
             for base in [r["patched"]] + list(r.get("patched_variants", [])):
                 assert base[o:o + len(r123["vanilla"])] == r123["vanilla"]
                 r.setdefault("patched_variants", []).append(base[:o] + r123["patched"] + base[o + len(r123["patched"]):])
 _add_dot_bonus_variants()
+
+# Mod #112 rewrites updateWeapon@3516 ops 0-3 and 272-280 inside Mod #85's region 1; with #112 ON that region must still read as ON.
+def _add_shield_buffer_variant():
+    r = next(p for p in PATCHES if p["num"] == 85)["regions"][1]
+    v = r["patched"]
+    for r141 in next(p for p in PATCHES if p["num"] == 112)["regions"][1:]:  # ops 272-280 and (v2) ops 0-3
+        o = r141["hint_offset"] - r["hint_offset"]
+        assert 0 <= o and o + len(r141["patched"]) <= len(v) and v[o:o + len(r141["vanilla"])] == r141["vanilla"]
+        v = v[:o] + r141["patched"] + v[o + len(r141["patched"]):]
+    r.setdefault("patched_variants", []).append(v)
+_add_shield_buffer_variant()
+
+# Mod #119 rewrites op 0 of Mod #99's helper @975; with #119 ON that region must still read as ON.
+def _add_empty_shop_bp_variant():
+    r151 = next(p for p in PATCHES if p["num"] == 119)["regions"][0]
+    r = next(p for p in PATCHES if p["num"] == 99)["regions"][1]
+    o = r151["hint_offset"] - r["hint_offset"]
+    assert 0 <= o and o + len(r151["patched"]) <= len(r["patched"]) and r["patched"][o:o + len(r151["vanilla"])] == r151["vanilla"]
+    r.setdefault("patched_variants", []).append(r["patched"][:o] + r151["patched"] + r["patched"][o + len(r151["patched"]):])
+_add_empty_shop_bp_variant()
 
 class DeadCellsModManager:
     def __init__(self, game_dir="."):
@@ -10408,9 +14263,9 @@ class DeadCellsModManager:
                 else:
                     self.pak_dirty = True
                     self.pak_ranges.append((off, len(target_bytes)))
-        if enable and patch["num"] == 20:
-            # remember the Velocity scale across off/on: restore the last chosen one
-            sv = load_mod_params().get("velocity_scale")
+        if enable and patch["num"] == 17:
+            # remember the Velocity scale across off/on: restore the last chosen one (default +1%)
+            sv = load_mod_params().get("velocity_scale", 1)
             if sv in VELOCITY_SCALES:
                 self.set_velocity_scale(sv)
         return True, None
@@ -10527,20 +14382,26 @@ class DeadCellsModManager:
             return True, f"{key} = {raw / prm['scale']:g} (Mod #{p['num']} is on, written to the exe)"
         return True, f"{key} = {raw / prm['scale']:g} saved (applies when Mod #{p['num']} is turned on)"
 
-    # ---- Mod #36 per-kill bonus with Velocity (3.5s or 10.5s) ---------
+    # ---- Mod #34 per-kill bonus with Velocity (3.5s or 10.5s) ---------
     def _combo_region(self):
         p = next(p for p in PATCHES if p["id"] == "speed_combo_timer_stack")
         return p, p["regions"][0]
 
+    @staticmethod
+    def _modern_timer(b):
+        """The #34 build `b` with Mod #135's 10/30 s timer."""
+        m = PATCH_BY_NUM[135]["regions"][-1]
+        return b.replace(m["vanilla"], m["patched"])
+
     def get_combo_bonus(self, saved_only=False):
-        """'3.5' or '10.5'. From the live exe when Mod #36 is on, else the saved setting."""
+        """'3.5' or '10.5'. From the live exe when Mod #34 is on, else the saved setting."""
         if not saved_only:
             p, r = self._combo_region()
             off, st = self.locate_region(r, "exe")
             if st == "ON":
                 cur = bytes(self.exe_data[off:off + len(r["patched"])])
                 for k, b in SC36_BONUS.items():
-                    if cur == b:
+                    if cur in (b, self._modern_timer(b)):
                         return k
         v = load_mod_params().get("combo_bonus", SC36_DEFAULT)
         return v if v in SC36_BONUS else SC36_DEFAULT
@@ -10558,6 +14419,8 @@ class DeadCellsModManager:
         if st != "ON":
             return True, f"Kill timer bonus set to {label} (applies when Mod #36 is turned on)."
         b = SC36_BONUS[value]
+        if self.get_patch_status(PATCH_BY_NUM[135]) == "ON":
+            b = self._modern_timer(b)
         if bytes(self.exe_data[off:off + len(b)]) != b:
             self.exe_data[off:off + len(b)] = b
             self.exe_dirty = True
@@ -10585,9 +14448,9 @@ class DeadCellsModManager:
 
     def set_velocity_scale(self, scale):
         scale_map = {
-            1: (0x3e, "+1% Speed per Kill beyond 8 (1% Mode)"),
+            1: (0x3e, "+1% Speed per Kill beyond 8 (Default 1% Mode)"),
             1.5: (0x66, "+1.5% Speed per Kill beyond 8 (1.5% Mode)"),
-            2: (0x26, "+2% Speed per Kill beyond 8 (Default 2% Mode)"),
+            2: (0x26, "+2% Speed per Kill beyond 8 (2% Mode)"),
             50: (0x00, "+50% Speed per Kill beyond 8 (High Boost Mode)"),
             100: (0x14, "+100% Speed per Kill beyond 8 (Sonic Test Mode)"),
             500: (0x2b, "+500% Speed per Kill beyond 8 (Ludicrous Speed Mode)"),
@@ -10600,7 +14463,7 @@ class DeadCellsModManager:
             (b"\x3c\x08\x05\x02\x07", 5),
             (b"\x3c\x07\x2f\x02\x08", 5),
             # shared climb-rate helper @11785 (wall + ladder follow the run scale). The short pattern also occurs in
-            # Mod #25's code, so it is only searched inside the helper's own region (it corrupted #25 once).
+            # Mod #24's code, so it is only searched inside the helper's own region (it corrupted #24 once).
             (b"\x04\x03\x06\x08\x03\x03\x04\x3c\x05\x03\x02\x06", 12, (5052047, 5052047 + 406)),
         ]
         found = 0
@@ -10652,14 +14515,18 @@ class DeadCellsModManager:
             return True, []
         _seen.add(patch["num"])
         msgs = []
+        if enable and self.get_patch_status(patch) == "ON":
+            return True, msgs  # re-writing it would wipe other mods' edits inside its bytes
         if enable:
             for req in REQUIRES.get(patch["num"], []):
                 rp = PATCH_BY_NUM[req]
                 if self.get_patch_status(rp) != "ON":
                     ok, sub = self.set_mod(rp, True, _seen)
                     msgs += sub
-                    if ok:
-                        msgs.append(f"also turned on #{req} (#{patch['num']} needs it)")
+                    if not ok:     # never leave a mod on without the one it needs
+                        why = f"Error: #{patch['num']} was left off, it needs #{req} and that can't be turned on."
+                        return False, msgs + [why]
+                    msgs.append(f"also turned on #{req} (#{patch['num']} needs it)")
         else:
             for dep, reqs in REQUIRES.items():
                 if patch["num"] in reqs:
@@ -10808,9 +14675,12 @@ HOME_SCREEN = {
         {"preset": "vanilla", "name": "No mods", "badge": "", "desc": "Turns every mod off: the original game."},
     ],
     "toggles": [
-        {"num": 26, "name": "Practice mode", "badge": "CHEAT", "key": "practice mode on / off",
-         "desc": "Dying sends you back to the start of the level instead of ending the run. Great for practice!",
-         "ready": "Plus: practice mode (you restart the level when you die)."},
+        {"num": 25, "name": "Practice mode", "badge": "CHEAT", "key": "practice mode on / off",
+         "desc": "Adds a Practice mode switch to the game's Options > Gameplay: while it's on, dying sends you back to the start of the level instead of ending the run.",
+         "ready": "Plus: a Practice mode switch in Options > Gameplay (restart the level when you die)."},
+        {"num": 115, "name": "Scrolls left counter", "badge": "EXTRA", "key": "scrolls left on / off",
+         "desc": "When you pick up a scroll, the scroll menu also tells you how many scrolls are left in the biome. At the top of the 'Pick a scroll' Screen.",
+         "ready": "Plus: the scroll menu shows how many scrolls are left in the biome."},
     ],
     "ready_steps": [
         "Close this window (or leave it open, it doesn't matter).",
@@ -10877,7 +14747,7 @@ def find_preset(query):
 def preset_closure(nums):
     """A preset's mods, minus any whose REQUIRES are not also in the preset.
     Presets never pull in extra mods (e.g. a QoL preset would otherwise drag in
-    Mod #13 for Mod #31); a mod missing its requirement is left off instead."""
+    Mod #13 for Mod #30); a mod missing its requirement is left off instead."""
     out = {n for n in nums if n in PATCH_BY_NUM}
     changed = True
     while changed:
@@ -10889,20 +14759,33 @@ def preset_closure(nums):
     return out
 
 
-def apply_preset(mgr, nums, velocity=None):
-    """Switch mods so exactly preset_closure(nums) is on. Returns (turned_on, turned_off, errors)."""
+def preset_diff(status, nums):
+    """(to turn on, to turn off) to get from status {num: state} to the preset.
+    Half-applied (CONFLICT) mods count as a difference even outside the preset."""
     target = preset_closure(nums)
+    return (sorted(n for n in target if status.get(n) != "ON"),
+            sorted(n for n, s in status.items() if n not in target and s in ("ON", "CONFLICT")))
+
+
+def apply_preset(mgr, nums, velocity=None):
+    """Switch mods so exactly preset_closure(nums) is on, repairing half-applied mods.
+    Returns (turned_on, turned_off, messages)."""
+    target = preset_closure(nums)
+    partial = [p["num"] for p in PATCHES if mgr.get_patch_status(p) == "CONFLICT"]
     on_set = lambda: {p["num"] for p in PATCHES if mgr.get_patch_status(p) == "ON"}
     before = on_set()
     errors = []
     for p in sorted(PATCHES, key=lambda q: -q["num"]):
-        if p["num"] not in target and mgr.get_patch_status(p) == "ON":
+        if p["num"] not in target and mgr.get_patch_status(p) in ("ON", "CONFLICT"):
             errors += [m for m in mgr.set_mod(p, False)[1] if m.startswith("Error")]
     for p in sorted(PATCHES, key=lambda q: q["num"]):
         if p["num"] in target and mgr.get_patch_status(p) != "ON":
             errors += [m for m in mgr.set_mod(p, True)[1] if m.startswith("Error")]
-    if velocity in VELOCITY_SCALES and 20 in target:
+    if velocity in VELOCITY_SCALES and 17 in target:
         mgr.set_velocity_scale(velocity)
+    fixed = [n for n in partial if mgr.get_patch_status(PATCH_BY_NUM[n]) == ("ON" if n in target else "OFF")]
+    if fixed:
+        errors.append("Repaired half-applied " + ", ".join(f"#{n}" for n in fixed))
     after = on_set()
     return len(after - before), len(before - after), errors
 
@@ -11366,7 +15249,6 @@ class ModMenu:
         while True:
             presets = all_presets()
             cur = max(0, min(cur, len(presets) - 1))
-            on_now = {n for n, s in self.status.items() if s == "ON"}
             h, w = self.scr.getmaxyx()
             W = min(w - 1, 110)
             self.scr.clear()
@@ -11376,8 +15258,7 @@ class ModMenu:
             y = 2
             sel_on = sel_off = ()
             for i, pr in enumerate(presets):
-                tgt = preset_closure(pr["mods"])
-                on, off = sorted(tgt - on_now), sorted(on_now - tgt)
+                on, off = preset_diff(self.status, pr["mods"])
                 sel = i == cur
                 hl = curses.A_REVERSE if sel else 0
                 same = not on and not off
@@ -11599,7 +15480,7 @@ class ModMenu:
                 p = PATCH_BY_NUM[val]
                 cur_scale = self.mgr.get_velocity_scale() if self.status[val] == "ON" else None
                 nxt = (VELOCITY_SCALES[(VELOCITY_SCALES.index(cur_scale) + 1) % len(VELOCITY_SCALES)]
-                       if cur_scale in VELOCITY_SCALES else 2)
+                       if cur_scale in VELOCITY_SCALES else 1)
                 for m in self.mgr.create_backups_if_missing():
                     self.msg.append(m)
                 if self.status[val] != "ON":
@@ -11674,11 +15555,11 @@ def main():
         help="Set Velocity speed bonus per kill beyond 8: 1 (+1%%), 1.5 (+1.5%%), 2 (+2%% default), 50, 100, 500 (test modes)",
     )
     parser.add_argument("--combo-bonus", choices=["3.5", "10.5"],
-                        help="Mod #36 kill timer bonus with Velocity: 3.5 (3.5s per kill, default) or 10.5 (10.5s per kill)")
+                        help="Mod #34 kill timer bonus with Velocity: 3.5 (3.5s per kill, default) or 10.5 (10.5s per kill)")
     parser.add_argument("--boss-min", type=float, metavar="PERCENT",
-                        help="Hidden Mod #39: full-damage threshold in %% of boss max HP (0-58, steps of 0.1; default 3)")
+                        help="Hidden Mod #37: full-damage threshold in %% of boss max HP (0-58, steps of 0.1; default 3)")
     parser.add_argument("--boss-mult", type=float, metavar="X",
-                        help="Hidden Mod #39: multiplier on damage above the threshold (0-5.8, steps of 0.01; default 0.35)")
+                        help="Hidden Mod #37: multiplier on damage above the threshold (0-5.8, steps of 0.01; default 0.35)")
     args = parser.parse_args()
 
     game_dir = args.dir or find_default_game_dir()
@@ -11736,9 +15617,9 @@ def main():
         sys.exit(0)
 
     if args.list_presets:
-        on_now = {p["num"] for p in PATCHES if mgr.get_patch_status(p) == "ON"}
+        status = {p["num"]: mgr.get_patch_status(p) for p in PATCHES}
         for pr in all_presets():
-            same = preset_closure(pr["mods"]) == on_now
+            same = preset_diff(status, pr["mods"]) == ([], [])
             print(f" {pr['id']:<14} {pr['name']:<26} {'(in use)' if same else '':<9} {pr['desc']}")
         sys.exit(0)
 

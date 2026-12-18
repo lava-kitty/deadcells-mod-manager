@@ -175,6 +175,15 @@ textarea#alltxt { display: block; width: 100%; height: 70vh; background: #0c0f14
 .ready ol b { color: var(--yellow); }
 .ready .note { color: var(--off); margin-top: 14px; }
 .hkeys { margin-top: 26px; }
+.hstat { margin-top: 22px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 8px; }
+.hstat .t { color: var(--dim); margin-bottom: 4px; }
+.hstat b.on { color: var(--green); } .hstat b.off { color: var(--off); }
+.hstat .nl { color: var(--off); padding-left: 18px; }
+.hstat .nl i { font-style: normal; } .hstat .nl i.on { color: var(--green); }
+.hstat .btn { margin-top: 8px; }
+.hbad { border: 2px solid var(--red); border-radius: 8px; padding: 10px 18px; margin: 0 0 18px; }
+.ready .hbad { margin: 14px 0 0; }
+.hbad b { color: var(--red); }
 .xrow { display: flex; align-items: center; gap: 18px; margin-top: 22px; padding: 14px 18px; border: 1px dashed #46506a; border-radius: 8px; cursor: pointer; }
 .xrow:hover { border-color: var(--off); }
 .xrow.on { border: 1px solid var(--green); background: #16201a; }
@@ -185,17 +194,28 @@ textarea#alltxt { display: block; width: 100%; height: 70vh; background: #0c0f14
 .xrow .xn { font-size: 16px; font-weight: 700; }
 .xrow.on .xn { color: var(--green); }
 .badge.cheat { background: var(--red); }
+.badge.extra { background: #6fa8ff; }
+.xrow + .xrow { margin-top: 12px; }
 input.hed, textarea.hed { display: block; width: 100%; background: #0c0f14; border: 1px solid var(--line); border-radius: 3px; padding: 3px 8px; outline: none; resize: none; overflow: hidden; color: inherit; font: inherit; }
 input.hed:focus, textarea.hed:focus { border-color: var(--yellow); }
 h1 input.hed { font-size: 22px; font-weight: 700; color: var(--magenta); }
 input.hed.badge-ed { display: inline-block; width: 16ch; margin: 4px 0 0; font-size: 12px; }
 .card.editing, .xrow.editing { cursor: default; }
 .xrow .xt { flex: 1; min-width: 0; }
+.xrow .ucb { flex: none; width: 46px; text-align: center; font-size: 24px; line-height: 1; color: var(--green); }
 .edl { color: var(--dim); margin-top: 8px; }
 .ready.edit { margin-top: 22px; border-color: var(--yellow); border-style: dashed; }
 .ready.edit h2 { color: var(--yellow); }
 .xrow .badge { font-size: 12px; font-weight: 700; color: #111; border-radius: 3px; padding: 0 7px; margin-left: 10px; vertical-align: 2px; }
 .xrow .xd { color: var(--off); margin-top: 2px; }
+.xrow.urow { border-style: dashed; padding: 10px 18px; }
+.xrow.urow.on { border: 1px dashed #46506a; background: none; }
+.xrow.urow.on .xn { color: var(--text); }
+.xrow.urow.off-blocked { cursor: default; opacity: .6; }
+.ready.upd { margin-top: 22px; border-color: var(--yellow); }
+.ready.upd h2 { color: var(--yellow); }
+.ready.upd .unotes { white-space: pre-wrap; color: var(--off); max-height: 180px; overflow: auto; margin-top: 10px; }
+.ready.upd .hmore { margin-top: 14px; }
 
 @media (max-width: 900px) {
   body { overflow: auto; height: auto; }
@@ -266,6 +286,7 @@ const ui = {
   msg: "",
   pcur: 0,
   hcur: 0,                          // start screen card
+  homeNames: false,                 // start screen: list every mod by name
   homeReady: null,                  // preset id just turned on there (shows how to play)
   dialog: null,
 };
@@ -728,7 +749,71 @@ function homeItems() {
 }
 const keepFor = p => p.id === "vanilla" ? [] : extrasOn();   // "No mods" turns the extras off too
 const presetInUse = p => !p.on.length && !p.off.filter(n => !keepFor(p).includes(n)).length;
-const presetSize = p => Object.values(S.mods).filter(m => m.status === "ON").length + p.on.length - p.off.filter(n => !keepFor(p).includes(n)).length;
+const presetSize = p => new Set([...p.mods, ...keepFor(p)]).size;
+// warning about mods that are half-applied or not found (the mod list marks these with "!")
+function homeBroken() {
+  if (!S.broken.length) return "";
+  const why = { CONFLICT: "only partly applied. Turn on a preset to repair it.",
+                INCOMPATIBLE: "not found in your game files (different game version, or another mod changed them)." };
+  return `<div class="hbad"><b>! ${S.broken.length === 1 ? "1 mod has a problem" : S.broken.length + " mods have a problem"}</b>`
+    + S.broken.map(b => `<div>#${b.num} ${esc(S.names[b.num])}: ${why[b.status]}</div>`).join("") + `</div>`;
+}
+// what is on right now, compared with the preset in use (or the closest one).
+// Only the preset's own mods are listed: no extras, cheats or start screen toggles.
+// update offer + "Check for updates" checkbox
+function homeUpdate() {
+  const U = S.update;
+  if (!U) return "";
+  let h = "";
+  const a = U.available;
+  if (a && !ui.updHide) {
+    h += `<div class="ready upd"><h2>Update available: v${esc(a.version)}</h2><div>You have v${esc(U.version)}. Your mods stay on as they are.</div>`
+      + (a.notes ? `<div class="unotes">${esc(a.notes)}</div>` : "")
+      + `<div class="hmore"><button class="btn go" data-h="upd">Update now <span class="cap g">u</span></button><button class="btn" data-h="updlater">Not now</button></div></div>`;
+  }
+  const why = U.blocked;
+  const st = U.installed ? `Updated to v${esc(U.installed)}. Close the mod manager and open it again to finish.`
+    : why ? esc(why)
+    : !U.check ? `Off. You have v${esc(U.version)}.`
+    : U.checking ? "Checking…"
+    : U.error ? `You have v${esc(U.version)}. ${esc(U.error[0].toUpperCase() + U.error.slice(1))}.`.replace(/\.\.$/, ".")
+    : a ? `v${esc(a.version)} is out.`
+    : U.latest ? `You have the newest version (v${esc(U.version)}).` : `You have v${esc(U.version)}.`;
+  h += `<div class="xrow urow${U.check && !why ? " on" : ""}${why ? " off-blocked" : ""}" data-u="1" title="${why ? "" : "Click to turn on or off"}">`
+    + `<span class="ucb">${U.check && !why ? "☑" : "☐"}</span>`
+    + `<div class="xt"><div class="xn">Check for updates</div>`
+    + `<div class="xd">Looks for a new version on GitHub each time the mod manager opens. Nothing is installed until you click Update. ${st}</div></div></div>`;
+  return h;
+}
+let updPolls = 0;
+function pollUpdate() {             // the check runs in the background: fetch its result
+  if (S && S.update && S.update.checking && updPolls++ < 15) setTimeout(() => api("state").then(pollUpdate), 1500);
+  else updPolls = 0;
+}
+function installUpdate() {
+  const a = S.update && S.update.available;
+  if (!a) return;
+  confirmBox(`Update the mod manager to v${a.version}? It downloads the new version from GitHub, checks its signature, and turns your mods back on. Close the game first.`,
+    () => { ui.msg = "Updating…"; renderFooter(); api("update/install", {}).then(() => renderHome()); });
+}
+function homeStatus() {
+  const tog = new Set(S.home.toggles.map(x => x.num)), cards = homeItems();
+  const no = l => l.filter(n => !tog.has(n));
+  const all = cards.map(c => ({ name: c.name, p: c.p }))
+    .concat(S.presets.filter(p => !cards.some(c => c.p === p)).map(p => ({ name: p.name, p })));
+  const diff = x => no(x.p.on).length + no(x.p.off).length;
+  const best = all.reduce((a, b) => diff(b) < diff(a) ? b : a), p = best.p;
+  const mine = no(p.mods), missing = no(p.on);
+  if (!mine.length) return "";             // No mods: nothing to list
+  const SHORT = 6, full = ui.homeNames;
+  const names = (l, on) => full || l.length <= SHORT
+    ? l.map(n => `<div class="nl"><i class="${on ? "on" : ""}">${on ? "●" : "○"}</i> #${n} ${esc(S.names[n])}</div>`).join("") : "";
+  const onMine = mine.filter(n => !missing.includes(n));
+  return `<div class="hstat"><div class="t">Your mods right now${diff(best) ? " (closest preset: " + esc(best.name) + ")" : ""}</div>`
+    + `<div>${esc(best.name)}: <b class="on">${onMine.length} on</b>, <b class="off">${missing.length} off</b></div>`
+        + names(missing, false) + (full ? names(onMine, true) : "")
+    + `<button class="btn" data-h="names">${full ? "Hide the list" : "Show the preset's mods"}</button></div>`;
+}
 // one text: plain (formatted) normally, an input / textarea in edit mode (path = key in HOME_SCREEN)
 function ht(path, text, cls = "", long = false) {
   if (!homeEditing() || path === null) return `<span class="${cls}">${fmt(text)}</span>`;
@@ -748,6 +833,7 @@ function renderHome() {
       + (ok ? `<h2>✔ ${esc(it.name)} is on</h2><div>${off ? fmt(H.vanilla_done) : `${presetSize(it.p)} mods are now in your game.`}</div>`
             : `<h2 style="color:var(--red)">Something went wrong</h2><div>${esc(ui.msg || "Not every mod could be switched.")}</div>`)
       + (ok && !off ? homeExtras().filter(x => isOn(x.num)).map(x => `<div>${fmt(x.ready)}</div>`).join("") : "")
+      + homeBroken()
       + `<ol>${steps.map(t => `<li>${fmt(t)}</li>`).join("")}</ol>`
       + (off ? "" : `<div class="note">${fmt(H.ready_note)}</div>`)
       + `</div>`
@@ -756,7 +842,7 @@ function renderHome() {
     return;
   }
   ui.hcur = Math.max(0, Math.min(ui.hcur, items.length - 1));
-  h = `<h1>${ht("title", H.title)}</h1><div class="sub">${ht("subtitle", H.subtitle)}</div><div class="cards">`
+  h = `<h1>${ht("title", H.title)}</h1><div class="sub">${ht("subtitle", H.subtitle)}</div>${homeBroken()}<div class="cards">`
     + items.map((it, i) => {
         const use = presetInUse(it.p), at = it.ci === undefined ? null : `cards.${it.ci}.`;
         const badge = ed && at ? ht(at + "badge", it.badge, "badge-ed") : it.badge ? `<span class="badge">${esc(it.badge)}</span>` : "";
@@ -767,10 +853,12 @@ function renderHome() {
       }).join("") + `</div>`
     + homeExtras().map(x => { const at = `toggles.${x.i}.`;
         return `<div class="xrow${isOn(x.num) ? " on" : ""}${ed ? " editing" : ""}" data-x="${x.num}" title="${ed ? "" : "Click to turn on or off"}"><span class="tg"></span>`
-        + `<div class="xt"><div class="xn">${ht(at + "name", x.name)}${ed ? ht(at + "badge", x.badge, "badge-ed") : x.badge ? `<span class="badge cheat">${esc(x.badge)}</span>` : ""}</div>`
+        + `<div class="xt"><div class="xn">${ht(at + "name", x.name)}${ed ? ht(at + "badge", x.badge, "badge-ed") : x.badge ? `<span class="badge ${S.mods[x.num].kind}">${esc(x.badge)}</span>` : ""}</div>`
         + `<div class="xd">${ht(at + "desc", x.desc, "", true)}</div>`
         + (ed ? `<div class="edl">Key hint ${ht(at + "key", x.key)}</div><div class="edl">Ready screen line ${ht(at + "ready", x.ready)}</div>` : "")
         + `</div></div>`; }).join("");
+  if (!ed) h += homeUpdate();
+  if (!ed) h += homeStatus();
   if (ed) {
     h += `<div class="ready edit"><h2>After a preset is turned on</h2>`
       + `<ol>${H.ready_steps.map((t, i) => `<li>${ht("ready_steps." + i, t, "", true)}</li>`).join("")}</ol>`
@@ -784,7 +872,7 @@ function renderHome() {
   $("hbody").querySelectorAll("textarea.hed").forEach(grow);
   keyBar($("hkeys"), ed ? [["d", "stop editing", "hedit", true], ["m", "choose single mods", "hlist"]]
     : [["↑↓", "move", "hdown"], ["Enter", "turn on", "happly", true], ["m", "choose single mods", "hlist"]]
-      .concat(homeExtras().slice(0, 1).map(x => ["r", x.key, "hextra"]))
+      .concat(homeExtras().slice(0, 2).map((x, i) => ["rl"[i], x.key, ["hextra", "hextra2"][i]]))
       .concat(S.editor ? [["d", "edit text", "hedit"]] : []));
   const el = $("hbody").querySelector(".sel");
   if (el) el.scrollIntoView({ block: "nearest" });
@@ -810,8 +898,10 @@ function homeSave(el) {
 }
 $("hbody").addEventListener("click", e => {
   const b = e.target.closest("[data-h]");
-  if (b) return act({ back: "hback", list: "hlist", more: "hmore", edit: "hedit" }[b.dataset.h]);
+  if (b) return act({ back: "hback", list: "hlist", more: "hmore", edit: "hedit", names: "hnames", upd: "hupd", updlater: "hupdlater" }[b.dataset.h]);
   if (homeEditing()) return;                    // editing: clicks only place the cursor
+  const u = e.target.closest("[data-u]");
+  if (u) { if (!S.update.blocked) api("update/check", { on: !S.update.check }).then(pollUpdate); return; }
   const x = e.target.closest(".xrow");
   if (x) { ui.msg = ""; return api("toggle", { nums: [+x.dataset.x] }); }
   const c = e.target.closest(".card");
@@ -895,10 +985,13 @@ function act(k) {
     case "hdown": ui.hcur++; return renderHome();
     case "hup": ui.hcur--; return renderHome();
     case "happly": return applyHome();
+    case "hupd": return installUpdate();
+    case "hupdlater": ui.updHide = true; return renderHome();
     case "hedit": if (!S.editor) return; ui.homeEdit = !ui.homeEdit; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); return renderHome();
-    case "hextra": { const x = homeExtras()[0]; if (x) { ui.msg = ""; api("toggle", { nums: [x.num] }); } return; }
+    case "hextra": case "hextra2": { const x = homeExtras()[k === "hextra" ? 0 : 1]; if (x) { ui.msg = ""; api("toggle", { nums: [x.num] }); } return; }
     case "hback": ui.homeReady = null; return renderHome();
     case "hlist": return closeHome();
+    case "hnames": ui.homeNames = !ui.homeNames; return renderHome();
     case "hmore": closeHome(); return openPresets();
     case "pdown": ui.pcur++; return renderPresets();
     case "pup": ui.pcur--; return renderPresets();
@@ -952,7 +1045,7 @@ document.addEventListener("keydown", e => {
     const map = ui.homeReady
       && !homeEditing() ? { Escape: "hback", Backspace: "hback", Enter: "hback", m: "hlist", M: "hlist", d: "hedit", D: "hedit" }
       : homeEditing() ? { d: "hedit", D: "hedit", Escape: "hedit", m: "hlist", M: "hlist" }
-      : { ArrowDown: "hdown", j: "hdown", ArrowUp: "hup", k: "hup", Enter: "happly", " ": "happly", m: "hlist", M: "hlist", Escape: "hlist", r: "hextra", R: "hextra", d: "hedit", D: "hedit" };
+      : { ArrowDown: "hdown", j: "hdown", ArrowUp: "hup", k: "hup", Enter: "happly", " ": "happly", m: "hlist", M: "hlist", Escape: "hlist", r: "hextra", R: "hextra", l: "hextra2", L: "hextra2", d: "hedit", D: "hedit", u: "hupd", U: "hupd" };
     if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
     return;
   }
@@ -989,6 +1082,7 @@ document.addEventListener("keydown", e => {
 const FIRST = /*STATE*/null;        // filled in by the server so the first paint is complete
 (FIRST ? Promise.resolve(setState(FIRST)) : api("state")).then(() => {
   $("list").focus();
+  pollUpdate();
   if (!S || S.error) return;
   // optional start-up state from the address: &view=topic|type|num &sel=41 &edit=1 &presets=1 &pcur=N &q=text &all=1 &hedit=1 (start screen in edit mode, needs --editor)
   const q = new URLSearchParams(location.search);

@@ -35,6 +35,10 @@ import subprocess
 import threading
 import time
 import webbrowser
+import hashlib
+import io
+import urllib.request
+import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -44,6 +48,21 @@ SCRIPT_PATH = os.path.abspath(M.__file__)
 HTML_PATH = os.path.join(HERE, "deadcells_mod_gui.html")
 CONFIG_PATH = os.path.join(HERE, "dc_mod_gui.json")
 DEFAULT_PORT = 8377
+
+# ---- updates ---------------------------------------------------------
+PACK_VERSION = "1.0.0"          # release tag = "v" + this (dc-make-release.py reads it)
+UPDATE_REPO = "lava-kitty/deadcells-mod-manager"
+# Ed25519 public key of the pack author. An update is only installed when its
+# signature checks out with this key, so a hacked GitHub account or download
+# can't push code to players. The private key never leaves the author's PC.
+UPDATE_PUBKEY = "0a3ed15d81aedc25f6988a1f17c8a340d8b69f6f94526eca98d20a87b4a0d05d"
+UPDATE_ZIP = "DeadCellsModManager-update.zip"
+UPDATE_SIG = "DeadCellsModManager-update.sig"
+# the only files an update may write (never game files or saves)
+UPDATE_FILES = ("deadcells_v1_modder.py", "deadcells_mod_gui.py", "deadcells_mod_gui.html",
+                "Start Mod Manager.sh", "Start Mod Manager.bat", "README.md", "LICENSE")
+UPDATE_REQUIRED = UPDATE_FILES[:3]
+OLD_VERSION_DIR = os.path.join(HERE, "previous version")
 
 
 # ----------------------------------------------------------------------
@@ -152,6 +171,342 @@ class SourceEdit:
 
 
 # ----------------------------------------------------------------------
+# Settings file (dc_mod_gui.json next to this script)
+# ----------------------------------------------------------------------
+def config_load():
+    try:
+        with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def config_set(**kw):
+    d = config_load()
+    d.update(kw)
+    try:
+        with open(CONFIG_PATH, "w", encoding="utf-8") as f:
+            json.dump(d, f, indent=2)
+    except OSError:
+        pass
+
+
+# ----------------------------------------------------------------------
+# Ed25519 signature check (RFC 8032), standard library only
+# ----------------------------------------------------------------------
+_P = 2 ** 255 - 19
+_Q = 2 ** 252 + 27742317777372353535851937790883648493
+_D = -121665 * pow(121666, _P - 2, _P) % _P
+_I = pow(2, (_P - 1) // 4, _P)
+
+
+def _xrecover(y, sign):
+    x2 = (y * y - 1) * pow(_D * y * y + 1, _P - 2, _P) % _P
+    if x2 == 0:
+        return None if sign else 0
+    x = pow(x2, (_P + 3) // 8, _P)
+    if (x * x - x2) % _P:
+        x = x * _I % _P
+    if (x * x - x2) % _P:
+        return None
+    return _P - x if (x & 1) != sign else x
+
+
+def _padd(a, b):
+    x1, y1, z1, t1 = a
+    x2, y2, z2, t2 = b
+    A = (y1 - x1) * (y2 - x2) % _P
+    B = (y1 + x1) * (y2 + x2) % _P
+    C = t1 * 2 * _D * t2 % _P
+    D = z1 * 2 * z2 % _P
+    E, F, G, H = B - A, D - C, D + C, B + A
+    return (E * F % _P, G * H % _P, F * G % _P, E * H % _P)
+
+
+def _pmul(s, pt):
+    acc = (0, 1, 1, 0)
+    while s:
+        if s & 1:
+            acc = _padd(acc, pt)
+        pt = _padd(pt, pt)
+        s >>= 1
+    return acc
+
+
+def _pdecode(b):
+    y = int.from_bytes(b, "little")
+    sign, y = y >> 255, y & ((1 << 255) - 1)
+    if y >= _P:
+        return None
+    x = _xrecover(y, sign)
+    return None if x is None else (x, y, 1, x * y % _P)
+
+
+_GY = 4 * pow(5, _P - 2, _P) % _P
+_G = (_xrecover(_GY, 0), _GY, 1, _xrecover(_GY, 0) * _GY % _P)
+
+
+def ed25519_verify(pub, msg, sig):
+    if len(pub) != 32 or len(sig) != 64:
+        return False
+    A, R = _pdecode(pub), _pdecode(sig[:32])
+    s = int.from_bytes(sig[32:], "little")
+    if A is None or R is None or s >= _Q:
+        return False
+    h = int.from_bytes(hashlib.sha512(sig[:32] + pub + msg).digest(), "little") % _Q
+    l, r = _pmul(s, _G), _padd(R, _pmul(h, A))
+    return (l[0] * r[2] - r[0] * l[2]) % _P == 0 and (l[1] * r[2] - r[1] * l[2]) % _P == 0
+
+
+def update_message(repo, version, sha256):
+    """The exact text the author signs (same as dc-sign-release.py)."""
+    return f"DCMM-UPDATE-1\n{repo}\n{version}\n{sha256}\n".encode()
+
+
+# ----------------------------------------------------------------------
+# Updates from GitHub Releases: checked automatically, installed on click
+# ----------------------------------------------------------------------
+def _vtuple(v):
+    v = str(v).strip().lstrip("vV")
+    if not re.fullmatch(r"\d+(\.\d+){0,3}", v):
+        return None
+    t = tuple(int(x) for x in v.split("."))
+    return t + (0,) * (4 - len(t))
+
+
+def _safe_url(url):
+    # https only; plain http only to this computer (local tests)
+    return url.startswith("https://") or url.startswith("http://127.0.0.1:")
+
+
+def _fetch(url, limit, accept="*/*"):
+    if not _safe_url(url):
+        raise ValueError("refusing a non-https address")
+    req = urllib.request.Request(url, headers={"User-Agent": f"DeadCellsModManager/{PACK_VERSION}",
+                                               "Accept": accept})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        if not _safe_url(r.geturl()):
+            raise ValueError("the download was redirected to a non-https address")
+        data = r.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError("the download is larger than expected")
+    return data
+
+
+class Updater:
+    API = os.environ.get("DCMM_UPDATE_API") or f"https://api.github.com/repos/{UPDATE_REPO}/releases/latest"
+
+    def __init__(self, app):
+        self.app = app
+        self.checking = False
+        self.available = None     # {"version", "notes", "zip", "sig"}
+        self.error = ""
+        self.latest = False       # the last check found nothing newer
+        self.installed = None     # version installed in this session (restart pending)
+        self.html = None          # page served after an update (the running server is still the old one)
+
+    @staticmethod
+    def blocked():
+        """Why this copy can't update itself ("" = it can)."""
+        if os.path.isdir(os.path.join(HERE, ".git")):
+            return "Updates are off in a git checkout: use git pull."
+        try:
+            with open(SCRIPT_PATH, "r", encoding="utf-8") as f:
+                if '_Orig("' not in f.read():
+                    return "Updates are off in this copy (development files)."
+        except OSError:
+            return "Updates are off: the mod list script can't be read."
+        return ""
+
+    @staticmethod
+    def enabled():
+        return config_load().get("update_check", True) is not False
+
+    def state(self):
+        a = self.available
+        return {"version": PACK_VERSION, "check": self.enabled(), "blocked": self.blocked(),
+                "checking": self.checking, "error": self.error, "latest": self.latest,
+                "installed": self.installed,
+                "available": {"version": a["version"], "notes": a["notes"]} if a else None}
+
+    def check_async(self):
+        if self.checking or self.installed or self.blocked():
+            return
+        self.checking = True
+        threading.Thread(target=self._check, daemon=True).start()
+
+    def _check(self):
+        try:
+            rel = json.loads(_fetch(self.API, 1 << 20, "application/vnd.github+json"))
+            ver = str(rel.get("tag_name", "")).lstrip("vV")
+            vt = _vtuple(ver)
+            if vt is None:
+                raise ValueError("the newest release has no version number")
+            if vt <= _vtuple(PACK_VERSION):
+                self.available, self.latest, self.error = None, True, ""
+                return
+            assets = {a.get("name"): a.get("browser_download_url", "") for a in rel.get("assets", [])}
+            if not (assets.get(UPDATE_ZIP) and assets.get(UPDATE_SIG)):
+                raise ValueError(f"release v{ver} has no update files")
+            notes = str(rel.get("body") or "").replace("\r\n", "\n").strip()
+            self.available = {"version": ver, "notes": notes[:3000], "zip": assets[UPDATE_ZIP], "sig": assets[UPDATE_SIG]}
+            self.latest, self.error = False, ""
+        except Exception as e:  # noqa: BLE001 - offline, rate limit, private repo, ...
+            code = getattr(e, "code", None)
+            self.error = ("no releases found" if code == 404 else
+                          f"GitHub answered {code}" if code else
+                          f"could not reach GitHub ({getattr(e, 'reason', e)})")
+        finally:
+            self.checking = False
+
+    def _download(self):
+        """Fetch and verify the update. Returns {name: bytes}. Raises on any problem."""
+        a = self.available
+        sig = json.loads(_fetch(a["sig"], 64 * 1024))
+        blob = _fetch(a["zip"], 40 * 1024 * 1024)
+        digest = hashlib.sha256(blob).hexdigest()
+        try:
+            good = (sig.get("repo") == UPDATE_REPO and sig.get("version") == a["version"]
+                    and sig.get("sha256") == digest
+                    and ed25519_verify(bytes.fromhex(UPDATE_PUBKEY),
+                                       update_message(UPDATE_REPO, a["version"], digest),
+                                       bytes.fromhex(str(sig.get("sig", "")))))
+        except ValueError:
+            good = False
+        if not good:
+            raise ValueError("the update's signature is wrong, so it was NOT installed. "
+                             "Download the mod manager again from its GitHub page.")
+        files = {}
+        with zipfile.ZipFile(io.BytesIO(blob)) as z:
+            for info in z.infolist():
+                if info.is_dir():
+                    continue
+                if info.filename not in UPDATE_FILES or info.filename in files:
+                    raise ValueError(f"unexpected file in the update: {info.filename!r}")
+                if info.file_size > 20 * 1024 * 1024:
+                    raise ValueError(f"{info.filename} in the update is too large")
+                files[info.filename] = z.read(info)
+        missing = [n for n in UPDATE_REQUIRED if n not in files]
+        if missing:
+            raise ValueError("the update is missing " + ", ".join(missing))
+        for n in ("deadcells_v1_modder.py", "deadcells_mod_gui.py"):
+            ast.parse(files[n])
+        m = re.search(rb'^PACK_VERSION = "([^"]+)"', files["deadcells_mod_gui.py"], re.M)
+        if not m or m.group(1).decode() != a["version"]:
+            raise ValueError("the update's version number doesn't match its release")
+        return files
+
+    @staticmethod
+    def _write_files(files):
+        for name, data in files.items():
+            dst = os.path.join(HERE, name)
+            tmp = dst + ".update-tmp"
+            with open(tmp, "wb") as f:
+                f.write(data)
+            if os.name != "nt" and name.endswith((".py", ".sh")):
+                os.chmod(tmp, 0o755)
+            os.replace(tmp, dst)
+
+    def install(self):
+        """Download, verify, swap the files and switch the same mods back on.
+        Called with app.lock held."""
+        app = self.app
+        if self.blocked() or not self.available or self.installed:
+            app.msgs.append(self.blocked() or "No update to install.")
+            return
+        if app.mgr is None:
+            app.msgs.append("Pick the game folder first.")
+            return
+        try:
+            files = self._download()
+        except Exception as e:  # noqa: BLE001
+            self.error = f"Update failed: {e}"
+            app.msgs.append(self.error)
+            return
+        mgr = app.mgr
+        st = app.statuses()
+        on = {n for n, s in st.items() if s == "ON"}
+        velocity = mgr.get_velocity_scale() if st.get(17) == "ON" else None
+        combo = mgr.get_combo_bonus()
+        params = {}
+        for p in M.PATCHES:
+            if p["num"] in on:
+                for r in p["regions"]:
+                    for prm in r.get("params", []):
+                        params[prm["key"]] = mgr.get_param(prm["key"])
+        # 1. every mod off with the OLD definitions (in memory only)
+        M.apply_preset(mgr, set())
+        left = [n for n, s in app.statuses().items() if s in ("ON", "CONFLICT")]
+        if left:
+            mgr.load_files()
+            self.error = ("Update not installed: these mods could not be turned off first: "
+                          + ", ".join(f"#{n}" for n in left))
+            app.msgs.append(self.error)
+            return
+        # 2. keep the current files, then write the new ones
+        os.makedirs(OLD_VERSION_DIR, exist_ok=True)
+        kept = []
+        for name in UPDATE_FILES:
+            src = os.path.join(HERE, name)
+            if os.path.isfile(src):
+                shutil.copy2(src, os.path.join(OLD_VERSION_DIR, name))
+                kept.append(name)
+        try:
+            with open(HTML_PATH, "rb") as f:
+                old_html = f.read()
+        except OSError:
+            old_html = None
+        try:
+            self._write_files(files)
+            # 3. load the new mod list and turn the same mods back on
+            app.reload_modder()
+            mgr = app.mgr
+            M.apply_preset(mgr, {n for n in on if n in M.PATCH_BY_NUM}, velocity)
+            for key, raw in params.items():
+                try:
+                    mgr.set_param(key, raw)
+                except Exception:  # noqa: BLE001 - setting gone in the new version
+                    pass
+            try:
+                if combo is not None and combo != mgr.get_combo_bonus():
+                    mgr.set_combo_bonus(combo)
+            except Exception:  # noqa: BLE001
+                pass
+            if not app.save():
+                raise OSError("the game files could not be written (is the game running?)")
+        except Exception as e:  # noqa: BLE001 - put the old version back
+            for name in UPDATE_FILES:
+                if name in kept:
+                    shutil.copy2(os.path.join(OLD_VERSION_DIR, name), os.path.join(HERE, name))
+                elif name in files:
+                    try:
+                        os.remove(os.path.join(HERE, name))
+                    except OSError:
+                        pass
+            try:
+                app.reload_modder()
+                app.mgr.load_files()
+                app._note_files()
+            except Exception:  # noqa: BLE001
+                pass
+            self.error = f"Update failed, the old version was put back: {e}"
+            app.msgs.append(self.error)
+            return
+        gone = sorted(n for n in on if n not in M.PATCH_BY_NUM)
+        now_on = {n for n, s in app.statuses().items() if s == "ON"}
+        lost = sorted(n for n in on if n in M.PATCH_BY_NUM and n not in now_on)
+        self.html = old_html
+        self.installed, self.available, self.error = self.available["version"], None, ""
+        msg = f"Updated to v{self.installed}. Close the mod manager and open it again to finish."
+        if gone:
+            msg += " Removed in this version: " + ", ".join(f"#{n}" for n in gone) + "."
+        if lost:
+            msg += " Could not turn back on: " + ", ".join(f"#{n}" for n in lost) + "."
+        app.msgs.append(msg)
+
+
+# ----------------------------------------------------------------------
 # Application state
 # ----------------------------------------------------------------------
 def _mtime(path):
@@ -170,17 +525,14 @@ class App:
         self.msgs = []
         self.seen = {}
         self.show_hidden = False  # secret Ctrl+Shift+H in the page
+        self.upd = Updater(self)
         self.open_dir(game_dir or self._saved_dir() or M.find_default_game_dir())
 
     # ---- game folder ---------------------------------------------------
     @staticmethod
     def _saved_dir():
-        try:
-            with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-                d = json.load(f).get("game_dir")
-            return d if d and os.path.isdir(d) else None
-        except (OSError, ValueError, AttributeError):
-            return None
+        d = config_load().get("game_dir")
+        return d if isinstance(d, str) and os.path.isdir(d) else None
 
     def open_dir(self, game_dir, remember=False):
         game_dir = os.path.expanduser(str(game_dir).strip().strip('"'))
@@ -200,11 +552,7 @@ class App:
         except OSError as e:
             self.msgs.append(f"Could not create backups: {e}")
         if remember:
-            try:
-                with open(CONFIG_PATH, "w", encoding="utf-8") as f:
-                    json.dump({"game_dir": mgr.game_dir}, f, indent=2)
-            except OSError:
-                pass
+            config_set(game_dir=mgr.game_dir)
         return True
 
     # ---- staying in sync with the files on disk -----------------------
@@ -224,6 +572,8 @@ class App:
         new = M.DeadCellsModManager(old.game_dir)
         for attr in ("exe_data", "pak_data", "exe_dirty", "pak_dirty", "exe_ranges", "pak_ranges", "platform"):
             setattr(new, attr, getattr(old, attr))
+        if hasattr(new, "_resolve_originals"):   # published copy: fill in the _Orig placeholders
+            new._resolve_originals()
         self.mgr = new
         self.seen[SCRIPT_PATH] = _mtime(SCRIPT_PATH)
 
@@ -267,7 +617,7 @@ class App:
     def state(self):
         msgs, self.msgs = self.msgs, []
         if self.mgr is None:
-            return {"error": self.error or "Game not found", "msgs": msgs,
+            return {"error": self.error or "Game not found", "msgs": msgs, "update": self.upd.state(),
                     "dir": self._saved_dir() or os.path.abspath(M.find_default_game_dir())}
         st = self.statuses()
         mods = {}
@@ -292,13 +642,12 @@ class App:
                             "value": self.mgr.get_param(prm["key"]) / prm.get("div", prm["scale"])}
                            for r in p["regions"] for prm in r.get("params", [])],
             }
-        on_now = {n for n, s in st.items() if s == "ON"}
         presets = []
         for pr in M.all_presets():
-            tgt = M.preset_closure(pr["mods"])
+            on, off = M.preset_diff(st, pr["mods"])
             presets.append({"id": pr["id"], "name": pr["name"], "desc": pr["desc"], "builtin": pr["builtin"],
                             "kind": M.preset_kind(pr["mods"]),
-                            "on": sorted(tgt - on_now), "off": sorted(n for n in on_now - tgt)})
+                            "mods": sorted(M.preset_closure(pr["mods"])), "on": on, "off": off})
         view = lambda groups: [{"id": g["id"], "name": g["name"], "desc": g["desc"],
                                 "kind": g.get("kind"), "mods": [n for n in g["mods"] if n in mods]}
                                for g in groups]
@@ -312,12 +661,16 @@ class App:
             "kinds": [{"id": k["id"], "name": k["name"], "tag": k["tag"], "desc": k["desc"]} for k in M.KINDS],
             "groups": [{"id": g["id"], "name": g["name"]} for g in M.GROUPS + M.HIDDEN_GROUPS],
             "presets": presets,
+            # mods that need a warning on the start screen (parked ones only when half-applied)
+            "broken": [{"num": n, "status": s} for n, s in sorted(st.items())
+                       if s == "CONFLICT" or (s == "INCOMPATIBLE" and n not in M.HIDDEN_MODS)],
             "editor": self.editor,
             "home": M.HOME_SCREEN,
             "velocity": self.mgr.get_velocity_scale() if st.get(17) == "ON" else None,
             "velocityScales": M.VELOCITY_SCALES,
             "comboBonus": self.mgr.get_combo_bonus(),
             "names": {n: p["name"] for n, p in M.PATCH_BY_NUM.items()},
+            "update": self.upd.state(),
         }
 
     # ---- actions -------------------------------------------------------
@@ -369,6 +722,10 @@ class App:
         keep = {int(n) for n in (keep or []) if str(n).isdigit() and int(n) in M.PATCH_BY_NUM}
         n_on, n_off, errs = M.apply_preset(self.mgr, set(pr["mods"]) | keep, pr["velocity"])
         if self.save():
+            try:      # re-read the files, so the page shows what is really on disk
+                self.mgr.load_files()
+            except OSError as e:
+                errs.append(f"Error: could not re-read the game files to check them ({e.strerror or e})")
             self.msgs += [f"Preset '{pr['name']}': {n_on} turned on, {n_off} turned off"] + errs
 
     def preset_save(self, name):
@@ -564,8 +921,11 @@ def make_handler(app, token, life):
             q = parse_qs(url.query)
             if url.path in ("/", "/index.html"):
                 try:
-                    with open(HTML_PATH, "rb") as f:
-                        page = f.read()
+                    if app.upd.html is not None:    # updated: keep the page that fits this server
+                        page = app.upd.html
+                    else:
+                        with open(HTML_PATH, "rb") as f:
+                            page = f.read()
                     if self._allowed(q):
                         life["last"] = time.time()
                         with app.lock:
@@ -629,6 +989,13 @@ def make_handler(app, token, life):
                             app.msgs.append("Hidden mods shown at the bottom" if app.show_hidden else "Hidden mods tucked away again")
                         elif act == "restore":
                             app.restore()
+                        elif act == "update/check":
+                            on = bool(body.get("on", True))
+                            config_set(update_check=on)
+                            if on:
+                                app.upd.check_async()
+                        elif act == "update/install":
+                            app.upd.install()
                         elif act in ("edit", "homeedit", "groupedit") and not app.editor:
                             app.msgs.append("Editing is off. Start the mod manager with --editor to edit text.")
                         elif act == "edit":
@@ -692,6 +1059,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     app = App(args.dir, args.editor)
+    if app.upd.enabled():
+        app.upd.check_async()
     token = secrets.token_urlsafe(16)
     life = {"last": 0.0, "bye": 0.0, "streams": 0, "closed": 0.0, "stopping": False,
             "lock": threading.Lock()}
