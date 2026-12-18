@@ -754,9 +754,20 @@ const presetSize = p => new Set([...p.mods, ...keepFor(p)]).size;
 function homeBroken() {
   if (!S.broken.length) return "";
   const why = { CONFLICT: "only partly applied. Turn on a preset to repair it.",
-                INCOMPATIBLE: "not found in your game files (different game version, or another mod changed them)." };
+                INCOMPATIBLE: "not found in your game files (left by an older version of this pack, another mod, or a different game version)." };
   return `<div class="hbad"><b>! ${S.broken.length === 1 ? "1 mod has a problem" : S.broken.length + " mods have a problem"}</b>`
-    + S.broken.map(b => `<div>#${b.num} ${esc(S.names[b.num])}: ${why[b.status]}</div>`).join("") + `</div>`;
+    + S.broken.map(b => `<div>#${b.num} ${esc(S.names[b.num])}: ${why[b.status]}</div>`).join("")
+    + (S.backup ? `<div class="hmore"><button class="btn go" data-h="repair">Repair</button>${restoreBtn()}</div>` : "") + `</div>`;
+}
+// the backup made the first time the mod manager was opened
+const restoreBtn = () => S.backup ? `<button class="btn" data-h="restore" title="Backup from ${esc(S.backup)}">Restore original game files</button>` : "";
+function homeRestore() {
+  confirmBox(`Put back the original deadcells.exe and res.pak from the backup made on ${S.backup}? This turns every mod off. Close the game first.`,
+    () => { ui.msg = ""; api("restore", {}).then(() => { ui.homeReady = "vanilla"; renderHome(); }); });
+}
+function homeRepair() {
+  confirmBox("Repair? This puts your original game files back from the backup, then turns your mods on again. Changes made by other mod tools are lost. Close the game first.",
+    () => { ui.msg = ""; api("repair", {}).then(() => { ui.homeReady = null; renderHome(); }); });
 }
 // what is on right now, compared with the preset in use (or the closest one).
 // Only the preset's own mods are listed: no extras, cheats or start screen toggles.
@@ -833,6 +844,7 @@ function renderHome() {
       + (ok ? `<h2>✔ ${esc(it.name)} is on</h2><div>${off ? fmt(H.vanilla_done) : `${presetSize(it.p)} mods are now in your game.`}</div>`
             : `<h2 style="color:var(--red)">Something went wrong</h2><div>${esc(ui.msg || "Not every mod could be switched.")}</div>`)
       + (ok && !off ? homeExtras().filter(x => isOn(x.num)).map(x => `<div>${fmt(x.ready)}</div>`).join("") : "")
+      + (ok && /^Repaired:|  ·  Repaired:/.test(ui.msg) ? `<div>Leftovers of an older version were cleaned up with the backup of your original game files.</div>` : "")
       + homeBroken()
       + `<ol>${steps.map(t => `<li>${fmt(t)}</li>`).join("")}</ol>`
       + (off ? "" : `<div class="note">${fmt(H.ready_note)}</div>`)
@@ -866,7 +878,7 @@ function renderHome() {
       + `<div class="edl">When No mods is picked ${ht("vanilla_done", H.vanilla_done)}</div>`
       + `<div class="note">Changes save when you click away or press Enter. **word** makes a word bold. Esc undoes.</div></div>`;
   }
-  h += `<div class="hmore"><button class="btn" data-h="list">Choose single mods</button><button class="btn" data-h="more">More presets</button>${edBtn}</div>`
+  h += `<div class="hmore"><button class="btn" data-h="list">Choose single mods</button><button class="btn" data-h="more">More presets</button>${S.broken.length ? "" : restoreBtn()}${edBtn}</div>`
     + `<div class="keys hkeys" id="hkeys"></div>`;
   $("hbody").innerHTML = h;
   $("hbody").querySelectorAll("textarea.hed").forEach(grow);
@@ -898,7 +910,7 @@ function homeSave(el) {
 }
 $("hbody").addEventListener("click", e => {
   const b = e.target.closest("[data-h]");
-  if (b) return act({ back: "hback", list: "hlist", more: "hmore", edit: "hedit", names: "hnames", upd: "hupd", updlater: "hupdlater" }[b.dataset.h]);
+  if (b) return act({ back: "hback", list: "hlist", more: "hmore", edit: "hedit", names: "hnames", restore: "hrestore", repair: "hrepair", upd: "hupd", updlater: "hupdlater" }[b.dataset.h]);
   if (homeEditing()) return;                    // editing: clicks only place the cursor
   const u = e.target.closest("[data-u]");
   if (u) { if (!S.update.blocked) api("update/check", { on: !S.update.check }).then(pollUpdate); return; }
@@ -985,6 +997,8 @@ function act(k) {
     case "hdown": ui.hcur++; return renderHome();
     case "hup": ui.hcur--; return renderHome();
     case "happly": return applyHome();
+    case "hrestore": return homeRestore();
+    case "hrepair": return homeRepair();
     case "hupd": return installUpdate();
     case "hupdlater": ui.updHide = true; return renderHome();
     case "hedit": if (!S.editor) return; ui.homeEdit = !ui.homeEdit; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); return renderHome();

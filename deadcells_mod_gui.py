@@ -50,7 +50,7 @@ CONFIG_PATH = os.path.join(HERE, "dc_mod_gui.json")
 DEFAULT_PORT = 8377
 
 # ---- updates ---------------------------------------------------------
-PACK_VERSION = "0.9.0"          # release tag = "v" + this (dc-make-release.py reads it)
+PACK_VERSION = "0.9.1"          # release tag = "v" + this (dc-make-release.py reads it)
 UPDATE_REPO = "lava-kitty/deadcells-mod-manager"
 # Ed25519 public key of the pack author. An update is only installed when its
 # signature checks out with this key, so a hacked GitHub account or download
@@ -434,7 +434,7 @@ class Updater:
             return
         mgr = app.mgr
         st = app.statuses()
-        on = {n for n, s in st.items() if s == "ON"}
+        on = {n for n, s in st.items() if s == "ON"} | set(M.broken_mods(mgr))
         velocity = mgr.get_velocity_scale() if st.get(17) == "ON" else None
         combo = mgr.get_combo_bonus()
         params = {}
@@ -672,6 +672,7 @@ class App:
             # mods that need a warning on the start screen (parked ones only when half-applied)
             "broken": [{"num": n, "status": s} for n, s in sorted(st.items())
                        if s == "CONFLICT" or (s == "INCOMPATIBLE" and n not in M.HIDDEN_MODS)],
+            "backup": self.backup_date(),
             "editor": self.editor,
             "home": M.HOME_SCREEN,
             "velocity": self.mgr.get_velocity_scale() if st.get(17) == "ON" else None,
@@ -689,6 +690,7 @@ class App:
         st = self.statuses()
         if force is None:
             force = not all(st[p["num"]] == "ON" for p in patches)
+        self.msgs += M.repair_if_broken(self.mgr, patches)
         changed = []
         for p in patches:
             ok, sub = self.mgr.set_mod(p, bool(force))
@@ -764,6 +766,20 @@ class App:
             self.msgs.append(f"Deleted '{name}'.")
         except OSError as e:
             self.msgs.append(f"Could not delete: {e}")
+
+    def repair(self):
+        """Start again from the .bak files and turn the same mods back on."""
+        msgs = M.repair_mods(self.mgr)
+        if self.save():
+            self.msgs += msgs
+
+    def backup_date(self):
+        """When the first-install backup was made ("" = there is no complete backup)."""
+        try:
+            return time.strftime("%Y-%m-%d", time.localtime(max(
+                os.path.getmtime(p + ".bak") for p in (self.mgr.exe_path, self.mgr.pak_path))))
+        except OSError:
+            return ""
 
     def restore(self):
         try:
@@ -997,6 +1013,8 @@ def make_handler(app, token, life):
                             app.msgs.append("Hidden mods shown at the bottom" if app.show_hidden else "Hidden mods tucked away again")
                         elif act == "restore":
                             app.restore()
+                        elif act == "repair":
+                            app.repair()
                         elif act == "update/check":
                             on = bool(body.get("on", True))
                             config_set(update_check=on)

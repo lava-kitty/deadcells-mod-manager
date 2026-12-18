@@ -14093,7 +14093,58 @@ class DeadCellsModManager:
         shutil.copyfile(exe_bak, self.exe_path)
         shutil.copyfile(pak_bak, self.pak_path)
         self.load_files()
+        if any(self.get_patch_status(p) != "OFF" for p in PATCHES):
+            return True, ("Error: the backup was put back, but it already had mods in it. Verify the game files in "
+                          "Steam/GOG to get the original game.")
         return True, "Restored clean game files from .bak backups."
+
+    def rebase_on_backup(self):
+        """Put the .bak bytes back in memory (save_files() writes them). Used when a mod's
+        bytes are unknown, e.g. left by an older version of this pack. Only the blocks that
+        differ are touched. Changes nothing if the backup is missing or doesn't fit.
+        Returns (ok, message)."""
+        verify = " Verify the game files in Steam/GOG, then open the mod manager again."
+        files = (("exe", self.exe_path, self.exe_data), ("pak", self.pak_path, self.pak_data))
+        for _, path, data in files:
+            try:
+                if os.path.getsize(path + ".bak") != len(data):
+                    return False, ("Error: can't repair from the backup, it's from a different game version." + verify)
+            except OSError:
+                return False, f"Error: can't repair, the backup {os.path.basename(path)}.bak is missing." + verify
+        undo, block = [], 65536
+        was = (self.exe_dirty, self.pak_dirty, list(self.exe_ranges), list(self.pak_ranges))
+
+        def roll_back():
+            for data, off, old in undo:
+                data[off:off + len(old)] = old
+            self.exe_dirty, self.pak_dirty, self.exe_ranges, self.pak_ranges = was
+
+        try:
+            for kind, path, data in files:
+                ranges = self.exe_ranges if kind == "exe" else self.pak_ranges
+                with open(path + ".bak", "rb") as f:
+                    off = 0
+                    while True:
+                        b = f.read(block)
+                        if not b:
+                            break
+                        cur = bytes(data[off:off + len(b)])
+                        if cur != b:
+                            undo.append((data, off, cur))
+                            data[off:off + len(b)] = b
+                            ranges.append((off, len(b)))
+                            if kind == "exe":
+                                self.exe_dirty = True
+                            else:
+                                self.pak_dirty = True
+                        off += len(b)
+        except OSError as e:
+            roll_back()
+            return False, f"Error: can't repair, the backup could not be read ({e.strerror or e})."
+        if any(self.get_patch_status(p) not in ("ON", "OFF") for p in PATCHES):
+            roll_back()
+            return False, "Error: can't repair from the backup, it was made with mods already in the game." + verify
+        return True, "Repaired: started again from the backup of your original game files."
 
     @staticmethod
     def _masked_eq(data, off, pat, params):
@@ -14767,13 +14818,47 @@ def preset_diff(status, nums):
             sorted(n for n, s in status.items() if n not in target and s in ("ON", "CONFLICT")))
 
 
+def broken_mods(mgr):
+    """Numbers of the mods whose bytes are unknown (parked mods don't count)."""
+    return [p["num"] for p in PATCHES
+            if p["num"] not in HIDDEN_MODS and mgr.get_patch_status(p) == "INCOMPATIBLE"]
+
+
+def repair_mods(mgr):
+    """Rebuild from the backup and turn the same mods back on, the unknown ones included
+    (they were on in the version that left those bytes). Returns messages."""
+    keep = {p["num"] for p in PATCHES if mgr.get_patch_status(p) in ("ON", "CONFLICT")} | set(broken_mods(mgr))
+    velocity = mgr.get_velocity_scale() if mgr.get_patch_status(PATCH_BY_NUM[17]) == "ON" else None
+    return apply_preset(mgr, keep, velocity)[2]
+
+
+def repair_if_broken(mgr, patches):
+    """Before switching single mods: repair first if one of them has unknown bytes."""
+    return repair_mods(mgr) if any(mgr.get_patch_status(p) == "INCOMPATIBLE" for p in patches) else []
+
+
 def apply_preset(mgr, nums, velocity=None):
     """Switch mods so exactly preset_closure(nums) is on, repairing half-applied mods.
+    Mods with unknown bytes (old pack version) are repaired from the .bak files first.
     Returns (turned_on, turned_off, messages)."""
+    before = {p["num"] for p in PATCHES if mgr.get_patch_status(p) == "ON"}
+    note, tried = [], bool(broken_mods(mgr))
+    if tried:
+        note = [mgr.rebase_on_backup()[1]]
+    errors = _switch_mods(mgr, nums, velocity)
+    if not tried and any(m.startswith("Error") for m in errors):
+        ok, msg = mgr.rebase_on_backup()
+        note = [msg]
+        if ok:
+            errors = _switch_mods(mgr, nums, velocity)
+    after = {p["num"] for p in PATCHES if mgr.get_patch_status(p) == "ON"}
+    return len(after - before), len(before - after), note + errors
+
+
+def _switch_mods(mgr, nums, velocity):
+    """apply_preset's work on the bytes as they are. Returns messages."""
     target = preset_closure(nums)
     partial = [p["num"] for p in PATCHES if mgr.get_patch_status(p) == "CONFLICT"]
-    on_set = lambda: {p["num"] for p in PATCHES if mgr.get_patch_status(p) == "ON"}
-    before = on_set()
     errors = []
     for p in sorted(PATCHES, key=lambda q: -q["num"]):
         if p["num"] not in target and mgr.get_patch_status(p) in ("ON", "CONFLICT"):
@@ -14786,8 +14871,7 @@ def apply_preset(mgr, nums, velocity=None):
     fixed = [n for n in partial if mgr.get_patch_status(PATCH_BY_NUM[n]) == ("ON" if n in target else "OFF")]
     if fixed:
         errors.append("Repaired half-applied " + ", ".join(f"#{n}" for n in fixed))
-    after = on_set()
-    return len(after - before), len(before - after), errors
+    return errors
 
 
 VELOCITY_SCALES = [1, 1.5, 2, 50, 100, 500]
@@ -14927,6 +15011,7 @@ class ModMenu:
             force = not all(self.status[p["num"]] == "ON" for p in patches)
         for m in self.mgr.create_backups_if_missing():
             self.msg.append(m)
+        self.msg += repair_if_broken(self.mgr, patches)
         changed = []
         for p in patches:
             ok, sub = self.mgr.set_mod(p, force)
@@ -15677,6 +15762,8 @@ def main():
                     continue
                 for p in targets:
                     on = (mgr.get_patch_status(p) != "ON") if mode == "toggle" else mode
+                    for m in repair_if_broken(mgr, [p]):
+                        print(m)
                     ok, msgs = mgr.set_mod(p, on)
                     for m in msgs:
                         print(m)
