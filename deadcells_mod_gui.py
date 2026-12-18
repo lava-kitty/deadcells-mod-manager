@@ -295,7 +295,8 @@ def _fetch(url, limit, accept="*/*"):
 
 
 class Updater:
-    API = os.environ.get("DCMM_UPDATE_API") or f"https://api.github.com/repos/{UPDATE_REPO}/releases/latest"
+    # the list, not /releases/latest: GitHub leaves pre-releases out of "latest"
+    API = os.environ.get("DCMM_UPDATE_API") or f"https://api.github.com/repos/{UPDATE_REPO}/releases?per_page=30"
 
     def __init__(self, app):
         self.app = app
@@ -336,14 +337,21 @@ class Updater:
         self.checking = True
         threading.Thread(target=self._check, daemon=True).start()
 
+    @staticmethod
+    def _newest(rels):
+        """The published release with the highest version number, pre-releases
+        included (None = there is none)."""
+        rels = [r for r in rels if not r.get("draft") and _vtuple(r.get("tag_name", ""))]
+        return max(rels, key=lambda r: _vtuple(r["tag_name"]), default=None)
+
     def _check(self):
         try:
-            rel = json.loads(_fetch(self.API, 1 << 20, "application/vnd.github+json"))
-            ver = str(rel.get("tag_name", "")).lstrip("vV")
-            vt = _vtuple(ver)
-            if vt is None:
-                raise ValueError("the newest release has no version number")
-            if vt <= _vtuple(PACK_VERSION):
+            rel = self._newest(json.loads(_fetch(self.API, 8 << 20, "application/vnd.github+json")))
+            if rel is None:
+                self.available, self.latest, self.error = None, False, "no releases found"
+                return
+            ver = str(rel["tag_name"]).strip().lstrip("vV")
+            if _vtuple(ver) <= _vtuple(PACK_VERSION):
                 self.available, self.latest, self.error = None, True, ""
                 return
             assets = {a.get("name"): a.get("browser_download_url", "") for a in rel.get("assets", [])}
