@@ -214,8 +214,23 @@ input.hed.badge-ed { display: inline-block; width: 16ch; margin: 4px 0 0; font-s
 .xrow.urow.off-blocked { cursor: default; opacity: .6; }
 .ready.upd { margin-top: 22px; border-color: var(--yellow); }
 .ready.upd h2 { color: var(--yellow); }
-.ready.upd .unotes { white-space: pre-wrap; color: var(--off); max-height: 180px; overflow: auto; margin-top: 10px; }
 .ready.upd .hmore { margin-top: 14px; }
+#updnotes .box, #xmore .box { width: min(760px, 92vw); max-height: 84vh; }
+#updnotes .body, #xmore .body { padding: 14px 22px 20px; line-height: 1.6; outline: none; }
+#updnotes .unh, #xmore .unh { margin: 18px 0 6px; font-size: 15px; color: var(--yellow); }
+#updnotes .unh:first-child, #xmore .unh:first-child { margin-top: 2px; }
+#updnotes .unh3, #xmore .unh3 { margin: 14px 0 4px; font-size: 14px; color: var(--cyan); }
+#updnotes .unp, #xmore .unp { margin: 6px 0; color: var(--text); }
+#updnotes .unl, #xmore .unl { margin: 4px 0 8px; padding-left: 22px; }
+#updnotes .unl li, #xmore .unl li { margin: 4px 0; color: var(--text); }
+#updnotes .unl li.sub, #xmore .unl li.sub { margin-left: 18px; color: var(--off); }
+#updnotes code, #xmore code { background: #0c0f14; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-size: .95em; color: var(--cyan); }
+#updnotes .unhr, #xmore .unhr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+#updnotes .unempty, #xmore .unempty { color: var(--dim); padding: 12px 0; }
+#updnotes .foot, #xmore .foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#updnotes .foot .unhint, #xmore .foot .unhint { margin-left: auto; color: var(--dim); }
+.xmore-btn { flex: none; padding: 5px 12px; font-size: 13px; }
+.xrow.on .xmore-btn { border-color: #2f5c3e; }
 
 @media (max-width: 900px) {
   body { overflow: auto; height: auto; }
@@ -257,6 +272,28 @@ input.hed.badge-ed { display: inline-block; width: 16ch; margin: 4px 0 0; font-s
     <div class="foot"><div class="keys" id="pkeys"></div></div>
   </div>
 </div>
+<div class="overlay" id="updnotes" hidden>
+  <div class="box">
+    <h2 id="unhead">PATCH NOTES</h2>
+    <div class="body" id="unbody" tabindex="0"></div>
+    <div class="foot">
+      <button class="btn" data-un="back">← Back</button>
+      <button class="btn go" data-un="upd">Update now <span class="cap g">u</span></button>
+      <span class="unhint"><span class="cap">Esc</span> back</span>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="xmore" hidden>
+  <div class="box">
+    <h2 id="xmhead"></h2>
+    <div class="body" id="xmbody" tabindex="0"></div>
+    <div class="foot">
+      <button class="btn" data-xm="close">← Back</button>
+      <button class="btn" id="xmtoggle" data-xm="toggle"></button>
+      <span class="unhint"><span class="cap">Esc</span> back</span>
+    </div>
+  </div>
+</div>
 <div class="overlay" id="dialog" hidden>
   <div class="box small">
     <div class="body" id="dbody"></div>
@@ -288,6 +325,7 @@ const ui = {
   hcur: 0,                          // start screen card
   homeNames: false,                 // start screen: list every mod by name
   homeReady: null,                  // preset id just turned on there (shows how to play)
+  xmore: null,                      // toggle index currently open in the "More" popup
   dialog: null,
 };
 
@@ -380,6 +418,8 @@ function render() {
   renderFooter();
   if (!$("presets").hidden) renderPresets();
   if (!$("home").hidden) renderHome();
+  if (!$("updnotes").hidden) renderUpdNotes();
+  if (!$("xmore").hidden) renderXMore();
 }
 
 function renderHeader() {
@@ -779,8 +819,9 @@ function homeUpdate() {
   const a = U.available;
   if (a && !ui.updHide) {
     h += `<div class="ready upd"><h2>Update available: v${esc(a.version)}</h2><div>You have v${esc(U.version)}. Your mods stay on as they are.</div>`
-      + (a.notes ? `<div class="unotes">${esc(a.notes)}</div>` : "")
-      + `<div class="hmore"><button class="btn go" data-h="upd">Update now <span class="cap g">u</span></button><button class="btn" data-h="updlater">Not now</button></div></div>`;
+      + `<div class="hmore"><button class="btn go" data-h="upd">Update now <span class="cap g">u</span></button>`
+      + `<button class="btn" data-h="updnotes">View patch notes <span class="cap">n</span></button>`
+      + `<button class="btn" data-h="updlater">Not now</button></div></div>`;
   }
   const why = U.blocked;
   const st = U.installed ? `Updated to v${esc(U.installed)}. Close the mod manager and open it again to finish.`
@@ -796,6 +837,110 @@ function homeUpdate() {
     + `<div class="xd">Looks for a new version on GitHub each time the mod manager opens. Nothing is installed until you click Update. ${st}</div></div></div>`;
   return h;
 }
+// safe markdown renderer for release notes: every character goes through esc()
+function fmtInline(s) {
+  const parts = [];
+  let last = 0;
+  for (const m of String(s).matchAll(/`([^`]+)`|\*\*(.+?)\*\*/g)) {
+    if (m.index > last) parts.push(esc(s.slice(last, m.index)));
+    if (m[1] !== undefined) parts.push(`<code>${esc(m[1])}</code>`);
+    else parts.push(`<b>${esc(m[2])}</b>`);
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) parts.push(esc(s.slice(last)));
+  return parts.join("");
+}
+function fmtNotes(text) {
+  const src = String(text || "").replace(/\r\n?/g, "\n").trim();
+  if (!src) return `<div class="unempty">No patch notes were included for this release.</div>`;
+  const lines = src.split("\n");
+  const out = [];
+  let list = null;
+  let para = [];
+  const flushPara = () => {
+    if (!para.length) return;
+    out.push(`<p class="unp">${para.map(fmtInline).join("<br>")}</p>`);
+    para = [];
+  };
+  const closeList = () => {
+    if (!list) return;
+    out.push(`</${list}>`);
+    list = null;
+  };
+  for (const raw of lines) {
+    const trimmed = raw.trim();
+    if (!trimmed) { flushPara(); closeList(); continue; }
+    if (/^([-*_])\1{2,}$/.test(trimmed)) { flushPara(); closeList(); out.push(`<hr class="unhr">`); continue; }
+    const hm = trimmed.match(/^(#{1,6})\s+(.+)$/);
+    if (hm) {
+      flushPara(); closeList();
+      const cls = hm[1].length >= 3 ? "unh3" : "unh";
+      out.push(`<h3 class="${cls}">${fmtInline(hm[2])}</h3>`);
+      continue;
+    }
+    const ulm = raw.match(/^(\s*)[-*]\s+(.+)$/);
+    if (ulm) {
+      flushPara();
+      if (list !== "ul") { closeList(); list = "ul"; out.push(`<ul class="unl">`); }
+      const sub = ulm[1].length >= 2 ? ` class="sub"` : "";
+      out.push(`<li${sub}>${fmtInline(ulm[2])}</li>`);
+      continue;
+    }
+    const olm = raw.match(/^(\s*)\d+\.\s+(.+)$/);
+    if (olm) {
+      flushPara();
+      if (list !== "ol") { closeList(); list = "ol"; out.push(`<ol class="unl">`); }
+      const sub = olm[1].length >= 2 ? ` class="sub"` : "";
+      out.push(`<li${sub}>${fmtInline(olm[2])}</li>`);
+      continue;
+    }
+    closeList();
+    para.push(trimmed);
+  }
+  flushPara();
+  closeList();
+  return out.join("");
+}
+function renderUpdNotes() {
+  const U = S && S.update;
+  const a = U && U.available;
+  if (!a) return closeUpdNotes();
+  $("unhead").innerHTML = `WHAT'S NEW IN v${esc(a.version)}<span>You have v${esc(U.version)}.</span>`;
+  $("unbody").innerHTML = fmtNotes(a.notes);
+}
+function openUpdNotes() {
+  const a = S && S.update && S.update.available;
+  if (!a) return;
+  renderUpdNotes();
+  $("updnotes").hidden = false;
+  $("unbody").scrollTop = 0;
+  $("unbody").focus();
+}
+function closeUpdNotes() {
+  $("updnotes").hidden = true;
+}
+function renderXMore() {
+  const x = ui.xmore === null ? null : S && S.home.toggles[ui.xmore];
+  if (!x || !x.more || !S.mods[x.num]) return closeXMore();
+  const on = isOn(x.num);
+  $("xmhead").innerHTML = `${esc(x.name)}<span>#${x.num} · ${on ? "ON" : "OFF"}</span>`;
+  $("xmbody").innerHTML = fmtNotes(x.more);
+  const btn = $("xmtoggle");
+  btn.textContent = on ? "Turn off" : "Turn on";
+  btn.classList.toggle("go", !on);
+}
+function openXMore(i) {
+  ui.xmore = i;
+  renderXMore();
+  if (ui.xmore === null) return;
+  $("xmore").hidden = false;
+  $("xmbody").scrollTop = 0;
+  $("xmbody").focus();
+}
+function closeXMore() {
+  ui.xmore = null;
+  $("xmore").hidden = true;
+}
 let updPolls = 0;
 function pollUpdate() {             // the check runs in the background: fetch its result
   if (S && S.update && S.update.checking && updPolls++ < 15) setTimeout(() => api("state").then(pollUpdate), 1500);
@@ -804,6 +949,7 @@ function pollUpdate() {             // the check runs in the background: fetch i
 function installUpdate() {
   const a = S.update && S.update.available;
   if (!a) return;
+  closeUpdNotes();
   confirmBox(`Update the mod manager to v${a.version}? It downloads the new version from GitHub, checks its signature, and turns your mods back on. Close the game first.`,
     () => { ui.msg = "Updating…"; renderFooter(); api("update/install", {}).then(() => renderHome()); });
 }
@@ -867,8 +1013,10 @@ function renderHome() {
         return `<div class="xrow${isOn(x.num) ? " on" : ""}${ed ? " editing" : ""}" data-x="${x.num}" title="${ed ? "" : "Click to turn on or off"}"><span class="tg"></span>`
         + `<div class="xt"><div class="xn">${ht(at + "name", x.name)}${ed ? ht(at + "badge", x.badge, "badge-ed") : x.badge ? `<span class="badge ${S.mods[x.num].kind}">${esc(x.badge)}</span>` : ""}</div>`
         + `<div class="xd">${ht(at + "desc", x.desc, "", true)}</div>`
-        + (ed ? `<div class="edl">Key hint ${ht(at + "key", x.key)}</div><div class="edl">Ready screen line ${ht(at + "ready", x.ready)}</div>` : "")
-        + `</div></div>`; }).join("");
+        + (ed ? `<div class="edl">Key hint ${ht(at + "key", x.key)}</div><div class="edl">Ready screen line ${ht(at + "ready", x.ready)}</div>` + (x.more !== undefined ? `<div class="edl">More popup text ${ht(at + "more", x.more, "", true)}</div>` : "") : "")
+        + `</div>`
+        + (!ed && x.more ? `<button class="btn xmore-btn" data-xmore="${x.i}">More</button>` : "")
+        + `</div>`; }).join("");
   if (!ed) h += homeUpdate();
   if (!ed) h += homeStatus();
   if (ed) {
@@ -884,7 +1032,7 @@ function renderHome() {
   $("hbody").querySelectorAll("textarea.hed").forEach(grow);
   keyBar($("hkeys"), ed ? [["d", "stop editing", "hedit", true], ["m", "choose single mods", "hlist"]]
     : [["↑↓", "move", "hdown"], ["Enter", "turn on", "happly", true], ["m", "choose single mods", "hlist"]]
-      .concat(homeExtras().slice(0, 2).map((x, i) => ["rl"[i], x.key, ["hextra", "hextra2"][i]]))
+      .concat(homeExtras().slice(0, 3).map((x, i) => ["rl5"[i], x.key, ["hextra", "hextra2", "hextra3"][i]]))
       .concat(S.editor ? [["d", "edit text", "hedit"]] : []));
   const el = $("hbody").querySelector(".sel");
   if (el) el.scrollIntoView({ block: "nearest" });
@@ -908,10 +1056,27 @@ function homeSave(el) {
   const target = { t: "home", id: "home", path, label: "start screen text" };
   api("homeedit", { path, value: v }).then(d => { if (editOk(d)) recordEdit(target, { value: String(cur) }, { value: v }); });
 }
+$("updnotes").addEventListener("click", e => {
+  if (e.target === $("updnotes")) return closeUpdNotes();
+  const b = e.target.closest("[data-un]");
+  if (b) act(b.dataset.un === "upd" ? "hupd" : "unclose");
+});
+$("xmore").addEventListener("click", e => {
+  if (e.target === $("xmore")) return closeXMore();
+  const b = e.target.closest("[data-xm]");
+  if (!b) return;
+  if (b.dataset.xm === "close") return closeXMore();
+  if (b.dataset.xm === "toggle") {
+    const x = ui.xmore === null ? null : S.home.toggles[ui.xmore];
+    if (x) { ui.msg = ""; api("toggle", { nums: [x.num] }); }
+  }
+});
 $("hbody").addEventListener("click", e => {
   const b = e.target.closest("[data-h]");
-  if (b) return act({ back: "hback", list: "hlist", more: "hmore", edit: "hedit", names: "hnames", restore: "hrestore", repair: "hrepair", upd: "hupd", updlater: "hupdlater" }[b.dataset.h]);
+  if (b) return act({ back: "hback", list: "hlist", more: "hmore", edit: "hedit", names: "hnames", restore: "hrestore", repair: "hrepair", upd: "hupd", updnotes: "unopen", updlater: "hupdlater" }[b.dataset.h]);
   if (homeEditing()) return;                    // editing: clicks only place the cursor
+  const xm = e.target.closest("[data-xmore]");
+  if (xm) { e.stopPropagation(); return openXMore(+xm.dataset.xmore); }
   const u = e.target.closest("[data-u]");
   if (u) { if (!S.update.blocked) api("update/check", { on: !S.update.check }).then(pollUpdate); return; }
   const x = e.target.closest(".xrow");
@@ -1000,9 +1165,12 @@ function act(k) {
     case "hrestore": return homeRestore();
     case "hrepair": return homeRepair();
     case "hupd": return installUpdate();
+    case "unopen": return openUpdNotes();
+    case "unclose": return closeUpdNotes();
+    case "xmclose": return closeXMore();
     case "hupdlater": ui.updHide = true; return renderHome();
     case "hedit": if (!S.editor) return; ui.homeEdit = !ui.homeEdit; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); return renderHome();
-    case "hextra": case "hextra2": { const x = homeExtras()[k === "hextra" ? 0 : 1]; if (x) { ui.msg = ""; api("toggle", { nums: [x.num] }); } return; }
+    case "hextra": case "hextra2": case "hextra3": { const x = homeExtras()[{ hextra: 0, hextra2: 1, hextra3: 2 }[k]]; if (x) { ui.msg = ""; api("toggle", { nums: [x.num] }); } return; }
     case "hback": ui.homeReady = null; return renderHome();
     case "hlist": return closeHome();
     case "hnames": ui.homeNames = !ui.homeNames; return renderHome();
@@ -1054,12 +1222,23 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (!inField && S.editor && (isUndoKey(e) || isRedoKey(e))) { e.preventDefault(); return undoEdit(isRedoKey(e)); }
+  if (!$("updnotes").hidden) {
+    const map = { Escape: "unclose", Backspace: "unclose", q: "unclose", Q: "unclose", u: "hupd", U: "hupd" };
+    if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
+    return;
+  }
+  if (!$("xmore").hidden) {
+    const map = { Escape: "xmclose", Backspace: "xmclose", q: "xmclose", Q: "xmclose" };
+    if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
+    return;
+  }
   if (!$("home").hidden) {
     if (e.key === "q" || e.key === "Q") return window.close();
     const map = ui.homeReady
       && !homeEditing() ? { Escape: "hback", Backspace: "hback", Enter: "hback", m: "hlist", M: "hlist", d: "hedit", D: "hedit" }
       : homeEditing() ? { d: "hedit", D: "hedit", Escape: "hedit", m: "hlist", M: "hlist" }
-      : { ArrowDown: "hdown", j: "hdown", ArrowUp: "hup", k: "hup", Enter: "happly", " ": "happly", m: "hlist", M: "hlist", Escape: "hlist", r: "hextra", R: "hextra", l: "hextra2", L: "hextra2", d: "hedit", D: "hedit", u: "hupd", U: "hupd" };
+      : { ArrowDown: "hdown", j: "hdown", ArrowUp: "hup", k: "hup", Enter: "happly", " ": "happly", m: "hlist", M: "hlist", Escape: "hlist", r: "hextra", R: "hextra", l: "hextra2", L: "hextra2", 5: "hextra3", d: "hedit", D: "hedit", u: "hupd", U: "hupd", n: "unopen", N: "unopen" };
+    if (map[e.key] === "unopen" && !(S.update && S.update.available && !ui.updHide)) return;
     if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
     return;
   }

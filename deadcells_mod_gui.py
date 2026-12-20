@@ -50,7 +50,7 @@ CONFIG_PATH = os.path.join(HERE, "dc_mod_gui.json")
 DEFAULT_PORT = 8377
 
 # ---- updates ---------------------------------------------------------
-PACK_VERSION = "0.9.1"          # release tag = "v" + this (dc-make-release.py reads it)
+PACK_VERSION = "0.9.2"          # release tag = "v" + this (dc-make-release.py reads it)
 UPDATE_REPO = "lava-kitty/deadcells-mod-manager"
 # Ed25519 public key of the pack author. An update is only installed when its
 # signature checks out with this key, so a hacked GitHub account or download
@@ -358,7 +358,7 @@ class Updater:
             if not (assets.get(UPDATE_ZIP) and assets.get(UPDATE_SIG)):
                 raise ValueError(f"release v{ver} has no update files")
             notes = str(rel.get("body") or "").replace("\r\n", "\n").strip()
-            self.available = {"version": ver, "notes": notes[:3000], "zip": assets[UPDATE_ZIP], "sig": assets[UPDATE_SIG]}
+            self.available = {"version": ver, "notes": notes[:20000], "zip": assets[UPDATE_ZIP], "sig": assets[UPDATE_SIG]}
             self.latest, self.error = False, ""
         except Exception as e:  # noqa: BLE001 - offline, rate limit, private repo, ...
             code = getattr(e, "code", None)
