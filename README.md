@@ -5,8 +5,7 @@ A mod pack for **Dead Cells v1.0** (GOG, does NOT work on Steam.) with a simple 
 bug fixes, quality of life, balance tweaks, reworks and a few extras, 100+ mods
 you can turn on and off one at a time or with presets.
 
-It ONLY works on v1.0.
-Only tested on GOG, but it should work on Steam too. If it doesn't, let me know.
+It ONLY works on GOG v1.0. I'll add support for Steam later.
 No game files are included. The manager patches your own copy of the game.
 
 ## Install
