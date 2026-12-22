@@ -1,7 +1,7 @@
 # Dead Cells v1.0 Mod Manager
 I plan to redesign the README later. -----------------
 
-A mod pack for **Dead Cells v1.0** (Steam or GOG) with a simple graphical manager:
+A mod pack for **Dead Cells v1.0** (GOG, does NOT work on Steam.) with a simple graphical manager:
 bug fixes, quality of life, balance tweaks, reworks and a few extras, 100+ mods
 you can turn on and off one at a time or with presets.
 
