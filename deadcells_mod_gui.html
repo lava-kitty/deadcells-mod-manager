@@ -9,7 +9,7 @@
 :root {
   --bg: #0f1218; --panel: #141922; --line: #2a3140; --sel: #222a37;
   --text: #d9dce2; --dim: #6f7785; --off: #8a919e;
-  --green: #7ec636; --yellow: #e6b422; --cyan: #2fb8b8; --magenta: #c77ddb; --red: #f0564f;
+  --green: #7ec636; --yellow: #e6b422; --cyan: #2fb8b8; --magenta: #c77ddb; --red: #f0564f; --giant: #dba86a;
   --mono: "Fira Code", "Fira Mono", "JetBrains Mono", "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
 }
 * { box-sizing: border-box; }
@@ -71,6 +71,20 @@ main { flex: 1; display: flex; min-height: 0; }
 .row.m.on .num { color: var(--text); }
 .row.m.on .nm { color: #f1f3f6; font-weight: 700; }
 .row.m .nm i { font-style: normal; font-weight: 400; color: var(--dim); }
+/* a group around one big mod (Rise of the Giant): the mod is a card, its changes hang below it */
+.k-giant { color: var(--giant); }
+.row.m.base { height: 58px; margin: 4px 14px 8px 10px; padding: 0 16px 0 14px; border: 1px solid #4a3c2a; border-left: 3px solid var(--giant); border-radius: 6px; background: linear-gradient(90deg, #2b2218, #171a20 75%); }
+.row.m.base:hover { border-color: var(--giant); }
+.row.m.base.sel { border-color: var(--yellow); background: linear-gradient(90deg, #3a2d1d, var(--sel) 75%); }
+.row.m.base .bt { flex: 1; min-width: 0; line-height: 1.4; }
+.row.m.base .nm { font-size: 17px; font-weight: 700; } .row.m.base.on .nm { color: var(--giant); }
+.row.m.base .num { width: auto; margin: 0 0 0 10px; }
+.row.m.base .bs { color: var(--off); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+.row.m.base .dot { width: 46px; height: 24px; border-radius: 12px; background: #2a3140; position: relative; font-size: 0; }
+.row.m.base .dot::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--off); }
+.row.m.base.on .dot { background: var(--green); } .row.m.base.on .dot::after { left: 25px; background: #111; }
+.row.m.base.bad .dot { background: var(--red); }
+.row.m.asleep { opacity: .5; } .row.m.asleep:hover, .row.m.asleep.sel { opacity: 1; }
 .row.m .needs { color: var(--red); margin-left: 12px; flex: none; }
 mark { background: #6b5200; color: #fff; }
 .empty { color: var(--dim); padding: 20px 32px; }
@@ -100,6 +114,12 @@ select { background: #0c0f14; border: 1px solid var(--line); border-radius: 3px;
 .btn:hover { background: #1c2330; border-color: #46506a; }
 .btn.on { background: var(--yellow); color: #111; border-color: var(--yellow); font-weight: 700; }
 .btn.go { border-color: var(--green); color: var(--green); }
+.hold { margin-top: 14px; padding: 6px 16px; touch-action: none; user-select: none;
+  background: linear-gradient(var(--green), var(--green)) no-repeat 0 0 / 0% 100%; }
+.hold:hover { background-color: #1c2330; }
+.hold.held { background-size: 100% 100%; color: #fff; transition: background-size 5s linear; }
+.pick label { display: block; padding: 3px 0; cursor: pointer; } .pick label.no { color: var(--off); cursor: default; }
+.pick small { color: var(--dim); font-size: inherit; margin-left: 8px; } .box .pick input { width: auto; margin: 0 10px 0 0; vertical-align: -2px; }
 .vel { margin-top: 14px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .vel span { color: var(--dim); margin-right: 6px; }
 .pnum { width: 6em; font: inherit; background: transparent; color: inherit; border: 1px solid var(--dim); padding: 2px 4px; }
@@ -109,7 +129,18 @@ select { background: #0c0f14; border: 1px solid var(--line); border-radius: 3px;
 .gl div { cursor: pointer; color: var(--off); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gl div.on { color: var(--text); } .gl div.on b { color: var(--green); }
 .gl div:hover { background: #1c2330; }
+.gl .sub, .gl .sub div:not([data-item]) { cursor: default; background: none; }
+.gl .sub { padding-left: 22px; } .gl .sub .sec { margin-top: 10px; color: var(--dim); } .gl .sub .gl { margin-top: 2px; }
+.alloff .sub { opacity: .45; }
 .gl b { font-weight: 400; margin-right: 8px; }
+.chip { display: inline-block; margin-top: 10px; background: #2b2218; border: 1px solid #4a3c2a; border-radius: 12px; padding: 1px 12px; color: var(--giant); cursor: pointer; }
+.chip:hover { border-color: var(--giant); }
+.gl.items { margin-top: 18px; border: 1px solid var(--line); border-radius: 6px; padding: 9px 14px 11px; }
+.gl.items > div[data-item] { font-weight: 700; }
+.gl.items .sub { padding-left: 0; }
+.gl.items .sub .gl { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0 14px; }
+.gl.items .sec { white-space: normal; }
+.gl.items summary { cursor: pointer; color: var(--dim); }
 
 /* ---- footer ---- */
 footer { border-top: 1px solid var(--line); padding: 7px 16px 9px; }
@@ -124,6 +155,9 @@ footer { border-top: 1px solid var(--line); padding: 7px 16px 9px; }
 /* ---- overlays ---- */
 .overlay { position: fixed; inset: 0; background: rgba(5, 7, 10, .72); display: flex; align-items: center; justify-content: center; z-index: 10; }
 .overlay[hidden] { display: none; }
+#busy { z-index: 20; gap: 16px; font-weight: 700; }
+#busy::before { content: ""; width: 30px; height: 30px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--green); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .box { background: var(--bg); border: 1px solid #46506a; border-radius: 6px; width: min(980px, 94vw); max-height: 88vh; display: flex; flex-direction: column; box-shadow: 0 18px 60px #000a; }
 .box h2 { margin: 0; padding: 12px 18px; font-size: 14px; border-bottom: 1px solid var(--line); color: var(--magenta); }
 .box h2 span { color: var(--dim); font-weight: 400; margin-left: 10px; }
@@ -147,7 +181,7 @@ footer { border-top: 1px solid var(--line); padding: 7px 16px 9px; }
 .small .body { padding: 16px 18px; }
 .small input { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 5px 10px; outline: none; margin-top: 10px; }
 .small input:focus { border-color: var(--yellow); }
-.warn { color: var(--red); font-weight: 700; }
+.warn { color: var(--red); font-weight: 700; white-space: pre-line; }
 .box.wide { width: min(1100px, 94vw); }
 textarea#alltxt { display: block; width: 100%; height: 70vh; background: #0c0f14; border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; outline: none; resize: none; color: var(--text); font: inherit; white-space: pre-wrap; }
 
@@ -177,6 +211,7 @@ textarea#alltxt { display: block; width: 100%; height: 70vh; background: #0c0f14
 .hkeys { margin-top: 26px; }
 .hstat { margin-top: 22px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 8px; }
 .hstat .t { color: var(--dim); margin-bottom: 4px; }
+.hstat .t.skip { margin-top: 14px; }
 .hstat b.on { color: var(--green); } .hstat b.off { color: var(--off); }
 .hstat .nl { color: var(--off); padding-left: 18px; }
 .hstat .nl i { font-style: normal; } .hstat .nl i.on { color: var(--green); }
@@ -196,6 +231,13 @@ textarea#alltxt { display: block; width: 100%; height: 70vh; background: #0c0f14
 .badge.cheat { background: var(--red); }
 .badge.extra { background: #6fa8ff; }
 .xrow + .xrow { margin-top: 12px; }
+.ready.news { margin: 0 0 22px; }
+.ready + .news { margin-top: 22px; }
+.news .rows { max-height: 46vh; overflow-y: auto; padding-right: 8px; margin-top: 14px; }
+.news .xrow { margin-top: 8px; padding: 8px 14px; }
+.news .xrow:first-child { margin-top: 0; }
+.news .xd { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.xrow.sub { margin-left: 48px; }
 input.hed, textarea.hed { display: block; width: 100%; background: #0c0f14; border: 1px solid var(--line); border-radius: 3px; padding: 3px 8px; outline: none; resize: none; overflow: hidden; color: inherit; font: inherit; }
 input.hed:focus, textarea.hed:focus { border-color: var(--yellow); }
 h1 input.hed { font-size: 22px; font-weight: 700; color: var(--magenta); }
@@ -212,10 +254,27 @@ input.hed.badge-ed { display: inline-block; width: 16ch; margin: 4px 0 0; font-s
 .xrow.urow.on { border: 1px dashed #46506a; background: none; }
 .xrow.urow.on .xn { color: var(--text); }
 .xrow.urow.off-blocked { cursor: default; opacity: .6; }
+.hnotes { float: right; }
 .ready.upd { margin-top: 22px; border-color: var(--yellow); }
 .ready.upd h2 { color: var(--yellow); }
 .ready.upd .hmore { margin-top: 14px; }
-#updnotes .box, #xmore .box { width: min(760px, 92vw); max-height: 84vh; }
+#xmore .box { width: min(760px, 92vw); max-height: 84vh; }
+#updnotes .box { width: min(1100px, 94vw); height: 88vh; }
+#updnotes .body { flex: 1; }
+.unbar { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 9px 18px; color: var(--off); }
+.unbar select { color: var(--text); }
+#unsearch { margin-left: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 2px 9px; width: 240px; outline: none; }
+#unsearch:focus { border-color: var(--yellow); }
+#untabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 18px; border-bottom: 1px solid var(--line); }
+#untabs button { background: var(--panel); border: 1px solid var(--line); border-bottom: 0; border-radius: 4px 4px 0 0; padding: 4px 14px; cursor: pointer; color: var(--off); }
+#untabs button:hover { color: var(--text); }
+#untabs button.on { background: var(--yellow); border-color: var(--yellow); color: #111; font-weight: 700; }
+.unver { margin: 26px 0 8px; padding-top: 14px; border-top: 1px dashed #46506a; }
+.unver:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.unver b { font-size: 16px; color: var(--magenta); } .unver span { margin-left: 10px; color: var(--off); }
+.unver i { margin-left: 12px; padding: 0 7px; border-radius: 3px; font-style: normal; font-size: 12px; border: 1px solid var(--line); color: var(--off); }
+.unver i.new { background: var(--green); border-color: var(--green); color: #111; font-weight: 700; }
+#unold { color: var(--yellow); }
 #updnotes .body, #xmore .body { padding: 14px 22px 20px; line-height: 1.6; outline: none; }
 #updnotes .unh, #xmore .unh { margin: 18px 0 6px; font-size: 15px; color: var(--yellow); }
 #updnotes .unh:first-child, #xmore .unh:first-child { margin-top: 2px; }
@@ -245,6 +304,7 @@ input.hed.badge-ed { display: inline-block; width: 16ch; margin: 4px 0 0; font-s
 <header>
   <div class="brand"><b>DEAD CELLS</b><span>v1.0 mod manager</span></div>
   <button class="btn" data-key="home">★ Presets</button>
+  <button class="btn" data-key="unopen">Patch notes</button>
   <div class="views">
     <button id="v-type" data-view="type">by type</button>
     <button id="v-topic" data-view="topic">by topic</button>
@@ -274,12 +334,19 @@ input.hed.badge-ed { display: inline-block; width: 16ch; margin: 4px 0 0; font-s
 </div>
 <div class="overlay" id="updnotes" hidden>
   <div class="box">
-    <h2 id="unhead">PATCH NOTES</h2>
+    <h2>PATCH NOTES</h2>
+    <div class="unbar">
+      <label>Version: <select id="unpick"></select></label>
+      <span id="undate"></span>
+      <input id="unsearch" type="search" placeholder="/  search patch notes" autocomplete="off" spellcheck="false">
+    </div>
+    <div id="untabs"></div>
     <div class="body" id="unbody" tabindex="0"></div>
     <div class="foot">
       <button class="btn" data-un="back">← Back</button>
-      <button class="btn go" data-un="upd">Update now <span class="cap g">u</span></button>
-      <span class="unhint"><span class="cap">Esc</span> back</span>
+      <button class="btn go" id="unupd" data-un="upd">Update now <span class="cap g">u</span></button>
+      <span id="unold"></span>
+      <span class="unhint"><span class="cap">←→</span> switch tab &nbsp; <span class="cap">/</span> search &nbsp; <span class="cap">Esc</span> back</span>
     </div>
   </div>
 </div>
@@ -294,6 +361,7 @@ input.hed.badge-ed { display: inline-block; width: 16ch; margin: 4px 0 0; font-s
     </div>
   </div>
 </div>
+<div class="overlay" id="busy" hidden>Working… this can take a few seconds</div>
 <div class="overlay" id="dialog" hidden>
   <div class="box small">
     <div class="body" id="dbody"></div>
@@ -325,12 +393,15 @@ const ui = {
   hcur: 0,                          // start screen card
   homeNames: false,                 // start screen: list every mod by name
   homeReady: null,                  // preset id just turned on there (shows how to play)
+  noteVer: "", noteTab: "",         // patch notes window: chosen version and tab ("" = all)
   xmore: null,                      // toggle index currently open in the "More" popup
   dialog: null,
 };
 
 // ---------------------------------------------------------------- server
 async function api(path, body) {
+  // a spinner for anything the user waits for; the page takes no clicks or keys until it's done
+  const wait = path !== "ping" && path !== "state" && setTimeout(() => { $("busy").hidden = false; }, 300);
   try {
     const r = await fetch("/api/" + path, body === undefined
       ? { headers: { "X-Token": TOKEN } }
@@ -342,6 +413,8 @@ async function api(path, body) {
   } catch (e) {
     ui.msg = "Lost contact with the mod manager. Start it again.";
     renderFooter();
+  } finally {
+    if (wait) { clearTimeout(wait); $("busy").hidden = true; }
   }
 }
 function setState(data) {
@@ -422,38 +495,48 @@ function render() {
   if (!$("xmore").hidden) renderXMore();
 }
 
+const total = nums => nums.filter(n => !S.mods[n].builtIn).length;      // a mod that Steam's version has can't be switched
 function renderHeader() {
   for (const v of VIEWS) $("v-" + v).classList.toggle("on", ui.view === v);
-  const all = Object.values(S.mods);
+  const all = Object.values(S.mods).filter(m => !m.builtIn);
   $("count").innerHTML = `${esc(S.platform)} &nbsp; <b>${all.filter(m => m.status === "ON").length}</b>/${all.length} mods on`;
 }
 
 function renderList(rs) {
   const byType = ui.view === "type";
   const filtering = !!ui.filter.trim();
-  const label = n => byType ? S.mods[n].short : S.mods[n].tag;
-  const lcls = n => byType ? "k-topic" : "k-" + S.mods[n].kind;
+  const part = n => (S.views[ui.view].find(g => g.parts && g.mods.includes(n)) || { parts: {} }).parts[n];
+  const label = n => part(n) || (byType ? S.mods[n].short : S.mods[n].tag);
+  const lcls = n => part(n) ? "k-giant" : byType ? "k-topic" : "k-" + S.mods[n].kind;
   let html = "";
   rs.forEach((r, i) => {
     const sel = same(r, ui.cur) ? " sel" : "";
     if (r.t === "g") {
       const g = r.g, on = r.mods.filter(isOn).length, open = filtering || openSet().has(g.id);
       const gap = i && (open || rs[i - 1].t === "m") ? " gap" : "";
-      html += `<div class="row g ${g.kind ? "k-" + g.kind : "k-topic"}${open ? " open" : ""}${gap}${sel}" data-g="${esc(g.id)}">`
+      html += `<div class="row g ${g.base ? "k-giant" : g.kind ? "k-" + g.kind : "k-topic"}${open ? " open" : ""}${gap}${sel}" data-g="${esc(g.id)}">`
         + `<span class="tw">${open ? "▾" : "▸"}</span><span class="gn">${esc(g.name)}</span>`
-        + `<span class="cnt ${on === r.mods.length && on ? "all" : on ? "some" : ""}">${on}/${r.mods.length}</span>`
+        + `<span class="cnt ${on === total(r.mods) && on ? "all" : on ? "some" : ""}">${on}/${total(r.mods)}</span>`
         + (open ? `<span class="rule"></span>` : `<span class="gd">${esc(g.desc)}</span>`) + `</div>`;
     } else {
       const m = S.mods[r.id], prev = rs[i - 1], next = rs[i + 1];
-      const first = prev.t === "g" || label(prev.id) !== label(r.id);
+      const first = prev.t === "g" || prev.id === r.g.base || label(prev.id) !== label(r.id);
       const last = !next || next.t !== "m" || label(next.id) !== label(r.id);
       const st = m.status === "ON" ? " on" : m.status === "OFF" ? "" : " bad";
       const [main, extra] = splitName(m.display);
-      html += `<div class="row m${st}${sel}" data-n="${m.num}">`
+      if (r.g.base === m.num) {
+        html += `<div class="row m base${st}${sel}" data-n="${m.num}"><div class="bt"><span class="nm">${hl(main)}</span><span class="num">#${m.num}</span>`
+          + `<div class="bs">${hl(extra.trim().replace(/^\(|\)$/g, ""))}</div></div><span class="dot" title="Turn on / off"></span></div>`;
+        return;
+      }
+      const asleep = r.g.base && !isOn(r.g.base);
+      const card = r.g.base && matches(S.mods[r.g.base]);      // the card above says it's off: no "needs #162" on every row
+      const missing = m.missing.filter(n => !(card && n === r.g.base));
+      html += `<div class="row m${st}${sel}${asleep ? " asleep" : ""}" data-n="${m.num}">`
         + `<span class="mg ${lcls(r.id)}${first ? "" : last ? " hook" : " rail"}">${first ? esc(label(r.id)) : ""}</span>`
         + `<span class="dot" title="Turn on / off">${m.status === "ON" ? "●" : m.status === "OFF" ? "○" : "!"}</span>`
         + `<span class="num">${m.num}</span><span class="nm">${hl(main)}<i>${hl(extra)}</i></span>`
-        + (m.missing.length ? `<span class="needs">(needs #${m.missing.join(", #")})</span>` : "") + `</div>`;
+        + (missing.length ? `<span class="needs">(needs #${missing.join(", #")})</span>` : "") + `</div>`;
     }
   });
   $("list").innerHTML = html || `<div class="empty">No mod matches “${esc(ui.filter)}”.</div>`;
@@ -473,7 +556,7 @@ function curEditObj() {
 function editBar(what) {
   if (!S.editor) return "";
   return `<div class="editbar"><button class="btn${ui.edit ? " on" : ""}" data-act="edit">✎ ${ui.edit ? "Editing" : "Edit text"}</button>`
-     + (ui.edit ? `<span id="edithint">Changes save when you click away or press <kbd>Ctrl</kbd> <kbd>S</kbd>. <kbd>Esc</kbd> undoes. <kbd>Ctrl</kbd> <kbd>Z</kbd> undoes a save.${what}</span>` : "") + `</div>`;
+     + (ui.edit ? `<span id="edithint">Changes save when you click away or press <kbd>Ctrl</kbd> <kbd>S</kbd>. <kbd>Esc</kbd> cancels, <kbd>Ctrl</kbd> <kbd>Z</kbd> undoes a save.${what}</span>` : "") + `</div>`;
 }
 const curKey = () => ui.cur ? (ui.cur.t === "g" ? ui.view + ":g:" : "m:") + ui.cur.id : "";
 function renderDetail() {
@@ -485,8 +568,8 @@ function renderDetail() {
     const g = Object.assign({}, row.g, { mods: row.mods });   // only what the search shows
     const on = g.mods.filter(isOn).length;
     const ge = editOn() && groupEditable(g);
-    d.innerHTML = `<div class="d-head"><div class="d-title ${g.kind ? "k-" + g.kind : "k-topic"}">${ge ? "" : esc(g.name)}</div>`
-      + `<button class="switch${on === g.mods.length ? " on" : ""}" data-act="toggle-group">${on}/${g.mods.length} on</button></div>`
+    d.innerHTML = `<div class="d-head"><div class="d-title ${g.base ? "k-giant" : g.kind ? "k-" + g.kind : "k-topic"}">${ge ? "" : esc(g.name)}</div>`
+      + `<button class="switch${on === total(g.mods) ? " on" : ""}" data-act="toggle-group">${on}/${total(g.mods)} on</button></div>`
       + (ge ? `<input class="ename" data-f="name" value="${esc(g.name)}" spellcheck="false"><textarea class="txt" data-f="desc" rows="1" spellcheck="true" style="margin-top:8px">${esc(g.desc)}</textarea>`
             : `<div class="meta"><span class="t">${esc(g.desc)}</span></div>`)
       + `<div class="gl">` + g.mods.map(n => { const m = S.mods[n]; return `<div class="${isOn(n) ? "on" : ""}" data-jump="${n}"><b>${isOn(n) ? "●" : "○"}</b>${String(n).padStart(2, " ")}  <span class="k-${m.kind}">${esc(m.tag.padEnd(6, " "))}</span>  ${esc(m.name)}</div>`; }).join("") + `</div>`;
@@ -503,9 +586,13 @@ function renderDetail() {
     + `<button class="switch${stCls}" data-act="toggle" title="Space">${stText}</button></div>`;
   if (editOn()) h += `<input class="ename" data-f="name" value="${esc(m.name)}" spellcheck="false">`;
   h += `<div class="meta"><span class="k-${m.kind}">${esc(m.kindName)}</span><span class="t">  ·  </span><span class="k-topic">${esc(m.groupName)}</span><span class="t">  ·  ${esc(m.target)}</span></div>`;
-  if (m.requires.length) h += `<div class="needsline">Needs ${m.requires.map(r => "#" + r + " " + esc(S.names[r] || "")).join(", ")} (turned on automatically)</div>`;
+  const base = (groups().find(g => g.base && g.mods.includes(m.num)) || {}).base;
+  const changesBase = base && base !== m.num, needs = m.requires.filter(r => r !== base);
+  if (changesBase) h += `<div class="chip" data-jump="${base}">Changes ${esc(splitName(S.names[base])[0])}${isOn(base) ? "" : " (off, turned on with this mod)"}</div>`;
+  if (needs.length) h += `<div class="needsline">Needs ${needs.map(r => "#" + r + " " + esc(S.names[r] || "")).join(", ")} (turned on automatically)</div>`;
   if (m.status === "INCOMPATIBLE") h += `<div class="needsline">This mod's bytes were not found in your game files (different game version, or another mod changed them).</div>`;
   if (m.status === "CONFLICT") h += `<div class="needsline">Only part of this mod is applied. Turn it off and on again.</div>`;
+  if (m.unlocks && m.unlocks.length) h += `<button class="btn go hold" title="Or hold u">🔓 Unlock now (hold for 5 seconds)</button>`;
   if (m.id === "velocity_kill_scaling") {
     h += `<div class="vel"><span>Speed per kill beyond 8</span>` + S.velocityScales.map(v =>
       `<button class="btn${S.velocity === v ? " on" : ""}" data-vel="${v}">+${v}%</button>`).join("") + `</div>`;
@@ -514,6 +601,8 @@ function renderDetail() {
     h += `<div class="vel"><span>Bonus per kill with Velocity</span>` + ["3.5", "10.5"].map(v =>
       `<button class="btn${S.comboBonus === v ? " on" : ""}" data-bonus="${v}">${v}s</button>`).join("") + `</div>`;
   }
+  if (m.v12 === "") h += `<div class="sec">YOUR DEAD CELLS V1.2</div><div class="txt" style="padding:0">Rise of the Giant takes its art, sounds and code from your own copy of v1.2 (the Linux version). Paste the folder with its <b>hlboot.dat</b> and <b>res.pak</b>.</div>`
+    + `<input class="ename" id="v12in" style="color:var(--text);margin-top:12px" spellcheck="false"><div class="editrow"><button class="btn go" onclick="api('v12', { path: $('v12in').value })">Use this folder</button></div>`;
   if (m.params && m.params.length) {
     h += m.params.map(p => `<div class="vel"><span>${esc(p.label)}</span><input class="pnum" type="number" data-param="${esc(p.key)}" min="0" max="${580 / p.div}" step="${1 / p.div}" value="${p.value}"><span>${esc(p.unit)}</span></div>`).join("")
        + `<div class="needsline">Enter or click away to save. Applies straight away if the mod is on, otherwise when you turn it on.</div>`;
@@ -521,8 +610,9 @@ function renderDetail() {
   const field = (f, text) => editOn()
     ? `<textarea class="txt" data-f="${f}" rows="1" spellcheck="true">${esc(text)}</textarea>`
     : `<div class="txt">${esc(text)}</div>`;
-  h += `<div class="sec b">BEFORE  (vanilla)</div>${field("before", m.before)}`
+  h += `<div class="sec b">BEFORE  (${changesBase ? "Rise of the Giant" : "vanilla"})</div>${field("before", m.before)}`
      + `<div class="sec a">AFTER  (with this mod)</div>${field("after", m.after)}`;
+  if (m.items) h += itemLists(m.items);
   if (editOn()) {
     h += `<div class="editrow">Type <select data-f="kind">${S.kinds.map(k => `<option value="${k.id}"${k.id === m.kind ? " selected" : ""}>${esc(k.name)}</option>`).join("")}</select>`
        + ` Topic <select data-f="group">${S.groups.map(g => `<option value="${g.id}"${g.id === m.group ? " selected" : ""}>${esc(g.name)}</option>`).join("")}</select></div>`;
@@ -530,6 +620,18 @@ function renderDetail() {
   h += editBar(" The terminal menu uses the same text.");
   d.innerHTML = h;
   d.querySelectorAll("textarea").forEach(grow);
+}
+// Rise of the Giant's weapons, mutations and blueprint drops, each with its own switch
+function itemLists(items) {
+  const sw = i => `<div class="${i.on ? "on" : ""}" data-item="${i.id}"><b>${i.on ? "●" : "○"}</b>${esc(i.name)}</div>`;
+  const grid = list => `<div class="gl">${list.map(sw).join("")}</div>`;
+  const of = part => items.list.filter(i => i.part === part);
+  const part = (title, list) => list.length ? `<div class="sec">${title}  ${list.filter(i => i.on).length}/${list.length}</div>` + grid(list) : "";
+  const box = (id, name, on, inner) => `<div class="gl items${on ? "" : " alloff"}">${sw({ id, name, on })}<div class="sub">${inner}</div></div>`;
+  const no = of("no");
+  return box("all", "New weapons and mutations", items.all, part("WEAPONS", of("weapon")) + part("MUTATIONS", of("mutation")))
+    + box("drops", "Blueprints from new enemies", items.drops, `<div class="sec">No enemy drops it = unlocked from the start</div>` + grid(items.dropList))
+    + (no.length ? `<details class="gl items"${ui.noOpen ? " open" : ""} ontoggle="ui.noOpen = this.open"><summary>Not wanted (off on purpose)  ${no.length}</summary><div class="sub">${grid(no)}</div></details>` : "");
 }
 function grow(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; }
 
@@ -561,7 +663,7 @@ function renderError() {
   $("keys").innerHTML = "";
   $("detail").innerHTML = `<div class="d-title">Where is Dead Cells installed?</div>`
     + `<div class="needsline">${esc(S.error)}</div>`
-    + `<div class="txt" style="padding:0;margin-top:14px">Paste the folder that contains <b>deadcells.exe</b> and <b>res.pak</b> (Dead Cells v1.0, Steam or GOG). Easiest is to put the mod manager files in that folder.</div>`
+    + `<div class="txt" style="padding:0;margin-top:14px">Paste the folder that contains <b>deadcells.exe</b> and <b>res.pak</b> (Dead Cells v1.0, GOG or Steam). Easiest is to put the mod manager files in that folder.</div>`
     + `<input class="ename" id="dirin" style="color:var(--text);margin-top:12px" value="${esc(S.dir || "")}" spellcheck="false">`
     + `<div class="editrow"><button class="btn go" id="dirgo">Use this folder</button></div>`;
   $("dirgo").onclick = () => api("setdir", { path: $("dirin").value });
@@ -590,8 +692,14 @@ function setOpen(gid, open) {
 function toggleCur() {
   if (!ui.cur) return;
   ui.msg = "";
+  if (ui.cur.t === "m" && S.mods[ui.cur.id].items) { ui.msg = "Saving, this can take a minute the first time..."; renderFooter(); }
   if (ui.cur.t === "m") api("toggle", { nums: [ui.cur.id] });
   else api("toggle", { nums: rows().find(r => same(r, ui.cur)).mods });
+}
+function switchItem(b) {
+  ui.msg = S.mods[ui.cur.id].status === "ON" ? "Saving, this can take a minute the first time..." : "";
+  renderFooter();
+  api("part2", { item: b.dataset.item, on: !b.classList.contains("on") });
 }
 function switchView(v) {
   commitEdits();
@@ -722,11 +830,12 @@ $("list").addEventListener("dblclick", e => {
   if (row && !e.target.classList.contains("dot")) { getSelection().removeAllRanges(); toggleCur(); }
 });
 $("detail").addEventListener("click", e => {
-  const b = e.target.closest("[data-act], [data-vel], [data-bonus], [data-jump]");
+  const b = e.target.closest("[data-act], [data-vel], [data-bonus], [data-jump], [data-item]");
   if (!b) return;
   if (b.dataset.vel) return api("velocity", { scale: +b.dataset.vel });
   if (b.dataset.bonus) return api("combobonus", { value: b.dataset.bonus });
   if (b.dataset.jump) return jump(+b.dataset.jump);
+  if (b.dataset.item) return switchItem(b);
   if (b.dataset.act === "toggle" || b.dataset.act === "toggle-group") toggleCur();
   if (b.dataset.act === "edit") setEdit(!ui.edit);
 });
@@ -760,16 +869,64 @@ function renderPresets() {
   if (!cur.on.length && !cur.off.length) h += `<div class="p">Your current setup already matches this preset.</div>`;
   h += cur.on.map(n => `<div class="p">  + turn ON   #${String(n).padStart(2, " ")}  ${esc(S.names[n])}</div>`).join("");
   h += cur.off.map(n => `<div class="m">  - turn off  #${String(n).padStart(2, " ")}  ${esc(S.names[n])}</div>`).join("");
+  h += cur.skipped.map(n => `<div class="p">  stays off    #${String(n).padStart(2, " ")}  ${esc(S.names[n])} (you turned off this or a mod it needs)</div>`).join("");
   h += `</div>`;
   $("pbody").innerHTML = h;
   $("pbody").querySelector(".diff").style.whiteSpace = "pre";
   keyBar($("pkeys"), [["↑↓", "move", "pdown"], ["Enter", "apply", "papply", true], ["s", "save current setup", "psave"],
-                      ["d", "delete saved", "pdelete"], ["Esc", "back", "pclose"]]);
+                      ["d", "delete saved", "pdelete"], ...(cur.skipped.length ? [["r", "apply all of it", "preset"]] : []), ["Esc", "back", "pclose"]]);
   const el = $("pbody").querySelector(".sel");
   if (el) el.scrollIntoView({ block: "nearest" });
 }
 $("pbody").addEventListener("click", e => { const r = e.target.closest(".pr"); if (r) { ui.pcur = +r.dataset.p; renderPresets(); } });
 $("pbody").addEventListener("dblclick", e => { if (e.target.closest(".pr")) act("papply"); });
+// ---------------------------------------------------------------- unlock now
+// Hold the button (or the u key) for 5 seconds, then choose what to unlock and in which save slots.
+let holdTimer = 0;
+function holdStart() {
+  const b = $("detail").querySelector(".hold");
+  if (!b || holdTimer || ui.dialog) return;
+  b.classList.add("held");
+  holdTimer = setTimeout(() => { holdStop(); openUnlock(ui.cur.id); }, 5000);
+}
+function holdStop() {
+  clearTimeout(holdTimer); holdTimer = 0;
+  const b = $("detail").querySelector(".hold");
+  if (b) b.classList.remove("held");
+}
+$("detail").addEventListener("pointerdown", e => { if (e.button === 0 && e.target.closest(".hold")) holdStart(); });
+$("detail").addEventListener("contextmenu", e => { if (e.target.closest(".hold")) e.preventDefault(); });
+for (const t of ["pointerup", "pointercancel", "blur"]) addEventListener(t, holdStop);
+document.addEventListener("keyup", e => { if (e.key.toLowerCase() === "u") holdStop(); });
+
+async function openUnlock(num) {
+  ui.msg = "";
+  await api("unlock/slots", { num });
+  if (!S.slots.length) return;           // the reason is in the message line
+  const us = S.mods[num].unlocks, row = (name, value, text, note, no, on) =>
+    `<label class="${no ? "no" : ""}"><input type="checkbox" name="${name}" value="${value}"${no ? " disabled" : ""}${on ? " checked" : ""}>${esc(text)}<small>${esc(note)}</small></label>`;
+  const slot = s => {
+    const all = !s.bad && us.every(u => s.has.includes(u.id)), have = s.bad ? [] : us.filter(u => s.has.includes(u.id)).map(u => u.name);
+    return row("slot", s.slot, `Slot ${s.slot + 1}`, s.bad ? "can't be read" : `${s.cells} Boss Cells · ${s.runs} runs · saved ${s.date}`
+      + (all ? " · already unlocked" : have.length ? ` · has: ${have.join(", ")}` : ""), s.bad || all, false);
+  };
+  dialog(`<div class="pick"><div class="sec">UNLOCK</div>${us.map(u => row("what", u.id, u.name, u.note, false, us.length === 1)).join("")}`
+    + `<div class="sec">IN THESE SAVES</div>${S.slots.map(slot).join("")}`
+    + `<div class="needsline">Keep the game closed. A copy of each save goes into "save backups" first.</div></div>`,
+    [["Enter", "unlock", "dyes", true], ["Esc", "cancel", "dno"]], {
+      input: true, dno: closeDialog,
+      dyes() {
+        const picked = name => [...$("dbody").querySelectorAll(`input[name=${name}]:checked`)].map(i => i.value);
+        const ids = picked("what"), slots = picked("slot").map(Number);
+        if (!ids.length || !slots.length) return;
+        closeDialog();
+        ui.msg = "";
+        api("unlock", { num, ids, slots });
+      },
+    });
+  $("dialog").firstElementChild.classList.add("wide");
+}
+
 function openPresets() { commitEdits(); $("presets").hidden = false; renderPresets(); }
 function closePresets() { $("presets").hidden = true; $("list").focus(); }
 
@@ -801,8 +958,10 @@ function homeBroken() {
 }
 // the backup made the first time the mod manager was opened
 const restoreBtn = () => S.backup ? `<button class="btn" data-h="restore" title="Backup from ${esc(S.backup)}">Restore original game files</button>` : "";
+const RESTORE_NOTE = "Your saves stay. A run with items from mods loses those items and continues from the start of the biome. "
+  + "Played with an older version of this pack? Then load your run once with this version and quit, before you restore. Otherwise the original game can crash on that run.";
 function homeRestore() {
-  confirmBox(`Put back the original deadcells.exe and res.pak from the backup made on ${S.backup}? This turns every mod off. Close the game first.`,
+  confirmBox(`Put back the original game files from the backup made on ${S.backup}? This turns every mod off. Close the game first.\n\n${RESTORE_NOTE}`,
     () => { ui.msg = ""; api("restore", {}).then(() => { ui.homeReady = "vanilla"; renderHome(); }); });
 }
 function homeRepair() {
@@ -818,7 +977,7 @@ function homeUpdate() {
   let h = "";
   const a = U.available;
   if (a && !ui.updHide) {
-    h += `<div class="ready upd"><h2>Update available: v${esc(a.version)}</h2><div>You have v${esc(U.version)}. Your mods stay on as they are.</div>`
+    h += `<div class="ready upd"><h2>Update available: v${esc(a.version)}</h2><div>You have v${esc(U.version)}. Your mods stay as they are, and you can choose the new ones afterwards.</div>`
       + `<div class="hmore"><button class="btn go" data-h="upd">Update now <span class="cap g">u</span></button>`
       + `<button class="btn" data-h="updnotes">View patch notes <span class="cap">n</span></button>`
       + `<button class="btn" data-h="updlater">Not now</button></div></div>`;
@@ -901,23 +1060,63 @@ function fmtNotes(text) {
   closeList();
   return out.join("");
 }
+// ---------------------------------------------------------------- patch notes
+// Every release's text from GitHub, laid out like Factorio's changelog. The "## headings" in
+// the texts become the tabs, so a new heading needs no change here.
+const NOTE_ORDER = ["New mods", "Changed mods", "Fixes", "Removed or merged mods", "Mod manager"];   // other headings come after
+const NOTE_SKIP = /^(already have|which file|install|known bugs)/i;   // download help, not changes
+const noteDate = r => r.date ? new Date(r.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+function noteSections(text) {       // [{title, lines}], the text above the first heading has title ""
+  const out = [{ title: "", lines: [] }];
+  for (const line of text.split("\n")) {
+    const h = line.match(/^##\s+(.+?)\s*$/);
+    if (h) out.push({ title: h[1] === "What's new" ? "Mod manager" : h[1], lines: [] });
+    else out[out.length - 1].lines.push(line);
+  }
+  return out.filter(s => !NOTE_SKIP.test(s.title));
+}
+function noteRelease(r, mark) {     // one version as HTML ("" = nothing in it matches the tab and the search)
+  const q = $("unsearch").value.trim().toLowerCase();
+  const body = noteSections(r.text).filter(s => !ui.noteTab || s.title === ui.noteTab)
+    .map(s => ({ title: s.title, lines: q ? s.lines.filter(l => l.toLowerCase().includes(q)) : s.lines }))
+    .filter(s => s.lines.some(l => l.trim()))
+    .map(s => (s.title && !ui.noteTab ? `<h3 class="unh">${esc(s.title)}</h3>` : "") + fmtNotes(s.lines.join("\n"))).join("");
+  return body && `<div class="unver"><b>Version ${esc(r.version)}</b> <span>${esc(noteDate(r))}</span>${mark}</div>${body}`;
+}
+const setHtml = (el, html) => { if (el.shown !== html) el.innerHTML = el.shown = html; };   // keeps scroll and open lists
 function renderUpdNotes() {
-  const U = S && S.update;
-  const a = U && U.available;
-  if (!a) return closeUpdNotes();
-  $("unhead").innerHTML = `WHAT'S NEW IN v${esc(a.version)}<span>You have v${esc(U.version)}.</span>`;
-  $("unbody").innerHTML = fmtNotes(a.notes);
+  const U = S.update, all = U.notes, mine = all.findIndex(r => r.version === U.version);
+  const titles = [...new Set(all.flatMap(r => noteSections(r.text).map(s => s.title)))].filter(t => t);
+  const rank = t => NOTE_ORDER.includes(t) ? NOTE_ORDER.indexOf(t) : NOTE_ORDER.length;
+  const tabs = titles.sort((a, b) => rank(a) - rank(b)).map(t => [t, t]).concat([["", "All"]]);
+  const list = all.filter(r => !ui.noteVer || r.version === ui.noteVer);
+  const dates = [...new Set([list[list.length - 1], list[0]].filter(r => r).map(noteDate))].join(" - ");
+  const mark = i => i === mine ? `<i>your version</i>` : i < mine ? `<i class="new">new</i>` : "";
+  setHtml($("unpick"), `<option value="">All</option>` + all.map(r => `<option>${esc(r.version)}</option>`).join(""));
+  $("unpick").value = ui.noteVer;
+  $("undate").textContent = dates && "Released: " + dates;
+  setHtml($("untabs"), tabs.map(([id, name]) => `<button data-tab="${esc(id)}"${id === ui.noteTab ? ' class="on"' : ""}>${esc(name)}</button>`).join(""));
+  setHtml($("unbody"), list.map(r => noteRelease(r, mark(all.indexOf(r)))).join("")
+    || `<div class="unempty">${all.length ? "Nothing found." : U.checking ? "Loading…" : "The patch notes could not be loaded. " + esc(U.error)}</div>`);
+  $("unold").textContent = all.length && !U.notesFresh && !U.checking ? "GitHub can't be reached: this is the last saved copy." : "";
+  $("unupd").hidden = !U.available;
 }
 function openUpdNotes() {
-  const a = S && S.update && S.update.available;
-  if (!a) return;
+  ui.noteVer = ui.noteTab = $("unsearch").value = "";
   renderUpdNotes();
   $("updnotes").hidden = false;
   $("unbody").scrollTop = 0;
   $("unbody").focus();
+  if (!S.update.notesFresh) api("update/notes", {}).then(pollUpdate);
 }
 function closeUpdNotes() {
   $("updnotes").hidden = true;
+}
+function noteTab(step) {            // left / right: the tab next to the open one
+  const ids = [...$("untabs").children].map(b => b.dataset.tab);
+  ui.noteTab = ids[(ids.indexOf(ui.noteTab) + step + ids.length) % ids.length];
+  renderUpdNotes();
+  $("unbody").scrollTop = 0;
 }
 function renderXMore() {
   const x = ui.xmore === null ? null : S && S.home.toggles[ui.xmore];
@@ -953,6 +1152,28 @@ function installUpdate() {
   confirmBox(`Update the mod manager to v${a.version}? It downloads the new version from GitHub, checks its signature, and turns your mods back on. Close the game first.`,
     () => { ui.msg = "Updating…"; renderFooter(); api("update/install", {}).then(() => renderHome()); });
 }
+// the mods that came with an update, each with its own switch
+function homeNews() {
+  const N = S.news;
+  if (!N) return "";
+  const off = N.main.filter(n => !isOn(n)), rest = N.mods.length - N.main.length;
+  return `<div class="ready upd news"><h2>${N.mods.length === 1 ? "1 new mod" : N.mods.length + " new mods"}</h2>`
+    + (N.renumbered ? `<div><b>First turn on your preset once more.</b> The older version may have switched on some wrong mods. That turns the new ones on too, and you can switch them off here.</div>`
+                    : `<div>Click a mod to turn it on or off. Your other mods stay as they are.</div>`)
+    + `<div class="rows">` + N.mods.map(n => { const m = S.mods[n];
+        return `<div class="xrow${isOn(n) ? " on" : ""}" data-x="${n}" title="${esc(m.after)}"><span class="tg"></span><div class="xt">`
+          + `<div class="xn">${esc(m.name)} <span class="k-${m.kind}">${esc(m.tag)}</span></div><div class="xd">${esc(m.after)}</div></div></div>`; }).join("") + `</div>`
+    + `<div class="hmore">` + (off.length && !N.renumbered ? `<button class="btn go" data-h="newall">Turn on all${rest ? " (no cheats or extras)" : ""} <span class="cap g">t</span></button>` : "")
+    + `<button class="btn" data-h="newdone">Done <span class="cap">x</span></button></div></div>`;
+}
+// mods of a preset that stay off because the player turned them off by hand
+function homeSkipped(p) {
+  if (!p.skipped.length) return "";
+  return `<div class="t skip">Presets leave these off, because you turned off them or a mod they need:</div>`
+    + p.skipped.map(n => `<div class="nl"><i>○</i> #${n} ${esc(S.names[n])}</div>`).join("")
+    + `<button class="btn" data-h="reset">Turn these back on</button>`;
+}
+function resetPreset(p) { ui.msg = ""; return api("preset/reset", { id: p.id, keep: keepFor(p) }); }
 function homeStatus() {
   const tog = new Set(S.home.toggles.map(x => x.num)), cards = homeItems();
   const no = l => l.filter(n => !tog.has(n));
@@ -961,6 +1182,7 @@ function homeStatus() {
   const diff = x => no(x.p.on).length + no(x.p.off).length;
   const best = all.reduce((a, b) => diff(b) < diff(a) ? b : a), p = best.p;
   const mine = no(p.mods), missing = no(p.on);
+  ui.statusPreset = p;
   if (!mine.length) return "";             // No mods: nothing to list
   const SHORT = 6, full = ui.homeNames;
   const names = (l, on) => full || l.length <= SHORT
@@ -969,7 +1191,7 @@ function homeStatus() {
   return `<div class="hstat"><div class="t">Your mods right now${diff(best) ? " (closest preset: " + esc(best.name) + ")" : ""}</div>`
     + `<div>${esc(best.name)}: <b class="on">${onMine.length} on</b>, <b class="off">${missing.length} off</b></div>`
         + names(missing, false) + (full ? names(onMine, true) : "")
-    + `<button class="btn" data-h="names">${full ? "Hide the list" : "Show the preset's mods"}</button></div>`;
+    + `<button class="btn" data-h="names">${full ? "Hide the list" : "Show the preset's mods"}</button>${homeSkipped(p)}</div>`;
 }
 // one text: plain (formatted) normally, an input / textarea in edit mode (path = key in HOME_SCREEN)
 function ht(path, text, cls = "", long = false) {
@@ -980,6 +1202,12 @@ function ht(path, text, cls = "", long = false) {
 function homeBusy() { const a = document.activeElement; return a && a.classList && a.classList.contains("hed"); }
 function renderHome() {
   if (homeBusy()) return;                       // don't redraw over typing
+  const rows = $("hbody").querySelector(".news .rows"), at = rows ? rows.scrollTop : 0;
+  drawHome();
+  const now = $("hbody").querySelector(".news .rows");
+  if (now) now.scrollTop = at;                  // a switch in the new mods list keeps its place
+}
+function drawHome() {
   const H = S.home, items = homeItems(), ed = homeEditing();
   const edBtn = S.editor ? `<button class="btn${ed ? " on" : ""}" data-h="edit">✎ ${ed ? "Editing" : "Edit text"}</button>` : "";
   let h;
@@ -994,13 +1222,14 @@ function renderHome() {
       + homeBroken()
       + `<ol>${steps.map(t => `<li>${fmt(t)}</li>`).join("")}</ol>`
       + (off ? "" : `<div class="note">${fmt(H.ready_note)}</div>`)
-      + `</div>`
+      + `</div>` + (ok && !off ? homeNews() : "")
       + `<div class="hmore"><button class="btn" data-h="back">← Back to presets</button><button class="btn" data-h="list">Choose single mods</button></div>`;
     $("hbody").innerHTML = h;
     return;
   }
   ui.hcur = Math.max(0, Math.min(ui.hcur, items.length - 1));
-  h = `<h1>${ht("title", H.title)}</h1><div class="sub">${ht("subtitle", H.subtitle)}</div>${homeBroken()}<div class="cards">`
+  h = (ed ? "" : `<button class="btn hnotes" data-h="updnotes">Patch notes <span class="cap">n</span></button>`)
+    + `<h1>${ht("title", H.title)}</h1><div class="sub">${ht("subtitle", H.subtitle)}</div>${homeBroken()}${ed ? "" : homeNews()}<div class="cards">`
     + items.map((it, i) => {
         const use = presetInUse(it.p), at = it.ci === undefined ? null : `cards.${it.ci}.`;
         const badge = ed && at ? ht(at + "badge", it.badge, "badge-ed") : it.badge ? `<span class="badge">${esc(it.badge)}</span>` : "";
@@ -1010,7 +1239,7 @@ function renderHome() {
           + `<div class="cst${use ? " use" : ""}">${use ? "● ON NOW" : it.id === "vanilla" ? "" : presetSize(it.p) + " mods"}</div></div>`;
       }).join("") + `</div>`
     + homeExtras().map(x => { const at = `toggles.${x.i}.`;
-        return `<div class="xrow${isOn(x.num) ? " on" : ""}${ed ? " editing" : ""}" data-x="${x.num}" title="${ed ? "" : "Click to turn on or off"}"><span class="tg"></span>`
+        return `<div class="xrow${x.sub ? " sub" : ""}${isOn(x.num) ? " on" : ""}${ed ? " editing" : ""}" data-x="${x.num}" title="${ed ? "" : "Click to turn on or off"}"><span class="tg"></span>`
         + `<div class="xt"><div class="xn">${ht(at + "name", x.name)}${ed ? ht(at + "badge", x.badge, "badge-ed") : x.badge ? `<span class="badge ${S.mods[x.num].kind}">${esc(x.badge)}</span>` : ""}</div>`
         + `<div class="xd">${ht(at + "desc", x.desc, "", true)}</div>`
         + (ed ? `<div class="edl">Key hint ${ht(at + "key", x.key)}</div><div class="edl">Ready screen line ${ht(at + "ready", x.ready)}</div>` + (x.more !== undefined ? `<div class="edl">More popup text ${ht(at + "more", x.more, "", true)}</div>` : "") : "")
@@ -1035,9 +1264,10 @@ function renderHome() {
       .concat(homeExtras().slice(0, 3).map((x, i) => ["rl5"[i], x.key, ["hextra", "hextra2", "hextra3"][i]]))
       .concat(S.editor ? [["d", "edit text", "hedit"]] : []));
   const el = $("hbody").querySelector(".sel");
-  if (el) el.scrollIntoView({ block: "nearest" });
+  if (el && ui.hseen !== ui.hcur) el.scrollIntoView({ block: "nearest" });
+  ui.hseen = ui.hcur;
 }
-function openHome() { commitEdits(); closePresets(); ui.homeReady = null; $("home").hidden = false; renderHome(); }
+function openHome() { commitEdits(); closePresets(); ui.homeReady = null; if (S.news) ui.hseen = ui.hcur; $("home").hidden = false; renderHome(); }
 function closeHome() { ui.homeEdit = false; $("home").hidden = true; $("list").focus(); render(); }
 async function applyHome() {
   if (homeEditing()) return;
@@ -1059,8 +1289,12 @@ function homeSave(el) {
 $("updnotes").addEventListener("click", e => {
   if (e.target === $("updnotes")) return closeUpdNotes();
   const b = e.target.closest("[data-un]");
-  if (b) act(b.dataset.un === "upd" ? "hupd" : "unclose");
+  if (b) return act(b.dataset.un === "upd" ? "hupd" : "unclose");
+  const t = e.target.closest("[data-tab]");
+  if (t) { ui.noteTab = t.dataset.tab; renderUpdNotes(); $("unbody").scrollTop = 0; }
 });
+$("unpick").addEventListener("change", e => { ui.noteVer = e.target.value; renderUpdNotes(); $("unbody").scrollTop = 0; $("unbody").focus(); });
+$("unsearch").addEventListener("input", renderUpdNotes);
 $("xmore").addEventListener("click", e => {
   if (e.target === $("xmore")) return closeXMore();
   const b = e.target.closest("[data-xm]");
@@ -1073,7 +1307,7 @@ $("xmore").addEventListener("click", e => {
 });
 $("hbody").addEventListener("click", e => {
   const b = e.target.closest("[data-h]");
-  if (b) return act({ back: "hback", list: "hlist", more: "hmore", edit: "hedit", names: "hnames", restore: "hrestore", repair: "hrepair", upd: "hupd", updnotes: "unopen", updlater: "hupdlater" }[b.dataset.h]);
+  if (b) return act({ back: "hback", list: "hlist", more: "hmore", edit: "hedit", names: "hnames", restore: "hrestore", repair: "hrepair", upd: "hupd", updnotes: "unopen", updlater: "hupdlater", newall: "hnewall", newdone: "hnewdone", reset: "hreset" }[b.dataset.h]);
   if (homeEditing()) return;                    // editing: clicks only place the cursor
   const xm = e.target.closest("[data-xmore]");
   if (xm) { e.stopPropagation(); return openXMore(+xm.dataset.xmore); }
@@ -1158,6 +1392,7 @@ function act(k) {
   const gid = groupOfCur();
   switch (k) {
     case "home": return openHome();
+    case "quit": return window.close();
     case "a": return showAllText();
     case "hdown": ui.hcur++; return renderHome();
     case "hup": ui.hcur--; return renderHome();
@@ -1167,8 +1402,15 @@ function act(k) {
     case "hupd": return installUpdate();
     case "unopen": return openUpdNotes();
     case "unclose": return closeUpdNotes();
+    case "unprev": return noteTab(-1);
+    case "unnext": return noteTab(1);
+    case "unfind": return $("unsearch").focus();
     case "xmclose": return closeXMore();
     case "hupdlater": ui.updHide = true; return renderHome();
+    case "hnewall": if (S.news && !S.news.renumbered) { ui.msg = ""; api("toggle", { nums: S.news.main.filter(n => !isOn(n)), force: true }); } return;
+    case "hnewdone": if (S.news) { ui.msg = ""; api("newmods/done", {}); } return;
+    case "hreset": return resetPreset(ui.statusPreset);
+    case "preset": { const p = S.presets[ui.pcur]; if (p.skipped.length) resetPreset(p); return; }
     case "hedit": if (!S.editor) return; ui.homeEdit = !ui.homeEdit; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); return renderHome();
     case "hextra": case "hextra2": case "hextra3": { const x = homeExtras()[{ hextra: 0, hextra2: 1, hextra3: 2 }[k]]; if (x) { ui.msg = ""; api("toggle", { nums: [x.num] }); } return; }
     case "hback": ui.homeReady = null; return renderHome();
@@ -1209,10 +1451,30 @@ function act(k) {
       if (ui.cur && ui.cur.t === "g") { setOpen(ui.cur.id, true); const g = groups().find(g => g.id === ui.cur.id); if (g.mods.length) return select({ t: "m", id: g.mods[0] }); }
       return;
     case "left": if (gid) { setOpen(gid, false); return select({ t: "g", id: gid }); } return;
-    case "R": return confirmBox("Restore clean deadcells.exe and res.pak from the .bak copies? This turns every mod off.", () => api("restore", {}));
+    case "R": return confirmBox("Restore the original game files from the .bak copies? This turns every mod off. Close the game first.\n\n" + RESTORE_NOTE, () => api("restore", {}));
   }
 }
+// screen -> key -> action (see act). A capital letter does the same as the small one unless it has its own line.
+const HOME_ENDS = { q: "quit", m: "hlist", d: "hedit", t: "hnewall", x: "hnewdone" };
+const KEYS = {
+  notes:    { Escape: "unclose", Backspace: "unclose", q: "unclose", u: "hupd", ArrowLeft: "unprev", ArrowRight: "unnext", "/": "unfind" },
+  noteFind: { Escape: "unclose" },
+  more:     { Escape: "xmclose", Backspace: "xmclose", q: "xmclose" },
+  ready:    { ...HOME_ENDS, Escape: "hback", Backspace: "hback", Enter: "hback", n: "unopen" },
+  homeEdit: { ...HOME_ENDS, Escape: "hedit" },
+  home:     { ...HOME_ENDS, Escape: "hlist", ArrowDown: "hdown", j: "hdown", ArrowUp: "hup", k: "hup", Enter: "happly", " ": "happly",
+              r: "hextra", l: "hextra2", 5: "hextra3", u: "hupd", n: "unopen" },
+  presets:  { ArrowDown: "pdown", j: "pdown", ArrowUp: "pup", k: "pup", Escape: "pclose", q: "pclose", Enter: "papply", s: "psave", d: "pdelete", r: "preset" },
+  list:     { ArrowDown: "down", j: "down", ArrowUp: "up", k: "up", " ": "space", Tab: "tab", p: "p", "/": "/", e: "e", Escape: "esc", Enter: "enter",
+              ArrowRight: "right", l: "right", ArrowLeft: "left", h: "left", Backspace: "left", a: "a", s: "home", d: "d", v: "v", b: "b", R: "R",
+              n: "unopen", q: "quit" },
+};
+function pressKey(screen, e) {
+  const k = KEYS[screen][e.key] || KEYS[screen][e.key.toLowerCase()];
+  if (k) { e.preventDefault(); act(k); }
+}
 document.addEventListener("keydown", e => {
+  if (!$("busy").hidden) return e.preventDefault();
   if (!S || S.error) return;
   const inField = e.target.matches("input, textarea, select");
   if (ui.dialog) {
@@ -1222,31 +1484,10 @@ document.addEventListener("keydown", e => {
     return;
   }
   if (!inField && S.editor && (isUndoKey(e) || isRedoKey(e))) { e.preventDefault(); return undoEdit(isRedoKey(e)); }
-  if (!$("updnotes").hidden) {
-    const map = { Escape: "unclose", Backspace: "unclose", q: "unclose", Q: "unclose", u: "hupd", U: "hupd" };
-    if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
-    return;
-  }
-  if (!$("xmore").hidden) {
-    const map = { Escape: "xmclose", Backspace: "xmclose", q: "xmclose", Q: "xmclose" };
-    if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
-    return;
-  }
-  if (!$("home").hidden) {
-    if (e.key === "q" || e.key === "Q") return window.close();
-    const map = ui.homeReady
-      && !homeEditing() ? { Escape: "hback", Backspace: "hback", Enter: "hback", m: "hlist", M: "hlist", d: "hedit", D: "hedit" }
-      : homeEditing() ? { d: "hedit", D: "hedit", Escape: "hedit", m: "hlist", M: "hlist" }
-      : { ArrowDown: "hdown", j: "hdown", ArrowUp: "hup", k: "hup", Enter: "happly", " ": "happly", m: "hlist", M: "hlist", Escape: "hlist", r: "hextra", R: "hextra", l: "hextra2", L: "hextra2", 5: "hextra3", d: "hedit", D: "hedit", u: "hupd", U: "hupd", n: "unopen", N: "unopen" };
-    if (map[e.key] === "unopen" && !(S.update && S.update.available && !ui.updHide)) return;
-    if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
-    return;
-  }
-  if (!$("presets").hidden) {
-    const map = { ArrowDown: "pdown", j: "pdown", ArrowUp: "pup", k: "pup", Escape: "pclose", q: "pclose", Enter: "papply", s: "psave", S: "psave", d: "pdelete", D: "pdelete" };
-    if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
-    return;
-  }
+  if (!$("updnotes").hidden) return pressKey(inField ? "noteFind" : "notes", e);
+  if (!$("xmore").hidden) return pressKey("more", e);
+  if (!$("home").hidden) return pressKey(homeEditing() ? "homeEdit" : ui.homeReady ? "ready" : "home", e);
+  if (!$("presets").hidden) return pressKey("presets", e);
   // secret: Ctrl+Shift+H shows / hides the parked (hidden) mods
   if (e.ctrlKey && e.shiftKey && !e.altKey && (e.key === "H" || e.key === "h")) { e.preventDefault(); return api("hidden", {}); }
   if (inField) return;
@@ -1258,9 +1499,6 @@ document.addEventListener("keydown", e => {
     ui.numBuf = "";
     if (e.key === "Escape") return renderFooter();
   }
-  const map = { ArrowDown: "down", j: "down", ArrowUp: "up", k: "up", " ": "space", Tab: "tab", p: "p", P: "p", "/": "/",
-                e: "e", E: "e", Escape: "esc", Enter: "enter", ArrowRight: "right", l: "right", ArrowLeft: "left", h: "left",
-                Backspace: "left", a: "a", A: "a", s: "home", S: "home", d: "d", D: "d", v: "v", V: "v", b: "b", B: "b", R: "R" };
   if (e.key === "Home" || e.key === "End") { e.preventDefault(); const rs = rows(); const r = rs[e.key === "Home" ? 0 : rs.length - 1]; return r && select({ t: r.t, id: r.id }); }
   if (e.key === "PageDown" || e.key === "PageUp") {
     e.preventDefault();
@@ -1268,8 +1506,9 @@ document.addEventListener("keydown", e => {
     const r = gs[Math.max(0, Math.min(gs.length - 1, i + (e.key === "PageDown" ? 1 : -1)))];
     return r && select({ t: "g", id: r.id });
   }
-  if (e.key === "q" || e.key === "Q") return window.close();
-  if (map[e.key]) { e.preventDefault(); ui.msg = ""; act(map[e.key]); }
+  if (e.key.toLowerCase() === "u") return holdStart();
+  ui.msg = "";
+  pressKey("list", e);
 });
 
 const FIRST = /*STATE*/null;        // filled in by the server so the first paint is complete
@@ -1286,8 +1525,9 @@ const FIRST = /*STATE*/null;        // filled in by the server so the first pain
   if (q.get("pcur")) ui.pcur = +q.get("pcur");
   if (q.get("presets")) openPresets();
   if (q.get("all")) showAllText();
+  if (q.get("unlock")) openUnlock(+q.get("unlock"));      // &unlock=162: its window (testing)
   // the start screen opens first, unless the address asks for a specific place (testing)
-  if (!["view", "sel", "q", "edit", "presets", "all"].some(k => q.get(k))) { ui.hcur = Math.max(0, homeItems().findIndex(it => presetInUse(it.p))); ui.homeEdit = q.get("hedit") === "1"; openHome(); }
+  if (!["view", "sel", "q", "edit", "presets", "all", "unlock"].some(k => q.get(k))) { ui.hcur = Math.max(0, homeItems().findIndex(it => presetInUse(it.p))); ui.homeEdit = q.get("hedit") === "1"; openHome(); }
 });
 </script>
 </body>

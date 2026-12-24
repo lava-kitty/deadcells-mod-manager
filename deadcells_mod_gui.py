@@ -8,8 +8,7 @@ on Linux and Windows.
 
 All mod data and patching logic comes from deadcells_v1_modder.py, which sits
 next to this file. Text edited here (mod names, before/after descriptions,
-type, topic group) is written back into that script, so the terminal menu and
-this window always show the same thing.
+type, topic group) is written back into that script.
 
     python3 deadcells_mod_gui.py            open the window
     python3 deadcells_mod_gui.py --tab      open in a normal browser tab
@@ -45,12 +44,15 @@ from urllib.parse import urlparse, parse_qs
 import deadcells_v1_modder as M
 
 SCRIPT_PATH = os.path.abspath(M.__file__)
+MODS_PATH = os.path.join(HERE, "deadcells_mods.py")    # the mods' texts and bytes; part of the script in players' copies
+if not os.path.isfile(MODS_PATH):
+    MODS_PATH = SCRIPT_PATH
 HTML_PATH = os.path.join(HERE, "deadcells_mod_gui.html")
 CONFIG_PATH = os.path.join(HERE, "dc_mod_gui.json")
 DEFAULT_PORT = 8377
 
 # ---- updates ---------------------------------------------------------
-PACK_VERSION = "0.10.0"         # release tag = "v" + this (dc-make-release.py reads it)
+PACK_VERSION = "0.11.0"         # release tag = "v" + this (dc-make-release.py reads it)
 UPDATE_REPO = "lava-kitty/deadcells-mod-manager"
 # Ed25519 public key of the pack author. An update is only installed when its
 # signature checks out with this key, so a hacked GitHub account or download
@@ -66,7 +68,7 @@ OLD_VERSION_DIR = os.path.join(HERE, "previous version")
 
 
 # ----------------------------------------------------------------------
-# Editing deadcells_v1_modder.py in place
+# Editing the mods file (deadcells_mods.py) in place
 # ----------------------------------------------------------------------
 class SourceEdit:
     """Replace single literals in the modder script without touching anything
@@ -186,8 +188,7 @@ def config_set(**kw):
     d = config_load()
     d.update(kw)
     try:
-        with open(CONFIG_PATH, "w", encoding="utf-8") as f:
-            json.dump(d, f, indent=2)
+        M.write_json(CONFIG_PATH, d)
     except OSError:
         pass
 
@@ -296,12 +297,14 @@ def _fetch(url, limit, accept="*/*"):
 
 class Updater:
     # the list, not /releases/latest: GitHub leaves pre-releases out of "latest"
-    API = os.environ.get("DCMM_UPDATE_API") or f"https://api.github.com/repos/{UPDATE_REPO}/releases?per_page=30"
+    API = os.environ.get("DCMM_UPDATE_API") or f"https://api.github.com/repos/{UPDATE_REPO}/releases?per_page=100"
 
     def __init__(self, app):
         self.app = app
         self.checking = False
-        self.available = None     # {"version", "notes", "zip", "sig"}
+        self.available = None     # {"version", "zip", "sig"}
+        self.notes = config_load().get("patch_notes", [])   # every release's text, newest first
+        self.notes_fresh = False  # fetched in this session (else: the copy saved last time)
         self.error = ""
         self.latest = False       # the last check found nothing newer
         self.installed = None     # version installed in this session (restart pending)
@@ -329,37 +332,58 @@ class Updater:
         return {"version": PACK_VERSION, "check": self.enabled(), "blocked": self.blocked(),
                 "checking": self.checking, "error": self.error, "latest": self.latest,
                 "installed": self.installed,
-                "available": {"version": a["version"], "notes": a["notes"]} if a else None}
+                "available": {"version": a["version"]} if a else None,
+                "notes": self.notes, "notesFresh": self.notes_fresh}
 
     def check_async(self):
-        if self.checking or self.installed or self.blocked():
-            return
-        self.checking = True
-        threading.Thread(target=self._check, daemon=True).start()
+        if not self.installed and not self.blocked():
+            self._start_check()
+
+    def load_notes(self):
+        """The patch notes window was opened. Also works in copies that can't update."""
+        if not self.notes_fresh:
+            self._start_check()
+
+    def _start_check(self):
+        if not self.checking:
+            self.checking = True
+            threading.Thread(target=self._check, daemon=True).start()
 
     @staticmethod
-    def _newest(rels):
-        """The published release with the highest version number, pre-releases
-        included (None = there is none)."""
+    def _published(rels):
+        """The published releases, highest version number first, pre-releases included."""
         rels = [r for r in rels if not r.get("draft") and _vtuple(r.get("tag_name", ""))]
-        return max(rels, key=lambda r: _vtuple(r["tag_name"]), default=None)
+        return sorted(rels, key=lambda r: _vtuple(r["tag_name"]), reverse=True)
+
+    def _keep_notes(self, rels):
+        """Remember every release's text, also on disk so it can be read offline."""
+        notes = [{"version": r["tag_name"].strip().lstrip("vV"), "date": r.get("published_at") or "",
+                  "text": str(r.get("body") or "").replace("\r\n", "\n").strip()[:20000]} for r in rels]
+        if notes != self.notes:
+            config_set(patch_notes=notes)
+        self.notes, self.notes_fresh = notes, True
+
+    def _offer(self, rel):
+        """Offer this release as an update if it is newer than this copy."""
+        ver = rel["tag_name"].strip().lstrip("vV")
+        if _vtuple(ver) <= _vtuple(PACK_VERSION):
+            self.available, self.latest = None, True
+            return
+        assets = {a.get("name"): a.get("browser_download_url", "") for a in rel.get("assets", [])}
+        if not (assets.get(UPDATE_ZIP) and assets.get(UPDATE_SIG)):
+            raise ValueError(f"release v{ver} has no update files")
+        self.available, self.latest = {"version": ver, "zip": assets[UPDATE_ZIP], "sig": assets[UPDATE_SIG]}, False
 
     def _check(self):
         try:
-            rel = self._newest(json.loads(_fetch(self.API, 8 << 20, "application/vnd.github+json")))
-            if rel is None:
+            rels = self._published(json.loads(_fetch(self.API, 8 << 20, "application/vnd.github+json")))
+            if not rels:
                 self.available, self.latest, self.error = None, False, "no releases found"
                 return
-            ver = str(rel["tag_name"]).strip().lstrip("vV")
-            if _vtuple(ver) <= _vtuple(PACK_VERSION):
-                self.available, self.latest, self.error = None, True, ""
-                return
-            assets = {a.get("name"): a.get("browser_download_url", "") for a in rel.get("assets", [])}
-            if not (assets.get(UPDATE_ZIP) and assets.get(UPDATE_SIG)):
-                raise ValueError(f"release v{ver} has no update files")
-            notes = str(rel.get("body") or "").replace("\r\n", "\n").strip()
-            self.available = {"version": ver, "notes": notes[:20000], "zip": assets[UPDATE_ZIP], "sig": assets[UPDATE_SIG]}
-            self.latest, self.error = False, ""
+            self._keep_notes(rels)
+            if self.enabled() and not self.installed and not self.blocked():
+                self._offer(rels[0])
+            self.error = ""
         except Exception as e:  # noqa: BLE001 - offline, rate limit, private repo, ...
             code = getattr(e, "code", None)
             self.error = ("no releases found" if code == 404 else
@@ -416,6 +440,64 @@ class Updater:
                 os.chmod(tmp, 0o755)
             os.replace(tmp, dst)
 
+    @staticmethod
+    def _mods_now(app):
+        """The mods that are on ({id: name}; numbers can change between versions) and their settings."""
+        mgr, st = app.mgr, app.statuses()
+        on = {n for n, s in st.items() if s == "ON"} | set(M.broken_mods(mgr))
+        params = [prm["key"] for p in M.PATCHES if p["num"] in on for r in p["regions"] for prm in r.get("params", [])]
+        return {"on": {M.PATCH_BY_NUM[n]["id"]: M.PATCH_BY_NUM[n]["name"] for n in sorted(on)}, "velocity": mgr.get_velocity_scale() if st.get(17) == "ON" else None,
+                "combo": mgr.get_combo_bonus(), "params": {key: mgr.get_param(key) for key in params}}
+
+    @staticmethod
+    def _keep_old_files():
+        """Copy the current files to "previous version". Returns the names copied."""
+        os.makedirs(OLD_VERSION_DIR, exist_ok=True)
+        kept = [name for name in UPDATE_FILES if os.path.isfile(os.path.join(HERE, name))]
+        for name in kept:
+            shutil.copy2(os.path.join(HERE, name), os.path.join(OLD_VERSION_DIR, name))
+        return kept
+
+    def _mods_back_on(self, app, before):
+        """Load the new mod list, turn the same mods on in it and write the game files."""
+        app.reload_modder()
+        mgr = app.mgr
+        M.apply_preset(mgr, {M.num_of(i) for i in before["on"]} - {None}, before["velocity"])
+        for key, raw in before["params"].items():
+            try:
+                mgr.set_param(key, raw)
+            except Exception:  # noqa: BLE001 - setting gone in the new version
+                pass
+        try:
+            if before["combo"] not in (None, mgr.get_combo_bonus()):
+                mgr.set_combo_bonus(before["combo"])
+        except Exception:  # noqa: BLE001
+            pass
+        if not app.save():
+            raise OSError("the game files could not be written (is the game running?)")
+
+    @staticmethod
+    def _undo_files(app, files, kept):
+        """The update went wrong: old files back, files it added gone, game files read again."""
+        for name in UPDATE_FILES:
+            if name in kept:
+                shutil.copy2(os.path.join(OLD_VERSION_DIR, name), os.path.join(HERE, name))
+            elif name in files:
+                try:
+                    os.remove(os.path.join(HERE, name))
+                except OSError:
+                    pass
+        try:
+            app.reload_modder()
+            app.mgr.load_files()
+            app._note_files()
+        except Exception:  # noqa: BLE001
+            pass
+
+    def _fail(self, text):
+        self.error = text
+        self.app.msgs.append(text)
+
     def install(self):
         """Download, verify, swap the files and switch the same mods back on.
         Called with app.lock held."""
@@ -429,37 +511,20 @@ class Updater:
         try:
             files = self._download()
         except Exception as e:  # noqa: BLE001
-            self.error = f"Update failed: {e}"
-            app.msgs.append(self.error)
-            return
-        mgr = app.mgr
-        st = app.statuses()
-        on = {n for n, s in st.items() if s == "ON"} | set(M.broken_mods(mgr))
-        velocity = mgr.get_velocity_scale() if st.get(17) == "ON" else None
-        combo = mgr.get_combo_bonus()
-        params = {}
-        for p in M.PATCHES:
-            if p["num"] in on:
-                for r in p["regions"]:
-                    for prm in r.get("params", []):
-                        params[prm["key"]] = mgr.get_param(prm["key"])
+            return self._fail(f"Update failed: {e}")
+        before = self._mods_now(app)
+        try:
+            kept = self._keep_old_files()
+        except OSError as e:
+            return self._fail(f"Update not installed: the current version could not be copied ({e.strerror or e}).")
         # 1. every mod off with the OLD definitions (in memory only)
-        M.apply_preset(mgr, set())
+        M.apply_preset(app.mgr, set())
         left = [n for n, s in app.statuses().items() if s in ("ON", "CONFLICT")]
         if left:
-            mgr.load_files()
-            self.error = ("Update not installed: these mods could not be turned off first: "
-                          + ", ".join(f"#{n}" for n in left))
-            app.msgs.append(self.error)
-            return
-        # 2. keep the current files, then write the new ones
-        os.makedirs(OLD_VERSION_DIR, exist_ok=True)
-        kept = []
-        for name in UPDATE_FILES:
-            src = os.path.join(HERE, name)
-            if os.path.isfile(src):
-                shutil.copy2(src, os.path.join(OLD_VERSION_DIR, name))
-                kept.append(name)
+            app.mgr.load_files()
+            return self._fail("Update not installed: these mods could not be turned off first: "
+                              + ", ".join(f"#{n}" for n in left))
+        # 2. write the new files, same mods on again
         try:
             with open(HTML_PATH, "rb") as f:
                 old_html = f.read()
@@ -467,51 +532,24 @@ class Updater:
             old_html = None
         try:
             self._write_files(files)
-            # 3. load the new mod list and turn the same mods back on
-            app.reload_modder()
-            mgr = app.mgr
-            M.apply_preset(mgr, {n for n in on if n in M.PATCH_BY_NUM}, velocity)
-            for key, raw in params.items():
-                try:
-                    mgr.set_param(key, raw)
-                except Exception:  # noqa: BLE001 - setting gone in the new version
-                    pass
-            try:
-                if combo is not None and combo != mgr.get_combo_bonus():
-                    mgr.set_combo_bonus(combo)
-            except Exception:  # noqa: BLE001
-                pass
-            if not app.save():
-                raise OSError("the game files could not be written (is the game running?)")
-        except Exception as e:  # noqa: BLE001 - put the old version back
-            for name in UPDATE_FILES:
-                if name in kept:
-                    shutil.copy2(os.path.join(OLD_VERSION_DIR, name), os.path.join(HERE, name))
-                elif name in files:
-                    try:
-                        os.remove(os.path.join(HERE, name))
-                    except OSError:
-                        pass
-            try:
-                app.reload_modder()
-                app.mgr.load_files()
-                app._note_files()
-            except Exception:  # noqa: BLE001
-                pass
-            self.error = f"Update failed, the old version was put back: {e}"
-            app.msgs.append(self.error)
-            return
-        gone = sorted(n for n in on if n not in M.PATCH_BY_NUM)
-        now_on = {n for n, s in app.statuses().items() if s == "ON"}
-        lost = sorted(n for n in on if n in M.PATCH_BY_NUM and n not in now_on)
+            self._mods_back_on(app, before)
+        except Exception as e:  # noqa: BLE001
+            self._undo_files(app, files, kept)
+            return self._fail(f"Update failed, the old version was put back: {e}")
         self.html = old_html
         self.installed, self.available, self.error = self.available["version"], None, ""
-        msg = f"Updated to v{self.installed}. Close the mod manager and open it again to finish."
+        self._report_installed(before["on"])
+
+    def _report_installed(self, on):
+        st = self.app.statuses()
+        gone = [name for i, name in on.items() if M.num_of(i) is None]
+        lost = [name for i, name in on.items() if st.get(M.num_of(i), "ON") != "ON"]
+        msg = f"Updated to v{self.installed}. Close the mod manager and open it again to finish. New mods are listed on the start screen."
         if gone:
-            msg += " Removed in this version: " + ", ".join(f"#{n}" for n in gone) + "."
+            msg += " Removed in this version: " + ", ".join(gone) + "."
         if lost:
-            msg += " Could not turn back on: " + ", ".join(f"#{n}" for n in lost) + "."
-        app.msgs.append(msg)
+            msg += " Could not turn back on: " + ", ".join(lost) + "."
+        self.app.msgs.append(msg)
 
 
 # ----------------------------------------------------------------------
@@ -524,6 +562,34 @@ def _mtime(path):
         return 0
 
 
+def part2_gear():
+    """tools/rotg/gearini.py, or None in a copy of the pack without it"""
+    path = os.path.join(M.DeadCellsModManager.PART2_TOOLS, "gearini.py")
+    if not os.path.isfile(path):
+        return None
+    spec = importlib.util.spec_from_file_location("gearini", path)
+    gear = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gear)
+    return gear
+
+
+def part2_items():
+    """What the page shows as Rise of the Giant's lists: weapons, mutations and what the new enemies drop."""
+    gear = part2_gear()
+    no = gear.not_wanted() if gear else []
+    return gear and {"all": gear.wanted(), "list": [{"id": i, "name": n, "on": on, "part": "no" if i in no else "mutation" if i.startswith("P_") else "weapon"}
+                                                    for i, n, on in gear.items()],
+                     "drops": gear.drops_wanted(), "dropList": [{"id": i, "name": f"{item} ({mob})", "on": on} for i, item, mob, on in gear.drops() if i.split(":")[2] not in no]}
+
+
+def unlocks_of(num):
+    """What "Unlock now" offers for a mod (UNLOCKS in deadcells_saves.py, plus Rise of the Giant's new items that are on)"""
+    out = list(M.UNLOCKS.get(num, []))
+    gear = part2_gear() if num == M.DeadCellsModManager.PART2 else None
+    items = [(i, n) for i, n, on in gear.items() if on] if gear and gear.wanted() else []
+    return out + [M.item_unlock(items)] if items else out
+
+
 class App:
     def __init__(self, game_dir=None, editor=False):
         self.editor = editor      # --editor: text editing allowed (pack author only)
@@ -533,6 +599,8 @@ class App:
         self.msgs = []
         self.seen = {}
         self.show_hidden = False  # secret Ctrl+Shift+H in the page
+        self.slots = []           # save slots for the "Unlock now" window, read when it opens
+        self._start_choices()
         self.upd = Updater(self)
         self.open_dir(game_dir or self._saved_dir() or M.find_default_game_dir())
 
@@ -556,6 +624,9 @@ class App:
         self.mgr, self.error = mgr, None
         self._note_files()
         try:
+            if mgr.exe_dirty:
+                self.msgs.append("modmanager_code.dat is missing or damaged, so it's unknown which mods are in the game. "
+                                 "Turn your preset on again.")
             self.msgs += mgr.create_backups_if_missing()
         except OSError as e:
             self.msgs.append(f"Could not create backups: {e}")
@@ -565,41 +636,48 @@ class App:
 
     # ---- staying in sync with the files on disk -----------------------
     def _note_files(self):
-        self.seen = {p: _mtime(p) for p in (self.mgr.exe_path, self.mgr.pak_path, SCRIPT_PATH)}
+        self.seen = {p: _mtime(p) for p in (*self._game_files(), SCRIPT_PATH, MODS_PATH)}
+
+    def _game_files(self):
+        return self.mgr.exe_path, self.mgr.lib_path, self.mgr.pak_path
+
+    def _note_scripts(self):
+        self.seen.update({p: _mtime(p) for p in (SCRIPT_PATH, MODS_PATH)})
 
     def reload_modder(self):
         """Re-read the modder script (after a text edit here, or when it was
         changed outside), keeping the loaded game files."""
         global M
         old = self.mgr
-        try:   # a same-size edit within the same second would reuse the stale .pyc
-            os.remove(importlib.util.cache_from_source(SCRIPT_PATH))
-        except OSError:
-            pass
+        for path in {SCRIPT_PATH, MODS_PATH}:
+            try:   # a same-size edit within the same second would reuse the stale .pyc
+                os.remove(importlib.util.cache_from_source(path))
+            except OSError:
+                pass
         M = importlib.reload(M)
         new = M.DeadCellsModManager(old.game_dir)
-        for attr in ("exe_data", "pak_data", "exe_dirty", "pak_dirty", "exe_ranges", "pak_ranges", "platform"):
+        for attr in ("exe_data", "pak_data", "exe_dirty", "pak_dirty", "exe_ranges", "pak_ranges", "platform", "part2", "part2_mods"):
             setattr(new, attr, getattr(old, attr))
         if hasattr(new, "_resolve_originals"):   # published copy: fill in the _Orig placeholders
             new._resolve_originals()
         self.mgr = new
-        self.seen[SCRIPT_PATH] = _mtime(SCRIPT_PATH)
+        self._note_scripts()
 
     def sync(self):
         if self.mgr is None:
             return
-        if _mtime(SCRIPT_PATH) != self.seen.get(SCRIPT_PATH):
+        if any(_mtime(p) != self.seen.get(p) for p in (SCRIPT_PATH, MODS_PATH)):
             try:
                 self.reload_modder()
                 self.msgs.append("Mod list reloaded (the script changed)")
             except Exception as e:  # noqa: BLE001
-                self.seen[SCRIPT_PATH] = _mtime(SCRIPT_PATH)
+                self._note_scripts()
                 self.msgs.append(f"Could not reload the script: {e}")
-        if any(_mtime(p) != self.seen.get(p) for p in (self.mgr.exe_path, self.mgr.pak_path)):
+        if any(_mtime(p) != self.seen.get(p) for p in self._game_files()):
             try:
                 self.mgr.load_files()
                 self.msgs.append("Game files changed outside this window, reloaded")
-            except OSError as e:
+            except Exception as e:  # noqa: BLE001 - e.g. Steam is just writing them
                 self.msgs.append(f"Could not re-read the game files: {e}")
             self._note_files()
 
@@ -608,18 +686,62 @@ class App:
         try:
             self.mgr.save_files()
             self._note_files()
-            return True
         except OSError as e:
             self.msgs.append(f"Could not write the game files ({e.strerror or e}). Close the game and try again.")
-            try:
-                self.mgr.load_files()
-            except OSError:
-                pass
-            self._note_files()
-            return False
+        except Exception as e:  # noqa: BLE001 - the game's code could not be built; no file was written yet
+            self.msgs.append(f"Error: could not put the mods into the game, nothing was changed ({type(e).__name__}: {e})")
+        else:
+            return True
+        try:
+            self.mgr.load_files()
+        except OSError:
+            pass
+        self._note_files()
+        return False
 
     def statuses(self):
         return {p["num"]: self.mgr.get_patch_status(p) for p in M.PATCHES}
+
+    # ---- the player's own choices (kept by mod id in the settings file) ----
+    # turned_off = mods switched off by hand: built-in presets leave them off
+    # known_mods = mods the player has seen: the others are "new" on the start screen
+    # renumbered = came from 0.10.0 or older, whose updater can turn on wrong mods
+    @staticmethod
+    def _start_choices():
+        cfg = config_load()
+        if "known_mods" not in cfg:
+            old = bool(cfg) or os.path.isdir(OLD_VERSION_DIR)
+            config_set(known_mods=M.OLD_IDS if old else [p["id"] for p in M.PATCHES if p["num"] not in M.HIDDEN_MODS], renumbered=old)
+
+    def turned_off(self, st):
+        return {M.num_of(i) for i in config_load().get("turned_off", [])} - {None} - {n for n, s in st.items() if s == "ON"}
+
+    def remember_off(self, nums=()):
+        """Add these mods to the ones turned off by hand, and drop those that are on."""
+        off = self.turned_off(self.statuses()) | set(nums)
+        config_set(turned_off=[M.PATCH_BY_NUM[n]["id"] for n in sorted(off)])
+
+    def preset_mods(self, pr, st):
+        """(mods to turn on, mods left out because the player turned them off)"""
+        full = M.preset_closure(pr["mods"])
+        mods = M.preset_closure(full - self.turned_off(st)) if pr["builtin"] else full
+        return mods, sorted(full - mods)
+
+    def new_mods(self):
+        """What the start screen's "new mods" box shows (None = nothing new)."""
+        cfg = config_load()
+        known = {M.num_of(i) for i in cfg.get("known_mods", [])}
+        new = [p["num"] for p in M.PATCHES if p["num"] not in known | M.BUILT_IN | set(M.HIDDEN_MODS)]
+        preset = M.find_preset("recommended")["mods"]
+        new.sort(key=lambda n: (n not in preset, n))      # cheats and extras last
+        return {"mods": new, "main": [n for n in new if n in preset], "renumbered": cfg.get("renumbered", False)} if new else None
+
+    def new_mods_done(self):
+        """Close the box. New mods left off stay off, unless no choice was made yet (no mods on, or a preset is still to be picked)."""
+        new, st = self.new_mods(), self.statuses()
+        if new and not new["renumbered"] and "ON" in st.values():
+            self.remember_off(n for n in new["mods"] if st[n] != "ON")
+        config_set(renumbered=False, known_mods=[p["id"] for p in M.PATCHES if p["num"] not in M.HIDDEN_MODS])
 
     # ---- state sent to the page -------------------------------------
     def state(self):
@@ -644,31 +766,36 @@ class App:
                 "group": grp["id"], "groupName": grp["name"], "short": grp.get("short", grp["name"]),
                 "requires": M.REQUIRES.get(n, []),
                 "missing": [r for r in M.REQUIRES.get(n, []) if st[r] != "ON"],
-                "hidden": n in M.HIDDEN_MODS,
+                "hidden": n in M.HIDDEN_MODS, "builtIn": n in M.BUILT_IN,
                 "params": [{"key": prm["key"], "label": prm.get("label", prm["key"]), "unit": prm.get("unit", ""),
                             "div": prm.get("div", prm["scale"]),
                             "value": self.mgr.get_param(prm["key"]) / prm.get("div", prm["scale"])}
                            for r in p["regions"] for prm in r.get("params", [])],
+                "items": part2_items() if n == M.DeadCellsModManager.PART2 else None,
+                "v12": (self.mgr.v12_dir() or "") if n == M.DeadCellsModManager.PART2 else None,
+                "unlocks": [{k: u[k] for k in ("id", "name", "note")} for u in unlocks_of(n)],
             }
         presets = []
         for pr in M.all_presets():
-            on, off = M.preset_diff(st, pr["mods"])
+            target, skipped = self.preset_mods(pr, st)
+            on, off = M.preset_diff(st, target)
             presets.append({"id": pr["id"], "name": pr["name"], "desc": pr["desc"], "builtin": pr["builtin"],
                             "kind": M.preset_kind(pr["mods"]),
-                            "mods": sorted(M.preset_closure(pr["mods"])), "on": on, "off": off})
+                            "mods": sorted(target), "skipped": skipped, "on": on, "off": off})
         view = lambda groups: [{"id": g["id"], "name": g["name"], "desc": g["desc"],
                                 "kind": g.get("kind"), "mods": [n for n in g["mods"] if n in mods]}
                                for g in groups]
-        hidden = [{"id": g["id"], "name": g["name"], "desc": g["desc"], "kind": None,
+        hidden = [{"id": g["id"], "name": g["name"], "desc": g["desc"], "kind": None, "base": g.get("base"), "parts": g.get("parts"),
                    "mods": [n for n in g["mods"] if n in mods]} for g in M.HIDDEN_GROUPS] if self.show_hidden else []
         return {
-            "error": None, "msgs": msgs, "platform": self.mgr.platform, "dir": self.mgr.game_dir,
+            "error": None, "msgs": msgs, "slots": self.slots, "platform": self.mgr.platform, "dir": self.mgr.game_dir,
             "mods": mods,
             "views": {v: view(gs) + hidden for v, gs in M.VIEW_GROUPS.items()},
             "showHidden": self.show_hidden,
             "kinds": [{"id": k["id"], "name": k["name"], "tag": k["tag"], "desc": k["desc"]} for k in M.KINDS],
             "groups": [{"id": g["id"], "name": g["name"]} for g in M.GROUPS + M.HIDDEN_GROUPS],
             "presets": presets,
+            "news": self.new_mods(),
             # mods that need a warning on the start screen (parked ones only when half-applied)
             "broken": [{"num": n, "status": s} for n, s in sorted(st.items())
                        if s == "CONFLICT" or (s == "INCOMPATIBLE" and n not in M.HIDDEN_MODS)],
@@ -685,20 +812,23 @@ class App:
     # ---- actions -------------------------------------------------------
     def toggle(self, nums, force=None):
         patches = [M.PATCH_BY_NUM[int(n)] for n in nums if int(n) in M.PATCH_BY_NUM]
+        patches = [p for p in patches if p["num"] not in M.BUILT_IN] or patches      # a group: only what can be switched
         if not patches:
             return
         st = self.statuses()
         if force is None:
             force = not all(st[p["num"]] == "ON" for p in patches)
-        self.msgs += M.repair_if_broken(self.mgr, patches)
+        notes = M.repair_if_broken(self.mgr, patches)
         changed = []
         for p in patches:
             ok, sub = self.mgr.set_mod(p, bool(force))
-            self.msgs += sub
+            notes += sub
             if ok:
                 changed.append(p)
-        if not self.save():
+        if not self.save():      # nothing was changed: only say why
             return
+        self.msgs += notes
+        self.remember_off(() if force else [p["num"] for p in changed])
         if len(patches) == 1 and changed:
             self.msgs.insert(0, f"#{changed[0]['num']} turned {'ON' if force else 'off'}")
         elif changed:
@@ -710,6 +840,7 @@ class App:
             self.mgr.set_mod(p, True)
         _, m = self.mgr.set_velocity_scale((lambda f: int(f) if f == int(f) else f)(float(scale)))
         if self.save():
+            self.remember_off()
             self.msgs.append(m)
 
     def param(self, key, value):
@@ -717,6 +848,54 @@ class App:
         ok, m = self.mgr.set_param(key, round(float(value) * prm.get("div", prm["scale"])))
         if self.save():
             self.msgs.append(m)
+
+    def set_v12(self, path):
+        """The folder of the player's own Dead Cells v1.2, for Rise of the Giant."""
+        path = os.path.abspath(os.path.expanduser(path.strip().strip("\"'")))
+        if not self.mgr.is_v12(path):
+            self.msgs.append("That isn't Dead Cells v1.2 for Linux: the folder needs its hlboot.dat and res.pak.")
+            return
+        M.save_mod_params({**M.load_mod_params(), "v12": path})
+        self.msgs.append("Dead Cells v1.2 found. You can switch Rise of the Giant on now.")
+
+    def part2_item(self, item, on):
+        """Rise of the Giant's lists: item = a weapon or mutation, "all", a blueprint of an enemy, or "drops"."""
+        gear = part2_gear()
+        gear.switch(item, on)
+        self.mgr.exe_dirty = self.mgr.exe_dirty or self.mgr.part2
+        if not self.save():
+            gear.switch(item, not on)
+        else:
+            names = {"all": "New weapons and mutations", "drops": "Blueprints from new enemies", **{i: n for i, n, _ in gear.items()},
+                     **{i: f"{n} blueprint ({mob})" for i, n, mob, _ in gear.drops()}}
+            name = names[item]
+            self.msgs.append(f"{name}: {'ON' if on else 'off'}" + ("" if self.mgr.part2 else " (counts once Rise of the Giant is on)"))
+
+    def unlock_slots(self, num):
+        """Reads the save slots for the "Unlock now" window. No slots = it says why instead."""
+        self.slots = []
+        if self.mgr.steam:
+            self.msgs.append("Unlock now can't change Steam saves yet: Steam keeps them in its cloud.")
+        elif M.game_running(self.mgr.game_dir):
+            self.msgs.append("Close the game first: it would write over the changed save.")
+        else:
+            self.slots = M.save_slots(os.path.join(self.mgr.game_dir, "save"), unlocks_of(num))
+            if not self.slots:
+                self.msgs.append("No save files found.")
+
+    def unlock(self, num, ids, slots):
+        chosen = [u for u in unlocks_of(num) if u["id"] in ids]
+        self.unlock_slots(num)                  # the game may have been started since the window opened
+        slots = [s["slot"] for s in self.slots if s["slot"] in slots and not s.get("bad")]
+        if not (chosen and slots):
+            return
+        try:
+            M.unlock_slots(os.path.join(self.mgr.game_dir, "save"), os.path.join(self.mgr.game_dir, "save backups"), slots, chosen)
+        except (OSError, ValueError) as e:
+            self.msgs.append(f"Could not unlock: {e}")
+            return
+        self.msgs.append(f"Unlocked in slot {', '.join(str(n + 1) for n in slots)}: {', '.join(u['name'] for u in chosen)}. "
+                         "The old saves are in 'save backups'.")
 
     def combo_bonus(self, value):
         _, m = self.mgr.set_combo_bonus(value)
@@ -730,28 +909,30 @@ class App:
             self.msgs.append("No such preset")
             return
         keep = {int(n) for n in (keep or []) if str(n).isdigit() and int(n) in M.PATCH_BY_NUM}
-        n_on, n_off, errs = M.apply_preset(self.mgr, set(pr["mods"]) | keep, pr["velocity"])
+        mods, skipped = self.preset_mods(pr, self.statuses())
+        n_on, n_off, errs = M.apply_preset(self.mgr, mods | keep, pr["velocity"])
+        if skipped:
+            errs.append(f"{len(skipped)} left off, because you turned off them or a mod they need")
         if self.save():
+            if pr["id"] != "vanilla":
+                config_set(renumbered=False)
             try:      # re-read the files, so the page shows what is really on disk
                 self.mgr.load_files()
             except OSError as e:
                 errs.append(f"Error: could not re-read the game files to check them ({e.strerror or e})")
             self.msgs += [f"Preset '{pr['name']}': {n_on} turned on, {n_off} turned off"] + errs
 
+    def preset_reset(self, pid, keep=None):
+        """Forget what was turned off by hand in this preset, and apply all of it."""
+        pr = M.find_preset(pid)
+        if pr:
+            off = self.turned_off(self.statuses()) - set(self.preset_mods(pr, self.statuses())[1])
+            config_set(turned_off=[M.PATCH_BY_NUM[n]["id"] for n in sorted(off)])
+        self.preset_apply(pid, keep)
+
     def preset_save(self, name):
-        name = str(name).strip()[:30]
-        if not name:
-            return
-        if any(name.lower() in (b["name"].lower(), b["id"]) for b in M.BUILTIN_PRESETS):
-            self.msgs.append("That name is taken by a built-in preset.")
-            return
-        st = self.statuses()
-        on_now = sorted(n for n, s in st.items() if s == "ON")
-        data = {k: v for k, v in M.load_user_presets().items() if k.lower() != name.lower()}
-        data[name] = {"mods": on_now, "velocity": self.mgr.get_velocity_scale() if st.get(17) == "ON" else None}
         try:
-            M.save_user_presets(data)
-            self.msgs.append(f"Saved preset '{name}' ({len(on_now)} mods on).")
+            self.msgs.append(M.save_current_preset(self.mgr, name)[1])
         except OSError as e:
             self.msgs.append(f"Could not save: {e}")
 
@@ -777,7 +958,7 @@ class App:
         """When the first-install backup was made ("" = there is no complete backup)."""
         try:
             return time.strftime("%Y-%m-%d", time.localtime(max(
-                os.path.getmtime(p + ".bak") for p in (self.mgr.exe_path, self.mgr.pak_path))))
+                os.path.getmtime(p + ".bak") for p in (self.mgr.game_exe, self.mgr.pak_path))))
         except OSError:
             return ""
 
@@ -786,15 +967,28 @@ class App:
             _, m = self.mgr.restore_backups()
         except OSError as e:
             m = f"Could not restore ({e.strerror or e}). Close the game and try again."
+            try:      # part of it may be done: show what is on disk now
+                self.mgr.load_files()
+            except Exception:  # noqa: BLE001
+                pass
         self._note_files()
         self.msgs.append(m)
+
+    def toggle_hidden(self):
+        self.show_hidden = not self.show_hidden
+        self.msgs.append("Hidden mods shown at the bottom" if self.show_hidden else "Hidden mods tucked away again")
+
+    def update_check(self, on):
+        config_set(update_check=on)
+        if on:
+            self.upd.check_async()
 
     def home_edit(self, path, value):
         """Change one start screen text in HOME_SCREEN. path = "title",
         "cards.0.desc", "toggles.0.name", "ready_steps.2", ..."""
         value = str(value).replace("\r\n", "\n").strip()
         parts = str(path).split(".")
-        src = SourceEdit(SCRIPT_PATH)
+        src = SourceEdit(MODS_PATH)
         node = src.top("HOME_SCREEN")
         for part in parts:
             if isinstance(node, ast.List) and part.isdigit() and int(part) < len(node.elts):
@@ -813,12 +1007,13 @@ class App:
     def group_edit(self, view, gid, fields):
         """Change a group's name / description: topic groups live in GROUPS /
         HIDDEN_GROUPS, type groups in KINDS (matched by gid)."""
-        src = SourceEdit(SCRIPT_PATH)
-        if view == "type":
+        src = SourceEdit(MODS_PATH)
+        if any(g["id"] == gid for g in M.HIDDEN_GROUPS):      # the same in every view
+            d = src.find_dict("HIDDEN_GROUPS", "id", gid)
+        elif view == "type":
             d = src.find_dict("KINDS", "gid", gid)
-        elif view == "topic" or any(g["id"] == gid for g in M.HIDDEN_GROUPS):
-            lst = "HIDDEN_GROUPS" if any(g["id"] == gid for g in M.HIDDEN_GROUPS) else "GROUPS"
-            d = src.find_dict(lst, "id", gid)
+        elif view == "topic":
+            d = src.find_dict("GROUPS", "id", gid)
         else:
             raise ValueError("this list can't be renamed")
         done = []
@@ -841,7 +1036,7 @@ class App:
         num = int(num)
         if num not in M.PATCH_BY_NUM:
             raise ValueError("no such mod")
-        src = SourceEdit(SCRIPT_PATH)
+        src = SourceEdit(MODS_PATH)
         try:
             patch = src.find_dict("PATCHES", "num", num)
         except KeyError:
@@ -884,7 +1079,7 @@ class App:
             done.append("group")
         if src.commit():
             self.reload_modder()
-            self.msgs.append(f"#{num}: saved {', '.join(done)} (the terminal menu shows it too)")
+            self.msgs.append(f"#{num}: saved {', '.join(done)}")
 
 
 # ----------------------------------------------------------------------
@@ -895,148 +1090,156 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = False
 
 
-def make_handler(app, token, life):
-    class Handler(BaseHTTPRequestHandler):
-        def log_message(self, *a):
+# What the page can ask for: POST /api/<name>. A new button needs one line here.
+ACTIONS = {
+    "toggle": lambda app, b: app.toggle(b.get("nums", []), b.get("force")),
+    "velocity": lambda app, b: app.velocity(b.get("scale")),
+    "param": lambda app, b: app.param(b.get("key"), b.get("value")),
+    "v12": lambda app, b: app.set_v12(b.get("path", "")),
+    "part2": lambda app, b: app.part2_item(b.get("item"), bool(b.get("on"))),
+    "unlock/slots": lambda app, b: app.unlock_slots(b.get("num")),
+    "unlock": lambda app, b: app.unlock(b.get("num"), b.get("ids", []), b.get("slots", [])),
+    "combobonus": lambda app, b: app.combo_bonus(b.get("value", "3.5")),
+    "preset/apply": lambda app, b: app.preset_apply(b.get("id"), b.get("keep")),
+    "preset/reset": lambda app, b: app.preset_reset(b.get("id"), b.get("keep")),
+    "newmods/done": lambda app, b: app.new_mods_done(),
+    "preset/save": lambda app, b: app.preset_save(b.get("name", "")),
+    "preset/delete": lambda app, b: app.preset_delete(b.get("name")),
+    "hidden": lambda app, b: app.toggle_hidden(),
+    "restore": lambda app, b: app.restore(),
+    "repair": lambda app, b: app.repair(),
+    "update/check": lambda app, b: app.update_check(bool(b.get("on", True))),
+    "update/install": lambda app, b: app.upd.install(),
+    "update/notes": lambda app, b: app.upd.load_notes(),
+}
+# only with --editor (pack author)
+EDIT_ACTIONS = {
+    "edit": lambda app, b: app.edit(b.get("num"), b.get("fields", {})),
+    "homeedit": lambda app, b: app.home_edit(b.get("path", ""), b.get("value", "")),
+    "groupedit": lambda app, b: app.group_edit(b.get("view"), b.get("id"), b.get("fields", {})),
+}
+
+
+def run_action(app, act, body):
+    """Do one action from the page. Returns False if there is no such action."""
+    if act == "setdir":
+        app.open_dir(body.get("path", ""), remember=True)
+        return True
+    if app.mgr is None:       # no game folder yet: nothing else can run
+        return True
+    app.sync()
+    if act in ACTIONS:
+        ACTIONS[act](app, body)
+    elif act in EDIT_ACTIONS and app.editor:
+        EDIT_ACTIONS[act](app, body)
+    elif act in EDIT_ACTIONS:
+        app.msgs.append("Editing is off. Start the mod manager with --editor to edit text.")
+    else:
+        return False
+    return True
+
+
+class Handler(BaseHTTPRequestHandler):
+    app = token = life = None        # set by main()
+
+    def log_message(self, *a):
+        pass
+
+    def _send(self, code, body, ctype="application/json"):
+        if not isinstance(body, bytes):
+            body = json.dumps(body).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", ctype + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _allowed(self, query):
+        host = (self.headers.get("Host") or "").split(":")[0]
+        tok = self.headers.get("X-Token") or (query.get("t") or [""])[0]
+        return host in ("127.0.0.1", "localhost") and secrets.compare_digest(tok, self.token)
+
+    def _live(self):
+        # Held open for as long as the window exists. The server stays up
+        # while one is open, because timers on hidden pages get slowed or
+        # paused (game in front, PC asleep) and pings alone aren't reliable.
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        with self.life["lock"]:
+            self.life["streams"] += 1
+            self.life["bye"] = 0
+            self.life["last"] = time.time()
+        try:
+            while not self.life["stopping"]:
+                self.wfile.write(b": hb\n\n")
+                self.wfile.flush()
+                time.sleep(10)
+        except OSError:
             pass
+        finally:
+            with self.life["lock"]:
+                self.life["streams"] -= 1
+                self.life["closed"] = time.time()
+        self.close_connection = True
 
-        def _send(self, code, body, ctype="application/json"):
-            if not isinstance(body, bytes):
-                body = json.dumps(body).encode("utf-8")
-            self.send_response(code)
-            self.send_header("Content-Type", ctype + "; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            self.wfile.write(body)
-
-        def _allowed(self, query):
-            host = (self.headers.get("Host") or "").split(":")[0]
-            tok = self.headers.get("X-Token") or (query.get("t") or [""])[0]
-            return host in ("127.0.0.1", "localhost") and secrets.compare_digest(tok, token)
-
-        def _live(self):
-            # Held open for as long as the window exists. The server stays up
-            # while one is open, because timers on hidden pages get slowed or
-            # paused (game in front, PC asleep) and pings alone aren't reliable.
-            self.send_response(200)
-            self.send_header("Content-Type", "text/event-stream")
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            with life["lock"]:
-                life["streams"] += 1
-                life["bye"] = 0
-                life["last"] = time.time()
+    def do_GET(self):
+        url = urlparse(self.path)
+        q = parse_qs(url.query)
+        if url.path in ("/", "/index.html"):
             try:
-                while not life["stopping"]:
-                    self.wfile.write(b": hb\n\n")
-                    self.wfile.flush()
-                    time.sleep(10)
+                if self.app.upd.html is not None:    # updated: keep the page that fits this server
+                    page = self.app.upd.html
+                else:
+                    with open(HTML_PATH, "rb") as f:
+                        page = f.read()
+                if self._allowed(q):
+                    self.life["last"] = time.time()
+                    with self.app.lock:
+                        self.app.sync()
+                        first = json.dumps(self.app.state()).replace("</", "<\\/").encode("utf-8")
+                    page = page.replace(b"/*STATE*/null", first, 1)
+                return self._send(200, page, "text/html")
             except OSError:
-                pass
-            finally:
-                with life["lock"]:
-                    life["streams"] -= 1
-                    life["closed"] = time.time()
-            self.close_connection = True
+                return self._send(500, b"deadcells_mod_gui.html is missing (it must sit next to deadcells_mod_gui.py)", "text/plain")
+        if url.path == "/api/live" and self._allowed(q):
+            return self._live()
+        if url.path == "/api/state" and self._allowed(q):
+            self.life["last"] = time.time()
+            self.life["bye"] = 0
+            with self.app.lock:
+                self.app.sync()
+                return self._send(200, self.app.state())
+        self._send(404, {"error": "not found"})
 
-        def do_GET(self):
-            url = urlparse(self.path)
-            q = parse_qs(url.query)
-            if url.path in ("/", "/index.html"):
-                try:
-                    if app.upd.html is not None:    # updated: keep the page that fits this server
-                        page = app.upd.html
-                    else:
-                        with open(HTML_PATH, "rb") as f:
-                            page = f.read()
-                    if self._allowed(q):
-                        life["last"] = time.time()
-                        with app.lock:
-                            app.sync()
-                            first = json.dumps(app.state()).replace("</", "<\\/").encode("utf-8")
-                        page = page.replace(b"/*STATE*/null", first, 1)
-                    return self._send(200, page, "text/html")
-                except OSError:
-                    return self._send(500, b"deadcells_mod_gui.html is missing (it must sit next to deadcells_mod_gui.py)", "text/plain")
-            if url.path == "/api/live" and self._allowed(q):
-                return self._live()
-            if url.path == "/api/state" and self._allowed(q):
-                life["last"] = time.time()
-                life["bye"] = 0
-                with app.lock:
-                    app.sync()
-                    return self._send(200, app.state())
-            self._send(404, {"error": "not found"})
-
-        def do_POST(self):
-            url = urlparse(self.path)
-            if not self._allowed(parse_qs(url.query)):
-                return self._send(403, {"error": "forbidden"})
+    def do_POST(self):
+        url = urlparse(self.path)
+        if not self._allowed(parse_qs(url.query)):
+            return self._send(403, {"error": "forbidden"})
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(n) or b"{}") if n else {}
+        except ValueError:
+            body = {}
+        self.life["last"] = time.time()
+        act = url.path[len("/api/"):] if url.path.startswith("/api/") else ""
+        if act == "bye":
+            self.life["bye"] = time.time()
+            return self._send(200, {})
+        self.life["bye"] = 0
+        if act == "ping":
+            return self._send(200, {})
+        with self.app.lock:
             try:
-                n = int(self.headers.get("Content-Length") or 0)
-                body = json.loads(self.rfile.read(n) or b"{}") if n else {}
-            except ValueError:
-                body = {}
-            life["last"] = time.time()
-            act = url.path[len("/api/"):] if url.path.startswith("/api/") else ""
-            if act == "bye":
-                life["bye"] = time.time()
-                return self._send(200, {})
-            life["bye"] = 0
-            if act == "ping":
-                return self._send(200, {})
-            with app.lock:
-                try:
-                    if act == "setdir":
-                        app.open_dir(body.get("path", ""), remember=True)
-                    elif app.mgr is None:
-                        pass
-                    else:
-                        app.sync()
-                        if act == "toggle":
-                            app.toggle(body.get("nums", []), body.get("force"))
-                        elif act == "velocity":
-                            app.velocity(body.get("scale"))
-                        elif act == "param":
-                            app.param(body.get("key"), body.get("value"))
-                        elif act == "combobonus":
-                            app.combo_bonus(body.get("value", "3.5"))
-                        elif act == "preset/apply":
-                            app.preset_apply(body.get("id"), body.get("keep"))
-                        elif act == "preset/save":
-                            app.preset_save(body.get("name", ""))
-                        elif act == "preset/delete":
-                            app.preset_delete(body.get("name"))
-                        elif act == "hidden":
-                            app.show_hidden = not app.show_hidden
-                            app.msgs.append("Hidden mods shown at the bottom" if app.show_hidden else "Hidden mods tucked away again")
-                        elif act == "restore":
-                            app.restore()
-                        elif act == "repair":
-                            app.repair()
-                        elif act == "update/check":
-                            on = bool(body.get("on", True))
-                            config_set(update_check=on)
-                            if on:
-                                app.upd.check_async()
-                        elif act == "update/install":
-                            app.upd.install()
-                        elif act in ("edit", "homeedit", "groupedit") and not app.editor:
-                            app.msgs.append("Editing is off. Start the mod manager with --editor to edit text.")
-                        elif act == "edit":
-                            app.edit(body.get("num"), body.get("fields", {}))
-                        elif act == "homeedit":
-                            app.home_edit(body.get("path", ""), body.get("value", ""))
-                        elif act == "groupedit":
-                            app.group_edit(body.get("view"), body.get("id"), body.get("fields", {}))
-                        else:
-                            return self._send(404, {"error": "not found"})
-                except Exception as e:  # noqa: BLE001 - reported in the window
-                    app.msgs.append(f"Error: {e}")
-                return self._send(200, app.state())
-
-    return Handler
+                known = run_action(self.app, act, body)
+            except Exception as e:  # noqa: BLE001 - reported in the window
+                known = True
+                self.app.msgs.append(f"Error: {e}")
+            if not known:
+                return self._send(404, {"error": "not found"})
+            return self._send(200, self.app.state())
 
 
 def find_app_browser():
@@ -1084,18 +1287,23 @@ def main(argv=None):
     ap.add_argument("--editor", action="store_true", help="Allow editing names and descriptions (for the pack author)")
     args = ap.parse_args(argv)
 
-    app = App(args.dir, args.editor)
-    if app.upd.enabled():
-        app.upd.check_async()
     token = secrets.token_urlsafe(16)
     life = {"last": 0.0, "bye": 0.0, "streams": 0, "closed": 0.0, "stopping": False,
             "lock": threading.Lock()}
-    handler = make_handler(app, token, life)
+    Handler.token, Handler.life = token, life
     try:
-        srv = Server(("127.0.0.1", args.port), handler)
+        srv = Server(("127.0.0.1", args.port), Handler)
     except OSError:
-        srv = Server(("127.0.0.1", 0), handler)
+        srv = Server(("127.0.0.1", 0), Handler)
     url = f"http://127.0.0.1:{srv.server_address[1]}/?t={token}"
+    # The browser starts while the game files are read: its page waits for serve_forever()
+    print(f"Dead Cells mod manager: {url}")
+    sys.stdout.flush()
+    if not args.no_open and not open_window(url, args.tab):
+        print("Could not open a browser. Open the address above yourself.")
+    app = Handler.app = App(args.dir, args.editor)
+    if app.upd.enabled():
+        app.upd.check_async()
 
     def watchdog():
         # stop when the window is closed: shortly after its goodbye, or when its
@@ -1119,15 +1327,22 @@ def main(argv=None):
         life["stopping"] = True
         print(f"Stopping: {why}.")
         sys.stdout.flush()
-        threading.Thread(target=srv.shutdown, daemon=True).start()
+        with app.lock:      # let a running save finish first
+            srv.shutdown()
+
+    def prepare():
+        while not life["streams"]:      # let the page show first
+            time.sleep(0.1)
+        with app.lock:
+            try:
+                app.mgr and app.mgr.prepare()
+            except Exception:  # noqa: BLE001 - the first save reports it
+                pass
 
     threading.Thread(target=watchdog, daemon=True).start()
-    print("Dead Cells mod manager is running." + ("  (editor on)" if args.editor else ""))
-    print(f"  {url}")
-    print("It stops by itself when you close the window (or press Ctrl+C here).")
+    threading.Thread(target=prepare, daemon=True).start()
+    print("Running." + ("  (editor on)" if args.editor else "") + " It stops by itself when you close the window (or press Ctrl+C here).")
     sys.stdout.flush()
-    if not args.no_open and not open_window(url, args.tab):
-        print("Could not open a browser. Open the address above yourself.")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
