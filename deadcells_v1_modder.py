@@ -1094,11 +1094,12 @@ CELL = (30, 4)                                           # its cell in cardIcons
 GUARD_ITEMS = {RUNE: (None, 169, "The rune is remembered: you have it again when you turn the mod back on.")}
 
 
-def add_osp_rune(c, funcs, icon):
-    """adds the mod to funcs = {findex: changed function} of build c; icon = 24x24 pixels, 4 bytes each (B G R A), as base64"""
+def add_osp_rune(c, funcs, icon, given=False):
+    """adds the mod to funcs = {findex: changed function} of build c; icon = 24x24 pixels, 4 bytes each (B G R A), as base64;
+    given = every save that is loaded gets the rune ("Unlock now" on Steam, where the manager can't edit saves)"""
     a = Asm(c, funcs)
     _owned(a)
-    _saves(a)
+    _saves(a, given)
     _protection(a)
     _drop(a)
     add_icon(a, CELL, icon)
@@ -1115,7 +1116,7 @@ def _owned(a):
     b = f.call('tool.ItemMetaManager.hasPermanentItem', f.get(u, 'itemMeta'), f.str(RUNE)); f.op('Mov', r, b); f.label('out'); f.ret(r); f.end()
 
 
-def _saves(a):
+def _saves(a, given):
     """A game without the mod crashes on a rune it doesn't know. So a save has a counter instead, and the rune comes back on loading."""
     f = a.func('hideRune', ['User'], 'void')
     f.op('JNull', 0, 'out'); s = f.str(RUNE); l = f.get(f.get(0, 'itemMeta'), 'permanentItems'); f.op('NullCheck', l)
@@ -1125,7 +1126,7 @@ def _saves(a):
 
     f = a.func('showRune', ['User'], 'void')
     f.op('JNull', 0, 'out'); m = f.reg('haxe.ds.StringMap'); f.op('UnsafeCast', m, f.get(f.get(0, 'story'), 'counters')); f.op('JNull', m, 'out')
-    b = f.call('haxe.ds.StringMap.exists', m, f.str(COUNTER)); f.op('JFalse', b, 'out')
+    if not given: b = f.call('haxe.ds.StringMap.exists', m, f.str(COUNTER)); f.op('JFalse', b, 'out')
     f.call('tool.ItemMetaManager.addPermanentItem', f.get(0, 'itemMeta'), f.str(RUNE)); f.label('out'); f.ret(); f.end()
 
     f = a.edit('tool.$Save.genSave()'); end, = _returns(f)
@@ -5454,7 +5455,7 @@ PATCHES = [
         "num": 169,
         "name": "Survivor's Rune",
         "before": "One-Shot Protection (OSP) is always active, so any hit from 25% HP or above can't kill you.",
-        "after": "Moves OSP to a new permanent rune. It spawns in a small vine-accessible room in Prisoners' Quarters on every run until collected (requires the Vine Rune, and replaces one item spawn). Already mid-run? Hold \"Unlock now\" on this page to grant it immediately (non-Steam only).\n\nWithout the rune, fatal hits kill you and the health bar won't flash. Once unlocked, OSP works normally.\n\nIF YOU TURN THIS OFF\nYour run continues with OSP always active again. If the uncollected rune is in your current biome, the run restarts from the start of that biome. If you already unlocked it, you'll keep it if you turn this back on.\n\nIF YOU RESTORE THE ORIGINAL GAME\nSame.",
+        "after": "Moves OSP to a new permanent rune. It spawns in a small vine-accessible room in Prisoners' Quarters on every run until collected (requires the Vine Rune, and replaces one item spawn). Already mid-run? Hold \"Unlock now\" on this page to grant it immediately (on Steam: in every save slot you load).\n\nWithout the rune, fatal hits kill you and the health bar won't flash. Once unlocked, OSP works normally.\n\nIF YOU TURN THIS OFF\nYour run continues with OSP always active again. If the uncollected rune is in your current biome, the run restarts from the start of that biome. If you already unlocked it, you'll keep it if you turn this back on.\n\nIF YOU RESTORE THE ORIGINAL GAME\nSame.",
         "file": "pak",
         "code": "osp_rune",
         "regions": [
@@ -20730,7 +20731,7 @@ class DeadCellsModManager:
         code, funcs = self._game_code(exe, image)
         more = {}
         if self.get_patch_status(PATCH_BY_NUM[169]) == "ON":
-            add_osp_rune(code, funcs, SURVIVOR_RUNE["icon"])
+            add_osp_rune(code, funcs, SURVIVOR_RUNE["icon"], self.steam and load_mod_params().get("rune_given", False))
             more = GUARD_ITEMS
         if self.get_patch_status(PATCH_BY_NUM[84]) == "ON":
             add_homunculus(code, funcs)

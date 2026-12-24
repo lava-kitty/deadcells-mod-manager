@@ -874,7 +874,9 @@ class App:
     def unlock_slots(self, num):
         """Reads the save slots for the "Unlock now" window. No slots = it says why instead."""
         self.slots = []
-        if self.mgr.steam:
+        if self.mgr.steam and num == 169:
+            self.give_rune()
+        elif self.mgr.steam:
             self.msgs.append("Unlock now can't change Steam saves yet: Steam keeps them in its cloud.")
         elif M.game_running(self.mgr.game_dir):
             self.msgs.append("Close the game first: it would write over the changed save.")
@@ -882,6 +884,16 @@ class App:
             self.slots = M.save_slots(os.path.join(self.mgr.game_dir, "save"), unlocks_of(num))
             if not self.slots:
                 self.msgs.append("No save files found.")
+
+    def give_rune(self):
+        """Steam keeps the saves in its cloud, so there the game itself gives the rune when it loads one."""
+        before = M.load_mod_params()
+        M.save_mod_params({**before, "rune_given": True})
+        self.mgr.exe_dirty = True               # built into the code while saving
+        if self.save():
+            self.msgs.append("Survivor's Rune unlocked: you have it in every save slot you load.")
+        else:
+            M.save_mod_params(before)
 
     def unlock(self, num, ids, slots):
         chosen = [u for u in unlocks_of(num) if u["id"] in ids]
