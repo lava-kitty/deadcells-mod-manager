@@ -52,7 +52,7 @@ CONFIG_PATH = os.path.join(HERE, "dc_mod_gui.json")
 DEFAULT_PORT = 8377
 
 # ---- updates ---------------------------------------------------------
-PACK_VERSION = "0.11.0"         # release tag = "v" + this (dc-make-release.py reads it)
+PACK_VERSION = "0.11.1"         # release tag = "v" + this (dc-make-release.py reads it)
 UPDATE_REPO = "lava-kitty/deadcells-mod-manager"
 # Ed25519 public key of the pack author. An update is only installed when its
 # signature checks out with this key, so a hacked GitHub account or download
@@ -662,6 +662,9 @@ class App:
             new._resolve_originals()
         self.mgr = new
         self._note_scripts()
+        hook = os.path.join(HERE, "tools", "after-edit")     # only on the pack author's PC
+        if self.editor and os.path.exists(hook) and subprocess.run([hook]).returncode:
+            self.msgs.append("The mod list for GitHub could not be rebuilt")
 
     def sync(self):
         if self.mgr is None:

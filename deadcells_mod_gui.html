@@ -1069,8 +1069,8 @@ const noteDate = r => r.date ? new Date(r.date).toLocaleDateString("en-GB", { da
 function noteSections(text) {       // [{title, lines}], the text above the first heading has title ""
   const out = [{ title: "", lines: [] }];
   for (const line of text.split("\n")) {
-    const h = line.match(/^##\s+(.+?)\s*$/);
-    if (h) out.push({ title: h[1] === "What's new" ? "Mod manager" : h[1], lines: [] });
+    const h = line.match(/^##\s+(.+?)\s*(?:\((.+)\))?\s*$/);   // "(a remark)" goes in the text, not on the tab
+    if (h) out.push({ title: h[1] === "What's new" ? "Mod manager" : h[1], lines: h[2] ? [h[2], ""] : [] });
     else out[out.length - 1].lines.push(line);
   }
   return out.filter(s => !NOTE_SKIP.test(s.title));
@@ -1086,10 +1086,11 @@ function noteRelease(r, mark) {     // one version as HTML ("" = nothing in it m
 const setHtml = (el, html) => { if (el.shown !== html) el.innerHTML = el.shown = html; };   // keeps scroll and open lists
 function renderUpdNotes() {
   const U = S.update, all = U.notes, mine = all.findIndex(r => r.version === U.version);
-  const titles = [...new Set(all.flatMap(r => noteSections(r.text).map(s => s.title)))].filter(t => t);
+  const list = all.filter(r => !ui.noteVer || r.version === ui.noteVer);
+  const titles = [...new Set(list.flatMap(r => noteSections(r.text).map(s => s.title)))].filter(t => t);
+  if (!titles.includes(ui.noteTab)) ui.noteTab = "";   // the chosen version has no such tab
   const rank = t => NOTE_ORDER.includes(t) ? NOTE_ORDER.indexOf(t) : NOTE_ORDER.length;
   const tabs = titles.sort((a, b) => rank(a) - rank(b)).map(t => [t, t]).concat([["", "All"]]);
-  const list = all.filter(r => !ui.noteVer || r.version === ui.noteVer);
   const dates = [...new Set([list[list.length - 1], list[0]].filter(r => r).map(noteDate))].join(" - ");
   const mark = i => i === mine ? `<i>your version</i>` : i < mine ? `<i class="new">new</i>` : "";
   setHtml($("unpick"), `<option value="">All</option>` + all.map(r => `<option>${esc(r.version)}</option>`).join(""));

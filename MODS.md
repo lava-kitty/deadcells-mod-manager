@@ -1977,7 +1977,7 @@ Item DR stacks multiplicatively with no 75% cap, so a 20% DR item always cuts yo
 
 </details>
 
-<details><summary><b>Velocity Unlimited Speed Scaling (+1% per Kill Beyond 8)</b> (#17)</summary>
+<details><summary><b>Velocity Unlimited Speed Scaling (+1.5% per Kill Beyond 8)</b> (#17)</summary>
 
 **Before**
 
@@ -1985,9 +1985,9 @@ The kill-streak speed buff caps at 8 kills (+13.5% run speed at 4 kills, +27% at
 
 **With the mod**
 
-With Velocity equipped, each kill past 8 adds another +1% run speed with no cap while the combo lasts. Wall climbing (10/3x the run bonus) and ladders/chains (8/3x) scale up with the stacks too.
+With Velocity equipped, each kill past 8 adds another +1.5% run speed with no cap while the combo lasts. Wall climbing (10/3x the run bonus) and ladders/chains (8/3x) scale up with the stacks too.
 
-Minions (corpse flies, worms, spawnlings, elite helpers) count as 1/3 of a kill, adding a stack and refreshing the timer every 3rd kill. (Velocity still sucks, but it's hella fun.)
+Minions (corpse flies, worms, spawnlings, elite helpers) don't count. (Velocity still sucks, but it's hella fun.)
 
 </details>
 
