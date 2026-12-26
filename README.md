@@ -110,13 +110,16 @@ On GOG, v1.0 is no longer offered. It only works if you still have an old v1.0 i
 
 ### 3. Install
 
-1. Download the zip for your system from **Releases** (marked as tags for now as there's only prereleases):
+1. Download the zip for your system from the [Releases page](../../releases) (they are all prereleases for now):
     - Windows: `DeadCellsModManager-windows.zip` (comes with its own Python, nothing to install)
     - Linux / Steam Deck: `DeadCellsModManager-linux.zip` (needs Python 3.8+)
-2. **Unzip it into your Dead Cells game folder** (the one with `deadcells.exe`).
-3. Run `Start Mod Manager.bat` (Windows) or `Start Mod Manager.sh` (Linux).
+2. Open your Dead Cells game folder. In Steam, right-click **Dead Cells** in your library, then
+   **Manage** > **Browse local files**. On Steam Deck, do this in Desktop Mode.
+   You are in the right folder if you see `deadcells.exe`.
+3. **Unzip the download into that folder.**
+4. Run `Start Mod Manager.bat` (Windows) or `Start Mod Manager.sh` (Linux).
    A window opens.
-4. Pick a preset, or turn mods on one by one, then start the game as usual.
+5. Pick a preset, or turn mods on one by one, then start the game as usual.
 
 The first time you change anything, the manager saves a backup of the original game
 files. **Restore backup** puts them back.
