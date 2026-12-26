@@ -5,7 +5,9 @@ Designed to accommodate both veteran and brand new players.\
 (The pack also has some low BC specific changes!)
 
 ## Why v1.0?
-Modern Dead Cells went a completely different direction over the years compared to its release version. No more DR, no more timed door scrolls, and tons of new enemies and crossover weapons without respect to original v1.0's style. So much has changed, and modern v3.5 just didn't click with me like v1.0. This pack's goal is to bring v1.0 to what it could've been had the developers focused their time on the original feel.
+Modern Dead Cells went a completely different direction over the years compared to its release version. No more DR, no more timed door scrolls, and tons of new enemies and crossover weapons without respect to original v1.0's style. 
+
+So much has changed, and modern v3.5 just didn't click with me like v1.0. This pack's goal is to bring v1.0 to what it could've been had the developers focused their time on the original feeling of the game.
 
 ## Most notable changes for playing:
 ### Fixed enemy attack hitboxes
@@ -81,7 +83,7 @@ Spoiler free; the menu only tells you about missing upgrades & blueprints once y
 
 ## How to use?
 
-### First, back up your saves
+### 1. First, back up your saves
 
 First, back up your saves, if you have played a newer version. Saves from v1.0 aren't compatible with v3.5, and vice versa. Steam Cloud can also overwrite your newer saves. (You can also turn Steam Cloud off, but you might accidentally delete your save later.)
 To go back later, pick **None** in the Betas list.
@@ -92,7 +94,7 @@ powershell -c "ii ((gp HKCU:\Software\Valve\Steam).SteamPath+'\userdata\*\588650
 ```
 It opens File Explorer where your saves are.
 
-### Then, get Dead Cells v1.0
+### 2. Then, get Dead Cells v1.0
 
 On Steam:
 
@@ -106,12 +108,12 @@ To find the game folder, right-click Dead Cells and pick **Manage > Browse local
 
 On GOG, v1.0 is no longer offered. It only works if you still have an old v1.0 installer.
 
-### Install
+### 3. Install
 
 1. Download the zip for your system from **Releases** (marked as tags for now as there's only prereleases):
     - Windows: `DeadCellsModManager-windows.zip` (comes with its own Python, nothing to install)
     - Linux / Steam Deck: `DeadCellsModManager-linux.zip` (needs Python 3.8+)
-2. Unzip it into your Dead Cells game folder (the one with `deadcells.exe`).
+2. **Unzip it into your Dead Cells game folder** (the one with `deadcells.exe`).
 3. Run `Start Mod Manager.bat` (Windows) or `Start Mod Manager.sh` (Linux).
    A window opens.
 4. Pick a preset, or turn mods on one by one, then start the game as usual.
@@ -119,10 +121,16 @@ On GOG, v1.0 is no longer offered. It only works if you still have an old v1.0 i
 The first time you change anything, the manager saves a backup of the original game
 files. **Restore backup** puts them back.
 
+### 4. Pick your preset!
+<img width="863" height="916" alt="image" src="https://github.com/user-attachments/assets/8e1643f2-732d-4ebe-962b-3e7b45972eea" />
+
 ## Updating
 
 The manager checks for updates each time you start it. If a new version is available, a popup asks if you want to update. It only connects to GitHub to check for and download releases.
 
 ## Known bugs
 
-- YOLO rarely doesn't lock itself when you activate it.
+- YOLO rarely doesn't lock itself when you activate it (and frees up itself to allow you to pick another mutation). I have trouble reproducing it, so it's not a major issue.
+
+## Small disclaimer:
+Much of the coding of this pack was assisted by AI. Hundreds of hours of design and playtesting has gone into this pack, so don't worry about bugs.
