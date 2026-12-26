@@ -1,11 +1,11 @@
 # Dead Cells v1.0 Mod Manager
-A Dead Cells v1.0 overhaul containing 100+ changes, created to fix every single problem, while keeping the lean, focused feel of v1.0. No new fancy weapons or skills, just perfection of v1.0's established mechanics.
+A Dead Cells v1.0 overhaul containing 160+ changes, created to fix every single problem, while keeping the lean, focused feel of v1.0. No new fancy weapons or skills, just perfection of v1.0's established mechanics.
 
 Designed to accommodate both veteran and brand new players.\
 (The pack also has some low BC specific changes!)
 
 ## Why v1.0?
-Modern Dead Cells went a completely different direction over the years compared to its release version. No more DR, no more timed door scrolls, and tons of new enemies and crossover weapons without respect to original v1.0's style. So much has changed, and modern v3.5 just didn't click with me like v1.0. This pack's goal is to bring v1.0 to what it could've been had the developers focused their time on to the original feel.
+Modern Dead Cells went a completely different direction over the years compared to its release version. No more DR, no more timed door scrolls, and tons of new enemies and crossover weapons without respect to original v1.0's style. So much has changed, and modern v3.5 just didn't click with me like v1.0. This pack's goal is to bring v1.0 to what it could've been had the developers focused their time on the original feel.
 
 ## Most notable changes for playing:
 ### Fixed enemy attack hitboxes
@@ -79,9 +79,11 @@ Spoiler free; the menu only tells you about missing upgrades & blueprints once y
 **OSP is now a transparent game mechanic, and now you need to unlock it.** No spoilers...!\
 (You get it early, all you need is the Vine Rune.)
 
+## How to use?
+
 ### First, back up your saves
 
-If you have played a newer version. Saves from v1.0 aren't compatible with v3.5, and vice versa. Steam Cloud can also overwrite your newer saves. (You can also turn Steam Cloud off, but you might accidentally delete your save later.)
+First, back up your saves, if you have played a newer version. Saves from v1.0 aren't compatible with v3.5, and vice versa. Steam Cloud can also overwrite your newer saves. (You can also turn Steam Cloud off, but you might accidentally delete your save later.)
 To go back later, pick **None** in the Betas list.
 
 To find your saves, press **Win+R** and paste in this command:
@@ -103,10 +105,6 @@ On Steam:
 To find the game folder, right-click Dead Cells and pick **Manage > Browse local files**.
 
 On GOG, v1.0 is no longer offered. It only works if you still have an old v1.0 installer.
-
-**Back up your saves first** if you have played a newer version. Saves from newer
-versions are untested with v1.0, and Steam Cloud can overwrite your newer saves.
-To go back later, pick **None** in the Betas list.
 
 ### Install
 
