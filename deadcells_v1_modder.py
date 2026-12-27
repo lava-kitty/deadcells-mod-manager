@@ -2165,7 +2165,7 @@ def version_steps(f):
     steps, steam = [], f["platform"] == "Steam"
     if not f["has_game"]:
         text = "\n".join(["No Dead Cells was found on this PC. Install it in Steam first.", *[proton] * f["on_linux"], pick,
-                          "On GOG, install the Windows version v1.0. Is it installed already? Then paste its folder below."])
+                          "GOG no longer offers v1.0. If you already have it from GOG, paste its folder below."])
     elif f["linux_build"] and steam:
         text = pick
     else:
@@ -20615,7 +20615,7 @@ class DeadCellsModManager:
                                  "1. Compatibility: tick \"Force the use of a specific Steam Play compatibility tool\" and pick Proton Experimental.\n"
                                  "2. Game Versions & Betas: pick v1.0, if it isn't picked already.\n"
                                  "3. Wait for the download, then come back to this window." if self.steam else
-                                 "Install the Windows version v1.0 from GOG, then come back to this window."))
+                                 "GOG no longer offers v1.0. You need an old Windows v1.0 installer, or get the game on Steam."))
         if not os.path.isfile(self.lib_path) and os.path.isfile(self.lib_path + ".bak"):
             raise FileNotFoundError("libhl.dll is gone. Your antivirus probably removed it, because the mods are in it. Allow "
                                     f"it there, or verify the game files in {self.platform}, then open the mod manager again.")
@@ -20636,8 +20636,8 @@ class DeadCellsModManager:
                    f"You picked v1.0 in Steam, but deadcells.exe was changed. In Steam: {verify}" if beta == "v1.0" else
                    f"You have {beta or 'the newest version'} in Steam. {pick[0].upper()}{pick[1:]}" if beta is not None else
                    f"In Steam: {pick}. If you have v1.0 already: {verify}" if self.steam else
-                   "Install the GOG version v1.0. If you have v1.0 already and an older mod manager changed it: turn all mods "
-                   "off there first, or reinstall the game")
+                   "GOG no longer offers v1.0. If an older mod manager changed your v1.0, turn all mods off there first. "
+                   "Otherwise reinstall it from an old v1.0 installer")
             raise ValueError(f"This {self.platform} copy isn't the original Dead Cells v1.0. Nothing was changed.\n"
                              f"{fix}, then come back to this window.")
         return True
