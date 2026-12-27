@@ -1,12 +1,12 @@
 # All mods
 
-168 mods, sorted by type. Click a mod to see what it changes.
+174 mods, sorted by type. Click a mod to see what it changes.
 
-- [Bug Fixes](#fixes) (9)
+- [Bug Fixes](#fixes) (10)
 - [Bug Fixes + Balance](#fixbal) (12)
-- [Quality of Life](#qol) (25)
-- [QoL + Balance](#qolbal) (15)
-- [Gameplay Tweaks](#tweaks) (78)
+- [Quality of Life](#qol) (27)
+- [QoL + Balance](#qolbal) (16)
+- [Gameplay Tweaks](#tweaks) (80)
 - [Major Changes & Reworks](#changes) (22)
 - [Cheats](#cheats) (4)
 - [Extras](#extras) (3)
@@ -54,6 +54,18 @@ Malaise isn't saved, so quitting and reloading resets it to 0/10.
 **With the mod**
 
 Reloading restores the Malaise count you had when the game saved.
+
+</details>
+
+<details><summary><b>Scrolls No Longer Go Missing</b> (#195)</summary>
+
+**Before**
+
+When a scroll doesn't fit in the room picked for it, the game drops it, so a biome can have fewer scrolls than it should.
+
+**With the mod**
+
+The game picks another place until the scroll fits (up to 100 tries), as in v1.2.
 
 </details>
 
@@ -347,6 +359,18 @@ Adds a Homunculus Rune binding row (keyboard and gamepad) under Heal in the Cont
 
 </details>
 
+<details><summary><b>Moving Beats Crouching</b> (#200)</summary>
+
+**Before**
+
+Holding down crouches you even while you hold left or right, so you stop.
+
+**With the mod**
+
+You keep running while you hold down and a direction. Down on its own still crouches.
+
+</details>
+
 <details><summary><b>Spite Sword Tooltip Clarity</b> (#152)</summary>
 
 **Before**
@@ -635,6 +659,20 @@ Automatically opens the pause menu when the game loses focus (whenever manual pa
 
 </details>
 
+<details><summary><b>Playtime on the Save Screen</b> (#196)</summary>
+
+**Before**
+
+The save select screen doesn't show how long you have played.
+
+**With the mod**
+
+Every save shows its playtime. Time spent paused doesn't count.
+
+The game never kept track of it, so it counts from when you turn this on.
+
+</details>
+
 <a id="qolbal"></a>
 
 ## QoL + Balance
@@ -811,6 +849,18 @@ Adds +2 HP on revive so you always land strictly above 25% HP, readies OSP immed
 
 </details>
 
+<details><summary><b>Spikes Cancel the Landing Stun</b> (#197)</summary>
+
+**Before**
+
+Falling into a pit of spikes can stun you long enough for the same spikes to hit you again.
+
+**With the mod**
+
+Getting hit by spikes cancels the stun from a long fall.
+
+</details>
+
 <details><summary><b>Prisoners' Quarters Exit Timed Doors (3:00 Minutes)</b> (#1)</summary>
 
 **Before**
@@ -865,6 +915,18 @@ Wait 0.5s instead of 0.7s. The 0.65s drop-off / timeout lock and all other wall 
 
 </details>
 
+<details><summary><b>Double Jump Refreshes Wall Cling</b> (#198)</summary>
+
+**Before**
+
+After jumping or dropping off a wall, you briefly can't cling to that side again, even if you double jump.
+
+**With the mod**
+
+A double jump lets you cling to the wall again right away.
+
+</details>
+
 <details><summary><b>Homunculus Bite Roots Without Damaging</b> (#103)</summary>
 
 **Before**
@@ -889,15 +951,15 @@ Throws the Homunculus head about 30% harder.
 
 </details>
 
-<details><summary><b>Nutcracker Buff (131 DPS, 2.5s Stun)</b> (#29)</summary>
+<details><summary><b>Nutcracker Crits on Stunned Targets</b> (#29)</summary>
 
 **Before**
 
-Nutcracker hits for 98 base DPS over its 2.2s combo (the weakest Brutality/Survival melee) and stuns for 1.1s.
+Nutcracker has 98 base DPS, never crits, and stuns targets above 75% health for 1.1s.
 
 **With the mod**
 
-Nutcracker hits for 131 base DPS over its 2.2s combo and stuns for 2.5s. (For reference, Balanced Blade is 127/s and Broadsword is 153/s.)
+Nutcracker has 134 base DPS and 297 crit DPS. It crits if the target is stunned, frozen or rooted, but no longer stuns by itself.
 
 </details>
 
@@ -1412,6 +1474,18 @@ Dead Inside grants +35% max HP.
 
 </details>
 
+<details><summary><b>Mutations Keep Up on Boss Cells</b> (#199)</summary>
+
+**Before**
+
+Boss Cells raise the level of the gear you find, which adds damage, but damage mutations get nothing.
+
+**With the mod**
+
+Damage mutations get the same boost as the gear dropped in your area, so they keep up with your weapons as on 0 BC.
+
+</details>
+
 <details><summary><b>YOLO Malaise Reduction (5 Pips)</b> (#7)</summary>
 
 **Before**
@@ -1588,11 +1662,11 @@ Each Boss Cell adds half as much trap damage as vanilla. 0 BC is unchanged, and 
 
 **Before**
 
-Each trap type has its own separate post-hit immunity (spikes 2s, spiked balls 1s, saw blades none), so a different trap can hit you immediately.
+Each trap type has its own separate post-hit immunity (spikes 2s, spiked balls 1s, saws and arrow traps none), so a different trap can hit you immediately.
 
 **With the mod**
 
-Getting hit by any level trap (spikes, spiked balls, or saw blades) grants 2s of immunity to all traps.
+Getting hit by any level trap (spikes, spiked balls, saws, or arrow traps) grants 2s of immunity to all traps.
 
 </details>
 
@@ -2039,7 +2113,7 @@ Melee gives +120 DPS once at least 2 enemies are within 11 tiles.
 
 **With the mod**
 
-Halves the bonus to +60 DPS, but stacks it for every enemy targeting you with no range or line-of-sight limit, except Inquisitors must be within 11 tiles (3 enemies = +180 DPS, 4 = +240 DPS). Minions (corpse flies, worms, spawnlings, elite helpers) don't count.
+Halves the bonus to +60 DPS, but stacks it for every enemy targeting you with no range or line-of-sight limit, except Inquisitors must be within 11 tiles (3 enemies = +180 DPS, 4 = +240 DPS). Minions (corpse flies, worms, spawnlings, elite helpers) count like any other enemy.
 
 </details>
 

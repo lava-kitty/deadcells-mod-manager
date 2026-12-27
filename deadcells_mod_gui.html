@@ -140,6 +140,11 @@ select { background: #0c0f14; border: 1px solid var(--line); border-radius: 3px;
 .gl.items .sub { padding-left: 0; }
 .gl.items .sub .gl { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0 14px; }
 .gl.items .sec { white-space: normal; }
+.copies { border: 1px solid var(--dim); border-radius: 8px; padding: 10px 18px; margin: 0 0 18px; }
+.copies > div, .copies > details { margin-top: 6px; }
+.copies summary { cursor: pointer; }
+.copies .fix { white-space: pre-line; margin: 6px 0 0 18px; }
+.copies .path { color: var(--dim); overflow-wrap: anywhere; }
 .gl.items summary { cursor: pointer; color: var(--dim); }
 
 /* ---- footer ---- */
@@ -235,7 +240,8 @@ textarea#alltxt { display: block; width: 100%; height: 70vh; background: #0c0f14
 .ready + .news { margin-top: 22px; }
 .news .rows { max-height: 46vh; overflow-y: auto; padding-right: 8px; margin-top: 14px; }
 .news .xrow { margin-top: 8px; padding: 8px 14px; }
-.news .xrow:first-child { margin-top: 0; }
+.news .xrow:first-child, .news h3:first-child { margin-top: 0; }
+.news h3 { margin: 16px 0 0; font-size: 15px; }
 .news .xd { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .xrow.sub { margin-left: 48px; }
 input.hed, textarea.hed { display: block; width: 100%; background: #0c0f14; border: 1px solid var(--line); border-radius: 3px; padding: 3px 8px; outline: none; resize: none; overflow: hidden; color: inherit; font: inherit; }
@@ -418,15 +424,17 @@ async function api(path, body) {
   }
 }
 function setState(data) {
+  const found = S && S.error && !data.error;    // the game was just found: go to the start screen
   S = data;
   if (data.msgs && data.msgs.length) ui.msg = data.msgs.join("  ·  ");
   render();
+  if (found) { ui.hcur = presetNow(); openHome(); }
 }
 setInterval(() => api("ping", {}), 20000);
 // keeps the server alive while this window exists (reconnects by itself)
 if (window.EventSource) new EventSource("/api/live?t=" + encodeURIComponent(TOKEN));
 addEventListener("pagehide", () => navigator.sendBeacon("/api/bye?t=" + encodeURIComponent(TOKEN)));
-addEventListener("focus", () => { if (!fieldBusy()) api("state"); });
+addEventListener("focus", () => { if (!fieldBusy() || S.error && $("dirin").value === $("dirin").defaultValue) api("state"); });
 
 // ---------------------------------------------------------------- helpers
 const VIEWS = ["type", "topic", "num"];   // Tab cycles in this order
@@ -601,7 +609,9 @@ function renderDetail() {
     h += `<div class="vel"><span>Bonus per kill with Velocity</span>` + ["3.5", "10.5"].map(v =>
       `<button class="btn${S.comboBonus === v ? " on" : ""}" data-bonus="${v}">${v}s</button>`).join("") + `</div>`;
   }
-  if (m.v12 === "") h += `<div class="sec">YOUR DEAD CELLS V1.2</div><div class="txt" style="padding:0">Rise of the Giant takes its art, sounds and code from your own copy of v1.2 (the Linux version). Paste the folder with its <b>hlboot.dat</b> and <b>res.pak</b>.</div>`
+  if (m.v12 === "") h += `<div class="sec">YOUR DEAD CELLS V1.2</div><div class="txt" style="padding:0">Rise of the Giant takes its art, sounds and code from your own copy of v1.2 (the Linux version, also on Windows). With the game on Steam, copy the command, open the Steam console, paste it there and press Enter (about 540 MB). When Steam says the download is complete, come back here and the files are found by themselves. Then turn the mod on. The first time takes about a minute.</div>`
+    + `<input class="ename" id="v12cmd" style="color:var(--text);margin-top:12px" readonly value="${esc(m.v12Command)}"><div class="editrow"><button class="btn go" onclick="copyField($('v12cmd'), 'Copied. Paste it in the Steam console')">Copy command</button><a class="btn" style="text-decoration:none" href="steam://open/console">Open Steam console</a></div>`
+    + `<div class="txt" style="padding:0;margin-top:12px">Or paste the folder with its <b>hlboot.dat</b> and <b>res.pak</b>.</div>`
     + `<input class="ename" id="v12in" style="color:var(--text);margin-top:12px" spellcheck="false"><div class="editrow"><button class="btn go" onclick="api('v12', { path: $('v12in').value })">Use this folder</button></div>`;
   if (m.params && m.params.length) {
     h += m.params.map(p => `<div class="vel"><span>${esc(p.label)}</span><input class="pnum" type="number" data-param="${esc(p.key)}" min="0" max="${580 / p.div}" step="${1 / p.div}" value="${p.value}"><span>${esc(p.unit)}</span></div>`).join("")
@@ -658,14 +668,17 @@ function renderFooter() {
 }
 
 function renderError() {
+  const box = $("dirin"), typed = box && box.value !== box.defaultValue && box.value !== S.dir ? box.value : "";
   $("list").innerHTML = "";
   $("count").textContent = "";
   $("keys").innerHTML = "";
-  $("detail").innerHTML = `<div class="d-title">Where is Dead Cells installed?</div>`
-    + `<div class="needsline">${esc(S.error)}</div>`
-    + `<div class="txt" style="padding:0;margin-top:14px">Paste the folder that contains <b>deadcells.exe</b> and <b>res.pak</b> (Dead Cells v1.0, GOG or Steam). Easiest is to put the mod manager files in that folder.</div>`
+  $("detail").innerHTML = `<div class="d-title">Dead Cells v1.0 for Windows wasn't found</div>`
+    + `<div class="needsline" style="white-space:pre-line">${esc(S.error)}</div>`
+    + (S.copies.length ? `<div class="copies" style="margin-top:14px">Other Dead Cells copies on this PC:${copyRows()}</div>` : "")
+    + `<div class="txt" style="padding:0;margin-top:14px">Is it in another folder? Paste the folder that contains <b>deadcells.exe</b> and <b>res.pak</b> (Dead Cells v1.0, GOG or Steam). Easiest is to put the mod manager files in that folder.</div>`
     + `<input class="ename" id="dirin" style="color:var(--text);margin-top:12px" value="${esc(S.dir || "")}" spellcheck="false">`
     + `<div class="editrow"><button class="btn go" id="dirgo">Use this folder</button></div>`;
+  if (typed) $("dirin").value = typed;
   $("dirgo").onclick = () => api("setdir", { path: $("dirin").value });
   $("dirin").onkeydown = e => { if (e.key === "Enter") $("dirgo").click(); };
 }
@@ -956,6 +969,33 @@ function homeBroken() {
     + S.broken.map(b => `<div>#${b.num} ${esc(S.names[b.num])}: ${why[b.status]}</div>`).join("")
     + (S.backup ? `<div class="hmore"><button class="btn go" data-h="repair">Repair</button>${restoreBtn()}</div>` : "") + `</div>`;
 }
+// other Dead Cells copies on this PC: they don't get the mods, so say which one does
+const copyOpen = {};        // folder -> is its "How to fix" open
+function copyRows() {
+  return S.copies.map(c => c.problem
+    ? `<details${copyOpen[c.dir] ? " open" : ""} ontoggle="copyOpen[this.dataset.dir] = this.open" data-dir="${esc(c.dir)}">`
+      + `<summary><b>${esc(c.platform)} copy: no mods</b>, it's ${c.linux ? "the Linux version" : / copy is broken:/.test(c.problem) ? "broken" : "not the original v1.0"}. <u>How to fix</u></summary>`
+      + `<div class="fix">${esc(c.problem)}\n<span class="path">${esc(c.dir)}</span></div></details>`
+    : `<div><b>${esc(c.platform)} copy: not the one in use</b> <button class="btn" data-copy="${esc(c.dir)}">Use this copy</button> <span class="path">${esc(c.dir)}</span></div>`).join("");
+}
+const presetNow = () => Math.max(0, homeItems().findIndex(it => presetInUse(it.p)));
+function homeCopies() {
+  if (!S.copies.length) return "";
+  return `<div class="copies">You have more than one Dead Cells. <b>The mods go into your ${esc(S.platform)} copy</b>, so start that one. <span class="path">${esc(S.dir)}</span>${copyRows()}`
+    + (ui.copyMsg ? `<div class="fix needsline">Not switched. ${esc(ui.copyMsg)}</div>` : "") + `</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-copy]");
+  if (!b) return;
+  ui.msg = ui.copyMsg = "";
+  const was = S.dir;
+  api("setdir", { path: b.dataset.copy }).then(() => {
+    if (S.error) return;                 // the error page says why
+    if (S.dir === was) ui.copyMsg = ui.msg;
+    else ui.hcur = presetNow();
+    renderHome();
+  });
+});
 // the backup made the first time the mod manager was opened
 const restoreBtn = () => S.backup ? `<button class="btn" data-h="restore" title="Backup from ${esc(S.backup)}">Restore original game files</button>` : "";
 const RESTORE_NOTE = "Your saves stay. A run with items from mods loses those items and continues from the start of the biome. "
@@ -984,7 +1024,7 @@ function homeUpdate() {
   }
   const why = U.blocked;
   const st = U.installed ? `Updated to v${esc(U.installed)}. Close the mod manager and open it again to finish.`
-    : why ? esc(why)
+    : why ? (why === "dev" ? "" : esc(why))
     : !U.check ? `Off. You have v${esc(U.version)}.`
     : U.checking ? "Checking…"
     : U.error ? `You have v${esc(U.version)}. ${esc(U.error[0].toUpperCase() + U.error.slice(1))}.`.replace(/\.\.$/, ".")
@@ -1098,8 +1138,8 @@ function renderUpdNotes() {
   $("undate").textContent = dates && "Released: " + dates;
   setHtml($("untabs"), tabs.map(([id, name]) => `<button data-tab="${esc(id)}"${id === ui.noteTab ? ' class="on"' : ""}>${esc(name)}</button>`).join(""));
   setHtml($("unbody"), list.map(r => noteRelease(r, mark(all.indexOf(r)))).join("")
-    || `<div class="unempty">${all.length ? "Nothing found." : U.checking ? "Loading…" : "The patch notes could not be loaded. " + esc(U.error)}</div>`);
-  $("unold").textContent = all.length && !U.notesFresh && !U.checking ? "GitHub can't be reached: this is the last saved copy." : "";
+    || `<div class="unempty">${all.length ? "Nothing found." : U.checking ? "Loading…" : esc(U.notesError || "The patch notes could not be loaded") + "."}</div>`);
+  $("unold").textContent = all.length && !U.notesFresh && !U.checking ? (U.notesError ? U.notesError + ". " : "") + "This is the last saved copy." : "";
   $("unupd").hidden = !U.available;
 }
 function openUpdNotes() {
@@ -1153,18 +1193,21 @@ function installUpdate() {
   confirmBox(`Update the mod manager to v${a.version}? It downloads the new version from GitHub, checks its signature, and turns your mods back on. Close the game first.`,
     () => { ui.msg = "Updating…"; renderFooter(); api("update/install", {}).then(() => renderHome()); });
 }
-// the mods that came with an update, each with its own switch
+// the mods that came with an update or changed in it, each with its own switch
 function homeNews() {
   const N = S.news;
   if (!N) return "";
-  const off = N.main.filter(n => !isOn(n)), rest = N.mods.length - N.main.length;
-  return `<div class="ready upd news"><h2>${N.mods.length === 1 ? "1 new mod" : N.mods.length + " new mods"}</h2>`
+  const off = N.main.filter(n => !isOn(n)), rest = N.mods.length - N.main.length, changed = Object.keys(N.changed);
+  const count = (l, what) => l.length ? [`${l.length} ${what} mod${l.length === 1 ? "" : "s"}`] : [];
+  const row = (n, text) => { const m = S.mods[n];
+    return `<div class="xrow${isOn(n) ? " on" : ""}" data-x="${n}" title="${esc(m.after)}"><span class="tg"></span><div class="xt">`
+      + `<div class="xn">${esc(m.name)} <span class="k-${m.kind}">${esc(m.tag)}</span></div><div class="xd">${esc(text)}</div></div></div>`; };
+  return `<div class="ready upd news"><h2>${[...count(N.mods, "new"), ...count(changed, "changed")].join(", ")}</h2>`
     + (N.renumbered ? `<div><b>First turn on your preset once more.</b> The older version may have switched on some wrong mods. That turns the new ones on too, and you can switch them off here.</div>`
                     : `<div>Click a mod to turn it on or off. Your other mods stay as they are.</div>`)
-    + `<div class="rows">` + N.mods.map(n => { const m = S.mods[n];
-        return `<div class="xrow${isOn(n) ? " on" : ""}" data-x="${n}" title="${esc(m.after)}"><span class="tg"></span><div class="xt">`
-          + `<div class="xn">${esc(m.name)} <span class="k-${m.kind}">${esc(m.tag)}</span></div><div class="xd">${esc(m.after)}</div></div></div>`; }).join("") + `</div>`
-    + `<div class="hmore">` + (off.length && !N.renumbered ? `<button class="btn go" data-h="newall">Turn on all${rest ? " (no cheats or extras)" : ""} <span class="cap g">t</span></button>` : "")
+    + `<div class="rows">` + N.mods.map(n => row(n, S.mods[n].after)).join("")
+    + (changed.length ? `<h3>Changed mods</h3>` + changed.map(n => row(n, N.changed[n])).join("") : "") + `</div>`
+    + `<div class="hmore">` + (off.length && !N.renumbered ? `<button class="btn go" data-h="newall">Turn on all new mods${rest ? " (no cheats or extras)" : ""} <span class="cap g">t</span></button>` : "")
     + `<button class="btn" data-h="newdone">Done <span class="cap">x</span></button></div></div>`;
 }
 // mods of a preset that stay off because the player turned them off by hand
@@ -1214,7 +1257,7 @@ function drawHome() {
   let h;
   if (ui.homeReady && !ed) {
     const it = items.find(i => i.id === ui.homeReady), ok = it && presetInUse(it.p), off = ui.homeReady === "vanilla";
-    const steps = off ? [H.ready_steps[0], H.ready_steps[1], "Play!"] : H.ready_steps;
+    const steps = off ? [H.ready_steps[0], H.ready_steps[1], "Play!"] : S.platform === "Steam" ? [...H.ready_steps.slice(0, 2), H.steam_step, ...H.ready_steps.slice(2)] : H.ready_steps;
     h = `<div class="ready">`
       + (ok ? `<h2>✔ ${esc(it.name)} is on</h2><div>${off ? fmt(H.vanilla_done) : `${presetSize(it.p)} mods are now in your game.`}</div>`
             : `<h2 style="color:var(--red)">Something went wrong</h2><div>${esc(ui.msg || "Not every mod could be switched.")}</div>`)
@@ -1230,7 +1273,7 @@ function drawHome() {
   }
   ui.hcur = Math.max(0, Math.min(ui.hcur, items.length - 1));
   h = (ed ? "" : `<button class="btn hnotes" data-h="updnotes">Patch notes <span class="cap">n</span></button>`)
-    + `<h1>${ht("title", H.title)}</h1><div class="sub">${ht("subtitle", H.subtitle)}</div>${homeBroken()}${ed ? "" : homeNews()}<div class="cards">`
+    + `<h1>${ht("title", H.title)}</h1><div class="sub">${ht("subtitle", H.subtitle)}</div>${homeBroken()}${ed ? "" : homeCopies() + homeNews()}<div class="cards">`
     + items.map((it, i) => {
         const use = presetInUse(it.p), at = it.ci === undefined ? null : `cards.${it.ci}.`;
         const badge = ed && at ? ht(at + "badge", it.badge, "badge-ed") : it.badge ? `<span class="badge">${esc(it.badge)}</span>` : "";
@@ -1252,6 +1295,7 @@ function drawHome() {
   if (ed) {
     h += `<div class="ready edit"><h2>After a preset is turned on</h2>`
       + `<ol>${H.ready_steps.map((t, i) => `<li>${ht("ready_steps." + i, t, "", true)}</li>`).join("")}</ol>`
+      + `<div class="edl">Extra step on Steam ${ht("steam_step", H.steam_step, "", true)}</div>`
       + `<div class="edl">Note under the steps ${ht("ready_note", H.ready_note, "", true)}</div>`
       + `<div class="edl">When No mods is picked ${ht("vanilla_done", H.vanilla_done)}</div>`
       + `<div class="note">Changes save when you click away or press Enter. **word** makes a word bold. Esc undoes.</div></div>`;
@@ -1366,13 +1410,14 @@ function allText() {
     return t;
   }).join("\n\n") + "\n";
 }
+function copyField(el, msg) {
+  el.focus(); el.select();
+  const done = () => { el.blur(); ui.msg = msg; closeDialog(); renderFooter(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(el.value).then(done, () => { document.execCommand("copy"); done(); });
+  else { document.execCommand("copy"); done(); }
+}
 function showAllText() {
-  const copy = () => {
-    const ta = $("alltxt"); ta.focus(); ta.select();
-    const done = () => { ui.msg = "Copied all mods to the clipboard"; closeDialog(); renderFooter(); };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(ta.value).then(done, () => { document.execCommand("copy"); done(); });
-    else { document.execCommand("copy"); done(); }
-  };
+  const copy = () => copyField($("alltxt"), "Copied all mods to the clipboard");
   dialog(`<textarea id="alltxt" readonly spellcheck="false">${esc(allText())}</textarea>`,
          [["Enter", "copy all", "dyes", true], ["Esc", "close", "dno"]],
          { dyes: copy, dno: closeDialog, input: true });
@@ -1487,6 +1532,7 @@ document.addEventListener("keydown", e => {
   if (!inField && S.editor && (isUndoKey(e) || isRedoKey(e))) { e.preventDefault(); return undoEdit(isRedoKey(e)); }
   if (!$("updnotes").hidden) return pressKey(inField ? "noteFind" : "notes", e);
   if (!$("xmore").hidden) return pressKey("more", e);
+  if ((e.key === "Enter" || e.key === " ") && e.target.closest(".copies")) return;      // the button itself, not the preset
   if (!$("home").hidden) return pressKey(homeEditing() ? "homeEdit" : ui.homeReady ? "ready" : "home", e);
   if (!$("presets").hidden) return pressKey("presets", e);
   // secret: Ctrl+Shift+H shows / hides the parked (hidden) mods
@@ -1528,7 +1574,7 @@ const FIRST = /*STATE*/null;        // filled in by the server so the first pain
   if (q.get("all")) showAllText();
   if (q.get("unlock")) openUnlock(+q.get("unlock"));      // &unlock=162: its window (testing)
   // the start screen opens first, unless the address asks for a specific place (testing)
-  if (!["view", "sel", "q", "edit", "presets", "all", "unlock"].some(k => q.get(k))) { ui.hcur = Math.max(0, homeItems().findIndex(it => presetInUse(it.p))); ui.homeEdit = q.get("hedit") === "1"; openHome(); }
+  if (!["view", "sel", "q", "edit", "presets", "all", "unlock"].some(k => q.get(k))) { ui.hcur = presetNow(); ui.homeEdit = q.get("hedit") === "1"; openHome(); }
 });
 </script>
 </body>
