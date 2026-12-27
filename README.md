@@ -84,18 +84,7 @@ Spoiler free; the menu only tells you about missing upgrades & blueprints once y
 
 ## How to use?
 
-### 1. First, back up your saves
-
-First, back up your saves, if you have played a newer version. Saves from v1.0 aren't compatible with v3.5, and vice versa. Steam Cloud can also overwrite your newer saves. (You can also turn Steam Cloud off, but you might accidentally delete your save later.)
-To go back later, pick **None** in the Betas list.
-
-To find your saves, press **Win+R** and paste in this command:
-```
-powershell -c "ii ((gp HKCU:\Software\Valve\Steam).SteamPath+'\userdata\*\588650\remote')"
-```
-It opens File Explorer where your saves are.
-
-### 2. Then, get Dead Cells v1.0
+### First, get Dead Cells v1.0
 
 On Steam:
 
@@ -109,7 +98,7 @@ To find the game folder, right-click Dead Cells and pick **Manage > Browse local
 
 On GOG, v1.0 is no longer offered. It only works if you still have an old v1.0 installer.
 
-### 3. Install
+### Then, Install
 
 1. Download the zip for your system from the [Releases page](../../releases) (they are all prereleases for now):
     - Windows: `DeadCellsModManager-windows.zip` (comes with its own Python, nothing to install)
@@ -123,9 +112,9 @@ On GOG, v1.0 is no longer offered. It only works if you still have an old v1.0 i
 5. Pick a preset, or turn mods on one by one, then start the game as usual.
 
 The first time you change anything, the manager saves a backup of the original game
-files. **Restore backup** puts them back.
+files. **Restore backup** puts them back. The manager also automatically backups your v3.5 save files. It also guides you if you mess anything up.
 
-### 4. Pick your preset!
+### Lastly, Pick your preset!
 <img width="863" height="916" alt="image" src="https://github.com/user-attachments/assets/8e1643f2-732d-4ebe-962b-3e7b45972eea" />
 
 ## Updating
