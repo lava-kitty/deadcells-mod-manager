@@ -3,6 +3,15 @@ rem Dead Cells v1.0 Mod Manager - opens the graphical mod manager (Windows).
 rem Uses the bundled "python" folder if there is one, otherwise an installed Python.
 title Dead Cells Mod Manager
 cd /d "%~dp0"
+if not exist "deadcells_mod_gui.py" (
+    echo.
+    echo  The mod manager's other files are not here.
+    echo  You probably started it from inside the zip. Right-click the zip, pick "Extract All",
+    echo  then start "Start Mod Manager.bat" from the extracted folder.
+    echo.
+    pause
+    exit /b 1
+)
 if exist "python\python.exe" (
     "python\python.exe" deadcells_mod_gui.py %*
     goto done

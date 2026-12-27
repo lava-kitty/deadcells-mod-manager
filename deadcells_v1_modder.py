@@ -1687,17 +1687,21 @@ def add_double_jump_cling(c, funcs):
     splice(jump, 0, v.linked()); funcs.update(a.new)
 
 #!/usr/bin/env python3
-"""Reads and edits Dead Cells v1.0 save files (save/user_N.dat), for the mod manager's "Unlock now".
+"""Reads and edits Dead Cells v1.0 save files (save/user_N.dat), for the mod manager's "Unlock now". Also copies whole
+save folders and puts them back, for the setup guide (deadcells_guide.py).
 
 A save is 59 bytes of header (SHA-1 of the whole file at 5..25, flags at 55) and a zlib stream. Unpacked, that is a chain
 of blocks [int32 length][data]: flag 1 = the user, 2 = the level, 4 = the run (with its own copy of the user in front).
 A block is hxbit data and starts with a description of its own classes, so it is read by that description.
 Changing the size is fine as long as the block's length is right (a wrong one makes the game drop the run).
 """
+import errno
 import hashlib
+import json
 import os
 import shutil
 import struct
+import tempfile
 import time
 import zlib
 
@@ -1929,6 +1933,26 @@ def unlock_slots(save_dir, backup_dir, slots, unlocks):
         s.write(backup_dir)
 
 
+def can_write(folder):
+    try:
+        with tempfile.TemporaryFile(dir=folder):
+            return True
+    except OSError:
+        return False
+
+
+def write_problem(e, game_dir):
+    """Why the game files could not be written, and what to do about it"""
+    if e.errno == errno.ENOSPC:
+        return "The disk is full. Make some room and try again."
+    if game_running(game_dir):
+        return "The game is running. Close it and try again."
+    if isinstance(e, PermissionError) and not can_write(game_dir):
+        return (f"Your account may not change files in {game_dir}."
+                + (' Close this window, right-click "Start Mod Manager.bat" and pick "Run as administrator".' if os.name == "nt" else ""))
+    return f"Could not write the game files ({e.strerror}). Close the game and other programs that use its files, then try again." if e.strerror else str(e)
+
+
 def game_running(game_dir):
     """A running game writes its save again, over the unlock."""
     if os.name == "nt":                     # Windows locks the libraries of a running program
@@ -1936,16 +1960,255 @@ def game_running(game_dir):
             with open(os.path.join(game_dir, "libhl.dll"), "r+b"):
                 return False
         except PermissionError:
-            return True
+            return can_write(game_dir)      # else it isn't the game: this account may not change the file
     for pid in filter(str.isdigit, os.listdir("/proc")):
         try:
             with open(f"/proc/{pid}/cmdline", "rb") as f:
                 exe = f.read().split(b"\0")[0].lower()
-            if exe.endswith(b"deadcells.exe") and os.path.samefile(f"/proc/{pid}/cwd", game_dir):
+            if exe.endswith((b"deadcells.exe", b"deadcells")) and os.path.samefile(f"/proc/{pid}/cwd", game_dir):
                 return True
         except OSError:
             pass
     return False
+
+
+# ---- copies of a whole save folder -----------------------------------
+# Every version of the game writes its build date into its saves: 2018-08-06 is v1.0 on GOG, 2018-08-29 v1.0 on Steam,
+# and v1.1 is from 2019.
+V1_0_DATE = "2018-08-29"
+ABOUT = "about.json"                    # in each copy: where it comes from
+
+
+def save_date(path):
+    """Build date of the game that wrote this save ("" = not a save)"""
+    with open(path, "rb") as f:
+        head = f.read(SAVE_HEADER)
+    return head[45:55].decode("latin-1") if head[:4] == b"\xde\xad\xce\x11" else ""
+
+
+def file_hash(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def folder_saves(folder, newer):
+    """{name: hash} of the saves in this folder that a newer game than v1.0 wrote, or (newer=False) of the others. A save that
+    can't be read counts as a newer one, so nobody is told that there is nothing to back up."""
+    out = {}
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        path = os.path.join(folder, name)
+        if not (name.startswith("user_") and name.endswith(".dat") and os.path.isfile(path)):
+            continue
+        try:
+            date, h = save_date(path), file_hash(path)
+        except OSError:
+            date, h = "unreadable", f"unreadable {path}"
+        if date and (date > V1_0_DATE) == newer:
+            out[name] = h
+    return out
+
+
+def copy_checked(src, dst):
+    """Copy a file and read both back, so a full disk or a game that is just saving can't leave a bad copy"""
+    with open(src, "rb") as f:
+        data = f.read()
+    with open(dst, "wb") as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    if not hashlib.sha256(data).hexdigest() == file_hash(dst) == file_hash(src):
+        raise OSError(f"{os.path.basename(src)} changed while it was copied. Close the game and try again")
+
+
+def back_up_folder(folder, platform, root):
+    """Copy a save folder into root. The copy only gets its final name once every file in it was read back and is the same."""
+    name = f"{platform} saves, {'newer version' if folder_saves(folder, True) else 'v1.0'}, {time.strftime('%Y-%m-%d %H-%M-%S')}"
+    dst, n = os.path.join(root, name), 2
+    while os.path.exists(dst):          # two Steam accounts in the same second
+        dst, n = os.path.join(root, f"{name} ({n})"), n + 1
+    tmp = dst + ".tmp"
+    os.makedirs(tmp)
+    try:
+        played = 0
+        for f in os.listdir(folder):
+            src = os.path.join(folder, f)
+            if os.path.isfile(src) and not f.endswith(".tmp"):
+                copy_checked(src, os.path.join(tmp, f))
+                if f.startswith("user_"):
+                    played = max(played, os.path.getmtime(src))
+        with open(os.path.join(tmp, ABOUT), "w", encoding="utf-8") as f:
+            json.dump({"from": folder, "platform": platform, "played": played}, f, indent=1)
+        os.replace(tmp, dst)
+    except OSError:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
+
+
+def folder_backups(root):
+    """All copies made by back_up_folder, the last one first. "newer" and "v1.0" are read from the copied saves themselves, so a
+    copy that was damaged or emptied later doesn't count."""
+    out = []
+    for name in os.listdir(root) if os.path.isdir(root) else []:
+        d = os.path.join(root, name)
+        try:
+            with open(os.path.join(d, ABOUT), encoding="utf-8") as f:
+                about = json.load(f)
+            out.append({"name": name, "from": str(about["from"]), "platform": str(about["platform"]), "played": float(about["played"]),
+                        "made": os.path.getmtime(os.path.join(d, ABOUT)), "newer": folder_saves(d, True), "v1.0": folder_saves(d, False)})
+        except (OSError, ValueError, KeyError, TypeError):     # a single save from "Unlock now", a cut off or a damaged copy
+            pass
+    return sorted(out, key=lambda b: b["made"], reverse=True)
+
+
+def put_saves_back(backup, version, root):
+    """Copy a backup's saves of one version ("newer" or "v1.0") to where they came from, and nothing else. What is there now is
+    backed up first."""
+    folder, src = backup["from"], os.path.join(root, backup["name"])
+    back_up_folder(folder, backup["platform"], root)
+    staged = {os.path.join(folder, n): os.path.join(folder, f"{n}.putback.tmp") for n in backup[version]}
+    try:
+        for dst, tmp in staged.items():     # all of them first, so a full disk changes nothing
+            copy_checked(os.path.join(src, os.path.basename(dst)), tmp)
+        for dst, tmp in staged.items():
+            if os.path.exists(dst):         # Windows can't replace a read-only file
+                os.chmod(dst, os.stat(dst).st_mode | 0o200)
+            os.replace(tmp, dst)
+    finally:
+        for tmp in staged.values():
+            if os.path.exists(tmp):
+                os.remove(tmp)
+
+"""The setup guide of the mod manager: the checklist on its start page, for getting the mods into the game and for going back
+to a newer version of Dead Cells. Only decides what the steps say; the page draws them and App in deadcells_mod_gui.py acts.
+
+A step: {id, title, state, text, buttons}. state = "done", "now" (the one to do), "bad" (to do, and something is wrong)
+or "todo" (its turn comes later). A button: [action for the page's api(), what it sends, label].
+"""
+import os
+import re
+import time
+
+STEAM_BUSY = 0x100 | 0x200 | 0x400 | 0x10000 | 0x20000 | 0x40000 | 0x80000 | 0x100000 | 0x200000 | 0x400000 | 0x800000
+
+
+def steam_install(game_dir):
+    """What Steam says about its Dead Cells: (chosen beta, download). Beta "" = none, None = Steam doesn't say.
+    download = "running" (also paused), "waiting" (not started yet) or "" """
+    try:
+        with open(os.path.join(game_dir, "..", "..", "appmanifest_588650.acf"), encoding="utf-8", errors="replace") as f:
+            text = f.read()
+    except OSError:
+        return None, ""
+    beta = re.search(r'"betakey"\s+"([^"]*)"', text, re.I)
+    flags = re.search(r'"StateFlags"\s+"(\d+)"', text)
+    beta = beta.group(1) if beta else ""
+    flags = int(flags.group(1)) if flags else 0
+    return "" if beta == "public" else beta, "running" if flags & STEAM_BUSY else "waiting" if flags & 2 else ""
+
+
+def slot_names(names):
+    """user_0.dat, user_1.dat -> slots 1 and 2"""
+    slots = [str(int(m.group(1)) + 1) for m in (re.fullmatch(r"user_(\d+)\.dat", n) for n in names) if m]
+    return ("slot " if len(slots) == 1 else "slots ") + (" and ".join(slots) if len(slots) < 3 else ", ".join(slots))
+
+
+def step(sid, title, done, text="", buttons=(), bad=False, after=""):
+    """after = the text once it's done"""
+    return {"id": sid, "title": title, "state": "done" if done else "bad" if bad else "now", "text": after if done else text,
+            "buttons": list(buttons)}
+
+
+def in_order(steps):
+    """Only the first step that isn't done is open, the later ones wait."""
+    waiting = False
+    for s in steps:
+        if s["state"] != "done":
+            if waiting:
+                s.update(state="todo", text="", buttons=[])
+            waiting = True
+    return steps
+
+
+def put_back_buttons(f, copies, version):
+    """version = "newer" or "v1.0": which of the copy's saves"""
+    out = []
+    for b in copies:
+        account = re.search(r"userdata[\\/](\w+)", b["from"]) if f["accounts"] else None
+        played = time.strftime("%Y-%m-%d %H:%M", time.localtime(b["played"]))
+        out.append(["saves/putback", {"name": b["name"], "version": version},
+                    f"Put back {slot_names(b[version])} ({b['platform']}{' account ' + account.group(1) if account else ''}, last played {played})"])
+    return out
+
+
+def saves_step(f):
+    """Newer saves have to be copied before v1.0 is played"""
+    copy = ["saves/backup", {}, "Back up my saves"]
+    if f["pending"]:
+        found = "\n".join(f"**{platform}**: {slot_names(saves)}  ({folder})" for platform, folder, saves in f["pending"])
+        return step("saves", "Back up your saves", False,
+                    "You have saves from a newer version of Dead Cells. They don't work in v1.0, and v1.0 or Steam Cloud can overwrite them. "
+                    f"Close the game, then make a copy.\n{found}", [copy, ["saves/skip", {}, "Skip, I don't need them"]])
+    if f["skipped"]:
+        return step("saves", "Back up your saves", True, buttons=[copy],
+                    after="Skipped. Some saves from your newer version have no copy, so v1.0 can overwrite them.")
+    if not f["kept"]:
+        return step("saves", "Back up your saves", True, after="Nothing to back up: there are no saves from a newer version on this PC.")
+    return step("saves", "Back up your saves", True, buttons=put_back_buttons(f, f["v1_0"], "v1.0"),
+                after=f"The saves from your newer version are safe in {f['root']}" + ("\nYou also have a copy of your v1.0 saves:" if f["v1_0"] else ""))
+
+
+def version_steps(f):
+    """Get v1.0 for Windows. f["error"] says what is wrong with the copy that was found."""
+    proton = ("In Steam, right-click Dead Cells > **Properties** > **Compatibility**. Tick **Force the use of a specific Steam Play "
+              "compatibility tool** and pick **Proton Experimental**.")
+    pick = "In Steam, right-click Dead Cells > **Properties** > **Game Versions & Betas** and pick **v1.0**. Then wait for the download (about 440 MB)."
+    steps, steam = [], f["platform"] == "Steam"
+    if not f["has_game"]:
+        text = "\n".join(["No Dead Cells was found on this PC. Install it in Steam first.", *[proton] * f["on_linux"], pick,
+                          "On GOG, install the Windows version v1.0. Is it installed already? Then paste its folder below."])
+    elif f["linux_build"] and steam:
+        text = pick
+    else:
+        text = f["error"]
+    if f["on_linux"] and steam and f["has_game"]:
+        done = "\nDid you do this already? Then press **Update** in Steam and wait for the download." if f["download"] else ""
+        steps.append(step("proton", "Use the Windows version (Proton)", not f["linux_build"],
+                          f"Steam installed the Linux version, which can't take the mods.\n{proton}{done}", bad=not f["download"]))
+    steps.append(step("version", "Get Dead Cells v1.0", f["ok"], text, bad=f["has_game"] and not f["download"],
+                      after=f"Your {f['platform']} copy is the right version.\n{f['dir']}"))
+    return steps
+
+
+def setup_steps(f):
+    if f["lost"]:
+        preset = "Your mods are gone from the game. This happens when Steam or GOG checks, repairs or updates the game files. Pick your preset again."
+    else:
+        preset = "Pick one of the presets below. **Full mod pack** is the one to take if you're not sure."
+    play = f["home"]["ready_steps"][1] + (f"\n{f['home']['steam_step']}" if f["platform"] == "Steam" else "")
+    if f["restart"]:
+        play = "The game was running when you changed the mods. Close it and start it again, else it keeps the old mods."
+    return in_order([saves_step(f), *version_steps(f), step("preset", "Pick your mods", f["on"], preset, bad=f["lost"]),
+                     step("play", "Play", False, play, bad=f["restart"])])
+
+
+def back_steps(f):
+    steps = [step("off", "Turn the mods off", not f["on"], "This puts the original game files back.",
+                  [] if not f["on"] else [["restore", {}, "Turn all mods off"]])]
+    if f["platform"] == "Steam":
+        steps.append(step("newer", "Get the newer version", f["has_game"] and f["beta"] != "v1.0" and not f["download"] and not f["ok"],
+                          "No Dead Cells was found on this PC. Install it in Steam first." if not f["has_game"] else
+                          "Steam is still downloading Dead Cells. Wait until it's done." if f["download"] == "running" else
+                          "In Steam, right-click Dead Cells > **Properties** > **Game Versions & Betas** and pick **None**. Then wait for the download."))
+    else:
+        steps.append(step("newer", "Get the newer version", True, after="On GOG, the newer version is a separate install with its own saves."))
+    if not f["newer"]:
+        saves = step("saves", "Put your saves back", True, after="There is nothing to put back.")
+    else:
+        saves = step("saves", "Put your saves back", f["in_place"],
+                     "Close the game first. The saves you have now are copied before they are replaced.",
+                     after="Your newer saves are in the game." + (" Other copies:" if f["put_back"] else ""), buttons=put_back_buttons(f, f["put_back"], "newer"))
+    return in_order([*steps, saves, step("play", "Play", False, "Start Dead Cells. If Steam asks which saves to keep, pick the ones on **this PC**, not the "
+                                         "ones in the cloud." if f["platform"] == "Steam" else "Start your newer version of Dead Cells.")])
 
 """Rise of the Giant in a players' copy. Their updater refuses file names it doesn't know, so the build tools (tools/rotg) travel
 inside the mod manager's one file: dc-strip-originals.py fills in PART2_BUNDLE. In the author's copy it stays None."""
@@ -20341,12 +20604,16 @@ class DeadCellsModManager:
                               "Install the game again, then come back to this window and turn your preset on again.")
 
     def verify_environment(self):
+        beta, download = steam_install(self.game_dir) if self.steam else (None, "")
+        if download == "running":
+            raise ValueError("Steam is still downloading Dead Cells, or the download is paused.\n"
+                             "Wait until it's done. This window then goes on by itself.")
         if self.linux:
             raise ValueError(f"This {self.platform} copy is the Linux version of Dead Cells. The mods need the Windows version v1.0, "
                              "which also runs on Linux.\n" + (
                                  "In Steam, right-click Dead Cells > Properties:\n"
                                  "1. Compatibility: tick \"Force the use of a specific Steam Play compatibility tool\" and pick Proton Experimental.\n"
-                                 "2. Betas: pick v1.0, if it isn't picked already.\n"
+                                 "2. Game Versions & Betas: pick v1.0, if it isn't picked already.\n"
                                  "3. Wait for the download, then come back to this window." if self.steam else
                                  "Install the Windows version v1.0 from GOG, then come back to this window."))
         if not os.path.isfile(self.lib_path) and os.path.isfile(self.lib_path + ".bak"):
@@ -20362,12 +20629,17 @@ class DeadCellsModManager:
             raise ValueError(self.damaged(f"This {self.platform} copy is broken: {' and '.join(cut)} is damaged."))
 
         if self._original_exe() is None:
-            fix = ("In Steam: right-click Dead Cells > Properties > Betas > pick v1.0. If you have v1.0 already: "
-                   "Installed Files > Verify integrity of game files" if self.steam else
+            verify = "right-click Dead Cells > Properties > Installed Files > Verify integrity of game files"
+            pick = "right-click Dead Cells > Properties > Game Versions & Betas > pick v1.0"
+            fix = ("You picked v1.0 in Steam, but it isn't downloaded yet. Press Update in Steam and wait for the download"
+                   if beta == "v1.0" and download else
+                   f"You picked v1.0 in Steam, but deadcells.exe was changed. In Steam: {verify}" if beta == "v1.0" else
+                   f"You have {beta or 'the newest version'} in Steam. {pick[0].upper()}{pick[1:]}" if beta is not None else
+                   f"In Steam: {pick}. If you have v1.0 already: {verify}" if self.steam else
                    "Install the GOG version v1.0. If you have v1.0 already and an older mod manager changed it: turn all mods "
                    "off there first, or reinstall the game")
             raise ValueError(f"This {self.platform} copy isn't the original Dead Cells v1.0. Nothing was changed.\n"
-                             f"{fix}, then open the mod manager again.")
+                             f"{fix}, then come back to this window.")
         return True
 
     # ---- the game's files --------------------------------------------
@@ -21807,6 +22079,20 @@ def steam_libraries():
     return libs
 
 
+def save_folders(game_dir):
+    """[(platform, folder)]: every folder on this PC where Dead Cells can have saves. Steam's is per account, the same for every
+    version of the game; a copy has its own one on GOG, or with Steam Cloud switched off."""
+    found = {}
+    for root in steam_roots():
+        for d in glob.glob(os.path.join(glob.escape(root), "userdata", "*", "588650", "remote")):
+            found.setdefault(os.path.realpath(d), ("Steam", os.path.normpath(d)))
+    for c in [*game_copies(), game_dir]:
+        d = os.path.join(os.path.abspath(c), "save")
+        if os.path.isdir(d):
+            found.setdefault(os.path.realpath(d), (DeadCellsModManager(c).platform, d))
+    return list(found.values())
+
+
 def steam_downloads(depot):
     """Where Steam's console command download_depot can have put this (app, depot)"""
     return [os.path.normpath(os.path.join(r, sub, "steamapps", "content", "app_" + depot[0], "depot_" + depot[1]))
@@ -21831,6 +22117,7 @@ def game_copies():
         ".",
         os.path.expanduser("~/Games/DeadCells"),
         os.path.expanduser("~/Games/Heroic/DeadCells"),
+        os.path.expanduser("~/GOG Games/Dead Cells/game"),       # GOG's Linux version
         os.path.expanduser("~/Games/GOG Games/Dead Cells"),
         *(os.path.normpath(os.path.join(lib, "steamapps", "common", "Dead Cells")) for lib in steam_libraries()),
         "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Dead Cells",

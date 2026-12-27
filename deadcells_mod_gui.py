@@ -66,6 +66,7 @@ UPDATE_FILES = ("deadcells_v1_modder.py", "deadcells_mod_gui.py", "deadcells_mod
                 "Start Mod Manager.sh", "Start Mod Manager.bat", "README.md", "LICENSE")
 UPDATE_REQUIRED = UPDATE_FILES[:3]
 OLD_VERSION_DIR = os.path.join(HERE, "previous version")
+SAVE_BACKUPS = os.path.join(HERE, "save backups")
 
 
 # ----------------------------------------------------------------------
@@ -630,7 +631,9 @@ class App:
         self.upd = Updater(self)
         self.start_dir = game_dir
         self.loaded = False       # was a game open before? Then the mod list has its bytes in it
-        self.asked = None         # the folder the player typed, while it doesn't work
+        self.restart = False      # the mods were changed while the game was running
+        self.asked = None         # the folder the player typed, while its game can't be used
+        self.typo = None          # or why there is no game in it
         self.find_game()
 
     # ---- game folder ---------------------------------------------------
@@ -662,14 +665,20 @@ class App:
 
     def choose_dir(self, game_dir):
         """The player picked this folder"""
+        game_dir, before = os.path.expanduser(str(game_dir).strip().strip('"')), self.error
         ok = self.open_dir(game_dir, remember=True)
-        self.asked = None if ok or self.mgr else game_dir
-        if not ok and self.mgr:
+        self.asked = self.typo = None
+        if ok:
+            return
+        if self.mgr:
             self.msgs.append(self.error)
+        elif M.has_game(game_dir):
+            self.asked = game_dir
+        else:
+            self.typo, self.error = self.error, before
 
     def open_dir(self, game_dir, remember=False):
         global M
-        game_dir = os.path.expanduser(str(game_dir).strip().strip('"'))
         mgr = M.DeadCellsModManager(game_dir)
         try:
             mgr.verify_environment()
@@ -746,7 +755,8 @@ class App:
             except Exception as e:  # noqa: BLE001
                 self._note_scripts()
                 self.msgs.append(f"Could not reload the script: {e}")
-        if any(_mtime(p) != self.seen.get(p) for p in self._game_files()):
+        downloading = self.mgr.steam and M.steam_install(self.mgr.game_dir)[1] == "running"      # Steam swaps the files at the end
+        if downloading or any(_mtime(p) != self.seen.get(p) for p in self._game_files()):
             try:
                 M.DeadCellsModManager(self.mgr.game_dir).verify_environment()        # a new one: it can be another build now
             except (OSError, ValueError) as e:       # another version now, or broken: never write into it
@@ -765,10 +775,12 @@ class App:
             self.mgr.save_files()
             self._note_files()
         except OSError as e:
-            self.msgs.append(f"Could not write the game files ({e.strerror}). Close the game and try again." if e.strerror else f"Error: {e}")
+            self.msgs.append(M.write_problem(e, self.mgr.game_dir))
         except Exception as e:  # noqa: BLE001 - the game's code could not be built; no file was written yet
             self.msgs.append(f"Error: could not put the mods into the game, nothing was changed ({type(e).__name__}: {e})")
         else:
+            self._mods_in(False)               # state() sets it again if any are on
+            self.restart = M.game_running(self.mgr.game_dir)
             return True
         try:
             self.mgr.load_files()
@@ -829,12 +841,102 @@ class App:
         config_set(renumbered=False, known_mods=[p["id"] for p in M.PATCHES if p["num"] not in M.HIDDEN_MODS], known_changes=M.MOD_CHANGES)
 
     # ---- state sent to the page -------------------------------------
+    # ---- setup guide (deadcells_guide.py writes the steps) ------------
+    def save_facts(self, game_dir):
+        """What there is to know about saves of newer versions, and the copies of them"""
+        copies, skipped = M.folder_backups(SAVE_BACKUPS), set(config_load().get("skipped_saves", []))
+        copied = {h for b in copies for h in b["newer"].values()}
+        now = {d: (platform, M.folder_saves(d, True), M.folder_saves(d, False)) for platform, d in M.save_folders(game_dir)}
+        missing = [(platform, d, {n: h for n, h in new.items() if h not in copied}) for d, (platform, new, _) in now.items()]
+        copies = [b for b in copies if b["from"] in now]         # the others belong to a game that is gone
+        there = lambda b, key: set(b[key].values()) <= {h for saves in now[b["from"]][1:] for h in saves.values()}
+        newer, last_old = [b for b in copies if b["newer"]], {}
+        for b in copies:
+            if b["v1.0"]:
+                last_old.setdefault(b["from"], b)
+        return {"pending": [m for m in missing if set(m[2].values()) - skipped], "skipped": [m for m in missing if m[2]],
+                "kept": bool(newer), "root": SAVE_BACKUPS, "newer": newer, "put_back": [b for b in newer if not there(b, "newer")],
+                # every slot that ever had a newer save has one again, the same or one played further
+                "in_place": all(set(b["newer"]) <= set(now[b["from"]][1]) for b in newer),
+                # after going back and coming again: the newer saves are in the game's folder, the v1.0 ones only in the copy
+                "v1_0": [b for d, b in last_old.items() if now[d][1] and not there(b, "v1.0")],
+                "accounts": len({b["from"] for b in copies if b["platform"] == "Steam"}) > 1}
+
+    def _mods_in(self, on):
+        """Remember which copies have mods in them (by folder), to notice when something else takes them out"""
+        d, dirs = os.path.realpath(self.mgr.game_dir), config_load().get("mods_in", [])
+        if on != (d in dirs) or "mods_in" not in config_load():
+            config_set(mods_in=[x for x in dirs if x != d] + [d] * on)
+
+    def _going_back(self):
+        """The folder of the copy that goes back to a newer version. Over once that copy left v1.0 and is v1.0 again."""
+        cfg = config_load()
+        back = cfg.get("going_back")
+        if back:
+            here = self.mgr is not None and os.path.realpath(self.mgr.game_dir) == os.path.realpath(back)
+            if here and cfg.get("went_back"):
+                back = None
+                config_set(going_back=None, went_back=False)
+            elif not here and not cfg.get("went_back") and M.steam_install(back)[1] != "running":
+                config_set(went_back=True)
+        return back
+
+    def guide(self, game_dir, st):
+        """The page's checklist. locked = nothing else can be done until its open step is."""
+        on, back = "ON" in st.values(), self._going_back()
+        if on:
+            self._mods_in(True)
+        mods_in = config_load().get("mods_in")            # None = no mods were ever put in
+        self.restart = self.restart and M.game_running(game_dir)
+        mgr = M.DeadCellsModManager(back or game_dir)
+        there = M.has_game(mgr.game_dir)
+        beta, download = M.steam_install(mgr.game_dir) if mgr.steam else (None, "")
+        here = self.mgr is not None and os.path.realpath(self.mgr.game_dir) == os.path.realpath(mgr.game_dir)
+        facts = {**self.save_facts(mgr.game_dir), "ok": here, "on": on and here, "error": self.error or "", "dir": mgr.game_dir, "beta": beta,
+                 "download": download, "platform": mgr.platform if there or back else "Steam", "has_game": there,
+                 "linux_build": mgr.linux, "on_linux": os.name != "nt", "home": M.HOME_SCREEN, "restart": self.restart,
+                 "lost": here and not on and os.path.realpath(mgr.game_dir) in (mods_in or [])}
+        return {"back": bool(back), "steps": M.back_steps(facts) if back else M.setup_steps(facts), "locked": bool(back or facts["pending"]),
+                "show": bool(back or facts["pending"] or facts["lost"] or mods_in is None and not on), "restart": self.restart}
+
+    def _guide_dir(self):
+        return self.mgr.game_dir if self.mgr else self.asked or self._saved_dir() or os.path.abspath(M.find_default_game_dir())
+
+    def back_up_saves(self):
+        try:
+            for platform, folder, _ in self.save_facts(self._guide_dir())["skipped"]:
+                M.back_up_folder(folder, platform, SAVE_BACKUPS)
+        except OSError as e:
+            self.msgs.append(f"Your saves are NOT backed up yet ({e.strerror or e}{': ' + e.filename if e.filename else ''}). Copies go into {SAVE_BACKUPS}")
+
+    def skip_saves(self):
+        skip = [h for _, _, saves in self.save_facts(self._guide_dir())["pending"] for h in saves.values()]
+        config_set(skipped_saves=config_load().get("skipped_saves", []) + skip)
+
+    def put_saves_back(self, name, version):
+        if any(M.game_running(d) for d in [*M.game_copies(), self._guide_dir()]):
+            self.msgs.append("The game is running. Close it first, else it overwrites the saves again.")
+            return
+        backup = next((b for b in M.folder_backups(SAVE_BACKUPS) if b["name"] == name and version in ("newer", "v1.0") and b[version]), None)
+        if not backup:
+            self.msgs.append("That copy isn't there any more.")
+            return
+        try:
+            M.put_saves_back(backup, version, SAVE_BACKUPS)
+            self.msgs.append("Your saves are back.")
+        except OSError as e:
+            self.msgs.append(f"Not all saves could be put back ({e.strerror or e}). Nothing is lost, the copies are in {SAVE_BACKUPS}. "
+                             "Close the game and try again.")
+
+    def go_back(self, on):
+        config_set(going_back=self.mgr.game_dir if on and self.mgr else None, went_back=False)
+
     def state(self):
         msgs, self.msgs = self.msgs, []
         if self.mgr is None:
-            game_dir = self.asked or self._saved_dir() or os.path.abspath(M.find_default_game_dir())
-            return {"error": self.error or "Game not found", "msgs": msgs, "update": self.upd.state(),
-                    "dir": game_dir, "copies": self.other_copies(game_dir)}
+            game_dir = self._guide_dir()
+            return {"guide": self.guide(game_dir, {}), "error": self.error or "Game not found", "msgs": msgs, "update": self.upd.state(),
+                    "typo": self.typo, "dir": game_dir, "copies": self.other_copies(game_dir)}
         st = self.statuses()
         mods = {}
         for p in M.PATCHES:
@@ -875,7 +977,7 @@ class App:
         hidden = [{"id": g["id"], "name": g["name"], "desc": g["desc"], "kind": None, "base": g.get("base"), "parts": g.get("parts"),
                    "mods": [n for n in g["mods"] if n in mods]} for g in M.HIDDEN_GROUPS] if self.show_hidden else []
         return {
-            "error": None, "msgs": msgs, "slots": self.slots, "platform": self.mgr.platform, "dir": self.mgr.game_dir,
+            "error": None, "guide": self.guide(self.mgr.game_dir, st), "msgs": msgs, "slots": self.slots, "platform": self.mgr.platform, "dir": self.mgr.game_dir,
             "copies": self.other_copies(self.mgr.game_dir),
             "mods": mods,
             "views": {v: view(gs) + hidden for v, gs in M.VIEW_GROUPS.items()},
@@ -1065,8 +1167,9 @@ class App:
     def restore(self):
         try:
             _, m = self.mgr.restore_backups()
+            self._mods_in(False)
         except OSError as e:
-            m = f"Could not restore ({e.strerror}). Close the game and try again." if e.strerror else f"Error: {e}"
+            m = "Could not restore. " + M.write_problem(e, self.mgr.game_dir)
             try:      # part of it may be done: show what is on disk now
                 self.mgr.load_files()
             except Exception:  # noqa: BLE001
@@ -1190,6 +1293,14 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = False
 
 
+# These also work while no usable game was found
+ANYTIME = {
+    "setdir": lambda app, b: app.choose_dir(b.get("path", "")),
+    "saves/backup": lambda app, b: app.back_up_saves(),
+    "saves/skip": lambda app, b: app.skip_saves(),
+    "saves/putback": lambda app, b: app.put_saves_back(b.get("name"), b.get("version")),
+    "guide/back": lambda app, b: app.go_back(bool(b.get("on"))),
+}
 # What the page can ask for: POST /api/<name>. A new button needs one line here.
 ACTIONS = {
     "toggle": lambda app, b: app.toggle(b.get("nums", []), b.get("force")),
@@ -1222,8 +1333,8 @@ EDIT_ACTIONS = {
 
 def run_action(app, act, body):
     """Do one action from the page. Returns False if there is no such action."""
-    if act == "setdir":
-        app.choose_dir(body.get("path", ""))
+    if act in ANYTIME:
+        ANYTIME[act](app, body)
         return True
     if app.mgr is None:       # no game folder yet: nothing else can run
         return True

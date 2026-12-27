@@ -147,6 +147,22 @@ select { background: #0c0f14; border: 1px solid var(--line); border-radius: 3px;
 .copies .path { color: var(--dim); overflow-wrap: anywhere; }
 .gl.items summary { cursor: pointer; color: var(--dim); }
 
+/* ---- setup guide ---- */
+.guide { border: 1px solid #46506a; border-radius: 8px; padding: 16px 22px; margin: 0 0 22px; background: var(--panel); }
+.guide h2 { margin: 0 0 10px; font-size: 17px; color: var(--yellow); }
+.gstep { display: flex; gap: 14px; padding: 7px 0; }
+.gstep .gi { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--dim); color: var(--dim); text-align: center; line-height: 22px; font-weight: 700; }
+.gstep .gt { font-weight: 700; line-height: 26px; }
+.gstep .gx { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.6; margin-top: 2px; }
+.gstep .gc { min-width: 0; }
+.gstep.todo .gt { color: var(--dim); font-weight: 400; }
+.gstep.done .gi { background: var(--green); border-color: var(--green); color: #111; } .gstep.done .gt { color: var(--green); }
+.gstep.done .gx { color: var(--off); }
+.gstep.now .gi, .gstep.now .gt { border-color: var(--yellow); color: var(--yellow); }
+.gstep.bad .gi { background: var(--red); border-color: var(--red); color: #111; } .gstep.bad .gt { color: var(--red); }
+.gmsg { color: var(--yellow); font-weight: 700; margin-top: 8px; }
+.gstep .editrow { margin: 8px 0 4px; }
+
 /* ---- footer ---- */
 footer { border-top: 1px solid var(--line); padding: 7px 16px 9px; }
 #msg { min-height: 21px; color: var(--yellow); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -402,6 +418,7 @@ const ui = {
   noteVer: "", noteTab: "",         // patch notes window: chosen version and tab ("" = all)
   xmore: null,                      // toggle index currently open in the "More" popup
   dialog: null,
+  guide: false, guideMsg: "",       // setup guide opened by hand, and what its last button said
 };
 
 // ---------------------------------------------------------------- server
@@ -414,7 +431,7 @@ async function api(path, body) {
       : { method: "POST", headers: { "X-Token": TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (!r.ok) throw new Error(r.status);
     const data = await r.json();
-    if (path !== "ping") setState(data);
+    if (path !== "ping") setState(data, path === "state");
     return data;
   } catch (e) {
     ui.msg = "Lost contact with the mod manager. Start it again.";
@@ -423,18 +440,32 @@ async function api(path, body) {
     if (wait) { clearTimeout(wait); $("busy").hidden = true; }
   }
 }
-function setState(data) {
+function setState(data, poll) {
+  const plain = d => JSON.stringify({ ...d, msgs: [] });
+  if (poll && S && !data.msgs.length && plain(data) === plain(S)) return;    // nothing new: don't redraw under the mouse
+  if (poll) ui.guideMsg = "";                   // about a step before this change
   const found = S && S.error && !data.error;    // the game was just found: go to the start screen
+  if (data.error && !(S && S.error)) {           // the game is gone: nothing about its mods stays open
+    closeDialog();
+    for (const id of ["presets", "updnotes", "xmore"]) $(id).hidden = true;
+  }
+  if (data.guide.locked) ui.homeReady = null;
+  const unlocked = S && S.guide.locked && !data.guide.locked;
   S = data;
   if (data.msgs && data.msgs.length) ui.msg = data.msgs.join("  ·  ");
   render();
-  if (found) { ui.hcur = presetNow(); openHome(); }
+  if (S.error) return;
+  if (found || unlocked) ui.hcur = presetNow();
+  if (found) openHome();
+  else if (unlocked) renderHome();
 }
 setInterval(() => api("ping", {}), 20000);
+// the guide waits for something outside this window, like a download in Steam
+setInterval(() => { if (S && (S.error || S.guide.back) && !document.hidden && $("busy").hidden) api("state"); }, 3000);
 // keeps the server alive while this window exists (reconnects by itself)
 if (window.EventSource) new EventSource("/api/live?t=" + encodeURIComponent(TOKEN));
 addEventListener("pagehide", () => navigator.sendBeacon("/api/bye?t=" + encodeURIComponent(TOKEN)));
-addEventListener("focus", () => { if (!fieldBusy() || S.error && $("dirin").value === $("dirin").defaultValue) api("state"); });
+addEventListener("focus", () => { if (!fieldBusy()) api("state"); });
 
 // ---------------------------------------------------------------- helpers
 const VIEWS = ["type", "topic", "num"];   // Tab cycles in this order
@@ -669,16 +700,17 @@ function renderFooter() {
 
 function renderError() {
   const box = $("dirin"), typed = box && box.value !== box.defaultValue && box.value !== S.dir ? box.value : "";
-  $("list").innerHTML = "";
-  $("count").textContent = "";
-  $("keys").innerHTML = "";
-  $("detail").innerHTML = `<div class="d-title">Dead Cells v1.0 for Windows wasn't found</div>`
-    + `<div class="needsline" style="white-space:pre-line">${esc(S.error)}</div>`
-    + (S.copies.length ? `<div class="copies" style="margin-top:14px">Other Dead Cells copies on this PC:${copyRows()}</div>` : "")
-    + `<div class="txt" style="padding:0;margin-top:14px">Is it in another folder? Paste the folder that contains <b>deadcells.exe</b> and <b>res.pak</b> (Dead Cells v1.0, GOG or Steam). Easiest is to put the mod manager files in that folder.</div>`
+  const cursor = box && box === document.activeElement && [box.selectionStart, box.selectionEnd];
+  showHome(true);
+  $("hbody").innerHTML = `<h1>DEAD CELLS MOD PACK</h1><div class="sub">The steps tick themselves off. You can leave this window open.</div>` + guideBox()
+    + (S.guide.back ? "" : (S.copies.length ? `<div class="copies">Other Dead Cells copies on this PC:${copyRows()}</div>` : "")
+    + `<div class="txt" style="padding:0">Is Dead Cells v1.0 in another folder? Paste the folder that contains <b>deadcells.exe</b> and <b>res.pak</b>.</div>`
     + `<input class="ename" id="dirin" style="color:var(--text);margin-top:12px" value="${esc(S.dir || "")}" spellcheck="false">`
-    + `<div class="editrow"><button class="btn go" id="dirgo">Use this folder</button></div>`;
+    + `<div class="editrow"><button class="btn go" id="dirgo">Use this folder</button></div>`
+    + (S.typo ? `<div class="needsline">${esc(S.typo)}</div>` : ""));
+  if (S.guide.back) return;
   if (typed) $("dirin").value = typed;
+  if (cursor) { $("dirin").focus(); $("dirin").setSelectionRange(...cursor); }
   $("dirgo").onclick = () => api("setdir", { path: $("dirin").value });
   $("dirin").onkeydown = e => { if (e.key === "Enter") $("dirgo").click(); };
 }
@@ -969,6 +1001,25 @@ function homeBroken() {
     + S.broken.map(b => `<div>#${b.num} ${esc(S.names[b.num])}: ${why[b.status]}</div>`).join("")
     + (S.backup ? `<div class="hmore"><button class="btn go" data-h="repair">Repair</button>${restoreBtn()}</div>` : "") + `</div>`;
 }
+// the checklist; its steps come from deadcells_guide.py
+function guideBox() {
+  const G = S.guide, sign = { done: "✔", bad: "!" };
+  return `<div class="guide"><h2>${G.back ? "Back to a newer version of Dead Cells" : "Setup guide"}</h2>`
+    + G.steps.map((s, i) => `<div class="gstep ${s.state}"><div class="gi">${sign[s.state] || i + 1}</div><div class="gc"><div class="gt">${esc(s.title)}</div>`
+      + (s.text ? `<div class="gx">${fmt(s.text)}</div>` : "")
+      + (s.buttons.length ? `<div class="editrow">${s.buttons.map((b, j) => `<button class="btn${j ? "" : " go"}" data-g="${i}.${j}">${esc(b[2])}</button>`).join("")}</div>` : "")
+      + `</div></div>`).join("")
+    + (ui.guideMsg ? `<div class="gmsg">${esc(ui.guideMsg)}</div>` : "")
+    + (G.back ? `<div class="hmore"><button class="btn" data-h="setup">← Back to the setup guide</button></div>` : "") + `</div>`;
+}
+function guideButton(at) {
+  const [i, j] = at.split("."), [action, body] = S.guide.steps[i].buttons[j];
+  const go = () => { ui.msg = ui.guideMsg = ""; api(action, body).then(() => { ui.guideMsg = ui.msg; render(); }); };
+  if (action === "restore") confirmBox(`Put back the original game files? This turns every mod off. Close the game first.\n\n${RESTORE_NOTE}`, go);
+  else if (action === "saves/skip") confirmBox("Go on without a copy? v1.0 or Steam Cloud can overwrite these saves, and then they are gone.", go);
+  else go();
+}
+function goBack(on) { ui.homeReady = null; ui.guideMsg = ""; api("guide/back", { on }); }
 // other Dead Cells copies on this PC: they don't get the mods, so say which one does
 const copyOpen = {};        // folder -> is its "How to fix" open
 function copyRows() {
@@ -978,7 +1029,7 @@ function copyRows() {
       + `<div class="fix">${esc(c.problem)}\n<span class="path">${esc(c.dir)}</span></div></details>`
     : `<div><b>${esc(c.platform)} copy: not the one in use</b> <button class="btn" data-copy="${esc(c.dir)}">Use this copy</button> <span class="path">${esc(c.dir)}</span></div>`).join("");
 }
-const presetNow = () => Math.max(0, homeItems().findIndex(it => presetInUse(it.p)));
+const presetNow = () => S.guide.show ? 0 : Math.max(0, homeItems().findIndex(it => presetInUse(it.p)));
 function homeCopies() {
   if (!S.copies.length) return "";
   return `<div class="copies">You have more than one Dead Cells. <b>The mods go into your ${esc(S.platform)} copy</b>, so start that one. <span class="path">${esc(S.dir)}</span>${copyRows()}`
@@ -1264,6 +1315,7 @@ function drawHome() {
       + (ok && !off ? homeExtras().filter(x => isOn(x.num)).map(x => `<div>${fmt(x.ready)}</div>`).join("") : "")
       + (ok && /^Repaired:|  ·  Repaired:/.test(ui.msg) ? `<div>Leftovers of an older version were cleaned up with the backup of your original game files.</div>` : "")
       + homeBroken()
+      + (S.guide.restart ? `<div class="needsline">The game is running. Close it and start it again, else it keeps the old mods.</div>` : "")
       + `<ol>${steps.map(t => `<li>${fmt(t)}</li>`).join("")}</ol>`
       + (off ? "" : `<div class="note">${fmt(H.ready_note)}</div>`)
       + `</div>` + (ok && !off ? homeNews() : "")
@@ -1272,8 +1324,12 @@ function drawHome() {
     return;
   }
   ui.hcur = Math.max(0, Math.min(ui.hcur, items.length - 1));
+  if (S.guide.locked && !ed) {
+    $("hbody").innerHTML = `<h1>${esc(H.title)}</h1><div class="sub"></div>` + guideBox();
+    return;
+  }
   h = (ed ? "" : `<button class="btn hnotes" data-h="updnotes">Patch notes <span class="cap">n</span></button>`)
-    + `<h1>${ht("title", H.title)}</h1><div class="sub">${ht("subtitle", H.subtitle)}</div>${homeBroken()}${ed ? "" : homeCopies() + homeNews()}<div class="cards">`
+    + `<h1>${ht("title", H.title)}</h1><div class="sub">${ht("subtitle", H.subtitle)}</div>${homeBroken()}${ed ? "" : (S.guide.show || ui.guide ? guideBox() : "") + homeCopies() + homeNews()}<div class="cards">`
     + items.map((it, i) => {
         const use = presetInUse(it.p), at = it.ci === undefined ? null : `cards.${it.ci}.`;
         const badge = ed && at ? ht(at + "badge", it.badge, "badge-ed") : it.badge ? `<span class="badge">${esc(it.badge)}</span>` : "";
@@ -1300,7 +1356,9 @@ function drawHome() {
       + `<div class="edl">When No mods is picked ${ht("vanilla_done", H.vanilla_done)}</div>`
       + `<div class="note">Changes save when you click away or press Enter. **word** makes a word bold. Esc undoes.</div></div>`;
   }
-  h += `<div class="hmore"><button class="btn" data-h="list">Choose single mods</button><button class="btn" data-h="more">More presets</button>${S.broken.length ? "" : restoreBtn()}${edBtn}</div>`
+  h += `<div class="hmore"><button class="btn" data-h="list">Choose single mods</button><button class="btn" data-h="more">More presets</button>${S.broken.length ? "" : restoreBtn()}`
+    + (S.guide.show ? "" : `<button class="btn" data-h="guide">${ui.guide ? "Hide the setup guide" : "Setup guide"}</button>`)
+    + `<button class="btn" data-h="goback">Go back to a newer version</button>${edBtn}</div>`
     + `<div class="keys hkeys" id="hkeys"></div>`;
   $("hbody").innerHTML = h;
   $("hbody").querySelectorAll("textarea.hed").forEach(grow);
@@ -1312,8 +1370,12 @@ function drawHome() {
   if (el && ui.hseen !== ui.hcur) el.scrollIntoView({ block: "nearest" });
   ui.hseen = ui.hcur;
 }
-function openHome() { commitEdits(); closePresets(); ui.homeReady = null; if (S.news) ui.hseen = ui.hcur; $("home").hidden = false; renderHome(); }
-function closeHome() { ui.homeEdit = false; $("home").hidden = true; $("list").focus(); render(); }
+function showHome(on) {
+  $("home").hidden = !on;
+  for (const el of document.querySelectorAll("header, main, footer")) el.inert = on;     // Tab can't reach what is behind it
+}
+function openHome() { commitEdits(); closePresets(); ui.homeReady = null; if (S.news) ui.hseen = ui.hcur; showHome(true); renderHome(); }
+function closeHome() { ui.homeEdit = false; showHome(false); $("list").focus(); render(); }
 async function applyHome() {
   if (homeEditing()) return;
   const it = homeItems()[ui.hcur];
@@ -1351,8 +1413,10 @@ $("xmore").addEventListener("click", e => {
   }
 });
 $("hbody").addEventListener("click", e => {
+  const g = e.target.closest("[data-g]");
+  if (g) return guideButton(g.dataset.g);
   const b = e.target.closest("[data-h]");
-  if (b) return act({ back: "hback", list: "hlist", more: "hmore", edit: "hedit", names: "hnames", restore: "hrestore", repair: "hrepair", upd: "hupd", updnotes: "unopen", updlater: "hupdlater", newall: "hnewall", newdone: "hnewdone", reset: "hreset" }[b.dataset.h]);
+  if (b) return act({ back: "hback", list: "hlist", more: "hmore", edit: "hedit", names: "hnames", restore: "hrestore", repair: "hrepair", upd: "hupd", updnotes: "unopen", updlater: "hupdlater", newall: "hnewall", newdone: "hnewdone", reset: "hreset", guide: "hguide", goback: "hgoback", setup: "hsetup" }[b.dataset.h]);
   if (homeEditing()) return;                    // editing: clicks only place the cursor
   const xm = e.target.closest("[data-xmore]");
   if (xm) { e.stopPropagation(); return openXMore(+xm.dataset.xmore); }
@@ -1455,6 +1519,9 @@ function act(k) {
     case "hupdlater": ui.updHide = true; return renderHome();
     case "hnewall": if (S.news && !S.news.renumbered) { ui.msg = ""; api("toggle", { nums: S.news.main.filter(n => !isOn(n)), force: true }); } return;
     case "hnewdone": if (S.news) { ui.msg = ""; api("newmods/done", {}); } return;
+    case "hguide": ui.guide = !ui.guide; ui.guideMsg = ""; renderHome(); return ui.guide && $("home").scrollTo(0, 0);
+    case "hgoback": goBack(true); return $("home").scrollTo(0, 0);
+    case "hsetup": return goBack(false);
     case "hreset": return resetPreset(ui.statusPreset);
     case "preset": { const p = S.presets[ui.pcur]; if (p.skipped.length) resetPreset(p); return; }
     case "hedit": if (!S.editor) return; ui.homeEdit = !ui.homeEdit; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); return renderHome();
@@ -1507,6 +1574,7 @@ const KEYS = {
   noteFind: { Escape: "unclose" },
   more:     { Escape: "xmclose", Backspace: "xmclose", q: "xmclose" },
   ready:    { ...HOME_ENDS, Escape: "hback", Backspace: "hback", Enter: "hback", n: "unopen" },
+  locked:   { q: "quit", n: "unopen" },              // the setup guide's open step comes first
   homeEdit: { ...HOME_ENDS, Escape: "hedit" },
   home:     { ...HOME_ENDS, Escape: "hlist", ArrowDown: "hdown", j: "hdown", ArrowUp: "hup", k: "hup", Enter: "happly", " ": "happly",
               r: "hextra", l: "hextra2", 5: "hextra3", u: "hupd", n: "unopen" },
@@ -1521,7 +1589,7 @@ function pressKey(screen, e) {
 }
 document.addEventListener("keydown", e => {
   if (!$("busy").hidden) return e.preventDefault();
-  if (!S || S.error) return;
+  if (!S || S.error && !ui.dialog) return;
   const inField = e.target.matches("input, textarea, select");
   if (ui.dialog) {
     if (e.key === "Escape") { e.preventDefault(); return act("dno"); }
@@ -1532,8 +1600,8 @@ document.addEventListener("keydown", e => {
   if (!inField && S.editor && (isUndoKey(e) || isRedoKey(e))) { e.preventDefault(); return undoEdit(isRedoKey(e)); }
   if (!$("updnotes").hidden) return pressKey(inField ? "noteFind" : "notes", e);
   if (!$("xmore").hidden) return pressKey("more", e);
-  if ((e.key === "Enter" || e.key === " ") && e.target.closest(".copies")) return;      // the button itself, not the preset
-  if (!$("home").hidden) return pressKey(homeEditing() ? "homeEdit" : ui.homeReady ? "ready" : "home", e);
+  if ((e.key === "Enter" || e.key === " ") && e.target.closest(".copies, .guide, .hmore")) return;      // the button itself, not the preset
+  if (!$("home").hidden) return pressKey(homeEditing() ? "homeEdit" : S.guide.locked ? "locked" : ui.homeReady ? "ready" : "home", e);
   if (!$("presets").hidden) return pressKey("presets", e);
   // secret: Ctrl+Shift+H shows / hides the parked (hidden) mods
   if (e.ctrlKey && e.shiftKey && !e.altKey && (e.key === "H" || e.key === "h")) { e.preventDefault(); return api("hidden", {}); }
