@@ -16,13 +16,14 @@ In vanilla, attacking an enemy delays their hitbox randomly between 0.0-0.1s, **
 ### You can now cancel an attack at ***any*** time into a shield or a roll.
 In vanilla, weapons have a very small amount of time at the end of their attacks where you can't act. It's only a few frames, so you can't predict it; you have to play safer to compensate.
 
-### Massive Rally buff.
+### Massive Rally buff. *(orange bar after taking damage)*
+
 The Rally merge window has been extended from 0.6s to 0.8s to significantly more often allow multihit attacks to extend your window, instead of erasing the previous bar.
 
-Also: The Rally bar ticks down at 8% of your max HP/s. It's always been like that. For every single version in Dead Cells history. But the wikis and guides have gotten that wrong for literal years for something that takes like... about a minute to fact check.\
+Some trivia: The Rally bar ticks down at 8% of your max HP/s. It's always been like that. For every single version in Dead Cells history. But the wikis and guides have gotten that wrong for literal years for something that takes like... about a minute to fact check.\
 (They say the Rally bar ticks down at 30%/s when it's 8%/s)
 
-### OSP now has multi-hit protection.
+### OSP (one-shot-protection) now has multi-hit protection.
 Taking a second hit while in the Rally merge window still activates OSP even while below 25% HP.\
 (e.g. 80% > 19% > 1%, and your Rally bar still is ticking down from 80%)
 
@@ -98,7 +99,7 @@ It opens File Explorer where your saves are.
 
 On Steam:
 
-1. Right-click Dead Cells in your library and open **Properties > Betas**.
+1. Right-click Dead Cells in your library and open **Properties > Game Versions & Betas**.
 2. Pick **v1.0** in the list and wait for the download (about 440 MB).
 3. **Linux / Steam Deck only:** also open **Properties > Compatibility**, tick
    **Force the use of a specific Steam Play compatibility tool** and pick a Proton
@@ -136,4 +137,4 @@ The manager checks for updates each time you start it. If a new version is avail
 - YOLO rarely doesn't lock itself when you activate it (and frees up itself to allow you to pick another mutation). I have trouble reproducing it, so it's not a major issue.
 
 ## Small disclaimer:
-Much of the coding of this pack was assisted by AI. Hundreds of hours of design and playtesting has gone into this pack, so don't worry about bugs.
+Much of the coding of this pack was assisted by AI, but hundreds of hours of design and playtesting has gone into it. Found a bug? Please report it!
