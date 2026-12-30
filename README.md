@@ -13,8 +13,8 @@ So much has changed, and modern v3.5 just didn't click with me like v1.0. This p
 ### Fixed enemy attack hitboxes
 In vanilla, attacking an enemy delays their hitbox randomly between 0.0-0.1s, **but doesn't delay the animation**; leading to unfair phantom hits. In this pack, that's completely fixed. (Still a thing in modern by the way.)
 
-### You can now cancel an attack at ***any*** time into a shield or a roll.
-In vanilla, weapons have a very small amount of time at the end of their attacks where you can't act. It's only a few frames, so you can't predict it; you have to play safer to compensate.
+### You can now cancel an attack at ***any*** time into a shield or a roll. (no more weapon end lag)
+In vanilla, weapons have a very small amount of time at the end of their attacks where you can't act (end lag, also called recovery frames). It's only a few frames, so you can't predict it; you have to play safer to compensate.
 
 ### Massive Rally buff. *(orange bar after taking damage)*
 
