@@ -1,14 +1,14 @@
 # All mods
 
-174 mods, sorted by type. Click a mod to see what it changes.
+185 mods, sorted by type. Click a mod to see what it changes.
 
-- [Bug Fixes](#fixes) (10)
+- [Bug Fixes](#fixes) (11)
 - [Bug Fixes + Balance](#fixbal) (12)
-- [Quality of Life](#qol) (27)
-- [QoL + Balance](#qolbal) (16)
-- [Gameplay Tweaks](#tweaks) (80)
-- [Major Changes & Reworks](#changes) (22)
-- [Cheats](#cheats) (4)
+- [Quality of Life](#qol) (31)
+- [QoL + Balance](#qolbal) (17)
+- [Gameplay Tweaks](#tweaks) (83)
+- [Major Changes & Reworks](#changes) (23)
+- [Cheats](#cheats) (5)
 - [Extras](#extras) (3)
 
 <a id="fixes"></a>
@@ -25,7 +25,19 @@ Repairs something broken in vanilla. Doesn't change balance.
 
 **With the mod**
 
-The number on the card includes every '+X% damage inflicted' line on the item. Damage dealt doesn't change.
+The number and the '+X% damage' line on the card include every '+X% damage inflicted' affix on the item. Damage dealt doesn't change.
+
+</details>
+
+<details><summary><b>Combo Counts Once</b> (#202)</summary>
+
+**Before**
+
+If your Brutality changes while Combo is active, the next kill creates a duplicate Combo buff (showing 2 on the overhead icon) without adding extra damage.
+
+**With the mod**
+
+Kills now replace the existing Combo buff instead of stacking a duplicate.
 
 </details>
 
@@ -61,11 +73,11 @@ Reloading restores the Malaise count you had when the game saved.
 
 **Before**
 
-When a scroll doesn't fit in the room picked for it, the game drops it, so a biome can have fewer scrolls than it should.
+If a scroll fails to fit in its assigned room, the game discards it, leaving the biome short a scroll.
 
 **With the mod**
 
-The game picks another place until the scroll fits (up to 100 tries), as in v1.2.
+Retries placement in other rooms until the scroll fits (up to 100 attempts), matching v1.2.
 
 </details>
 
@@ -175,11 +187,19 @@ Tapping Assault Shield can dash you past an enemy before contact registers, lett
 
 Every frame the Assault Shield dash touches an enemy, it zeroes their velocity. Charging attacks that only deal damage while moving (like Conjunctivius tentacle sweeps) turn off on contact, leaving you stuck on them with no parry.
 
+At very high speed (like many Velocity stacks) the dash can jump right past an enemy without hitting them.
+
+Each enemy the dash hits makes it 30% shorter, and its parry window too.
+
 **With the mod**
 
 Attacks from behind also hit the shield during an Assault Shield dash, so dashing through a swinging enemy still parries. This makes dashing through enemies that can't be pushed more lenient.
 
 The Assault Shield dash no longer zeroes out charging enemies' movement, so parrying them works properly.
+
+The dash hits and pushes every enemy on its way, no matter how fast you are.
+
+Hitting enemies no longer shortens the dash or its parry window. It still slows you down.
 
 </details>
 
@@ -259,9 +279,10 @@ Your Rally bar stays intact and scales proportionally with your new max HP.
 
 **Before**
 
-Any damage (including DoT ticks) randomly delays an enemy's active attack hitbox by 0.0-0.1s without slowing the animation, causing phantom hits after the swing ends.
+Any damage (including DoT ticks) randomly delays an enemy's active attack hitbox by 0.0-0.1s without slowing the animation, causing phantom hits after the swing ends. 
+(Still an issue in modern v3.5! Though, DoT doesn't delay it anymore.)
 
-Parrying a stun-immune boss like Hand of the King still fires a 0s stun reaction, snapping him to idle before his next swing. (Still an issue in modern v3.5! Though, DoT doesn't delay it anymore.)
+Parrying a stun-immune boss like Hand of the King still fires a 0s stun reaction, snapping him to idle before his next swing.
 
 **With the mod**
 
@@ -347,6 +368,18 @@ Removes that grab cooldown after Spider Rune wall jumps. Ladder jumps keep it.
 
 </details>
 
+<details><summary><b>Jump Right After Being Pulled Up</b> (#203)</summary>
+
+**Before**
+
+Pressing jump during a platform snap-up or ledge mantle is dropped instead of queued. Jumping late during a low-ledge hop consumes your double jump. After a snap-up, subsequent snap-ups are locked out for 0.5s, and a double jump ending inside a platform leaves you hanging briefly before snapping up.
+
+**With the mod**
+
+Buffers jump inputs during platform snap-ups and mantling so you jump the instant you finish. Jumping during a low-ledge hop preserves your double jump, jumping or double jumping clears the snap-up cooldown immediately, and double jumps ending inside a platform snap up without delay.
+
+</details>
+
 <details><summary><b>Rebindable Homunculus Rune</b> (#112)</summary>
 
 **Before**
@@ -363,11 +396,11 @@ Adds a Homunculus Rune binding row (keyboard and gamepad) under Heal in the Cont
 
 **Before**
 
-Holding down crouches you even while you hold left or right, so you stop.
+Holding Down forces a crouch and stops you even while holding Left or Right.
 
 **With the mod**
 
-You keep running while you hold down and a direction. Down on its own still crouches.
+Holding Down with Left or Right lets you keep running. Holding Down alone still crouches.
 
 </details>
 
@@ -467,7 +500,7 @@ Once you buy a Legendary Forge level, it always applies with no way to turn off 
 
 **With the mod**
 
-Turn levels on or off with Activate (default R) in Progress > Legendary Forge, from the Pause menu or the Scribe. Only before you leave the starting area; after that they're locked for the run.
+Turn levels on or off with Activate (default R) in Progress > Legendary Forge, from the Pause menu or the Scribe. Only before you leave the starting area; after that they're locked for the run. You can still invest cells in a level that is off.
 
 Changing one restarts Prisoners' Quarters with new loot, like changing Boss Cells does.
 
@@ -510,6 +543,18 @@ Shops can only be restocked twice.
 **With the mod**
 
 Raises the restock limit to 60 at the same gold cost per restock.
+
+</details>
+
+<details><summary><b>Hold Activate Early to Recycle</b> (#209)</summary>
+
+**Before**
+
+Pre-holding Activate before an item lands only recycles it faster with strict timing; holding too early stalls the bar at full, and holds started inside menus are ignored.
+
+**With the mod**
+
+Tracks the Activate hold from the moment it's pressed (including inside menus). Once you're in range, the item recycles immediately if you've held long enough (capped at one item per press).
 
 </details>
 
@@ -587,6 +632,18 @@ Cells from broken glass tubes fly to you from any distance so you can keep movin
 
 </details>
 
+<details><summary><b>Lanterns on the Map</b> (#204)</summary>
+
+**Before**
+
+Forgotten Sepulcher's lanterns aren't shown on the map.
+
+**With the mod**
+
+Marks lanterns in explored areas with a dedicated map icon, which disappears once a lantern burns out.
+
+</details>
+
 <details><summary><b>Starting Items Don't Repeat From Last Run</b> (#41)</summary>
 
 **Before**
@@ -618,6 +675,10 @@ Scrolls 2.4x faster, and Left/Right jump to the previous/next section.
 Adds a Progress button to the Pause menu so you can check it anytime during a run.
 
 Shows your Legendary Forge levels under Upgrades. With "Turn Legendary Forge +/++/S Off for a Run" on, you can turn them on or off there at the start of a run.
+
+The Biomes page is now a map of the run. It shows where each biome leads, how often you visited it and the route of your current run. Exits you never took show as ???.
+
+The Monsters page shows the blueprints each enemy can still drop for you, and lists those enemies first.
 
 **Needs** Hide Twitch Mode From Title Menu (#143)
 
@@ -663,13 +724,25 @@ Automatically opens the pause menu when the game loses focus (whenever manual pa
 
 **Before**
 
-The save select screen doesn't show how long you have played.
+The save select screen doesn't display playtime.
 
 **With the mod**
 
-Every save shows its playtime. Time spent paused doesn't count.
+Displays total playtime on each save slot (paused time excluded).
 
-The game never kept track of it, so it counts from when you turn this on.
+Because the game didn't track playtime before, counting starts once this mod is enabled.
+
+</details>
+
+<details><summary><b>Better Mouse in Menus</b> (#205)</summary>
+
+**Before**
+
+The scroll menu ignores mouse input, hovering over Legendary Forge upgrades doesn't select them, and the Minor Forge snaps focus back to the cursor when navigating with the keyboard.
+
+**With the mod**
+
+Enables mouse selection on the scroll menu and hover selection in the Legendary Forge, and only updates menu focus when the mouse actually moves. Can be disabled for all menus under Options > Gameplay.
 
 </details>
 
@@ -747,7 +820,7 @@ The thrown Homunculus head only checks for enemies to bite every 0.1s, letting i
 
 **With the mod**
 
-Tap to throw your head while keeping full body control (it returns on landing or after 1s unless it latches onto an enemy). Hold (\~0.5s) to steer like vanilla with no freeze frames. Rolling or using a shield while steering calls the head back instantly, gives you control again, and still goes through. You can't attack while steering, but you can pause.
+Tap to throw your head while keeping full body control (it returns on landing or after 0.8s unless it latches onto an enemy). You can't throw it during a roll. Hold (\~0.5s) to steer like vanilla with no freeze frames. Rolling or using a shield while steering calls the head back instantly, gives you control again, and still goes through. You can't attack while steering, but you can pause. A thrown head sticks to the wall it hits, even without holding a direction.
 
 Checks for enemies on every physics frame (30 times a second) from the moment it leaves your body.
 
@@ -811,6 +884,18 @@ Shield taps buffer for 0.3s and fire as soon as you're able to act, including co
 
 </details>
 
+<details><summary><b>Parry During Invisible Iframes</b> (#211)</summary>
+
+**Before**
+
+During invisible iframes (such as after an OSP stun), attacks pass straight through you and can't be parried.
+
+**With the mod**
+
+Shields now parry normally during invisible iframes, while unparried attacks still deal no damage.
+
+</details>
+
 <details><summary><b>OSP Invisible Iframes (Stun + 0.8s) &amp; Multi-Hit Trigger</b> (#14)</summary>
 
 **Before**
@@ -853,11 +938,11 @@ Adds +2 HP on revive so you always land strictly above 25% HP, readies OSP immed
 
 **Before**
 
-Falling into a pit of spikes can stun you long enough for the same spikes to hit you again.
+Falling into a spike pit can leave you in landing stun long enough to take a second hit from the same spikes.
 
 **With the mod**
 
-Getting hit by spikes cancels the stun from a long fall.
+Taking a spike hit immediately cancels hard-landing stun.
 
 </details>
 
@@ -919,11 +1004,23 @@ Wait 0.5s instead of 0.7s. The 0.65s drop-off / timeout lock and all other wall 
 
 **Before**
 
-After jumping or dropping off a wall, you briefly can't cling to that side again, even if you double jump.
+Jumping or dropping off a wall puts a brief re-cling cooldown on that side, even if you double jump.
 
 **With the mod**
 
-A double jump lets you cling to the wall again right away.
+Double jumping resets the wall-cling cooldown immediately.
+
+</details>
+
+<details><summary><b>Slam Through Ram Rune Floors</b> (#218)</summary>
+
+**Before**
+
+Downward smashing a Ram Rune floor stops your momentum on impact, pausing briefly before you fall through.
+
+**With the mod**
+
+Breaks through the floor without stopping, keeping full downward-smash momentum until you hit solid ground.
 
 </details>
 
@@ -1266,6 +1363,30 @@ Doubles the hitbox of parried Inquisitor bolts (including Parry Shield's extra p
 
 </details>
 
+<details><summary><b>Dash During Assault Shield Dash</b> (#217)</summary>
+
+**Before**
+
+You have to wait for an Assault Shield dash to finish before you can start another one.
+
+**With the mod**
+
+Lets you start a new dash mid-dash once the cooldown is up, matching how regular shields can chain parries.
+
+</details>
+
+<details><summary><b>Assault Shield Dashes Through Doors</b> (#222)</summary>
+
+**Before**
+
+Breaking a door with an Assault Shield dash pushes you back and cuts your speed by more than half.
+
+**With the mod**
+
+Smashes straight through doors at full speed. Hitting enemies still slows the dash as usual.
+
+</details>
+
 <details><summary><b>Trap Armor Amulet Affix (Replaces Invisibility)</b> (#40)</summary>
 
 **Before**
@@ -1356,7 +1477,7 @@ Cursed-chest items list +20% damage taken, which the game never actually applies
 
 **With the mod**
 
-Each cursed-chest item multiplies its own damage (including DoT) by 1.4x and all damage you take by 1.4x. Tonic and Vampirism only get the damage taken.
+Each cursed-chest item deals +40% damage (including DoT), added to its other +X% damage affixes, and multiplies all damage you take by 1.4x. Items without a +X% damage line of their own (Cudgel, Ice Bow, Tonic...) only get the damage taken.
 
 **Needs** Hide Twitch Mode From Title Menu (#143)
 
@@ -1426,6 +1547,18 @@ Increases its pickup range to 7 tiles to match cells.
 
 </details>
 
+<details><summary><b>Kill Speed Lasts Longer While the Timer Is Paused</b> (#201)</summary>
+
+**Before**
+
+The kill-streak speed buff drains at normal speed even while the run timer is paused.
+
+**With the mod**
+
+Drains at half speed wherever the run timer is paused (shops, passages, treasure rooms, etc.).
+
+</details>
+
 <details><summary><b>Tainted Flask Lasts 3x Longer</b> (#62)</summary>
 
 **Before**
@@ -1478,11 +1611,11 @@ Dead Inside grants +35% max HP.
 
 **Before**
 
-Boss Cells raise the level of the gear you find, which adds damage, but damage mutations get nothing.
+Higher Boss Cells raise dropped gear levels (increasing weapon damage), while damage mutations don't scale with them.
 
 **With the mod**
 
-Damage mutations get the same boost as the gear dropped in your area, so they keep up with your weapons as on 0 BC.
+Damage mutations now receive the same Boss Cell scaling bonus as gear dropped in the current biome, keeping pace with weapons like on 0 BC.
 
 </details>
 
@@ -1629,20 +1762,6 @@ In 4 BC, all eligible food has a 75% chance to be infected (except the food shop
 **With the mod**
 
 In 4 BC, outside of shops, small food has a 50% chance to be infected, while large food is always infected.
-
-</details>
-
-<details><summary><b>Half Darkness Build-Up Below Zero Light</b> (#144)</summary>
-
-**Before**
-
-When darkness starts damaging you, it continues ticking down into negative.
-
-**With the mod**
-
-When darkness starts damaging you, it ticks down at half speed to allow kills to save you.
-
-**Needs** Sepulcher Darkness Rework (#12)
 
 </details>
 
@@ -1800,6 +1919,18 @@ Her spike barrage is ready immediately when she returns from a tentacle wave. Th
 
 </details>
 
+<details><summary><b>Masker Smoke Clears Faster</b> (#206)</summary>
+
+**Before**
+
+A Masker's smoke lingers for \~5s after it dies, and Maskers often spawn close enough for their smoke clouds to overlap.
+
+**With the mod**
+
+Smoke clears 3x faster after a Masker dies, and Maskers are spaced apart during generation so their smoke clouds don't overlap (where room layout allows).
+
+</details>
+
 <details><summary><b>Over-Limit Scrolls Raise Enemy HP or Damage, Not Both</b> (#66)</summary>
 
 **Before**
@@ -1838,20 +1969,6 @@ Reduces both to 6-8 scrolls (still the richest routes on average). Both timed do
 
 </details>
 
-<details><summary><b>Cheaper Legendary Forge ++ and S (2500 / 5000 Cells)</b> (#23)</summary>
-
-**Before**
-
-Forge upgrades cost 1000 (+), 3500 (++), and 8000 (S) cells to fill.
-
-**With the mod**
-
-The ++ bar costs 2500 cells (-29%) and S costs 5000 cells (-37.5%). The + bar stays at 1000.
-
-Already-invested cells carry over, and any excess counts as a full bar.
-
-</details>
-
 <details><summary><b>Food &amp; Flask Shop Pricing</b> (#33)</summary>
 
 **Before**
@@ -1864,7 +1981,7 @@ Food shops charge full price on every Boss Cell level.
 
 Base prices are now 1200 for small food, 3500 for large food, and 5000 for Flask Recharges (before the shop level multiplier).
 
-Food costs 1/3 price at 0 BC, 1/2 price at 1 BC, and full price from 2 BC onward.
+Food costs 1/5 price at 0 BC, 1/3 price at 1 BC, 3/4 price at 2 BC, and full price from 3 BC onward.
 
 </details>
 
@@ -1908,7 +2025,7 @@ Bosses drop blueprints in a fixed order.
 Reorders the drop lists.
 
 - Conjunctivius drops Recovery, Gastronomy, Counterattack, Cursed Sword, Tonic.
-- Time Keeper drops Vengeance, Emergency Triage, Velocity, Tainted Flask, Ice Crossbow, Ice Shard.
+- Time Keeper drops Velocity, Emergency Triage, Vengeance, Tainted Flask, Ice Crossbow, Ice Shard.
 
 </details>
 
@@ -1962,15 +2079,15 @@ All three rooms use the stomp flower, and the original flower now sits on a low 
 
 </details>
 
-<details><summary><b>Castle Doors Take Gardener's Keys</b> (#174)</summary>
+<details><summary><b>Ramparts Crypt Route at 1 BC</b> (#223)</summary>
 
 **Before**
 
-The three locked doors in High Peak Castle require Moonflower Keys, earned by carrying each Gardener's Key to hidden rooms in Ramparts, Graveyard, and Forgotten Sepulcher.
+The door from the Ramparts to the Insufferable Crypt needs 3 Boss Stem Cells.
 
 **With the mod**
 
-The three Castle doors now open directly with Gardener's Keys from Promenade of the Condemned, and the hidden Moonflower Key rooms are removed.
+It only needs 1 Boss Stem Cell, but it lies under a floor that the Ram Rune breaks.
 
 </details>
 
@@ -2235,9 +2352,9 @@ Darkness starts hurting after 12s without light, and each kill clears 11% of bui
 
 **With the mod**
 
-Sepulcher darkness starts at 1% max HP/s and climbs smoothly by 1% every 5s in the dark (2% at 5s, 3% at 10s, etc.), and no longer affects your Rally bar.
+Sepulcher darkness starts at 0.1% max HP/s, climbs fast at first and then levels off (3.1% at 2s, 6.1% at 5s, 9.1% at 10s, never above 18.1%), and no longer affects your Rally bar. While it doesn't hurt you, it goes back down at the same speed.
 
-Darkness starts hurting after 10s, and each kill clears 25% of built-up darkness.
+Darkness starts hurting after 10s. Each kill clears 25% of built-up darkness, which always stops the damage for about 2.5s.
 
 </details>
 
@@ -2249,6 +2366,7 @@ TENTACLES
 - 3 waves at 90% HP (3 tentacles), 63% (4 + sweeps), and 31% (5 + sweeps).
 - Each tentacle kill levels up survivors (capped at level 3, boss damage doesn't level them) with speed x2 / x3, stun resist 0.4 / 0.6, +1 HP tier per level, recovery x0.75 / x0.5, and sweep CD x0.5 / x0.
 - Sweeps sink near-instantly on contact with their stab still ready, often causing an instant stab.
+- A stab can come from behind you, where your shield doesn't block it.
 - Parrying a sweep doesn't stop or stun it.
 
 SPIKE BARRAGE
@@ -2265,6 +2383,7 @@ TENTACLES
 - The camera zooms out to 0.8 during tentacle waves (was locked at 1.0) and tracks the farthest tentacle instead of only you.
 - Sweeps put that tentacle's stab on a 2s cooldown on hit or parry.
 - Parrying a sweep stops and stuns the tentacle like a parried stab.
+- A tentacle goes for its stab in front of you, walking on under you if it has to, so a shield held while standing still parries it.
 - Sweeps show a '!' and pause 0.32s underground before emerging if you are within 10 tiles.
 - Tentacle damage +5: stab 5 -> 10, sweep 8 -> 13.
 
@@ -2289,7 +2408,7 @@ On bosses (and Conjunctivius tentacles), extra damage from +damage affixes is cu
 
 **With the mod**
 
-On bosses, +damage affixes give a third of their bonus on top of the capped hit, ignoring the cap (+100% = +33% more damage). Never less than vanilla.
+On bosses, +100% and +300% damage affixes ignore the cap completely (x2 and x4 damage), since they also raise the damage you take. Other +damage affixes give half of their bonus (+80% = +40%). Never less than vanilla.
 
 </details>
 
@@ -2331,11 +2450,39 @@ Replaces it with Clearance Tag, which makes one random item in every non-food sh
 
 </details>
 
+<details><summary><b>Castle Doors Take Gardener's Keys</b> (#174)</summary>
+
+**Before**
+
+The three locked doors in High Peak Castle require Moonflower Keys, earned by carrying each Gardener's Key to hidden rooms in Ramparts, Graveyard, and Forgotten Sepulcher.
+
+**With the mod**
+
+The three Castle doors now open directly with Gardener's Keys from Promenade of the Condemned, and the hidden Moonflower Key rooms are removed.
+
+</details>
+
 <a id="cheats"></a>
 
 ## Cheats
 
 Skips normal progression.
+
+<details><summary><b>Choose Your Starting Weapons</b> (#212)</summary>
+
+**Before**
+
+The starting gear in Prisoners' Quarters rolls randomly.
+
+**With the mod**
+
+On the Scribe's Weapons page (also accessible via Pause > Progress), use the scroll keys to highlight an unlocked weapon and press Activate to lock it in for the start of every run. You can set one melee weapon, one ranged weapon, and one shield; press Activate again to reset a slot to random.
+
+Changing a slot before leaving the starting area restarts Prisoners' Quarters with the new gear; changing it later takes effect on the next run.
+
+**Needs** Better Scribe Menu (#126)
+
+</details>
 
 <details><summary><b>Conjunctivius All Blueprints Drop (First Kill)</b> (#21)</summary>
 
@@ -2430,6 +2577,12 @@ Nothing indicates how many Scrolls of Power are still left in the current biome.
 **With the mod**
 
 Adds a second line to the scroll menu title reading "Scrolls left in this biome: 2/4" (counting pedestals plus scrolls held or dropped by enemies, with the scroll you're picking already subtracted). Timed-door scrolls aren't counted, and "(+timed door)" appears while one is still available.
+
+The line turns green when you have them all.
+
+The count also shows above your head for a few seconds after you pick, so you can't miss it when you confirm quickly.
+
+The equipment menu always shows the count at the top right, next to a scroll icon. Biomes without scrolls show nothing there.
 
 </details>
 
