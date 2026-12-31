@@ -4,9 +4,9 @@
 
 - [Bug Fixes](#fixes) (9)
 - [Bug Fixes + Balance](#fixbal) (10)
-- [Quality of Life](#qol) (26)
+- [Quality of Life](#qol) (27)
 - [QoL + Balance](#qolbal) (14)
-- [Gameplay Tweaks](#tweaks) (79)
+- [Gameplay Tweaks](#tweaks) (78)
 - [Major Changes & Reworks](#changes) (23)
 - [Cheats](#cheats) (5)
 - [Extras](#extras) (3)
@@ -384,8 +384,6 @@ Fire Blast displays its burn DPS along with enemy and ground burn durations, sca
 
 Poison, bleed, and burn affixes display single-stack DPS for that item and your current stats, e.g. "Poisons the enemy (14 DPS)". A "+" indicates the damage scales up against tougher enemies.
 
-**Needs** +Damage Affixes Boost Damage over Time (#97), Half Damage Taken Penalty on Skills &amp; Shields (#121)
-
 </details>
 
 <details><summary><b>Low-HP Warnings at 25%, Synced with OSP (Health Bar Flash, Blood &amp; Injured Run)</b> (#4)</summary>
@@ -577,6 +575,18 @@ Pressing a direction again within 0.2s of the last move is ignored in menus.
 **With the mod**
 
 Every press moves the cursor immediately so mashing works. Holding a direction still repeats like before.
+
+</details>
+
+<details><summary><b>Early Restarts Don't Count as Runs</b> (#154)</summary>
+
+**Before**
+
+Restarting before you leave the first room of Prisoners' Quarters still counts as a run in your stats.
+
+**With the mod**
+
+A run only counts once you leave the first room of Prisoners' Quarters, the moment your Boss Cells are locked in.
 
 </details>
 
@@ -1233,7 +1243,7 @@ Parrying a Caster orb with the Parry Shield spawns 4 extra blue reflected orbs m
 
 </details>
 
-<details><summary><b>Parried Inquisitor Bolt Fixes</b> (#151)</summary>
+<details><summary><b>Parried Inquisitor Bolt Tweaks</b> (#151)</summary>
 
 **Before**
 
@@ -1922,18 +1932,6 @@ The door from the Ramparts to the Insufferable Crypt needs 3 Boss Stem Cells.
 **With the mod**
 
 It only needs 1 Boss Stem Cell, but it lies under a floor that the Ram Rune breaks.
-
-</details>
-
-<details><summary><b>Early Restarts Don't Count as Runs</b> (#154)</summary>
-
-**Before**
-
-Restarting before you leave the first room of Prisoners' Quarters still counts as a run in your stats.
-
-**With the mod**
-
-A run only counts once you leave the first room of Prisoners' Quarters, the moment your Boss Cells are locked in.
 
 </details>
 
