@@ -52,7 +52,7 @@ CONFIG_PATH = os.path.join(HERE, "dc_mod_gui.json")
 DEFAULT_PORT = 8377
 
 # ---- updates ---------------------------------------------------------
-PACK_VERSION = "0.13.2"         # release tag = "v" + this (dc-make-release.py reads it)
+PACK_VERSION = "0.14.0"         # release tag = "v" + this (dc-make-release.py reads it)
 UPDATE_REPO = "lava-kitty/deadcells-mod-manager"
 # Ed25519 public key of the pack author. An update is only installed when its
 # signature checks out with this key, so a hacked GitHub account or download
@@ -830,7 +830,7 @@ class App:
         presets, pid = M.all_presets(), cfg.get("preset_in", {}).get(os.path.realpath(self.mgr.game_dir))
         if pid:
             fits = [pr for pr in presets if pr["id"] == pid]
-        else:       # picked before 0.13.2, which didn't store it: everything they knew and didn't turn off is on
+        else:       # picked before 0.14.0, which didn't store it: everything they knew and didn't turn off is on
             extras = {x["num"] for x in M.HOME_SCREEN["toggles"]}
             if any(M.preset_closure(pr["mods"]) - extras == on - extras for pr in presets if not pr["builtin"]):
                 return None
