@@ -1741,7 +1741,7 @@ def _restart(a, starters):
 """Part of mod #126: the pause menu's Progress button (added by the mod's byte regions) is only there once you have met the Scribe,
 and carries the game's own pulsing "new" tag (the Collector's) until you have opened it from the pause menu once (saved as a story counter)."""
 
-COUNTER, AT_MENU, AT_OPTIONS = 'openedProgress', 3, 2          # where the button sits in botMenu and in options
+OPENED, AT_MENU, AT_OPTIONS = 'openedProgress', 3, 2          # where the button sits in botMenu and in options
 
 
 def add_scribe_button(c, funcs):
@@ -1786,7 +1786,7 @@ def blink(f, tag):
 
 
 def _open(a, open_stats):
-    f = a.func('openProgress', ['ui.Pause'], 'void'); set_opened(f, COUNTER)
+    f = a.func('openProgress', ['ui.Pause'], 'void'); set_opened(f, OPENED)
     tag = f.glob('progressTag'); f.op('JNull', tag, 'open'); f.call('h2d.Sprite.remove', tag)
     f.op('SetGlobal', a.gl['progressTag'], f.null('h2d.Bitmap')); f.label('open')     # or pulseProgressTag looks for its parent
     f.op('Call1', f.reg('void'), open_stats, 0)      # the helper that opens the Scribe's screen
@@ -1800,7 +1800,7 @@ def _menu(a, make_pause):
     f.op('JSGt', scribe_met(a, f), f.int(0), 'met')
     f.call('h2d.Sprite.remove', text); options = f.get(0, 'options'); o = f.reg('dynamic'); f.op('GetArray', o, f.get(options, 'array'), f.int(AT_OPTIONS))
     f.call('hl.types.ArrayObj.remove', options, o); f.call('ui.Pause.onResize', 0); f.ret()
-    f.label('met'); f.op('JTrue', was_opened(f, COUNTER), 'out')
+    f.label('met'); f.op('JTrue', was_opened(f, OPENED), 'out')
     f.op('SetGlobal', a.gl['progressTag'], new_tag(a, f, text))
     f.label('out'); f.ret(); f.end()
 
@@ -2530,7 +2530,7 @@ def add_save_names(c, funcs):
     a.new_field(SCREEN, 'typeEvent', a.arg(STAGE + '.addEventTarget', 1)); a.new_field(SCREEN, 'titleUntil', a.type((6,))); a.new_field(SCREEN, 'renameHint', 'ui.ControlLabel')
     a.new_field(WINDOW, 'nameLabel', 'ui.Text'); a.new_field(WINDOW, 'nameStart', 'String'); a.new_field(WINDOW, 'saveName', 'String')
     add_key_pressed(a, 'namePressed'); add_key_pressed(a, 'nameHeld', 'padIsDown', 'isDown'); add_key_pressed(a, 'namePadPressed', lists=('pad', 'padAlt'))
-    _files(a); _show(a); _typing(a); _update(a); _hint(a)
+    _files(a); _show(a); _typing(a); _update(a); _rename_hint(a)
     funcs.update(a.new)
 
 
@@ -2624,7 +2624,7 @@ def _update(a):
     w = a.edit(SCREEN + '.select'); v = Fn(a, w); v.op('JFalse', v.get(0, 'typing'), 'go'); v.op('JEq', 1, v.get(0, 'curSaveId'), 'go'); v.ret(); v.label('go'); splice(w, 0, v.linked())
 
 
-def _hint(a):
+def _rename_hint(a):
     w = a.edit('ui.$SaveChoice.__constructor__()'); i, = a.find(w, ('EnumAlloc',)); shown = next(o[2] for o in w.ops[i:] if o[0] == O['InstanceClosure'])
     v = Fn(a, w); hint = v.key_hint([ACTIVATE], 'Rename'); v.set(0, 'renameHint', hint); v.call('h2d.Flow.addChildAt', v.get(0, 'fControlLabel'), hint, v.int(3)); splice(w, i, v.linked())
     # there for the same saves as Delete and Copy
@@ -2868,7 +2868,7 @@ def add_crypt_route(c, funcs):
 """Mod #219: after dropping through a platform the hero falls through every platform below it too, as long as Down and Jump both stay
 held. Its region in deadcells_mods.py only says that the mod is on."""
 
-JUMP, DOWN, PAD_DOWN = 0, 12, 13      # the game's numbers for the two actions and for Down on the D-pad
+JUMP, DROP_DOWN, PAD_DOWN = 0, 12, 13      # the game's numbers for the two actions and for Down on the D-pad
 
 
 def add_keep_dropping(c, funcs):
@@ -2877,7 +2877,7 @@ def add_keep_dropping(c, funcs):
 
     # Down: the key or button, the D-pad, or the left stick
     f = a.func('downHeld', ['tool.ControllerAccess'], 'bool'); yes = f.bool(1); control = f.get(0, 'parent')
-    f.op('JTrue', f.call('keyHeld', 0, f.int(DOWN)), 'yes'); f.op('JFalse', f.get(control, 'allowDPAD'), 'stick')
+    f.op('JTrue', f.call('keyHeld', 0, f.int(DROP_DOWN)), 'yes'); f.op('JFalse', f.get(control, 'allowDPAD'), 'stick')
     f.op('JTrue', f.call('tool.Controller.padIsDown', control, f.int(PAD_DOWN)), 'yes'); f.label('stick')
     pad = f.get(control, 'gc'); f.op('JNull', pad, 'no'); device = f.get(pad, 'device'); f.op('JNull', device, 'no')
     axis = f.reg('int'); f.op('GetMem', axis, f.get(f.get(f.glob('mt.heaps.$GamePad'), 'MAPPING'), 'bytes'), f.int(21 * 4)); values = f.get(device, 'values')
@@ -7562,7 +7562,7 @@ MOD_CHANGES = {
     "dot_damage_and_rally_rework": "Darkness damage now climbs fast at first and then levels off: only 0.1% of your max HP per second at the start, 3.1% after 2s, 6.1% after 5s, 9.1% after 10s, never above 18.1%. A kill always stops it for about 2.5s, but it goes on almost where it was: it only goes down as fast as it went up.",
     "cheaper_food_flask": "Food is cheaper on low difficulties: 1/5 price at 0 BC (was 1/3), 1/3 at 1 BC (was 1/2) and 3/4 at 2 BC (was full).",
     "collector_auto_handover": "Blueprints are still handed in on arrival, and the Collector's menu now plays the hand-in animation for them.",
-    "survivor_rune": "The rune's text is shorter, so it no longer breaks oddly in the pickup window.",
+    "survivor_rune": "Fixed: versions 0.13.0 and 0.13.1 forgot the rune and gave it to you for opening Progress instead. If you had it before 0.13.0, you have it again. If you first found it in those two versions, pick it up once more in the Prisoners' Quarters.",
     "homunculus_free": "The \"Hold to leave body\" tip now stays until you hold the key. A tap no longer hides it. A tapped head comes back after 0.8s instead of 1s. A thrown head now sticks to walls without holding a direction. You can't throw it during a roll any more.",
     "scrolls_left_line": "The line turns green when you have every scroll of the biome. The count also shows above your head after you pick, and always at the top right of the equipment menu.",
     "shop_swap_prompt": "An item put in the slot you picked no longer shows in the other slot too.",
