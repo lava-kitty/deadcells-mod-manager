@@ -52,7 +52,7 @@ CONFIG_PATH = os.path.join(HERE, "dc_mod_gui.json")
 DEFAULT_PORT = 8377
 
 # ---- updates ---------------------------------------------------------
-PACK_VERSION = "0.13.0"         # release tag = "v" + this (dc-make-release.py reads it)
+PACK_VERSION = "0.13.1"         # release tag = "v" + this (dc-make-release.py reads it)
 UPDATE_REPO = "lava-kitty/deadcells-mod-manager"
 # Ed25519 public key of the pack author. An update is only installed when its
 # signature checks out with this key, so a hacked GitHub account or download

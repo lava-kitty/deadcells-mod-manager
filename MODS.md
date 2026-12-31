@@ -676,7 +676,7 @@ Adds a Progress button to the Pause menu so you can check it anytime during a ru
 
 Shows your Legendary Forge levels under Upgrades. With "Turn Legendary Forge +/++/S Off for a Run" on, you can turn them on or off there at the start of a run.
 
-The Biomes page is now a map of the run. It shows where each biome leads, how often you visited it and the route of your current run. Exits you never took show as ???.
+The Biomes page is now a map of the run. It shows where each biome leads, how often you visited it and the route of your current run. Exits you never took show as ???. Press Activate (R) on the map screen to see it there, and again to go back.
 
 The Monsters page shows the blueprints each enemy can still drop for you, and lists those enemies first.
 
@@ -2168,7 +2168,7 @@ Item DR stacks multiplicatively with no 75% cap, so a 20% DR item always cuts yo
 
 </details>
 
-<details><summary><b>Velocity Unlimited Speed Scaling (+1.5% per Kill Beyond 8)</b> (#17)</summary>
+<details><summary><b>Velocity Unlimited Speed Scaling (+1% per Kill Beyond 8)</b> (#17)</summary>
 
 **Before**
 
@@ -2176,7 +2176,7 @@ The kill-streak speed buff caps at 8 kills (+13.5% run speed at 4 kills, +27% at
 
 **With the mod**
 
-With Velocity equipped, each kill past 8 adds another +1.5% run speed with no cap while the combo lasts. Wall climbing (10/3x the run bonus) and ladders/chains (8/3x) scale up with the stacks too.
+With Velocity equipped, each kill past 8 adds another +1% run speed with no cap while the combo lasts. Wall climbing (10/3x the run bonus) and ladders/chains (8/3x) scale up with the stacks too.
 
 Minions (corpse flies, worms, spawnlings, elite helpers) don't count. (Velocity still sucks, but it's hella fun.)
 
@@ -2408,7 +2408,7 @@ On bosses (and Conjunctivius tentacles), extra damage from +damage affixes is cu
 
 **With the mod**
 
-On bosses, +100% and +300% damage affixes ignore the cap completely (x2 and x4 damage), since they also raise the damage you take. Other +damage affixes give half of their bonus (+80% = +40%). Never less than vanilla.
+On bosses, +100%, +300% and cursed (+40%) damage affixes ignore the cap completely (x2, x4 and x1.4 damage), since they also raise the damage you take. Other +damage affixes give half of their bonus (+80% = +40%). Never less than vanilla.
 
 </details>
 
