@@ -1,10 +1,10 @@
 # All mods
 
-185 mods, sorted by type. Click a mod to see what it changes.
+187 mods, sorted by type. Click a mod to see what it changes.
 
 - [Bug Fixes](#fixes) (11)
 - [Bug Fixes + Balance](#fixbal) (12)
-- [Quality of Life](#qol) (31)
+- [Quality of Life](#qol) (33)
 - [QoL + Balance](#qolbal) (17)
 - [Gameplay Tweaks](#tweaks) (83)
 - [Major Changes & Reworks](#changes) (23)
@@ -157,7 +157,7 @@ Transitioning between areas briefly freezes the game while it heavily compresses
 
 **With the mod**
 
-Uses lighter compression for the save file and minimap image, significantly shortening the freeze. Save files are slightly larger and still work without this mod.
+Uses lighter compression for the save file and minimap image, shortening the compression time from \~285 ms to \~23 ms. Save files are about 40 KB larger and still work without this mod.
 
 </details>
 
@@ -743,6 +743,34 @@ The scroll menu ignores mouse input, hovering over Legendary Forge upgrades does
 **With the mod**
 
 Enables mouse selection on the scroll menu and hover selection in the Legendary Forge, and only updates menu focus when the mouse actually moves. Can be disabled for all menus under Options > Gameplay.
+
+</details>
+
+<details><summary><b>Unlimited Save Slots</b> (#225)</summary>
+
+**Before**
+
+The save select screen always has 7 slots.
+
+**With the mod**
+
+Shows all your saves plus one empty slot. Using the empty slot adds a new one.
+
+A deleted save leaves its slot empty. With this mod off, saves past slot 7 are hidden, not deleted.
+
+</details>
+
+<details><summary><b>Rename Saves</b> (#226)</summary>
+
+**Before**
+
+Saves only have a number.
+
+**With the mod**
+
+Press Activate (R) on the save select screen to give a save a name. It shows next to the slot number, and a copied save keeps it.
+
+Typing needs a keyboard.
 
 </details>
 
