@@ -79,6 +79,10 @@ Spoiler free; the menu only tells you about missing upgrades & blueprints once y
 
 *Scribe screen on a brand new save, with only a Zombie killed.*
 
+<img width="3342" height="1794" alt="2026-12-31_11-11" src="https://github.com/user-attachments/assets/d14350e9-f263-4e19-b747-3add56e575bf" />
+
+*New biome routing map; access it with the Scribe or pressing R in the map screen.*
+
 **OSP is now a transparent game mechanic, and now you need to unlock it.** No spoilers...!\
 (You get it early, all you need is the Vine Rune.)
 
