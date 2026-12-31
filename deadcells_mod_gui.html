@@ -1250,12 +1250,14 @@ function homeNews() {
   if (!N) return "";
   const off = N.main.filter(n => !isOn(n)), rest = N.mods.length - N.main.length, changed = Object.keys(N.changed);
   const count = (l, what) => l.length ? [`${l.length} ${what} mod${l.length === 1 ? "" : "s"}`] : [];
+  const mine = N.preset && N.mods.some(isOn) && S.presets.find(p => p.id === N.preset), card = S.home.cards.find(c => c.preset === N.preset);
   const row = (n, text) => { const m = S.mods[n];
     return `<div class="xrow${isOn(n) ? " on" : ""}" data-x="${n}" title="${esc(m.after)}"><span class="tg"></span><div class="xt">`
       + `<div class="xn">${esc(m.name)} <span class="k-${m.kind}">${esc(m.tag)}</span></div><div class="xd">${esc(text)}</div></div></div>`; };
   return `<div class="ready upd news"><h2>${[...count(N.mods, "new"), ...count(changed, "changed")].join(", ")}</h2>`
     + (N.renumbered ? `<div><b>First turn on your preset once more.</b> The older version may have switched on some wrong mods. That turns the new ones on too, and you can switch them off here.</div>`
-                    : `<div>Click a mod to turn it on or off. Your other mods stay as they are.</div>`)
+                    : (mine ? `<div><b>The new mods in your preset "${esc((card || mine).name)}" are already on.</b> Mods you turned off stay off.</div>` : "")
+                      + `<div>Click a mod to turn it on or off. Your other mods stay as they are.</div>`)
     + `<div class="rows">` + N.mods.map(n => row(n, S.mods[n].after)).join("")
     + (changed.length ? `<h3>Changed mods</h3>` + changed.map(n => row(n, N.changed[n])).join("") : "") + `</div>`
     + `<div class="hmore">` + (off.length && !N.renumbered ? `<button class="btn go" data-h="newall">Turn on all new mods${rest ? " (no cheats or extras)" : ""} <span class="cap g">t</span></button>` : "")

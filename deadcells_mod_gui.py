@@ -565,6 +565,7 @@ class Updater:
             return self._fail(f"Update failed, the old version was put back: {e}")
         self.html = old_html
         self.installed, self.available, self.error = self.available["version"], None, ""
+        app.new_mods_on()
         self._report_installed(before["on"])
 
     def _report_installed(self, on):
@@ -708,6 +709,7 @@ class App:
             self.msgs.append(f"Could not create backups: {e}")
         if remember:
             config_set(game_dir=mgr.game_dir)
+        self.new_mods_on()
         return True
 
     # ---- staying in sync with the files on disk -----------------------
@@ -795,6 +797,7 @@ class App:
     # ---- the player's own choices (kept by mod id in the settings file) ----
     # turned_off = mods switched off by hand: built-in presets leave them off
     # known_mods = mods the player has seen: the others are "new" on the start screen
+    # preset_in = the preset picked last, by game folder: its new mods are turned on after an update
     # known_changes = the MOD_CHANGES texts the player has seen, by mod id
     # renumbered = came from 0.10.0 or older, whose updater can turn on wrong mods
     @staticmethod
@@ -819,7 +822,33 @@ class App:
         mods = M.preset_closure(full - self.turned_off(st)) if pr["builtin"] else full
         return mods, sorted(full - mods)
 
-    def new_mods(self):
+    def chosen_preset(self, st):
+        """The built-in preset this copy is on, also with mods added or turned off by hand since (None = the player's own choice)."""
+        cfg = config_load()
+        known = {M.num_of(i) for i in cfg.get("known_mods", [])}
+        on = {n for n, s in st.items() if s == "ON"}
+        presets, pid = M.all_presets(), cfg.get("preset_in", {}).get(os.path.realpath(self.mgr.game_dir))
+        if pid:
+            fits = [pr for pr in presets if pr["id"] == pid]
+        else:       # picked before 0.13.2, which didn't store it: everything they knew and didn't turn off is on
+            extras = {x["num"] for x in M.HOME_SCREEN["toggles"]}
+            if any(M.preset_closure(pr["mods"]) - extras == on - extras for pr in presets if not pr["builtin"]):
+                return None
+            fits = [pr for pr in presets if self.preset_mods(pr, st)[0] & known <= on]
+        # with most of it turned off again it is no longer that preset
+        mostly_on = lambda mods: len(mods & on) * 2 > len(mods)
+        return max((pr for pr in fits if pr["builtin"] and mostly_on(M.preset_closure(pr["mods"]) & known)),
+                   key=lambda pr: len(pr["mods"]), default=None)
+
+    def new_mods_on(self):
+        """Turn on the new mods of the preset in use, except those turned off by hand."""
+        st = self.statuses()
+        new = self.new_mods(st)
+        if new and new["preset"]:
+            mods = self.preset_mods(M.find_preset(new["preset"]), st)[0]
+            self.toggle([n for n in new["mods"] if n in mods and st[n] != "ON"], True)
+
+    def new_mods(self, st):
         """What the start screen's box of new and changed mods shows (None = nothing)."""
         cfg = config_load()
         known = {M.num_of(i) for i in cfg.get("known_mods", [])}
@@ -831,11 +860,14 @@ class App:
         changed = {n: text for n, text in changed.items() if n not in set(new) | set(M.HIDDEN_MODS)}
         if not new and not changed:
             return None
-        return {"mods": new, "main": [n for n in new if n in preset], "changed": changed, "renumbered": cfg.get("renumbered", False)}
+        renumbered = cfg.get("renumbered", False)
+        mine = None if renumbered else self.chosen_preset(st)       # renumbered: wrong mods may be on
+        return {"mods": new, "main": [n for n in new if n in preset], "changed": changed, "renumbered": renumbered, "preset": mine and mine["id"]}
 
     def new_mods_done(self):
         """Close the box. New mods left off stay off, unless no choice was made yet (no mods on, or a preset is still to be picked)."""
-        new, st = self.new_mods(), self.statuses()
+        st = self.statuses()
+        new = self.new_mods(st)
         if new and not new["renumbered"] and "ON" in st.values():
             self.remember_off(n for n in new["mods"] if st[n] != "ON")
         config_set(renumbered=False, known_mods=[p["id"] for p in M.PATCHES if p["num"] not in M.HIDDEN_MODS], known_changes=M.MOD_CHANGES)
@@ -941,7 +973,7 @@ class App:
         mods = {}
         for p in M.PATCHES:
             n = p["num"]
-            if n in M.HIDDEN_MODS and not self.show_hidden:
+            if n in M.AUTOMATIC or n in M.HIDDEN_MODS and not self.show_hidden:
                 continue
             kind = M.KINDS_BY_ID[M.MOD_KIND[n]]
             grp = M.GROUP_OF[n]
@@ -952,8 +984,8 @@ class App:
                 "status": st[n], "target": M.patch_target(p),
                 "kind": kind["id"], "tag": kind["tag"], "kindName": kind["name"],
                 "group": grp["id"], "groupName": grp["name"], "short": grp.get("short", grp["name"]),
-                "requires": M.REQUIRES.get(n, []),
-                "missing": [r for r in M.REQUIRES.get(n, []) if st[r] != "ON"],
+                "requires": [r for r in M.REQUIRES.get(n, []) if r not in M.AUTOMATIC],
+                "missing": [r for r in M.REQUIRES.get(n, []) if st[r] != "ON" and r not in M.AUTOMATIC],
                 "hidden": n in M.HIDDEN_MODS, "builtIn": n in M.BUILT_IN,
                 "params": [{"key": prm["key"], "label": prm.get("label", prm["key"]), "unit": prm.get("unit", ""),
                             "div": prm.get("div", prm["scale"]),
@@ -975,7 +1007,7 @@ class App:
                                 "kind": g.get("kind"), "mods": [n for n in g["mods"] if n in mods]}
                                for g in groups]
         hidden = [{"id": g["id"], "name": g["name"], "desc": g["desc"], "kind": None, "base": g.get("base"), "parts": g.get("parts"),
-                   "mods": [n for n in g["mods"] if n in mods]} for g in M.HIDDEN_GROUPS] if self.show_hidden else []
+                   "mods": [n for n in g["mods"] if n in mods]} for g in M.HIDDEN_GROUPS if g["id"] != "automatic"] if self.show_hidden else []
         return {
             "error": None, "guide": self.guide(self.mgr.game_dir, st), "msgs": msgs, "slots": self.slots, "platform": self.mgr.platform, "dir": self.mgr.game_dir,
             "copies": self.other_copies(self.mgr.game_dir),
@@ -983,9 +1015,9 @@ class App:
             "views": {v: view(gs) + hidden for v, gs in M.VIEW_GROUPS.items()},
             "showHidden": self.show_hidden,
             "kinds": [{"id": k["id"], "name": k["name"], "tag": k["tag"], "desc": k["desc"]} for k in M.KINDS],
-            "groups": [{"id": g["id"], "name": g["name"]} for g in M.GROUPS + M.HIDDEN_GROUPS],
+            "groups": [{"id": g["id"], "name": g["name"]} for g in M.GROUPS + M.HIDDEN_GROUPS if g["id"] != "automatic"],
             "presets": presets,
-            "news": self.new_mods(),
+            "news": self.new_mods(st),
             # mods that need a warning on the start screen (parked ones only when half-applied)
             "broken": [{"num": n, "status": s} for n, s in sorted(st.items())
                        if s == "CONFLICT" or (s == "INCOMPATIBLE" and n not in M.HIDDEN_MODS)],
@@ -1116,6 +1148,7 @@ class App:
         if skipped:
             errs.append(f"{len(skipped)} left off, because you turned off them or a mod they need")
         if self.save():
+            config_set(preset_in={**config_load().get("preset_in", {}), os.path.realpath(self.mgr.game_dir): pr["id"]})
             if pr["id"] != "vanilla":
                 config_set(renumbered=False)
             try:      # re-read the files, so the page shows what is really on disk

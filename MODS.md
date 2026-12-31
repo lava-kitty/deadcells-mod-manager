@@ -1,12 +1,12 @@
 # All mods
 
-187 mods, sorted by type. Click a mod to see what it changes.
+169 mods, sorted by type. Click a mod to see what it changes.
 
-- [Bug Fixes](#fixes) (11)
-- [Bug Fixes + Balance](#fixbal) (12)
-- [Quality of Life](#qol) (33)
-- [QoL + Balance](#qolbal) (17)
-- [Gameplay Tweaks](#tweaks) (83)
+- [Bug Fixes](#fixes) (9)
+- [Bug Fixes + Balance](#fixbal) (10)
+- [Quality of Life](#qol) (26)
+- [QoL + Balance](#qolbal) (14)
+- [Gameplay Tweaks](#tweaks) (79)
 - [Major Changes & Reworks](#changes) (23)
 - [Cheats](#cheats) (5)
 - [Extras](#extras) (3)
@@ -17,15 +17,39 @@
 
 Repairs something broken in vanilla. Doesn't change balance.
 
-<details><summary><b>Item Card Counts +100% Damage</b> (#130)</summary>
+<details><summary><b>Assault Shield Dash No Longer Stops Charging Enemies</b> (#228)</summary>
 
 **Before**
 
-'+100% damage inflicted' is left out of the DPS / damage number on skills and shields. Weapons count it only once, even with two copies.
+Every frame the Assault Shield dash touches an enemy, it zeroes their velocity. Charging attacks that only deal damage while moving (like Conjunctivius tentacle sweeps) turn off on contact, leaving you stuck on them with no parry.
 
 **With the mod**
 
+The Assault Shield dash no longer zeroes out charging enemies' movement, so parrying them works properly.
+
+</details>
+
+<details><summary><b>Accurate Tooltips &amp; Item Cards</b> (#36)</summary>
+
+**Before**
+
+Gastronomy's description says food healing increases by 200%, even though the actual bonus is +100%.
+
+Emergency Triage says flask speed increases by 300%, when it actually increases by 200%.
+
+'+100% damage inflicted' is left out of the DPS / damage number on skills and shields. Weapons count it only once, even with two copies.
+
+Spite Sword says "Inflicts a critical hit if you have recently taken damage", even though it actually triggers during Rally.
+
+**With the mod**
+
+Gastronomy now says 100%. The actual bonus is unchanged.
+
+Emergency Triage now says 200%.
+
 The number and the '+X% damage' line on the card include every '+X% damage inflicted' affix on the item. Damage dealt doesn't change.
+
+Spite Sword says "Inflicts a critical hit while you have recoverable health", for better clarity.
 
 </details>
 
@@ -38,34 +62,6 @@ If your Brutality changes while Combo is active, the next kill creates a duplica
 **With the mod**
 
 Kills now replace the existing Combo buff instead of stacking a duplicate.
-
-</details>
-
-<details><summary><b>Mutation Tooltip Fixes</b> (#36)</summary>
-
-**Before**
-
-Gastronomy's description says food healing increases by 200%, even though the actual bonus is +100%.
-
-Emergency Triage says flask speed increases by 300%, when it actually increases by 200%.
-
-**With the mod**
-
-Gastronomy now says 100%. The actual bonus is unchanged.
-
-Emergency Triage now says 200%.
-
-</details>
-
-<details><summary><b>Malaise Survives Reloading</b> (#95)</summary>
-
-**Before**
-
-Malaise isn't saved, so quitting and reloading resets it to 0/10.
-
-**With the mod**
-
-Reloading restores the Malaise count you had when the game saved.
 
 </details>
 
@@ -105,15 +101,23 @@ Bypasses the online check, generates an offline Daily Challenge run, and disable
 
 </details>
 
-<details><summary><b>Reloading a Save Keeps Your Exact HP</b> (#54)</summary>
+<details><summary><b>Save &amp; Reload Fixes</b> (#54)</summary>
 
 **Before**
 
 Loading a run re-applies scrolls one at a time and rounds HP down at each step, shaving a few HP off every time you reload.
 
+Malaise isn't saved, so quitting and reloading resets it to 0/10.
+
+Transitioning between areas briefly freezes the game while it heavily compresses the save file and minimap image.
+
 **With the mod**
 
 Loading recalculates HP once with all scrolls applied and rounds to the nearest point, keeping your saved HP intact.
+
+Reloading restores the Malaise count you had when the game saved.
+
+Uses lighter compression for the save file and minimap image, shortening the compression time from \~285 ms to \~23 ms. Save files are about 40 KB larger and still work without this mod.
 
 </details>
 
@@ -137,27 +141,15 @@ Restarting from the pause menu adds your carried cells to "Cells lost", the same
 
 </details>
 
-<details><summary><b>Early Restarts Don't Count as Runs</b> (#154)</summary>
+<details><summary><b>Save Screen Copy Button Size</b> (#227)</summary>
 
 **Before**
 
-Restarting before you leave the first room of Prisoners' Quarters still counts as a run in your stats.
+On the save select screen, Copy stays huge or tiny next to the other buttons when the game window changes size.
 
 **With the mod**
 
-A run only counts once you leave the first room of Prisoners' Quarters, the moment your Boss Cells are locked in.
-
-</details>
-
-<details><summary><b>Shorter Freeze When Saving</b> (#175)</summary>
-
-**Before**
-
-Transitioning between areas briefly freezes the game while it heavily compresses the save file and minimap image.
-
-**With the mod**
-
-Uses lighter compression for the save file and minimap image, shortening the compression time from \~285 ms to \~23 ms. Save files are about 40 KB larger and still work without this mod.
+Copy is always as big as the other buttons.
 
 </details>
 
@@ -179,30 +171,6 @@ Parrying a bomb no longer locks your controls, so you can move right away or par
 
 </details>
 
-<details><summary><b>Assault Shield Dash Parry Fixes</b> (#52)</summary>
-
-**Before**
-
-Tapping Assault Shield can dash you past an enemy before contact registers, letting their swing hit your back and miss the parry.
-
-Every frame the Assault Shield dash touches an enemy, it zeroes their velocity. Charging attacks that only deal damage while moving (like Conjunctivius tentacle sweeps) turn off on contact, leaving you stuck on them with no parry.
-
-At very high speed (like many Velocity stacks) the dash can jump right past an enemy without hitting them.
-
-Each enemy the dash hits makes it 30% shorter, and its parry window too.
-
-**With the mod**
-
-Attacks from behind also hit the shield during an Assault Shield dash, so dashing through a swinging enemy still parries. This makes dashing through enemies that can't be pushed more lenient.
-
-The Assault Shield dash no longer zeroes out charging enemies' movement, so parrying them works properly.
-
-The dash hits and pushes every enemy on its way, no matter how fast you are.
-
-Hitting enemies no longer shortens the dash or its parry window. It still slows you down.
-
-</details>
-
 <details><summary><b>Rampart Parry Forcefield Always Lasts 3s</b> (#78)</summary>
 
 **Before**
@@ -212,18 +180,6 @@ Rampart's parry forcefield shrinks after 5 parries on the same enemy and drops t
 **With the mod**
 
 Rampart's parry forcefield always lasts the full 3s, matching modern Dead Cells.
-
-</details>
-
-<details><summary><b>Parried Inquisitor Bolts Go Through Walls</b> (#151)</summary>
-
-**Before**
-
-Parrying a wall-piercing projectile (like an Inquisitor bolt) stops it on walls instead of letting it keep passing through.
-
-**With the mod**
-
-Parried projectiles keep their ability to pass through walls, including the extra bolts spawned by the Parry Shield. They don't reflect towards the enemy, unlike modern.
 
 </details>
 
@@ -270,8 +226,6 @@ Taking a hit right after a parry starts a normal Rally bar. Hits on an active Ra
 The Rally bar pauses during cutscenes and resumes draining once you regain control.
 
 Your Rally bar stays intact and scales proportionally with your new max HP.
-
-**Needs** Hide Twitch Mode From Title Menu (#143)
 
 </details>
 
@@ -368,18 +322,6 @@ Removes that grab cooldown after Spider Rune wall jumps. Ladder jumps keep it.
 
 </details>
 
-<details><summary><b>Jump Right After Being Pulled Up</b> (#203)</summary>
-
-**Before**
-
-Pressing jump during a platform snap-up or ledge mantle is dropped instead of queued. Jumping late during a low-ledge hop consumes your double jump. After a snap-up, subsequent snap-ups are locked out for 0.5s, and a double jump ending inside a platform leaves you hanging briefly before snapping up.
-
-**With the mod**
-
-Buffers jump inputs during platform snap-ups and mantling so you jump the instant you finish. Jumping during a low-ledge hop preserves your double jump, jumping or double jumping clears the snap-up cooldown immediately, and double jumps ending inside a platform snap up without delay.
-
-</details>
-
 <details><summary><b>Rebindable Homunculus Rune</b> (#112)</summary>
 
 **Before**
@@ -404,30 +346,6 @@ Holding Down with Left or Right lets you keep running. Holding Down alone still 
 
 </details>
 
-<details><summary><b>Spite Sword Tooltip Clarity</b> (#152)</summary>
-
-**Before**
-
-Spite Sword says "Inflicts a critical hit if you have recently taken damage", even though it actually triggers during Rally.
-
-**With the mod**
-
-Spite Sword says "Inflicts a critical hit while you have recoverable health", for better clarity.
-
-</details>
-
-<details><summary><b>Fire Blast Shows Its Burn DPS</b> (#182)</summary>
-
-**Before**
-
-Fire Blast only says "Burns enemies and the ground nearby" with no damage or duration numbers.
-
-**With the mod**
-
-Displays its burn DPS along with enemy and ground burn durations, scaling with your scrolls.
-
-</details>
-
 <details><summary><b>Hunter's Grenade Blueprint Target Icon</b> (#137)</summary>
 
 **Before**
@@ -437,8 +355,6 @@ Nothing marks which enemies can still drop a blueprint for Hunter's Grenade.
 **With the mod**
 
 While carrying Hunter's Grenade, a blue orb floats above every enemy that still has an unowned blueprint.
-
-**Needs** Hide Twitch Mode From Title Menu (#143)
 
 </details>
 
@@ -454,15 +370,19 @@ Gives Parry Shield the same blue arc and parry sound as other shields.
 
 </details>
 
-<details><summary><b>Affixes Show Poison, Bleed &amp; Burn DPS</b> (#188)</summary>
+<details><summary><b>Items Show Burn, Poison &amp; Bleed DPS</b> (#182)</summary>
 
 **Before**
+
+Fire Blast only says "Burns enemies and the ground nearby" with no damage or duration numbers.
 
 Poison, bleed, and burn affixes don't show how much damage they deal.
 
 **With the mod**
 
-Displays single-stack DPS for that item and your current stats, e.g. "Poisons the enemy (14 DPS)". A "+" indicates the damage scales up against tougher enemies.
+Fire Blast displays its burn DPS along with enemy and ground burn durations, scaling with your scrolls.
+
+Poison, bleed, and burn affixes display single-stack DPS for that item and your current stats, e.g. "Poisons the enemy (14 DPS)". A "+" indicates the damage scales up against tougher enemies.
 
 **Needs** +Damage Affixes Boost Damage over Time (#97), Half Damage Taken Penalty on Skills &amp; Shields (#121)
 
@@ -510,15 +430,19 @@ If you disable this mod while a level is off, it stays off until you re-enable t
 
 </details>
 
-<details><summary><b>Hold Activate to Sell on Item Altars</b> (#26)</summary>
+<details><summary><b>Better Hold to Recycle &amp; Sell</b> (#26)</summary>
 
 **Before**
 
 On "pick one, the others vanish" altars, you have to pick an item up, drop it, and then hold Activate to sell it.
 
+Pre-holding Activate before an item lands only recycles it faster with strict timing; holding too early stalls the bar at full, and holds started inside menus are ignored.
+
 **With the mod**
 
 Hold Activate directly on the altar to sell the item right away, just like regular drops.
+
+Tracks the Activate hold from the moment it's pressed (including inside menus). Once you're in range, the item recycles immediately if you've held long enough (capped at one item per press).
 
 </details>
 
@@ -531,30 +455,6 @@ Buying gear at a shop or picking from a "take only 1" altar automatically fills 
 **With the mod**
 
 Always opens the swap screen at shops and altars so you don't accidentally buy or pick up an item you didn't want.
-
-</details>
-
-<details><summary><b>Unlimited Shop Restocks (Cap Raised to 60)</b> (#132)</summary>
-
-**Before**
-
-Shops can only be restocked twice.
-
-**With the mod**
-
-Raises the restock limit to 60 at the same gold cost per restock.
-
-</details>
-
-<details><summary><b>Hold Activate Early to Recycle</b> (#209)</summary>
-
-**Before**
-
-Pre-holding Activate before an item lands only recycles it faster with strict timing; holding too early stalls the bar at full, and holds started inside menus are ignored.
-
-**With the mod**
-
-Tracks the Activate hold from the moment it's pressed (including inside menus). Once you're in range, the item recycles immediately if you've held long enough (capped at one item per press).
 
 </details>
 
@@ -579,8 +479,6 @@ Blueprints are only handed in when you talk to the Collector.
 **With the mod**
 
 Carried blueprints are turned in automatically as soon as you enter the Collector's passage.
-
-**Needs** Hide Twitch Mode From Title Menu (#143)
 
 </details>
 
@@ -617,18 +515,6 @@ On the full-screen map, the line connecting you to the selected teleporter disap
 **With the mod**
 
 The teleporter line stays visible at every zoom level on the full-screen map. Room icons and labels still hide when zoomed out.
-
-</details>
-
-<details><summary><b>Cells From Tubes Always Reach You</b> (#177)</summary>
-
-**Before**
-
-Breaking a glass cell tube and walking away freezes the tube and its cells as soon as they go off-screen.
-
-**With the mod**
-
-Cells from broken glass tubes fly to you from any distance so you can keep moving.
 
 </details>
 
@@ -680,8 +566,6 @@ The Biomes page is now a map of the run. It shows where each biome leads, how of
 
 The Monsters page shows the blueprints each enemy can still drop for you, and lists those enemies first.
 
-**Needs** Hide Twitch Mode From Title Menu (#143)
-
 </details>
 
 <details><summary><b>Menus Follow Every Directional Press</b> (#141)</summary>
@@ -693,18 +577,6 @@ Pressing a direction again within 0.2s of the last move is ignored in menus.
 **With the mod**
 
 Every press moves the cursor immediately so mashing works. Holding a direction still repeats like before.
-
-</details>
-
-<details><summary><b>Hide Twitch Mode From Title Menu</b> (#143)</summary>
-
-**Before**
-
-The Play submenu on the title screen shows a Twitch / streaming mode entry.
-
-**With the mod**
-
-Hides that entry, as a lot of these mods hide in the twitch code. (The game would instantly crash if you forced into twitch mode.)
 
 </details>
 
@@ -754,7 +626,7 @@ The save select screen always has 7 slots.
 
 **With the mod**
 
-Shows all your saves plus one empty slot. Using the empty slot adds a new one.
+Shows all your saves plus an empty slot, and never fewer than 3 slots. Using the last empty slot adds a new one.
 
 A deleted save leaves its slot empty. With this mod off, saves past slot 7 are hidden, not deleted.
 
@@ -794,6 +666,8 @@ You gain invisible iframes while mantling, hopping onto a low ledge, or climbing
 
 Invisible iframes no longer block DoT ticks.
 
+Shields still parry during invisible iframes.
+
 </details>
 
 <details><summary><b>Interacting Doesn't Cancel Rolls</b> (#85)</summary>
@@ -808,7 +682,7 @@ Interacting during a roll no longer cancels it.
 
 </details>
 
-<details><summary><b>Missing Roll Input Buffers</b> (#102)</summary>
+<details><summary><b>Missing Input Buffers (Roll, Shield, Jump)</b> (#102)</summary>
 
 **Before**
 
@@ -816,11 +690,21 @@ Pressing roll right after throwing your Homunculus head is ignored instead of qu
 
 Roll inputs queue for 0.3s during most action locks, except stuns where they get dropped.
 
+Tapping your shield while locked in attack recovery, an Assault Shield dash, or a stun does nothing.
+
+Pressing jump during a platform snap-up or ledge mantle is dropped instead of queued. Jumping late during a low-ledge hop consumes your double jump. After a snap-up, subsequent snap-ups are locked out for 0.5s, and a double jump ending inside a platform leaves you hanging briefly before snapping up.
+
 **With the mod**
 
 A roll pressed during the throw is queued for 0.3s and fires as soon as you can move.
 
 Roll inputs now queue for 0.3s during stuns too, firing as soon as the stun ends.
+
+Shield taps buffer for 0.3s and fire as soon as you're able to act, including coming out of stuns (like hitting a Shieldbearer) or chaining Assault Shield dashes.
+
+Buffers jump inputs during platform snap-ups and mantling so you jump the instant you finish. Jumping during a low-ledge hop preserves your double jump, jumping or double jumping clears the snap-up cooldown immediately, and double jumps ending inside a platform snap up without delay.
+
+**Needs** Homunculus Feel (#84)
 
 </details>
 
@@ -852,8 +736,6 @@ Tap to throw your head while keeping full body control (it returns on landing or
 
 Checks for enemies on every physics frame (30 times a second) from the moment it leaves your body.
 
-**Needs** Hide Twitch Mode From Title Menu (#143)
-
 </details>
 
 <details><summary><b>Melee &amp; Bow Recovery Cancel (Roll / Shield)</b> (#2)</summary>
@@ -882,8 +764,6 @@ Arrows count as ammo the instant they start returning (the flight is visual only
 
 Arrows stuck in a boss are refunded immediately when it goes invincible and fly back visually.
 
-**Needs** Hide Twitch Mode From Title Menu (#143)
-
 </details>
 
 <details><summary><b>Long Forcefields Fade Early</b> (#60)</summary>
@@ -898,32 +778,6 @@ Any forcefield lasting 2s or longer visually fades out 0.7s before it ends while
 
 </details>
 
-<details><summary><b>Shield Tap Input Buffer</b> (#111)</summary>
-
-**Before**
-
-Tapping your shield while locked in attack recovery, an Assault Shield dash, or a stun does nothing.
-
-**With the mod**
-
-Shield taps buffer for 0.3s and fire as soon as you're able to act, including coming out of stuns (like hitting a Shieldbearer) or chaining Assault Shield dashes.
-
-**Needs** Homunculus Feel (#84)
-
-</details>
-
-<details><summary><b>Parry During Invisible Iframes</b> (#211)</summary>
-
-**Before**
-
-During invisible iframes (such as after an OSP stun), attacks pass straight through you and can't be parried.
-
-**With the mod**
-
-Shields now parry normally during invisible iframes, while unparried attacks still deal no damage.
-
-</details>
-
 <details><summary><b>OSP Invisible Iframes (Stun + 0.8s) &amp; Multi-Hit Trigger</b> (#14)</summary>
 
 **Before**
@@ -933,6 +787,8 @@ One-Shot Protection gives no iframes, so you can die while still stunned, and mu
 **With the mod**
 
 Triggering OSP clears burn, bleed, and poison, and gives invisible iframes for your stun duration plus 0.8s. Multi-hits landing inside the Rally merge window can no longer bypass OSP.
+
+Shields still parry during invisible iframes.
 
 </details>
 
@@ -986,27 +842,27 @@ They now lock at 3:00.
 
 </details>
 
-<details><summary><b>Cells and Gold Fly Through Walls</b> (#178)</summary>
+<details><summary><b>Better Cell &amp; Gold Pickup</b> (#177)</summary>
 
 **Before**
 
-Cells, Greed Shield gold, and gold from the "Get gold as well as a cell" affix only fly to you with a clear line of sight.
-
-**With the mod**
-
-They now fly through walls and floors like regular gold, at the same pickup range.
-
-</details>
-
-<details><summary><b>Cells Don't Stay Behind</b> (#190)</summary>
-
-**Before**
+Breaking a glass cell tube and walking away freezes the tube and its cells as soon as they go off-screen.
 
 Cells mid-flight freeze when you go through a door and are lost when you exit a biome.
 
+Cells, Greed Shield gold, and gold from the "Get gold as well as a cell" affix only fly to you with a clear line of sight.
+
+That gold also only pulls in from 3 tiles away, compared to 7 tiles for cells and regular gold.
+
 **With the mod**
 
+Cells from broken glass tubes fly to you from any distance so you can keep moving.
+
 Any cells already flying toward you are collected automatically the moment you leave.
+
+Cells and that gold now fly through walls and floors like regular gold.
+
+That gold now has the same 7 tile pickup range as cells.
 
 </details>
 
@@ -1174,24 +1030,6 @@ Fire Grenade no longer gives passive DR and gets standard item-level damage scal
 
 </details>
 
-<details><summary><b>Fire Grenade Burn Affix Fixes</b> (#93)</summary>
-
-**Before**
-
-The "+100% damage dealt, +100% damage taken" affix on Fire Grenade only doubles impact damage and ignores the burn DPS.
-
-"Speed after a kill" on Fire Grenade only triggers if the grenade's impact hit the enemy within the last 5s, missing later burn kills and enemies that walk into the fire.
-
-**With the mod**
-
-The affix now multiplies burn DPS as well (x3 with two copies). Damage taken is unchanged.
-
-Any burn kill now triggers the speed boost while your Fire Grenade has the affix. Impact-hit kills still work like vanilla.
-
-**Needs** Hide Twitch Mode From Title Menu (#143)
-
-</details>
-
 <details><summary><b>Cluster Grenade Nerf</b> (#128)</summary>
 
 **Before**
@@ -1223,8 +1061,6 @@ Your run stays. A used Hunter's Grenade becomes a normal one you can throw right
 
 IF YOU RESTORE THE ORIGINAL GAME
 Same, but a run with a used grenade continues from the start of the biome.
-
-**Needs** Hide Twitch Mode From Title Menu (#143)
 
 </details>
 
@@ -1329,6 +1165,34 @@ Rampart no longer gives passive DR and gets standard item-level damage scaling i
 
 </details>
 
+<details><summary><b>Better Assault Shield Dash</b> (#52)</summary>
+
+**Before**
+
+Tapping Assault Shield can dash you past an enemy before contact registers, letting their swing hit your back and miss the parry.
+
+At very high speed (like many Velocity stacks) the dash can jump right past an enemy without hitting them.
+
+Each enemy the dash hits makes it 30% shorter, and its parry window too.
+
+Breaking a door with an Assault Shield dash pushes you back and cuts your speed by more than half.
+
+You have to wait for an Assault Shield dash to finish before you can start another one.
+
+**With the mod**
+
+Attacks from behind also hit the shield during an Assault Shield dash, so dashing through a swinging enemy still parries. This makes dashing through enemies that can't be pushed more lenient.
+
+The dash hits and pushes every enemy on its way, no matter how fast you are.
+
+Hitting enemies no longer shortens the dash or its parry window. It still slows you down.
+
+The dash smashes straight through doors at full speed. Hitting enemies still slows it as usual.
+
+You can start a new dash mid-dash once the cooldown is up, matching how regular shields can chain parries.
+
+</details>
+
 <details><summary><b>Parries &amp; Downward Smashes Refresh Roll Cooldown</b> (#68)</summary>
 
 **Before**
@@ -1353,65 +1217,35 @@ Raises every shield below 1.5s up to a 1.5s parry stun (Old Wooden, Bloodsucking
 
 </details>
 
-<details><summary><b>Caster Orb Reflect Speed x2</b> (#145)</summary>
+<details><summary><b>Caster Orb Parry Fixes</b> (#145)</summary>
 
 **Before**
 
 After reflecting a Caster's orb, it travels back at 0.5 tiles/tick. An unreflected caster's orb travels at 1.25 tiles/tick.
 
-**With the mod**
-
-Reflected orbs travel back twice as fast, for a total of 1 tile/tick.
-
-</details>
-
-<details><summary><b>Parry Shield Duplicates Caster Orbs</b> (#146)</summary>
-
-**Before**
-
 Parrying a Caster orb with the Parry Shield reflects only 1 orb (unlike normal projectiles, which split into 5).
 
 **With the mod**
+
+Reflected orbs travel back twice as fast, for a total of 1 tile/tick.
 
 Parrying a Caster orb with the Parry Shield spawns 4 extra blue reflected orbs matching the Parry Shield spread, just like other projectiles (each bonus orb deals 1/4 damage, for 2x total damage).
 
 </details>
 
-<details><summary><b>Bigger Parried Inquisitor Bolts</b> (#184)</summary>
+<details><summary><b>Parried Inquisitor Bolt Fixes</b> (#151)</summary>
 
 **Before**
+
+Parrying a wall-piercing projectile (like an Inquisitor bolt) stops it on walls instead of letting it keep passing through.
 
 Parried Inquisitor bolts use the same tiny hitbox as other parried projectiles, making them easy to miss.
 
 **With the mod**
 
+Parried projectiles keep their ability to pass through walls, including the extra bolts spawned by the Parry Shield. They don't reflect towards the enemy, unlike modern.
+
 Doubles the hitbox of parried Inquisitor bolts (including Parry Shield's extra projectiles). Visuals are unchanged.
-
-**Needs** Parried Inquisitor Bolts Go Through Walls (#151)
-
-</details>
-
-<details><summary><b>Dash During Assault Shield Dash</b> (#217)</summary>
-
-**Before**
-
-You have to wait for an Assault Shield dash to finish before you can start another one.
-
-**With the mod**
-
-Lets you start a new dash mid-dash once the cooldown is up, matching how regular shields can chain parries.
-
-</details>
-
-<details><summary><b>Assault Shield Dashes Through Doors</b> (#222)</summary>
-
-**Before**
-
-Breaking a door with an Assault Shield dash pushes you back and cuts your speed by more than half.
-
-**With the mod**
-
-Smashes straight through doors at full speed. Hitting enemies still slows the dash as usual.
 
 </details>
 
@@ -1426,8 +1260,6 @@ Amulets can roll the starred Invisibility affix (turn invisible after 5s without
 Replaces Invisibility with Trap Armor (-40% damage from spikes, spiked balls, saws, and arrow traps). It rolls as a normal, non-starred affix with weight 25.
 
 Amulets that already have Invisibility convert to Trap Armor.
-
-**Needs** Hide Twitch Mode From Title Menu (#143)
 
 </details>
 
@@ -1467,8 +1299,6 @@ Lets grenades, turrets, and skills use their own affix roll weights separately f
 
 Bans those affixes from rolling on shields and Spartan Sandals on new drops (existing items keep their affixes).
 
-**Needs** Hide Twitch Mode From Title Menu (#143)
-
 </details>
 
 <details><summary><b>+Damage Affixes Boost Damage over Time</b> (#97)</summary>
@@ -1477,11 +1307,19 @@ Bans those affixes from rolling on shields and Spartan Sandals on new drops (exi
 
 Situational +damage affixes (like +100% to burning enemies) only boost direct hits and ignore bleed, poison, and burn applied by that item.
 
+The "+100% damage dealt, +100% damage taken" affix on Fire Grenade only doubles impact damage and ignores the burn DPS.
+
+"Speed after a kill" on Fire Grenade only triggers if the grenade's impact hit the enemy within the last 5s, missing later burn kills and enemies that walk into the fire.
+
 **With the mod**
 
 +damage affixes now boost DoT too, and the item's description shows the boosted numbers. +100% / +300% damage works on every DoT, including turrets, traps, grenades, shields, clouds and burning ground. Affixes that need a burning, rooted etc. target are checked each time DoT is applied. DoT that is already on an enemy keeps its damage.
 
-**Needs** Disengagement &amp; YOLO Forcefield Status Immunity (#30), Fire Grenade Burn Affix Fixes (#93), Item Card Counts +100% Damage (#130)
+"+100% damage dealt" on Fire Grenade now multiplies its burn DPS as well (x3 with two copies). Damage taken is unchanged.
+
+Any burn kill now triggers the speed boost while your Fire Grenade has the affix. Impact-hit kills still work like vanilla.
+
+**Needs** Disengagement &amp; YOLO Forcefield Status Immunity (#30), Accurate Tooltips &amp; Item Cards (#36)
 
 </details>
 
@@ -1506,8 +1344,6 @@ Cursed-chest items list +20% damage taken, which the game never actually applies
 **With the mod**
 
 Each cursed-chest item deals +40% damage (including DoT), added to its other +X% damage affixes, and multiplies all damage you take by 1.4x. Items without a +X% damage line of their own (Cudgel, Ice Bow, Tonic...) only get the damage taken.
-
-**Needs** Hide Twitch Mode From Title Menu (#143)
 
 </details>
 
@@ -1560,18 +1396,6 @@ Shield, amulet, and skill DR increases with item level (5% per level on gear, 10
 **With the mod**
 
 Item DR is always calculated using its 0 BC item level (tooltips reflect the new value). All other stats are unchanged.
-
-</details>
-
-<details><summary><b>Gold Cell Pickup Range</b> (#179)</summary>
-
-**Before**
-
-Gold from the "Get gold as well as a cell" affix and Greed Shield only pulls in from 3 tiles away, compared to 7 tiles for cells and regular gold.
-
-**With the mod**
-
-Increases its pickup range to 7 tiles to match cells.
 
 </details>
 
@@ -1777,8 +1601,6 @@ Enemy hits have a 0.2s Malaise lockout so a second hit within 0.2s doesn't add a
 
 Only hits that start a new Rally bar add Malaise; follow-up hits that merge into your current Rally bar (within 0.8s with Mod #48) add none.
 
-**Needs** Hide Twitch Mode From Title Menu (#143)
-
 </details>
 
 <details><summary><b>Malaise Food Chances (Non-Shop: 50% Small, 100% Large)</b> (#148)</summary>
@@ -1867,7 +1689,7 @@ When an elite aggros and pushes you away, you're stunned for 0.35s and can be hi
 
 The elite push now gives invisible iframes for the stun plus 0.3s (0.65s total). The push and stun are unchanged.
 
-**Needs** Hide Twitch Mode From Title Menu (#143)
+Shields still parry during invisible iframes.
 
 </details>
 
@@ -1917,8 +1739,6 @@ After you teleport away, a Golem keeps targeting you for 10s and can yank you ba
 
 Using a teleporter interrupts any active Golem skill and drops its aggro on you.
 
-**Needs** Hide Twitch Mode From Title Menu (#143)
-
 </details>
 
 <details><summary><b>Hand of the King Immune to Shield Freeze</b> (#133)</summary>
@@ -1930,20 +1750,6 @@ Parrying Hand of the King with a freezing shield freezes him.
 **With the mod**
 
 Freezing shields no longer freeze Hand of the King. Parry stun still applies, and other enemies still freeze.
-
-**Needs** Hide Twitch Mode From Title Menu (#143)
-
-</details>
-
-<details><summary><b>Conjunctivius Barrage Ready After Tentacles</b> (#189)</summary>
-
-**Before**
-
-After a tentacle wave ends, Conjunctivius's spike barrage starts on full cooldown (15s with Conjunctivius Rework, 20s without), delaying her first barrage.
-
-**With the mod**
-
-Her spike barrage is ready immediately when she returns from a tentacle wave. The cooldown between consecutive barrages is unchanged.
 
 </details>
 
@@ -2013,6 +1819,18 @@ Food costs 1/5 price at 0 BC, 1/3 price at 1 BC, 3/4 price at 2 BC, and full pri
 
 </details>
 
+<details><summary><b>Unlimited Shop Restocks (Cap Raised to 60)</b> (#132)</summary>
+
+**Before**
+
+Shops can only be restocked twice.
+
+**With the mod**
+
+Raises the restock limit to 60 at the same gold cost per restock.
+
+</details>
+
 <details><summary><b>Boss Cells Multiply Enemy Blueprint Drops</b> (#98)</summary>
 
 **Before**
@@ -2071,27 +1889,15 @@ While the Collector has nothing you can buy and you aren't carrying a blueprint,
 
 </details>
 
-<details><summary><b>Spite Sword Is an Uncommon Drop</b> (#163)</summary>
+<details><summary><b>No More 0.03% Blueprint Drops</b> (#163)</summary>
 
 **Before**
 
-The Spite Sword blueprint is a Legendary drop (0.03%) from Buzzcutters.
+The Spite Sword blueprint (from Buzzcutters) and the Bow and Endless Quiver blueprint (from Undead Archers) are Legendary drops, at 0.03% each.
 
 **With the mod**
 
-The Spite Sword blueprint is now an Uncommon drop (1.7%) from Buzzcutters.
-
-</details>
-
-<details><summary><b>Bow and Endless Quiver Is a Rare Drop</b> (#164)</summary>
-
-**Before**
-
-The Bow and Endless Quiver blueprint is a Legendary drop (0.03%) from Undead Archers.
-
-**With the mod**
-
-The Bow and Endless Quiver blueprint is now a Rare drop (0.4%) from Undead Archers.
+The Spite Sword blueprint is now an Uncommon drop (1.7%) and the Bow and Endless Quiver blueprint a Rare drop (0.4%).
 
 </details>
 
@@ -2116,6 +1922,18 @@ The door from the Ramparts to the Insufferable Crypt needs 3 Boss Stem Cells.
 **With the mod**
 
 It only needs 1 Boss Stem Cell, but it lies under a floor that the Ram Rune breaks.
+
+</details>
+
+<details><summary><b>Early Restarts Don't Count as Runs</b> (#154)</summary>
+
+**Before**
+
+Restarting before you leave the first room of Prisoners' Quarters still counts as a run in your stats.
+
+**With the mod**
+
+A run only counts once you leave the first room of Prisoners' Quarters, the moment your Boss Cells are locked in.
 
 </details>
 
@@ -2179,8 +1997,6 @@ Selected stars can now roll twice and stack.
 - Double/Quad Damage, Leech, Bleed/Poison on hit, and Full-HP damage (e.g., 2x Double = 3x dealt and taken, 2x Bleed = 2 stacks).
 - Arrow Volley on skills/grenades adds a second 8-arrow volley in the same burst.
 - Speed stars (+20% on kill/crit, +40% on skill) stack across duplicates and all equipped gear, affecting running, climbing, and rolling.
-
-**Needs** Hide Twitch Mode From Title Menu (#143)
 
 </details>
 
@@ -2346,7 +2162,7 @@ YOLO can only be picked at the first mutation shop of a run, and consuming it fr
 
 YOLO can be picked at any mutation shop. Once it saves you, it stays locked in your slot and greyed out for the rest of the run (like Disengagement).
 
-**Needs** YOLO Revival Protection (+2 HP, OSP &amp; Disengagement Reset) (#5), Hide Twitch Mode From Title Menu (#143)
+**Needs** YOLO Revival Protection (+2 HP, OSP &amp; Disengagement Reset) (#5)
 
 </details>
 
@@ -2366,7 +2182,7 @@ Logs "Malaise infection level: LETHAL!" at 10/10.
 
 10/10 Malaise ticks no longer affect your Rally bar.
 
-**Needs** Disengagement 25-Kill Recharge &amp; Overhead Counter (#13), Hide Twitch Mode From Title Menu (#143)
+**Needs** Disengagement 25-Kill Recharge &amp; Overhead Counter (#13)
 
 </details>
 
@@ -2399,6 +2215,7 @@ TENTACLES
 
 SPIKE BARRAGE
 - 20s cooldown. Removes platforms during her mega spike volley and fires fast spikes over 5s.
+- Starts on full cooldown when she returns from a tentacle wave.
 
 HEALTH
 - 4096 base HP (tier-scaled), the same as the Concierge.
@@ -2417,14 +2234,13 @@ TENTACLES
 
 SPIKE BARRAGE
 - 15s cooldown (was 20s), and platforms stay up during her mega spike volley.
+- Ready immediately when she returns from a tentacle wave.
 - Fires 20% slower (every 0.31s), spikes fly 50% slower, and the volley lasts \~8s (26 waves).
 - The camera stays zoomed out until she moves again after the volley.
 - All green spikes have a 50% smaller hitbox.
 
 HEALTH
 - 3277 base HP (-20%). Tentacle chip (3% max HP) and hit cap (5% max HP) scale down with it.
-
-**Needs** Hide Twitch Mode From Title Menu (#143)
 
 </details>
 
@@ -2549,8 +2365,6 @@ Dying deletes the run and sends you back to Prisoners' Quarters.
 Dying restarts you at the start of the current biome.
 
 Adds a toggle under Options / Gameplay / Practice mode.
-
-**Needs** Hide Twitch Mode From Title Menu (#143)
 
 </details>
 
